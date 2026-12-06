@@ -1,0 +1,23 @@
+# Patch record #60: uimodule/stage_activity/challenge_ring_plus/curse_recuperation_room.lua : ui:play_out_od
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Why: on a camp card, pressing Next and answering Yes to "Proceed now? This action cannot be undone" (text 717)
+# advanced the step but left the tip open until No was pressed. `notice_tips.lua`'s Yes handler is `sure_func();
+# self:ui_hide()`, so an error inside `sure_func` skips the hide. The first animation had already started, which is why
+# the screen still advanced. With the error caught the tip closed, and Explore showed.
+# Change: `play_out_od` plays `Ani_PrepareFinish_Out_pd` only when it exists. It is the only use of that component in
+# the file. The first animation (`Ani_FBPrePareRoom1_Out_pd`) is unchanged, so the step still advances.
+patch: 19
+title: uimodule/stage_activity/challenge_ring_plus/curse_recuperation_room.lua : ui:play_out_od
+chunk: uimodule/stage_activity/challenge_ring_plus/curse_recuperation_room.lua
+@@ ui:play_out_od
+ 
+ function ui:play_out_od()
+   self.v_uicompents.Ani_FBPrePareRoom1_Out_pd:RePlayPD()
+-  self.v_uicompents.Ani_PrepareFinish_Out_pd:RePlayPD()
++  if self.v_uicompents.Ani_PrepareFinish_Out_pd then
++    self.v_uicompents.Ani_PrepareFinish_Out_pd:RePlayPD()
++  end
+ end
+ 
+ return ui

@@ -1,0 +1,233 @@
+# Patch record #77: Tome of Fate entrance voice silent on a first boot
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Symptom (hybrid ios, user-reported 2026-10-24): on a first boot the hero's entrance voice line
+# (`Voice_<hero>_show_born`) is silent when a Tome of Fate adventure stage starts; combat voices are fine. It was silent
+# almost every time; after an ordinary resource stage it played. Device-confirmed fixed 2026-10-24 ("no timing issue
+# anymore").
+# Root cause (trace-confirmed, `snd_trace.log`): the entrance voice is a Cinemachine intro-timeline sound track, not a
+# skill or animation-event sound. `cinemachine.update -> Evaluate -> game_world.play_sound (main.lua) ->
+# sound_mgr:play_sound_by_cscall` fires it with `state=1` and a valid target, but in the Tome stage the game is still in
+# the load-scene / room-preload state for the whole intro animation, and `play_sound_by_cscall` has a silent guard
+# (`(gmode_is_loadscene() or tower:is_in_room_preload()) and not check_main_scene()` -> `return`). The call was dropped,
+# not queued, so `play_sound_by_id` (and its `by_id` log) never ran. In a resource stage the guard has already cleared
+# by then. A first replay-later attempt played the line 7.6 s late: the sound manager's own `update` (and so every
+# `set_delay_task`) does not tick in that state, and the guard only clears after the animation ends.
+patch: 26
+title: Tome of Fate entrance voice silent on a first boot
+chunk: manager/res/runtime_package.lua
+@@ M.get_sound_path
+   update_dir_bundle = PathDefine.update_dir .. bundle
+   package_dir_bundle = PathDefine.package_sound_dir .. bundle
+   if not CSHelper.IsFileExist(update_dir_bundle) and not CSHelper.IsFileExist(package_dir_bundle) then
+-    bundle = cn_bundle
+-    update_dir_bundle = PathDefine.update_dir .. cn_bundle
+-    package_dir_bundle = PathDefine.package_sound_dir .. cn_bundle
++    local langs = {
++      "EN",
++      "CN",
++      "JP"
++    }
++    if Global.curr_language then
++      table.insert(langs, 1, Global.curr_language)
++    end
++    local found
++    for _, fallback in ipairs(langs) do
++      local name = string.lower(Path.get_file_language_name(cn_bundle, fallback))
++      if CSHelper.IsFileExist(PathDefine.update_dir .. name) or CSHelper.IsFileExist(PathDefine.package_sound_dir .. name) then
++        found = name
++        break
++      end
++    end
++    bundle = found or cn_bundle
++    update_dir_bundle = PathDefine.update_dir .. bundle
++    package_dir_bundle = PathDefine.package_sound_dir .. bundle
+   end
+   if M.v_version_tbl[bundle] then
+     if M.v_files[bundle] then
+chunk: manager/sound/sound_mgr.lua
+targets: global ios
+@@ M:very_low_update
+   self.v_check_remove_time = now_time + UPDATE_INTERVAL
+   local remove_list = {}
+   for cue_sheet, info in pairs(self.v_cache_sound_info) do
+-    if info.cache_time and now_time > info.cache_time then
++    if info.cache_time and now_time > info.cache_time and info.load_state ~= LOAD_STATE.LOADING then
+       self:remove_cue_sheet(cue_sheet)
+     end
+   end
+@@ sound_loaded_callback
+   if is_stream then
+     cue_awb_path = get_resouce_path(cue_sheet .. ".awb", nil, cue_name)
+   end
+-  if not cue_sheet_path then
++  if not cue_sheet_path or not CSHelper.IsFileExist(cue_sheet_path) then
++    self.v_cache_sound_info[cue_sheet] = nil
+     return
+   end
+   
+   local function callback()
++    if not self.v_cache_sound_info[cue_sheet] then
++      return
++    end
+     local cur_sheet = self.v_cache_sound_info[cue_sheet].cue_sheet
+     if not self:check_play(self.v_cache_sound_info[cue_sheet].cue_sheet) then
+       return
+     end
+     self.v_cache_sound_info[cue_sheet].load_state = LOAD_STATE.LOADED
+-    self:_play_sound(self.v_cache_sound_info[cue_sheet], source_type, fixed_source, loop_data, is_stream, label_switch, preload, bus_level)
++    if self.v_cache_sound_info[cue_sheet].cache_time then
++      self.v_cache_sound_info[cue_sheet].cache_time = _os_time() + cache_time
++    end
++    local played, play_err = pcall(self._play_sound, self, self.v_cache_sound_info[cue_sheet], source_type, fixed_source, loop_data, is_stream, label_switch, preload, bus_level)
++    if not played then
++      Log.Info("[snd] _play_sound failed for " .. tostring(cue_sheet) .. "/" .. tostring(cue_name) .. ": " .. tostring(play_err))
++    end
+     if load_callback then
+       local time = CompExtensions.GetSoundLength(cue_sheet, cue_name)
+       load_callback(time)
+@@ callback
+   end
+   
+   CompExtensions.LoadSound(callback, cue_sheet, cue_sheet_path, cue_name, cue_awb_path)
++  local loading_info = sound_info
++  self:set_delay_task(30, function()
++    local cur = self.v_cache_sound_info[cue_sheet]
++    if cur == loading_info and cur.load_state == LOAD_STATE.LOADING then
++      Log.Info("sound load timed out, reset: " .. tostring(cue_sheet))
++      if self.v_loaded_callback_sound then
++        self.v_loaded_callback_sound[cue_sheet] = nil
++      end
++      self:remove_cue_sheet(cue_sheet)
++    end
++  end)
+ end
+ 
+ function M:pause_sound_by_id(id, is_pause, not_play)
+@@ M:check_play_loading_sound
+   local target_loaded = self.v_loaded_callback_sound[cur_sheet]
+   for _, loaded_callback in pairs(target_loaded) do
+     if loaded_callback then
+-      loaded_callback()
++      local queued_ok, queued_err = pcall(loaded_callback)
++      if not queued_ok then
++        Log.Info("[snd] queued play failed: " .. tostring(queued_err))
++      end
+     end
+   end
+   self.v_loaded_callback_sound[cur_sheet] = nil
+@@ M:missile_sound
+     sound_id = ShareRes.get_sound_map_by_fashion_id(sound_id, missile_owner:get_fashion_id())
+   end
+   local gameobj = missile.gameobj
+-  if Util.is_nil(gameobj) then
+-    return
+-  end
+   local cri_atom_source = gameobj:GetComponent(TypeCriAtomSource)
+   cri_atom_source = cri_atom_source or gameobj:AddComponent(TypeCriAtomSource)
+   cri_atom_source.volume = INIT_EFFECT_VOLUME
+@@ M:play_sound_by_cscall
+       self:play_lipsync_data(sound_id, base_params.targetObj.gameObject)
+       return
+     end
+-    if (Global.gamemode:gmode_is_loadscene() or tower and tower:is_in_room_preload()) and not SceneMgr:check_main_scene() then
++    local load_blocked = tower and tower:is_in_room_preload() and not SceneMgr:check_main_scene()
++    if load_blocked and 1 == track_state then
++      local _, _, track_type = ShareRes.get_play_sound_info(track_sound)
++      if track_type == SOURCE_TYPE.VOICE or track_type == SOURCE_TYPE.VOICE2 then
++        Log.Info("[snd] cscall voice track during loading, playing now: " .. tostring(track_sound) .. " loadscene=" .. tostring(Global.gamemode:gmode_is_loadscene()) .. " preload=" .. tostring(tower and tower:is_in_room_preload() or false))
++        load_blocked = false
++      end
++    end
++    if load_blocked then
+       return
+     end
+     local track_cri = base_params.targetObj.gameObject:GetComponent(TypeCriAtomSource)
+chunk: manager/sound/sound_mgr.lua
+targets: cn
+@@ M:very_low_update
+   self.v_check_remove_time = now_time + UPDATE_INTERVAL
+   local remove_list = {}
+   for cue_sheet, info in pairs(self.v_cache_sound_info) do
+-    if info.cache_time and now_time > info.cache_time then
++    if info.cache_time and now_time > info.cache_time and info.load_state ~= LOAD_STATE.LOADING then
+       self:remove_cue_sheet(cue_sheet)
+     end
+   end
+@@ sound_loaded_callback
+   if is_stream then
+     cue_awb_path = get_resouce_path(cue_sheet .. ".awb", nil, cue_name)
+   end
+-  if not cue_sheet_path then
++  if not cue_sheet_path or not CSHelper.IsFileExist(cue_sheet_path) then
++    self.v_cache_sound_info[cue_sheet] = nil
+     return
+   end
+   
+   local function callback()
++    if not self.v_cache_sound_info[cue_sheet] then
++      return
++    end
+     local cur_sheet = self.v_cache_sound_info[cue_sheet].cue_sheet
+     if not self:check_play(self.v_cache_sound_info[cue_sheet].cue_sheet) then
+       return
+     end
+     self.v_cache_sound_info[cue_sheet].load_state = LOAD_STATE.LOADED
+-    self:_play_sound(self.v_cache_sound_info[cue_sheet], source_type, fixed_source, loop_data, is_stream, label_switch, preload, bus_level)
++    if self.v_cache_sound_info[cue_sheet].cache_time then
++      self.v_cache_sound_info[cue_sheet].cache_time = _os_time() + cache_time
++    end
++    local played, play_err = pcall(self._play_sound, self, self.v_cache_sound_info[cue_sheet], source_type, fixed_source, loop_data, is_stream, label_switch, preload, bus_level)
++    if not played then
++      Log.Info("[snd] _play_sound failed for " .. tostring(cue_sheet) .. "/" .. tostring(cue_name) .. ": " .. tostring(play_err))
++    end
+     if load_callback then
+       local time = CompExtensions.GetSoundLength(cue_sheet, cue_name)
+       load_callback(time)
+@@ callback
+   end
+   
+   CompExtensions.LoadSound(callback, cue_sheet, cue_sheet_path, cue_name, cue_awb_path)
++  local loading_info = sound_info
++  self:set_delay_task(30, function()
++    local cur = self.v_cache_sound_info[cue_sheet]
++    if cur == loading_info and cur.load_state == LOAD_STATE.LOADING then
++      Log.Info("sound load timed out, reset: " .. tostring(cue_sheet))
++      if self.v_loaded_callback_sound then
++        self.v_loaded_callback_sound[cue_sheet] = nil
++      end
++      self:remove_cue_sheet(cue_sheet)
++    end
++  end)
+ end
+ 
+ function M:pause_sound_by_id(id, is_pause, not_play)
+@@ M:check_play_loading_sound
+   local target_loaded = self.v_loaded_callback_sound[cur_sheet]
+   for _, loaded_callback in pairs(target_loaded) do
+     if loaded_callback then
+-      loaded_callback()
++      local queued_ok, queued_err = pcall(loaded_callback)
++      if not queued_ok then
++        Log.Info("[snd] queued play failed: " .. tostring(queued_err))
++      end
+     end
+   end
+   self.v_loaded_callback_sound[cur_sheet] = nil
+@@ M:play_sound_by_cscall
+       self:play_lipsync_data(sound_id, base_params.targetObj.gameObject)
+       return
+     end
+-    if (Global.gamemode:gmode_is_loadscene() or tower and tower:is_in_room_preload()) and not SceneMgr:check_main_scene() then
++    local load_blocked = tower and tower:is_in_room_preload() and not SceneMgr:check_main_scene()
++    if load_blocked and 1 == track_state then
++      local _, _, track_type = ShareRes.get_play_sound_info(track_sound)
++      if track_type == SOURCE_TYPE.VOICE or track_type == SOURCE_TYPE.VOICE2 then
++        Log.Info("[snd] cscall voice track during loading, playing now: " .. tostring(track_sound) .. " loadscene=" .. tostring(Global.gamemode:gmode_is_loadscene()) .. " preload=" .. tostring(tower and tower:is_in_room_preload() or false))
++        load_blocked = false
++      end
++    end
++    if load_blocked then
+       return
+     end
+     local track_cri = base_params.targetObj.gameObject:GetComponent(TypeCriAtomSource)

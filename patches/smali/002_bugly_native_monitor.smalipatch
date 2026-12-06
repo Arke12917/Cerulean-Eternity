@@ -1,0 +1,19 @@
+# Bugly's native crash monitor is switched off (D5). NativeCrashHandler.startNativeMonitor() becomes an empty synchronized method, so the SDK's start-up call still
+# works but libBugly.so's native `regist()` never runs: no signal handler and no stack-sampler thread.
+# Why: the sampler calls pthread_kill() on thread ids that no longer exist, and Android 16's bionic aborts the process on that
+# ("invalid pthread_t passed to pthread_kill", SIGABRT), killing the game every few minutes. Bugly reports to Tencent's servers, which are gone, so nothing is lost.
+# Every other NativeCrashHandler method tests the "registered" flags, which stay false, so they do nothing too.
+patch: 2
+title: Bugly native crash monitor neutralised
+dex: classes4.dex
+targets: global
+class: Lcom/tencent/bugly/crashreport/crash/jni/NativeCrashHandler;
+method: .method public declared-synchronized startNativeMonitor()V
+    .registers 1
+
+    monitor-enter p0
+
+    monitor-exit p0
+
+    return-void
+end

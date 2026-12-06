@@ -1,0 +1,35 @@
+# Patch record #8: spell/equip/6170701.lua : greatsword executes below 25%, not 5%
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Symptom: track 1202 level 2 ("each wave has a chance to release a greatsword ... immediately [Executes] enemies below
+# 25% HP, 30% with 9 stacks of [Foresight]") looked like it did not work. Hard to judge: the greatsword roll is 5% (10%
+# at 9+ Foresight), seeded by the current second (`randByTime(1, p)`), so it is rare and all wave hits in one second
+# share one roll. No Lua errors in logcat.
+# Why: in `after_damage_target_B2`, the greatsword-hit block (`missile_cfg.Id == 61707910407`) computes
+# `self.B2_execute` (0.25, or 0.3 at 9+ Foresight) and then compares the target's HP ratio against `self.B1_execute`
+# (the waves' 5% / 10% threshold). The computed value was never used. Side effect: if a greatsword hit ever arrived
+# before any wave hit, `B1_execute` was still nil (compare error); the fixed line has no such dependency.
+# Change (diff: `08_spell_equip_6170701.greatsword_execute_threshold.diff`, one line): `self.B1_execute` ->
+# `self.B2_execute` in the greatsword block. Same length, so the container and the outSize header are unchanged (2138
+# chunks, exactly one differs). The 5% roll is left as designed.
+patch: 3
+title: spell/equip/6170701.lua : greatsword executes below 25%, not 5%
+pack: luabehavior
+chunk: spell/equip/6170701.lua
+@@ M:after_damage_target_B2
+       else
+         self.B2_execute = 0.25
+       end
+-      if nowHP / maxHP < self.B1_execute then
++      if nowHP / maxHP < self.B2_execute then
+         cast_magic(self.npc, target, 61707032, 1)
+         cast_magic(self.npc, self.npc, 61707031, 1)
+       end
+@@ M:update_fangcheng_jindu
+     self.after_damage_target = self.after_damage_target_B2
+     self.on_fate_book_battle_start = self.on_fate_book_battle_start_B1
+   end
++  BehaviorMgr:_add_event_listener(self)
+ end
+ 
+ function M:on_missile_end_pos(owner, pos_x, pos_z, missile_cfg, missile)

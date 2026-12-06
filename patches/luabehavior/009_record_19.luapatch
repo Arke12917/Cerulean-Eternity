@@ -1,0 +1,36 @@
+# Patch record #19: spell/equip/6170901.lua : a Mechanism hit spawns the crane
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Why: The crane is spawned by `6170901:on_magic_begin`, which only runs for magics the engine broadcasts, and the
+# engine only broadcasts a magic's begin when its config has `IsReceive` (`magic_mgr.lua:319`). `61709221` has it;
+# `617089614` and `617089615` do not.
+# Change (`after_damage_a1`, branches 1301 lv1 / lv2): after casting the marker, a Mechanism hit spawns the crane at the
+# target itself (same `add_npc2(1, 6170896, ...)` as `on_magic_begin`) when no crane is out and at least 5 s have passed
+# since the last Mechanism-spawned crane (`self.crane_time`, in the hero's game time). The Flowstream-Curse spawn is
+# unchanged and does not use the cooldown.
+patch: 9
+title: spell/equip/6170901.lua : a Mechanism hit spawns the crane
+pack: luabehavior
+chunk: spell/equip/6170901.lua
+@@ M:after_damage_A1
+   end
+   if 5 == get_role_kind(npc) then
+     cast_magic(npc, target, 617089614)
++    local now = get_npc_time(self.npc)
++    if now > (self.crane_time or -5) + 5 and get_npc_count_by_res_id(6170896) < 1 then
++      self.crane_time = now
++      local pos = {}
++      pos = get_npc_pos(target)
++      add_npc2(1, 6170896, pos.x, pos.z, pos.x, pos.z, 2, 1)
++    end
+   end
+ end
+ 
+@@ M:update_fangcheng_jindu
+   elseif 1302 == branch_id and 2 == branch_level then
+     self.after_damage = self.after_damage_B1
+   end
++  BehaviorMgr:_add_event_listener(self)
+ end
+ 
+ function M:on_start()

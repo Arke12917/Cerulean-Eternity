@@ -1,0 +1,51 @@
+# Patch record #49: chartlet 991003 "Twin Stars" -> the ER-8 illustration
+# Change: `Path` -> `ExStoryBg1_01_1` (page II of album group 1002 "Galaxy at Fingertips", the image ER-8's own story
+# 1003010801 shows; the Eons Reverberations chartlets 992001-3 use `ExStoryBg*` album sprites the same way), `Desc` ->
+# 17225 (the Eons Reverberations text of 992001-3), `WorldDesc` -> 16502 (the album caption "Her fingers, shaped by
+# years, gently brushed through Phaenomena's hair."). CN: the same three edits with literal Chinese copied from the CN
+# pack's own rows (`992001` Desc, album 1002 Desc).
+patch: 77
+title: chartlet 991003 "Twin Stars" -> the ER-8 illustration [twinstars]
+pack: luaconfig
+chunk: XLS/main_scene_video/chartlet.lua
+targets: global ios
+@@
+     WorldDesc = LanguageMgr:get_text("2958")
+   },
+   [991003] = {
+-    Desc = LanguageMgr:get_text("11427"),
++    Desc = LanguageMgr:get_text("17225"),
+     Icon = "991003",
+     Id = 991003,
+     MaxWidth = 600,
+     Name = LanguageMgr:get_text("2855"),
+-    Path = "DIYNoImage",
++    Path = "ExStoryBg1_01_1",
+     Priority = 29,
+     Quality = 5,
+-    WorldDesc = LanguageMgr:get_text("2960")
++    WorldDesc = LanguageMgr:get_text("16502")
+   },
+   [991004] = {
+     Desc = LanguageMgr:get_text("11427"),
+chunk: XLS/main_scene_video/chartlet.lua
+targets: cn
+@@
+     WorldDesc = "\231\136\184\231\136\184\239\188\140\228\189\160\232\175\180\231\154\132\230\178\161\233\148\153\227\128\130\232\181\176\229\136\176\231\142\176\229\156\168\226\128\166\226\128\166\230\136\145\231\187\136\228\186\142\239\188\140\230\137\190\229\136\176\228\186\134\232\135\170\229\183\177\231\154\132\233\129\147\232\183\175\227\128\130"
+   },
+   [991003] = {
+-    Desc = "\231\148\168\228\186\142\232\163\133\233\165\176\229\138\158\229\133\172\229\174\164\231\154\132\231\155\184\230\161\134\239\188\140\233\128\154\229\133\179\231\149\170\229\164\150\229\137\167\230\131\133\232\142\183\229\190\151",
++    Desc = "\231\148\168\228\186\142\232\163\133\233\165\176\229\138\158\229\133\172\229\174\164\231\154\132\231\155\184\230\161\134\239\188\140\233\128\154\229\133\179\229\164\150\231\175\135\229\137\167\230\131\133\232\142\183\229\190\151",
+     Icon = "991003",
+     Id = 991003,
+     MaxWidth = 600,
+     Name = "\229\143\140\230\152\159",
+-    Path = "DIYNoImage",
++    Path = "ExStoryBg1_01_1",
+     Priority = 29,
+     Quality = 5,
+-    WorldDesc = "\229\156\168\228\184\139\229\148\144\231\180\171\239\188\140\229\148\144\233\151\168\228\188\160\228\186\186\230\152\175\228\185\159\227\128\130"
++    WorldDesc = "\229\165\185\231\154\132\229\143\140\230\137\139\231\169\191\232\182\138\228\186\134\230\151\182\229\133\137\239\188\140\230\138\154\230\145\184\231\157\128\232\143\178\229\168\156\231\177\179\229\168\156\231\154\132\229\143\145\228\184\157\227\128\130"
+   },
+   [991004] = {
+     Desc = "\231\148\168\228\186\142\232\163\133\233\165\176\229\138\158\229\133\172\229\174\164\231\154\132\231\155\184\230\161\134\239\188\140\233\128\154\229\133\179\231\149\170\229\164\150\229\137\167\230\131\133\232\142\183\229\190\151",

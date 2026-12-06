@@ -1,0 +1,628 @@
+# Patch record #68: Gamepad button hints + rebinding through the PC key page
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Why (feature): show which control does what next to each fight button, and let the player rebind. The game already
+# ships both for keyboard/mouse on Google Play Games PC and MuMu: hint badges `PCTouch1..8` / `PCTouchInteract` /
+# `PCTouchHero` in `uifight.prefab`, and a rebinding page (`PagePCTouch_`, `ModePCTouch_` tab, 17 `Button*_` rows,
+# `GPGButtonShow_` toggle) in `UISetting.prefab`. Both are gated on `is_google_play_games()` /
+# `SDKManager:is_support_key_mouse()`, which are false on a phone. `is_support_key_mouse()` is cached and also changes
+# touch-swipe behaviour in `input_mgr`, so it is NOT flipped; each gate is widened to a pad-connected check instead.
+# Change (5 chunks): 1. `manager/input/input_mgr.lua`: data tables `M.PAD_SPEC` / `M.PAD_DEFAULT` / `M.PAD_HIDDEN` as
+# `M` fields (no new top-level locals); `M:is_pad_mode()` (pad connected and not Play Games PC),
+# `M:is_key_ui_enabled()`, `M:pad_binding(key, stored)`, `M:pad_invalidate()`, `M:pad_any_down()` (edge-detected capture
+# over the Input System, first call only seeds so a held control is not captured; Start returns 27 = cancel);
+# `M:_pad_init` now builds the poll map from the saved bindings (default map = the #67 layout); `_pad_pause` does
+# nothing while the settings screen or the capture dialog is open. 2. `gamelogic/battle_setting/battle_setting_mgr.lua`:
+# `get_gpg_custom_button` returns the pad binding in pad mode; `keycode_to_string` returns the pad label for ids
+# 1001-1015; `save_keyboard_setting` in pad mode only invalidates the map and publishes `MSG_UPDATE_INPUT_SETTING` (it
+# mus
+patch: 22
+title: Gamepad button hints + rebinding through the PC key page
+chunk: gamelogic/battle_setting/battle_setting_mgr.lua
+@@ M:load_player_setting_info
+   end
+   self:init_game_setting()
+   self:reset_pre_local_setting_info()
++  if InputMgr then
++    InputMgr:pad_invalidate()
++  end
+ end
+ 
+ function M:init_game_setting()
+@@ M:set_unity_quality_setting
+ 
+ function M:set_unity_quality_setting(quality)
+   self.v_local_setting_info.unity_quality = quality
++  Global.render_mgr:set_native_mode(5 == quality)
+   Global.render_mgr:set_unity_quality_setting(quality)
+ end
+ 
+@@ M:get_resolution
+       return Quality_Cfg.RESOLUTION.MIDDLE
+     elseif self.v_local_setting_info.resolution == Quality_Cfg.QUALITY.HIGH then
+       return Quality_Cfg.RESOLUTION.HIGH
+-    elseif self.v_local_setting_info.resolution == Quality_Cfg.QUALITY.VERY_HIGH then
++    elseif self.v_local_setting_info.resolution == Quality_Cfg.QUALITY.VERY_HIGH or 5 == self.v_local_setting_info.resolution then
+       return Quality_Cfg.RESOLUTION.VERY_HIGH
+     end
+   end
+@@ M:get_gpg_custom_button
+ end
+ 
+ function M:get_gpg_custom_button(btn_key)
+-  return self.v_local_setting_info and self.v_local_setting_info[btn_key]
++  local stored = self.v_local_setting_info and self.v_local_setting_info[btn_key]
++  if nil ~= stored and InputMgr and InputMgr:is_pad_mode() then
++    return InputMgr:pad_binding(btn_key, stored)
++  end
++  return stored
+ end
+ 
+ function M:init_keyboard_setting()
+@@ M:save_keyboard_setting
+ end
+ 
+ function M:save_keyboard_setting()
++  if InputMgr and InputMgr:is_pad_mode() then
++    InputMgr:pad_invalidate()
++    MsgGame:mq_publish2(Const.MSG_UPDATE_INPUT_SETTING)
++    return
++  end
+   local all_local_setting_info = BattleSettingMgr:load_local_setting_info()
+   local previous_local_setting_info = (all_local_setting_info or E)[Global.player_uuid]
+   local local_setting_info = BattleSettingMgr:get_local_setting_info()
+@@ M:keycode_to_string
+ end
+ 
+ function M:keycode_to_string(integer)
++  if InputMgr and InputMgr.PAD_SPEC[integer] then
++    return InputMgr.PAD_SPEC[integer].label
++  end
+   if Setting_Cfg.KEYCODE_TO_STRING_MAP[integer] then
+     return Setting_Cfg.KEYCODE_TO_STRING_MAP[integer]
+   end
+chunk: uimodule/battle_setting/battle_setting_main.lua
+targets: global ios
+@@ ui:ui_finish_load
+     UIMgr:get_ui("battle_btn_setting"):ui_show()
+   end)
+   self:set_button("BtnSave", function()
+-    if SDKManager:is_support_key_mouse() and not Global.gamemode:gmode_is_login() then
++    if InputMgr:is_key_ui_enabled() and not Global.gamemode:gmode_is_login() then
+       BattleSettingMgr:save_keyboard_setting()
+     end
+     BattleSettingMgr:save_local_setting_info()
+@@ confirm_fun
+     end)
+   end
+   self.v_init_quality = Global.render_mgr:get_initial_quality_level()
++  self:_add_native_toggles()
+   self:init_list()
+   self:init_ui_listener()
+   self:init_toggle()
+@@ confirm_fun
+   self:register_exist_auto_template(story_cv_language_key, self.v_uiobjects.StoryCVLanguageItem, self.v_uiobjects.StoryCVContent)
+   self:register_exist_auto_template(resolution_set_key, self.v_uiobjects.ResItemWin, self.v_uiobjects.ResContentWin)
+   self:init_account_page()
+-  if SDKManager:is_support_key_mouse() then
++  if InputMgr:is_key_ui_enabled() then
+     self:init_gpg_page()
+   end
+ end
+@@ ui:init_toggle
+   }
+   self.v_toggle_notification:SetActive(SDKManager:is_enable_notification_setting())
+   self.v_toggle_account:SetActive(SDKManager:is_enable_account_setting())
+-  self.v_toggle_pctouch:SetActive(SDKManager:is_support_key_mouse())
++  self.v_toggle_pctouch:SetActive(InputMgr:is_key_ui_enabled())
+   self.v_toggle_quality:SetActive(SceneMgr:check_main_scene())
+   if Global.gamemode:gmode_is_login() then
+     self.v_toggle_other:SetActive(false)
+@@ ui:refresh_view
+     self.v_uiobjects.Language:SetActive(false)
+   end
+   self:refresh_notification_view()
+-  if SDKManager:is_support_key_mouse() then
++  if InputMgr:is_key_ui_enabled() then
+     self:refresh_gpg_page()
+   end
+   self.v_is_refresh = true
+@@ ui:init_ui_listener
+   self.v_uiobjects.CameraViewType:SetActiveEx(is_in_main_scene)
+ end
+ 
++function ui:_add_native_toggles()
++  local function clone_toggle(src_name, new_name)
++    local src = self.v_uicompents[src_name .. "_tog"]
++    
++    if not src or self.v_uicompents[new_name .. "_tog"] then
++      return
++    end
++    local src_go = src.gameObject
++    local clone = UnityGameObject.Instantiate(src_go, src_go.transform.parent)
++    clone.name = new_name .. "_"
++    local tog = clone:GetComponent(TypeUnityUIToggle)
++    tog.isOn = false
++    local lab = self:get_text("Label", clone)
++    if lab then
++      lab.text = "Native"
++    end
++    self.v_uiobjects[new_name] = clone
++    self.v_uicompents[new_name .. "_tog"] = tog
++  end
++  
++  clone_toggle("ResolutionVeryHigh", "ResolutionNative")
++  clone_toggle("RenderVeryHigh", "RenderNative")
++  self:_add_native_option_rows()
++end
++
++function ui:_show_native_rows(show)
++  for _, row in ipairs(self.v_native_rows or {}) do
++    row:SetActive(show)
++  end
++end
++
++function ui:_add_native_option_rows()
++  local row_src = self.v_uicompents.ToggleHDR_tog
++  row_src = row_src and row_src.transform.parent
++  if not row_src or self.v_native_rows then
++    return
++  end
++  local options = {
++    {
++      "level5",
++      "Quality level 5"
++    },
++    {
++      "ultra",
++      "Ultra extras"
++    },
++    {
++      "camdist",
++      "Far view distance"
++    },
++    {
++      "dof",
++      "Depth of field"
++    },
++    {
++      "posts",
++      "All post effects"
++    },
++    {"lod", "Max LOD"},
++    {
++      "tex",
++      "Full textures"
++    },
++    {
++      "shadow",
++      "Big shadows"
++    },
++    {"msaa", "8x MSAA"}
++  }
++  local parent = row_src.parent
++  local sibling = row_src:GetSiblingIndex()
++  self.v_native_rows = {}
++  local info = BattleSettingMgr:get_local_setting_info()
++  local show_rows = nil ~= info and 5 == info.unity_quality
++  for r = 1, #options, 2 do
++    local row = UnityGameObject.Instantiate(row_src.gameObject, parent)
++    row.name = "NativeOptionRow" .. tostring((r + 1) // 2)
++    self.v_native_rows[#self.v_native_rows + 1] = row
++    row:SetActive(show_rows)
++    sibling = sibling + 1
++    row.transform:SetSiblingIndex(sibling)
++    for slot, src_name in ipairs({
++      "ToggleAntiAliasing_",
++      "ToggleHDR_"
++    }) do
++      local opt = options[r + slot - 1]
++      local tf = row.transform:Find(src_name)
++      if tf and opt then
++        local tog = tf.gameObject:GetComponent(TypeUnityUIToggle)
++        local lab = self:get_text(nil, tf.gameObject)
++        if lab then
++          lab.text = opt[2]
++        end
++        local on_obj = tf:Find("Panel/LayoutOn").gameObject
++        local off_obj = tf:Find("Panel/LayoutOff").gameObject
++        local key = opt[1]
++        
++        local function show(is_on)
++          on_obj:SetActive(is_on)
++          off_obj:SetActive(not is_on)
++        end
++        
++        local init_on = Global.render_mgr:get_native_opt(key)
++        tog.onValueChanged:RemoveAllListeners()
++        tog.isOn = init_on
++        show(init_on)
++        Global.listener_mgr:add_listener(self.v_object, tog.onValueChanged, function(is_on)
++          show(is_on)
++          Global.render_mgr:set_native_opt(key, is_on)
++        end)
++      elseif tf then
++        tf.gameObject:SetActive(false)
++      end
++    end
++  end
++end
++
+ function ui:init_ui_listener()
+   self.v_voice_data = {}
+   self.v_graphic_quality_data = {}
+@@ ui:init_ui_listener
+         self.v_graphic_quality_data[key] = data
+       elseif data.page_tag == Page_Tag.Other then
+         self.v_other_data[key] = data
+-      else
+-        if data.page_tag ~= Page_Tag.PCTouch or SDKManager:is_support_key_mouse() then
+-          goto lbl_59
+-        end
+-        goto lbl_182
++      elseif data.page_tag == Page_Tag.PCTouch and not InputMgr:is_key_ui_enabled() then
++        goto lbl_184
++        goto lbl_61
++        goto lbl_184
+       end
+     end
+-    ::lbl_59::
++    ::lbl_61::
+     if data.desc_obj then
+       local desc_txt = Util.get_text(nil, self.v_uiobjects[data.desc_obj])
+       if desc_txt then
+@@ ui:init_ui_listener
+               BattleSettingMgr[fun](BattleSettingMgr, value)
+             end
+             self.v_uicompents[ui_name .. "_tog"].interactable = not is_on
++            if is_on and "Render" == string.sub(ui_name, 1, 6) then
++              self:_show_native_rows("RenderNative" == ui_name)
++            end
++            if is_on and "RenderNative" == ui_name then
++              local res_native = self.v_uicompents.ResolutionNative_tog
++              if res_native and not res_native.isOn then
++                res_native.isOn = true
++              end
++            end
+             self:set_change_state()
+-            if data.page_tag ~= nil and data.page_tag == Page_Tag.Quality and nil ~= self.v_is_click_sub_quality and self.v_is_click_sub_quality == true and is_on then
++            if data.page_tag ~= nil and data.page_tag == Page_Tag.Quality and nil ~= self.v_is_click_sub_quality and true == self.v_is_click_sub_quality and is_on then
+               self.v_graphic_quality_tab:set_toggle_by_index(Quality.ULTRA)
+               self.v_is_click_sub_quality = false
+             end
+@@ ui:init_ui_listener
+         end
+       end
+     end
+-    ::lbl_182::
++    ::lbl_184::
+   end
+ end
+ 
+@@ ui:register_events
+   self:bind_auto_mq(Const.MSG_ON_OTHER_RES_DOWNLOAD_PROGRESS_REFRESH, self.on_other_res_download_progress_refresh, self)
+   self:bind_auto_mq(Const.MSG_ON_OTHER_RES_DOWNLOAD_FINISH, self.on_other_res_download_finish, self)
+   self:bind_auto_mq(Const.MSG_ON_NOTIFICATION_SETTING_CHANGE, self.refresh_notification_view, self)
+-  if SDKManager:is_support_key_mouse() then
++  if InputMgr:is_key_ui_enabled() then
+     self:bind_auto_mq(Const.MSG_CUSTOM_KEY_SETTING, self._response_custom_key_setting, self)
+     self:bind_auto_mq(Const.MSG_CUSTOM_KEY_SETTING_END, self._response_ui_input_listener_hide, self)
+   end
+@@ confirm_callback
+     else
+       BattleSettingMgr:set_is_login_saved(true)
+     end
+-    if SDKManager:is_support_key_mouse() then
++    if InputMgr:is_key_ui_enabled() then
+       if not Global.gamemode:gmode_is_login() then
+         BattleSettingMgr:save_keyboard_setting()
+       end
+@@ cancel_callback
+   
+   if self:get_change_state() then
+     Util.show_notify_popup_message(confirm_callback, LanguageMgr:get_code_text("221"), nil, nil, nil, cancel_callback, nil, nil)
+-  elseif SDKManager:is_support_key_mouse() then
++  elseif InputMgr:is_key_ui_enabled() then
+     local is_valid, btn_list = self:has_invalid_keycode()
+     if is_valid then
+       self:ui_hide()
+@@ ui:refresh_gpg_page
+       btn_txt.text = 0 == key_code and "----" or BattleSettingMgr:keycode_to_string(key_code)
+     end
+   end
++  if InputMgr:is_pad_mode() then
++    for hidden_key, _ in pairs(InputMgr.PAD_HIDDEN) do
++      for btn_name, t in pairs(Setting_Cfg.BTNNAME_INFO) do
++        if t.key == hidden_key then
++          self.v_uiobjects[btn_name]:SetActiveEx(false)
++        end
++      end
++    end
++  end
+   self.v_is_refresh = true
+ end
+ 
+@@ ui:refresh_resolution_panle
+     self.v_uiobjects.SetQualityForWin:SetActive(false)
+     self.v_uiobjects.FrameLow:SetActive(true)
+     self.v_uiobjects.FrameNormal:SetActive(true)
+-    self.v_uiobjects.FrameNormalWin1:SetActive(false)
++    self.v_uiobjects.FrameNormalWin1:SetActive(true)
++    local win1_label = self:get_text("Label", self.v_uiobjects.FrameNormalWin1)
++    if win1_label then
++      win1_label.text = "120"
++    end
+     self.v_uiobjects.FrameNormalWin2:SetActive(false)
+     self.v_uiobjects.FrameNormalWin3:SetActive(false)
+   end
+chunk: uimodule/battle_setting/battle_setting_main.lua
+targets: cn
+@@ ui:ui_finish_load
+     UIMgr:get_ui("battle_btn_setting"):ui_show()
+   end)
+   self:set_button("BtnSave", function()
+-    if SDKManager:is_support_key_mouse() and not Global.gamemode:gmode_is_login() then
++    if InputMgr:is_key_ui_enabled() and not Global.gamemode:gmode_is_login() then
+       BattleSettingMgr:save_keyboard_setting()
+     end
+     BattleSettingMgr:save_local_setting_info()
+@@ confirm_fun
+     end)
+   end
+   self.v_init_quality = Global.render_mgr:get_initial_quality_level()
++  self:_add_native_toggles()
+   self:init_list()
+   self:init_ui_listener()
+   self:init_toggle()
+@@ confirm_fun
+   self:register_exist_auto_template(story_cv_language_key, self.v_uiobjects.StoryCVLanguageItem, self.v_uiobjects.StoryCVContent)
+   self:register_exist_auto_template(resolution_set_key, self.v_uiobjects.ResItemWin, self.v_uiobjects.ResContentWin)
+   self:init_account_page()
+-  if SDKManager:is_support_key_mouse() then
++  if InputMgr:is_key_ui_enabled() then
+     self:init_gpg_page()
+   end
+ end
+@@ ui:init_toggle
+   }
+   self.v_toggle_notification:SetActive(SDKManager:is_enable_notification_setting())
+   self.v_toggle_account:SetActive(SDKManager:is_enable_account_setting())
+-  self.v_toggle_pctouch:SetActive(SDKManager:is_support_key_mouse())
++  self.v_toggle_pctouch:SetActive(InputMgr:is_key_ui_enabled())
+   self.v_toggle_quality:SetActive(SceneMgr:check_main_scene())
+   if Global.gamemode:gmode_is_login() then
+     self.v_toggle_other:SetActive(false)
+@@ ui:refresh_view
+     self.v_uiobjects.Language:SetActive(false)
+   end
+   self:refresh_notification_view()
+-  if SDKManager:is_support_key_mouse() then
++  if InputMgr:is_key_ui_enabled() then
+     self:refresh_gpg_page()
+   end
+   self.v_is_refresh = true
+@@ ui:init_ui_listener
+   self.v_uiobjects.CameraViewType:SetActiveEx(is_in_main_scene)
+ end
+ 
++function ui:_add_native_toggles()
++  local function clone_toggle(src_name, new_name)
++    local src = self.v_uicompents[src_name .. "_tog"]
++    
++    if not src or self.v_uicompents[new_name .. "_tog"] then
++      return
++    end
++    local src_go = src.gameObject
++    local clone = UnityGameObject.Instantiate(src_go, src_go.transform.parent)
++    clone.name = new_name .. "_"
++    local tog = clone:GetComponent(TypeUnityUIToggle)
++    tog.isOn = false
++    local lab = self:get_text("Label", clone)
++    if lab then
++      lab.text = "\229\142\159\231\148\159"
++    end
++    self.v_uiobjects[new_name] = clone
++    self.v_uicompents[new_name .. "_tog"] = tog
++  end
++  
++  clone_toggle("ResolutionVeryHigh", "ResolutionNative")
++  clone_toggle("RenderVeryHigh", "RenderNative")
++  self:_add_native_option_rows()
++end
++
++function ui:_show_native_rows(show)
++  for _, row in ipairs(self.v_native_rows or {}) do
++    row:SetActive(show)
++  end
++end
++
++function ui:_add_native_option_rows()
++  local row_src = self.v_uicompents.ToggleHDR_tog
++  row_src = row_src and row_src.transform.parent
++  if not row_src or self.v_native_rows then
++    return
++  end
++  local options = {
++    {"level5", "\231\148\187\232\180\1685\231\186\167"},
++    {
++      "ultra",
++      "\230\158\129\232\135\180\231\137\185\230\149\136"
++    },
++    {
++      "camdist",
++      "\232\191\156\230\153\175\232\167\134\232\183\157"
++    },
++    {"dof", "\230\153\175\230\183\177"},
++    {
++      "posts",
++      "\229\133\168\233\131\168\229\144\142\230\156\159"
++    },
++    {"lod", "\230\156\128\233\171\152LOD"},
++    {
++      "tex",
++      "\229\174\140\230\149\180\232\180\180\229\155\190"
++    },
++    {
++      "shadow",
++      "\233\171\152\230\184\133\233\152\180\229\189\177"
++    },
++    {
++      "msaa",
++      "8\229\128\141\230\138\151\233\148\175\233\189\191"
++    }
++  }
++  local parent = row_src.parent
++  local sibling = row_src:GetSiblingIndex()
++  self.v_native_rows = {}
++  local info = BattleSettingMgr:get_local_setting_info()
++  local show_rows = nil ~= info and 5 == info.unity_quality
++  for r = 1, #options, 2 do
++    local row = UnityGameObject.Instantiate(row_src.gameObject, parent)
++    row.name = "NativeOptionRow" .. tostring((r + 1) // 2)
++    self.v_native_rows[#self.v_native_rows + 1] = row
++    row:SetActive(show_rows)
++    sibling = sibling + 1
++    row.transform:SetSiblingIndex(sibling)
++    for slot, src_name in ipairs({
++      "ToggleAntiAliasing_",
++      "ToggleHDR_"
++    }) do
++      local opt = options[r + slot - 1]
++      local tf = row.transform:Find(src_name)
++      if tf and opt then
++        local tog = tf.gameObject:GetComponent(TypeUnityUIToggle)
++        local lab = self:get_text(nil, tf.gameObject)
++        if lab then
++          lab.text = opt[2]
++        end
++        local on_obj = tf:Find("Panel/LayoutOn").gameObject
++        local off_obj = tf:Find("Panel/LayoutOff").gameObject
++        local key = opt[1]
++        
++        local function show(is_on)
++          on_obj:SetActive(is_on)
++          off_obj:SetActive(not is_on)
++        end
++        
++        local init_on = Global.render_mgr:get_native_opt(key)
++        tog.onValueChanged:RemoveAllListeners()
++        tog.isOn = init_on
++        show(init_on)
++        Global.listener_mgr:add_listener(self.v_object, tog.onValueChanged, function(is_on)
++          show(is_on)
++          Global.render_mgr:set_native_opt(key, is_on)
++        end)
++      elseif tf then
++        tf.gameObject:SetActive(false)
++      end
++    end
++  end
++end
++
+ function ui:init_ui_listener()
+   self.v_voice_data = {}
+   self.v_graphic_quality_data = {}
+@@ ui:init_ui_listener
+         self.v_graphic_quality_data[key] = data
+       elseif data.page_tag == Page_Tag.Other then
+         self.v_other_data[key] = data
+-      else
+-        if data.page_tag ~= Page_Tag.PCTouch or SDKManager:is_support_key_mouse() then
+-          goto lbl_59
+-        end
+-        goto lbl_182
++      elseif data.page_tag == Page_Tag.PCTouch and not InputMgr:is_key_ui_enabled() then
++        goto lbl_184
++        goto lbl_61
++        goto lbl_184
+       end
+     end
+-    ::lbl_59::
++    ::lbl_61::
+     if data.desc_obj then
+       local desc_txt = Util.get_text(nil, self.v_uiobjects[data.desc_obj])
+       if desc_txt then
+@@ ui:init_ui_listener
+               BattleSettingMgr[fun](BattleSettingMgr, value)
+             end
+             self.v_uicompents[ui_name .. "_tog"].interactable = not is_on
++            if is_on and "Render" == string.sub(ui_name, 1, 6) then
++              self:_show_native_rows("RenderNative" == ui_name)
++            end
++            if is_on and "RenderNative" == ui_name then
++              local res_native = self.v_uicompents.ResolutionNative_tog
++              if res_native and not res_native.isOn then
++                res_native.isOn = true
++              end
++            end
+             self:set_change_state()
+-            if data.page_tag ~= nil and data.page_tag == Page_Tag.Quality and nil ~= self.v_is_click_sub_quality and self.v_is_click_sub_quality == true and is_on then
++            if data.page_tag ~= nil and data.page_tag == Page_Tag.Quality and nil ~= self.v_is_click_sub_quality and true == self.v_is_click_sub_quality and is_on then
+               self.v_graphic_quality_tab:set_toggle_by_index(Quality.ULTRA)
+               self.v_is_click_sub_quality = false
+             end
+@@ ui:init_ui_listener
+         end
+       end
+     end
+-    ::lbl_182::
++    ::lbl_184::
+   end
+ end
+ 
+@@ ui:register_events
+   self:bind_auto_mq(Const.MSG_ON_OTHER_RES_DOWNLOAD_PROGRESS_REFRESH, self.on_other_res_download_progress_refresh, self)
+   self:bind_auto_mq(Const.MSG_ON_OTHER_RES_DOWNLOAD_FINISH, self.on_other_res_download_finish, self)
+   self:bind_auto_mq(Const.MSG_ON_NOTIFICATION_SETTING_CHANGE, self.refresh_notification_view, self)
+-  if SDKManager:is_support_key_mouse() then
++  if InputMgr:is_key_ui_enabled() then
+     self:bind_auto_mq(Const.MSG_CUSTOM_KEY_SETTING, self._response_custom_key_setting, self)
+     self:bind_auto_mq(Const.MSG_CUSTOM_KEY_SETTING_END, self._response_ui_input_listener_hide, self)
+   end
+@@ confirm_callback
+     else
+       BattleSettingMgr:set_is_login_saved(true)
+     end
+-    if SDKManager:is_support_key_mouse() then
++    if InputMgr:is_key_ui_enabled() then
+       if not Global.gamemode:gmode_is_login() then
+         BattleSettingMgr:save_keyboard_setting()
+       end
+@@ cancel_callback
+   
+   if self:get_change_state() then
+     Util.show_notify_popup_message(confirm_callback, "\230\152\175\229\144\166\228\191\157\229\173\152\228\191\174\230\148\185", nil, nil, nil, cancel_callback, nil, nil)
+-  elseif SDKManager:is_support_key_mouse() then
++  elseif InputMgr:is_key_ui_enabled() then
+     local is_valid, btn_list = self:has_invalid_keycode()
+     if is_valid then
+       self:ui_hide()
+@@ ui:refresh_gpg_page
+       btn_txt.text = 0 == key_code and "----" or BattleSettingMgr:keycode_to_string(key_code)
+     end
+   end
++  if InputMgr:is_pad_mode() then
++    for hidden_key, _ in pairs(InputMgr.PAD_HIDDEN) do
++      for btn_name, t in pairs(Setting_Cfg.BTNNAME_INFO) do
++        if t.key == hidden_key then
++          self.v_uiobjects[btn_name]:SetActiveEx(false)
++        end
++      end
++    end
++  end
+   self.v_is_refresh = true
+ end
+ 
+@@ ui:refresh_resolution_panle
+     self.v_uiobjects.SetQualityForWin:SetActive(false)
+     self.v_uiobjects.FrameLow:SetActive(true)
+     self.v_uiobjects.FrameNormal:SetActive(true)
+-    self.v_uiobjects.FrameNormalWin1:SetActive(false)
++    self.v_uiobjects.FrameNormalWin1:SetActive(true)
++    local win1_label = self:get_text("Label", self.v_uiobjects.FrameNormalWin1)
++    if win1_label then
++      win1_label.text = "120"
++    end
+     self.v_uiobjects.FrameNormalWin2:SetActive(false)
+     self.v_uiobjects.FrameNormalWin3:SetActive(false)
+   end

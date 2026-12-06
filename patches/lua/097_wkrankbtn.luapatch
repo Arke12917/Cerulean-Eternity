@@ -1,0 +1,52 @@
+# Patch record #125: Core Area stage screen: "Rank" button that opens the leaderboard
+# Why: the client ships a full ranking screen (`weekly_pvp_top_rank`, prefab WeekAct1_TopRank) but its only opener
+# `click_top_rank_btn` on the Core Area stage screen is never called: no button is bound to it in the Global, CN or iOS
+# pack and the WeekAct1_PVP prefab has no rank / top object (checked). The server board existed since the Multiverse
+# build.
+patch: 97
+title: Core Area stage screen: "Rank" button that opens the leaderboard [wkrankbtn]
+chunk: uimodule/weekly/weekly_pvp_detail_stage1.lua
+@@ ui:ui_finish_load
+ 
+ function ui:ui_finish_load()
+   self:init_effect_obj()
++  self:_add_rank_button()
+   self:set_button("BtnRet1", function()
+     self:ui_hide()
+   end)
+@@ ui:ui_finish_load
+   self.v_template_key = "current_item" .. self:ui_get_name()
+   self:register_exist_auto_template(self.v_template_key, self.v_uiobjects.Asset_Item, self.v_uiobjects.AssetBar)
+   self:register_exist_auto_template(WEEKLY_PVP_TEAM_ITEM_KEY, self.v_uiobjects.CharTem, self.v_uiobjects.CharListTemp)
++end
++
++local RANK_BTN_X = 154
++local RANK_BTN_Y = 392
++
++function ui:_add_rank_button()
++  local ok, err = pcall(function()
++    local src = self.v_uiobjects.BtnShop
++    local obj = UnityGameObject.Instantiate(src, src.transform.parent)
++    obj.name = "BtnTopRank"
++    obj:SetActive(true)
++    Util.get_rect_transform(nil, obj).component:SetAnchoredPositionA(RANK_BTN_X, RANK_BTN_Y)
++    pcall(function()
++      Util.get_child_gameobj("Text", obj):GetComponent("UILanguage").enabled = false
++    end)
++    Util.get_text("Text", obj).text = "Ranking"
++    pcall(function()
++      ResMgr:load_set_icon(Util.get_image("Image", obj), "UIWeekact1/Weekly_icon_no1")
++    end)
++    pcall(function()
++      Util.get_child_gameobj("RedPoint", obj):SetActive(false)
++    end)
++    self:set_button_listener(Util.get_button(nil, obj), function()
++      self:click_top_rank_btn()
++    end)
++  end)
++  if not ok then
++    Log.Info("weekly rank button error:", tostring(err))
++  end
+ end
+ 
+ function ui:click_top_rank_btn()

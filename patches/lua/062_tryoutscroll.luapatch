@@ -1,0 +1,73 @@
+# Patch record #88: Character Trial film strip scrolls horizontally and starts on the selected character
+# Symptom (live android, after lua #87): the hub opened the Character Trial screen with its own trial selected (Yuli)
+# but the selection was off-screen: the film strip (`TryoutCharList`, a 940 x 156 HorizontalLayoutGroup, 16 items) has
+# no ScrollRect and no mask, so with the 16 version-event trials the items ran past the screen edge.
+# Fix: after `refresh_list` builds the strip, the new `ui:setup_list_scroll()` wraps it once in a viewport
+# (`TryoutListViewport`: RectMask2D extended to the right screen edge, a transparent Image so drags register, horizontal
+# ScrollRect, clamped + inertia), lets a ContentSizeFitter give the strip its real width (2439 for 16 items) and scrolls
+# it so the selected item is centred. An existing viewport is reused (the UI manager caches the prefab). Yuli centred,
+# strip to the screen edge).
+patch: 62
+title: Character Trial film strip scrolls horizontally and starts on the selected character [tryoutscroll]
+chunk: uimodule/buddy_tryout/ui_buddy_tryout.lua
+@@ ui:refresh_list
+     end
+   end
+   self:on_selected(selected_idx)
++  self:setup_list_scroll()
++end
++
++function ui:setup_list_scroll()
++  local UE = CS.UnityEngine
++  local UI = CS.UnityEngine.UI
++  local go = self.v_uiobjects.TryoutCharList
++  local rt = go:GetComponent(typeof(UE.RectTransform))
++  local vprt
++  if rt.parent.name == "TryoutListViewport" then
++    vprt = rt.parent
++  else
++    local parent = rt.parent
++    local vp = UE.GameObject("TryoutListViewport", typeof(UE.RectTransform))
++    vprt = vp:GetComponent(typeof(UE.RectTransform))
++    vprt:SetParent(parent, false)
++    vprt:SetSiblingIndex(rt:GetSiblingIndex())
++    local w, h = rt.rect.width, rt.rect.height
++    local left_x = rt.anchoredPosition.x - rt.pivot.x * w
++    local extra = math.max(0, math.min(400, parent.rect.xMax - (left_x + w)))
++    vprt.anchorMin = rt.anchorMin
++    vprt.anchorMax = rt.anchorMax
++    vprt.pivot = UE.Vector2(0, rt.pivot.y)
++    vprt.anchoredPosition = UE.Vector2(left_x, rt.anchoredPosition.y)
++    vprt.sizeDelta = UE.Vector2(w + extra, h)
++    local img = vp:AddComponent(typeof(UI.Image))
++    img.color = UE.Color(0, 0, 0, 0)
++    vp:AddComponent(typeof(UI.RectMask2D))
++    rt:SetParent(vprt, false)
++    rt.anchorMin = UE.Vector2(0, 0.5)
++    rt.anchorMax = UE.Vector2(0, 0.5)
++    rt.pivot = UE.Vector2(0, 0.5)
++    rt.anchoredPosition = UE.Vector2(0, 0)
++    rt.sizeDelta = UE.Vector2(w, h)
++    local fit = go:AddComponent(typeof(UI.ContentSizeFitter))
++    fit.horizontalFit = UI.ContentSizeFitter.FitMode.PreferredSize
++    fit.verticalFit = UI.ContentSizeFitter.FitMode.Unconstrained
++    local sr = vp:AddComponent(typeof(UI.ScrollRect))
++    sr.content = rt
++    sr.viewport = vprt
++    sr.horizontal = true
++    sr.vertical = false
++    sr.movementType = UI.ScrollRect.MovementType.Clamped
++    sr.inertia = true
++  end
++  UI.LayoutRebuilder.ForceRebuildLayoutImmediate(rt)
++  local count = self.v_buddy_list and #self.v_buddy_list or 0
++  local content_w, view_w = rt.rect.width, vprt.rect.width
++  if count > 0 and content_w > view_w then
++    local stride = content_w / count
++    local x = ((self.v_selected_idx or 1) - 0.5) * stride - view_w / 2
++    x = math.max(0, math.min(content_w - view_w, x))
++    rt.anchoredPosition = UE.Vector2(-x, 0)
++  end
+ end
+ 
+ function ui:refresh_item_red()

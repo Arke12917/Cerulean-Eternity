@@ -1,0 +1,21 @@
+# Patch record #55: XLS/condition/condition.lua row 200089: chapter 8 Hard unlock text in English
+# Symptom (ipad, chapter 8 map, tapping the locked hard tab): the toast read `完成主线8-15`. It is
+# `condition.condition[200089].Desc` (chapter 30081 `Condition`, type 1083, node 800015), a literal Chinese string in
+# Global's table that predates the chapter 8 backport; the other chapters' Hard conditions 200081-200087 are English
+# text keys ("Clear Main Story 7-17").
+# Fix: `Desc = "Clear Main Story 8-15"`; only that row changes (engine-verified). CN Android keeps its Chinese (own
+# language).
+patch: 86
+title: XLS/condition/condition.lua row 200089: chapter 8 Hard unlock text in English [hardtext]
+pack: luaconfig
+chunk: XLS/condition/condition.lua
+targets: global ios
+@@
+     Value = 1
+   },
+   [200089] = {
+-    Desc = "\229\174\140\230\136\144\228\184\187\231\186\1918-15",
++    Desc = "Clear Main Story 8-15",
+     Id = 200089,
+     Param = {
+       800015,

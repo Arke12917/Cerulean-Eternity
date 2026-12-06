@@ -1,0 +1,99 @@
+# Patch record #102: Black Florence POTENTIALS, step 1: data
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+patch: 17
+title: Black Florence POTENTIALS, step 1: data
+pack: luaconfig
+chunk: XLS/buddy/buddy_advance.lua
+targets: global ios
+@@
+       CostCnt = 1,
+       CostId = 20025,
+       Id = 1001025,
+-      Keywords = {401, 403},
++      Keywords = {2506},
+       Lv = 2,
+       ShowLv = 2,
+       Skill = 0,
+-      SkillDesc = LanguageMgr:get_text("8495"),
+-      SkillName = LanguageMgr:get_text("14281"),
++      SkillDesc = "While the <color=#476DBB>[Lance Overload]</color> state is still active, switching to standby grants the next teammate swapped in a <color=#D56D2E>25%</color> ATK increase for <color=#D56D2E>20</color>s. This effect triggers only once per <color=#476DBB>[Lance Overload]</color>.",
++      SkillName = "Unyielding Front Line",
+       UpSkillLv = 0
+     },
+     {
+@@
+       CostCnt = 1,
+       CostId = 20025,
+       Id = 1001025,
++      Keywords = {2502},
+       Lv = 3,
+       ShowLv = 3,
+       Skill = 0,
+-      SkillDesc = LanguageMgr:get_text("8496"),
+-      SkillName = LanguageMgr:get_text("14282"),
++      SkillDesc = "<color=#476DBB>[Ablaze Lance]</color>'s attack range is increased, and each hit grants Balalaika additional Ultimate energy.",
++      SkillName = "Relentless Hunt",
+       UpSkillLv = 0
+     },
+     {
+@@
+       CostCnt = 1,
+       CostId = 20025,
+       Id = 1001025,
++      Keywords = {2501},
+       Lv = 4,
+       ShowLv = 4,
+       Skill = 0,
+-      SkillDesc = LanguageMgr:get_text("8497"),
+-      SkillName = LanguageMgr:get_text("14283"),
++      SkillDesc = "After the Ultimate is released, <color=#476DBB>[Lance Flame]</color> stacks are raised to maximum; Balalaika's ATK is increased by <color=#D56D2E>20%</color> for <color=#D56D2E>20</color>s, and while not in <color=#476DBB>[Lance Overload]</color>, ATK is further raised to <color=#D56D2E>35%</color>.",
++      SkillName = "Ceaseless Charge",
+       UpSkillLv = 0
+     },
+     {
+@@
+       ShowLv = 5,
+       Skill = 0,
+       SkillDesc = "",
+-      SkillName = LanguageMgr:get_text("14284"),
++      SkillName = "Remorseless Exile",
+       UpSkillLv = 2
+     },
+     {
+@@
+       CostCnt = 1,
+       CostId = 20025,
+       Id = 1001025,
+-      Keywords = {403},
++      Keywords = {2502},
+       Lv = 6,
+       ShowLv = 6,
+       Skill = 0,
+-      SkillDesc = LanguageMgr:get_text("8498"),
+-      SkillName = LanguageMgr:get_text("14285"),
++      SkillDesc = "When <color=#476DBB>[Ablaze Lance]</color> hits an enemy, the enemy's Fire RES is lowered by <color=#D56D2E>4%</color>, stacking up to <color=#D56D2E>5</color> times, each stack lasting <color=#D56D2E>20</color>s; the lance-strike interval is shortened to <color=#D56D2E>1.5</color>s.",
++      SkillName = "Undying Roar",
+       UpSkillLv = 0
+     },
+     {
+@@
+       CostCnt = 1,
+       CostId = 20025,
+       Id = 1001025,
+-      Keywords = {401},
++      Keywords = {
++        2506,
++        2502,
++        2507
++      },
+       Lv = 7,
+       ShowLv = 7,
+       Skill = 0,
+-      SkillDesc = LanguageMgr:get_text("8499"),
+-      SkillName = LanguageMgr:get_text("14286"),
++      SkillDesc = "After Balalaika enters the <color=#476DBB>[Lance Overload]</color> state, switching to standby can trigger <color=#476DBB>[Ablaze Lance]</color> <color=#D56D2E>6</color> times and grants 2 stacks of <color=#476DBB>[Maid in Position]</color>.",
++      SkillName = "Silent Oath",
+       UpSkillLv = 0
+     }
+   },

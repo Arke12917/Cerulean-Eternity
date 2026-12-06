@@ -1,0 +1,23 @@
+# Patch record #44: Login refusal texts
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 71
+title: Login refusal texts [loginpw_zh]
+pack: luaconfig
+chunk: XLS/err_code/err_code.lua
+targets: cn
+@@
+   [90002] = {
+     error_ui = 1,
+     id = 90002,
+-    tips = "Incorrect password for this account.",
++    tips = "该账号的密码不正确。",
+     type = "BEACON_BAD_PASSWORD"
+   },
+   [90003] = {
+     error_ui = 1,
+     id = 90003,
+-    tips = "This account needs a password. Tap Log Out, then enter your account name and password.",
++    tips = "该账号需要密码。请点击退出登录，然后输入账号名和密码。",
+     type = "BEACON_NO_PASSWORD"
+   }
+ }

@@ -1,0 +1,14 @@
+# Patch record #87: Version-event hub character-trial nodes open their own trial
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 61
+title: Version-event hub character-trial nodes open their own trial [tryoutjump]
+chunk: gamelogic/activity/time_limited_activity_mgr.lua
+@@ activity_shop_fun
+   [M.Type.CharTryout] = function(param)
+     Global.sound_mgr:play_ui_sound(Config.UI_SOUND_CFG.ui_activity_main_btn_UI_SOUND)
+     local activity_id = tonumber(param[1])
+-    UIMgr:get_ui("ui_activity"):ui_show(activity_id, true)
++    UIMgr:get_ui("ui_activity"):ui_show(activity_id, tonumber(param[2]))
+   end,
+   [M.Type.SummerShop] = activity_shop_fun,
+   [M.Type.MusicGame] = activity_no_param_fun,

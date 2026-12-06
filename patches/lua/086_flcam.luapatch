@@ -1,0 +1,69 @@
+# Patch record #107: Title screen buttons: GitHub feedback button on every target, Repair shown on Global, no
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 86
+title: Title screen buttons: GitHub feedback button on every target, Repair shown on Global, no [flcam]
+chunk: uimodule/character/char_attr_detail.lua
+targets: global
+@@ ui:update_attr_group
+   self.v_attr_item_list = {}
+ end
+ 
++function ui:collect_attr_magic_adds(equip_info, talent_lv)
++  local adds = {}
++  local MagicDefine = require("cs_share.magic_def")
++  
++  local function add_magic_attrs(magic_id)
++    if not magic_id or 0 == magic_id then
++      return
++    end
++    local magic_cfg = ShareRes.get_magic_cfg(magic_id)
++    local logic = magic_cfg and magic_cfg.logic
++    if not logic or logic.type ~= MagicDefine.MAGIC_TYPE.ChangeAttribAdditive or -1 ~= logic.Duration or 1 ~= logic[3] then
++      return
++    end
++    local value = logic[2] and logic[2][1]
++    if not value then
++      return
++    end
++    for _, attr_id in ipairs(logic[1]) do
++      attr_id = tonumber(attr_id)
++      adds[attr_id] = (adds[attr_id] or 0) + value
++    end
++  end
++  
++  local ok = pcall(function()
++    add_magic_attrs((ShareRes.get_weapon_magic(equip_info.id, equip_info.advance)))
++    if talent_lv and talent_lv > 0 then
++      for _, cfg in pairs(ShareRes.get_buddy_talent_lv_cfg_list(self.v_buddy_id)) do
++        if talent_lv >= cfg.Lv then
++          add_magic_attrs(cfg.Magic)
++        end
++      end
++    end
++  end)
++  if not ok then
++    return {}
++  end
++  return adds
++end
++
+ function ui:update_attr_group()
+   local buddy_info = self.v_buddy_info
+   local buddy_data = {
+@@ ui:update_attr_group
+       end
+     end
+   end
++  self.v_magic_add_attrs = self:collect_attr_magic_adds(equip_info, talent_lv)
+   self:give_back_auto_cache(ATTR_DETAIL_KEY)
+   for group_id, attr_list in ipairs(attr_group) do
+     local group_obj = self:get_auto_cache(ATTR_DETAIL_KEY)
+@@ ui:update_attr_list
+       puzzle_fixed_val = self.v_puzzle_add_attrs[attr_id].FIXED
+       puzzle_ratio_val = self.v_puzzle_add_attrs[attr_id].RATIO
+     end
+-    local fixed_val = base_and_potential_talent + equip_add + advance_fixed_val + puzzle_fixed_val
++    local fixed_val = base_and_potential_talent + equip_add + advance_fixed_val + puzzle_fixed_val + (self.v_magic_add_attrs[attr_id] or 0)
+     local ratio_val = talent_ratio_val + advance_ratio_val + puzzle_ratio_val
+     local add_val = fixed_val * ratio_val / 10000
+     local is_ration = ShareRes.get_is_ration_attr(attr_id)

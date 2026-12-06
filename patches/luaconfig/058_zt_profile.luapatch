@@ -1,0 +1,729 @@
+# Patch record #37: Zhantan profile set: avatar, 3-level title, name card, achievements
+# Bug found on device: the cloned avatar row kept `Id = 700070`, so the picker showed her art but saved Balalaika's id
+# (server log `saved face_id=700070`). Check every cloned row's Id field.
+patch: 58
+title: Zhantan profile set: avatar, 3-level title, name card, achievements [zt_profile]
+pack: luaconfig
+chunk: XLS/award/award.lua
+targets: global ios
+@@
+     Name = LanguageMgr:get_text("3092"),
+     Num = 12
+   },
+-  [3001030] = {
+-    Arg = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Id = 3001030,
+-    ItemId = 3,
+-    Limit = 30,
+-    Name = LanguageMgr:get_text("959"),
+-    Num = 30
+-  },
++  [3001030] = {["Arg"]={[1]=0,[2]=0,[3]=0},["Id"]=3001030,["ItemId"]=3,["Limit"]=30,["Name"]=LanguageMgr:get_text("959"),["Num"]=30},
+   [3001031] = {
+     Arg = {
+       0,
+@@
+     Name = LanguageMgr:get_text("3092"),
+     Num = 12
+   },
+-  [3002030] = {
+-    Arg = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Id = 3002030,
+-    ItemId = 3,
+-    Limit = 30,
+-    Name = LanguageMgr:get_text("959"),
+-    Num = 30
+-  },
++  [3002030] = {["Arg"]={[1]=0,[2]=0,[3]=0},["Id"]=3002030,["ItemId"]=3,["Limit"]=30,["Name"]=LanguageMgr:get_text("959"),["Num"]=30},
+   [3002031] = {
+     Arg = {
+       0,
+@@
+     Name = LanguageMgr:get_text("2058"),
+     Num = 3
+   },
+-  [1582] = {
++  [1582] = {["Arg"]={[1]=0,[2]=0,[3]=0},["Id"]=1582,["ItemId"]=2010302,["Limit"]=1,["Name"]="Zhantan's Exclusive Weapon",["Num"]=1},
++  [341240] = {
+     Arg = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0
++      0,
++      0,
++      0
+     },
+-    Id = 1582,
+-    ItemId = 2010302,
++    Id = 341240,
++    ItemId = 913001,
+     Limit = 1,
+-    Name = "Zhantan's Exclusive Weapon",
++    Name = "Master of a Hundred Schemes",
++    Num = 1
++  },
++  [341250] = {
++    Arg = {
++      0,
++      0,
++      0
++    },
++    Id = 341250,
++    ItemId = 913002,
++    Limit = 1,
++    Name = "Master of a Hundred Schemes",
++    Num = 1
++  },
++  [341260] = {
++    Arg = {
++      0,
++      0,
++      0
++    },
++    Id = 341260,
++    ItemId = 913003,
++    Limit = 1,
++    Name = "Master of a Hundred Schemes",
++    Num = 1
++  },
++  [341270] = {
++    Arg = {
++      0,
++      0,
++      0
++    },
++    Id = 341270,
++    ItemId = 942030,
++    Limit = 1,
++    Name = LanguageMgr:get_text("8820"),
+     Num = 1
+   }
+ }
+chunk: XLS/award/award.lua
+targets: cn
+@@
+     Limit = 3,
+     Name = "\230\155\166\231\190\189",
+     Num = 3
++  },
++  [341270] = {
++    Arg = {
++      0,
++      0,
++      0
++    },
++    Id = 341270,
++    ItemId = 942030,
++    Limit = 1,
++    Name = "\229\144\141\231\137\135\232\163\133\233\165\176",
++    Num = 1
+   }
+ }
+ 
+chunk: XLS/award/award_group.lua
+targets: global ios
+@@
+     0,
+     0,
+     0
++  },
++  [34124] = {
++    341240,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0
++  },
++  [34125] = {
++    341250,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0
++  },
++  [34126] = {
++    341260,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0
++  },
++  [34127] = {
++    341270,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0
+   }
+ }
+ 
+chunk: XLS/award/award_group.lua
+targets: cn
+@@
+     0,
+     0,
+     0
++  },
++  [34127] = {
++    341270,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0
+   }
+ }
+ 
+chunk: XLS/condition/task.lua
+targets: global ios
+@@
+     Priority = 0,
+     RestTime = ""
+   },
+-  [1001030001] = {
+-    Award = 34000,
+-    Condition = {
+-      [1] = 1001030001,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Zhantan's power reaches 3,000",
+-    Duration = 0,
+-    Id = 1001030001,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030002] = {
+-    Award = 34001,
+-    Condition = {
+-      [1] = 1001030002,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Zhantan's power reaches 7,000",
+-    Duration = 0,
+-    Id = 1001030002,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030003] = {
+-    Award = 34001,
+-    Condition = {
+-      [1] = 1001030003,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Zhantan's power reaches 12,000",
+-    Duration = 0,
+-    Id = 1001030003,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030004] = {
+-    Award = 34000,
+-    Condition = {
+-      [1] = 1001030004,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "All of Zhantan's skills are at the highest level",
+-    Duration = 0,
+-    Id = 1001030004,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030005] = {
+-    Award = 34001,
+-    Condition = {
+-      [1] = 1001030005,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Zhantan's potential: Level 3",
+-    Duration = 0,
+-    Id = 1001030005,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030006] = {
+-    Award = 34002,
+-    Condition = {
+-      [1] = 1001030006,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Zhantan's potential: Highest level",
+-    Duration = 0,
+-    Id = 1001030006,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030007] = {
+-    Award = 34000,
+-    Condition = {
+-      [1] = 1001030007,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Get Zhantan's 5-Star weapon",
+-    Duration = 0,
+-    Id = 1001030007,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030008] = {
+-    Award = 34002,
+-    Condition = {
+-      [1] = 1001030008,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Zhantan's 5-Star weapon synchronization: Level 5",
+-    Duration = 0,
+-    Id = 1001030008,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030009] = {
+-    Award = 34001,
+-    Condition = {
+-      [1] = 1001030009,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Zhantan's 5-Star weapon: Level 90",
+-    Duration = 0,
+-    Id = 1001030009,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  }
++  [1001030001] = {["Award"]=34000,["Condition"]={[1]=1001030001,[2]=0,[3]=0},["Desc"]="Zhantan's power reaches 3,000",["Duration"]=0,["Id"]=1001030001,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030002] = {["Award"]=34001,["Condition"]={[1]=1001030002,[2]=0,[3]=0},["Desc"]="Zhantan's power reaches 7,000",["Duration"]=0,["Id"]=1001030002,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030003] = {["Award"]=34127,["Condition"]={[1]=1001030003,[2]=0,[3]=0},["Desc"]="Zhantan's power reaches 12,000",["Duration"]=0,["Id"]=1001030003,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030004] = {["Award"]=34000,["Condition"]={[1]=1001030004,[2]=0,[3]=0},["Desc"]="All of Zhantan's skills are at the highest level",["Duration"]=0,["Id"]=1001030004,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030005] = {["Award"]=34001,["Condition"]={[1]=1001030005,[2]=0,[3]=0},["Desc"]="Zhantan's potential: Level 3",["Duration"]=0,["Id"]=1001030005,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030006] = {["Award"]=34002,["Condition"]={[1]=1001030006,[2]=0,[3]=0},["Desc"]="Zhantan's potential: Highest level",["Duration"]=0,["Id"]=1001030006,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030007] = {["Award"]=34000,["Condition"]={[1]=1001030007,[2]=0,[3]=0},["Desc"]="Get Zhantan's 5-Star weapon",["Duration"]=0,["Id"]=1001030007,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030008] = {["Award"]=34002,["Condition"]={[1]=1001030008,[2]=0,[3]=0},["Desc"]="Zhantan's 5-Star weapon synchronization: Level 5",["Duration"]=0,["Id"]=1001030008,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030009] = {["Award"]=34001,["Condition"]={[1]=1001030009,[2]=0,[3]=0},["Desc"]="Zhantan's 5-Star weapon: Level 90",["Duration"]=0,["Id"]=1001030009,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""}
+ }
+ 
+chunk: XLS/condition/task.lua
+targets: cn
+@@
+     RestTime = ""
+   },
+   [1001030003] = {
+-    Award = 34001,
++    Award = 34127,
+     Condition = {
+       1001030003,
+       0,
+chunk: XLS/item/item.lua
+targets: global ios
+@@
+     Type = 1,
+     WorldDesc = LanguageMgr:get_text("3431")
+   },
+-  [20030] = {
+-    AbroadRecoveryTime = "",
+-    Arg = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    CodeKey = "",
+-    Desc = LanguageMgr:get_text("3287"),
+-    HeapCount = 999999,
+-    Icon = "it_01_char_pro_1001030",
+-    Id = 20030,
+-    Jump = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0,
+-      [4] = 0,
+-      [5] = 0,
+-      [6] = 0,
+-      [7] = 0,
+-      [8] = 0,
+-      [9] = 0,
+-      [10] = 0,
+-      [11] = 0
+-    },
+-    MailID = 0,
+-    MaxCount = 99999999,
+-    Name = LanguageMgr:get_text("13884"),
+-    OverdueArg = 0,
+-    OverdueType = 0,
+-    Priority = 0,
+-    Quality = 5,
+-    ReclaimType = 1,
+-    RecoveryCount = 0,
+-    RecoveryTime = "",
+-    RecoveryType = "",
+-    RetrieveId = 0,
+-    SellId = 0,
+-    Type = 1,
+-    WorldDesc = [[
+-Follow the overlapping shadows and you can glimpse that singular existence, like a flawless form, like a thought of supreme beauty, harmonious and perfect.
+-The instant one perceives the Form is the moment of stepping toward the source.]]
+-  },
++  [20030] = {["AbroadRecoveryTime"]="",["Arg"]={[1]=0,[2]=0,[3]=0},["CodeKey"]="",["Desc"]=LanguageMgr:get_text("3287"),["HeapCount"]=999999,["Icon"]="it_01_char_pro_1001030",["Id"]=20030,["Jump"]={[1]=0,[2]=0,[3]=0,[4]=0,[5]=0,[6]=0,[7]=0,[8]=0,[9]=0,[10]=0,[11]=0},["MailID"]=0,["MaxCount"]=99999999,["Name"]=LanguageMgr:get_text("13884"),["OverdueArg"]=0,["OverdueType"]=0,["Priority"]=0,["Quality"]=5,["ReclaimType"]=1,["RecoveryCount"]=0,["RecoveryTime"]="",["RecoveryType"]="",["RetrieveId"]=0,["SellId"]=0,["Type"]=1,["WorldDesc"]="Follow the overlapping shadows and you can glimpse that singular existence, like a flawless form, like a thought of supreme beauty, harmonious and perfect.\nThe instant one perceives the Form is the moment of stepping toward the source."},
+   [700001] = {
+     AbroadRecoveryTime = "",
+     Arg = {
+@@
+     SellId = 0,
+     Type = 22,
+     WorldDesc = LanguageMgr:get_text("16810")
++  },
++  [942030] = {
++    AbroadRecoveryTime = "",
++    Arg = {
++      0,
++      0,
++      0
++    },
++    CodeKey = "",
++    Desc = "A decoration obtained after completing achievements related to the character Zhantan.",
++    HeapCount = 0,
++    Icon = "wjmp-1001030",
++    Id = 942030,
++    Jump = {
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0
++    },
++    MailID = 0,
++    MaxCount = 1,
++    Name = LanguageMgr:get_text("8820"),
++    OverdueArg = 0,
++    OverdueType = 0,
++    Priority = 97,
++    Quality = 3,
++    ReclaimType = 1,
++    RecoveryCount = 0,
++    RecoveryTime = "",
++    RecoveryType = "",
++    RetrieveId = 0,
++    SellId = 0,
++    Type = 22,
++    WorldDesc = ""
+   }
+ }
+ 
+chunk: XLS/item/item.lua
+targets: cn
+@@
+     SellId = 0,
+     Type = 22,
+     WorldDesc = "\232\139\141\231\169\185\228\185\139\228\184\138\239\188\140\231\185\129\230\152\159\229\166\130\231\187\135\239\188\140\229\145\162\229\150\131\228\185\159\229\165\189\239\188\140\229\146\134\229\147\174\228\185\159\231\189\162\239\188\140\232\175\183\230\130\168\229\144\172\228\184\128\229\144\172\232\191\153\233\166\150\230\157\165\232\135\170\229\174\135\229\174\153\231\154\132\230\145\135\231\175\174\230\155\178\229\144\167\227\128\130"
++  },
++  [942030] = {
++    AbroadRecoveryTime = "",
++    Arg = {
++      0,
++      0,
++      0
++    },
++    CodeKey = "",
++    Desc = "完成角色（旃檀）相关成就后获得的装饰。",
++    HeapCount = 0,
++    Icon = "wjmp-1001030",
++    Id = 942030,
++    Jump = {
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0
++    },
++    MailID = 0,
++    MaxCount = 1,
++    Name = "\229\144\141\231\137\135\232\163\133\233\165\176",
++    OverdueArg = 0,
++    OverdueType = 0,
++    Priority = 97,
++    Quality = 3,
++    ReclaimType = 1,
++    RecoveryCount = 0,
++    RecoveryTime = "",
++    RecoveryType = "",
++    RetrieveId = 0,
++    SellId = 0,
++    Type = 22,
++    WorldDesc = ""
+   }
+ }
+ 
+chunk: XLS/player/business_card.lua
+targets: global ios
+@@
+     RankingListIcon = "mpbj-902",
+     Type = 1,
+     isHide = 0
++  },
++  [942030] = {
++    BuddyID = 1001030,
++    Desc = "A decoration obtained after completing achievements related to the character Zhantan.",
++    Icon = "mpbj-1001030",
++    Id = 942030,
++    Name = LanguageMgr:get_text("8820"),
++    Priority = 0,
++    Quality = 3,
++    RankingListIcon = "mpbj-1001030",
++    Type = 1,
++    isHide = 0
+   }
+ }
+ 
+chunk: XLS/player/business_card.lua
+targets: cn
+@@
+     RankingListIcon = "mpbj-902",
+     Type = 1,
+     isHide = 0
++  },
++  [942030] = {
++    BuddyID = 1001030,
++    Desc = "完成角色（旃檀）相关成就后获得的装饰。",
++    Icon = "mpbj-1001030",
++    Id = 942030,
++    Name = "\229\144\141\231\137\135\232\163\133\233\165\176",
++    Priority = 0,
++    Quality = 3,
++    RankingListIcon = "mpbj-1001030",
++    Type = 1,
++    isHide = 0
+   }
+ }
+ 
+chunk: XLS/player/player_avatar.lua
+targets: global ios
+@@
+     Quality = 4,
+     RetrieveId = 0,
+     Type = 1
++  },
++  [700073] = {
++    BuddyID = 1001030,
++    CodeKey = "",
++    Desc = "A decoration obtained after retrieving Zhantan",
++    HeapCount = 1,
++    Icon = "tx_player_30",
++    Id = 700070,
++    MaxCount = 1,
++    Name = "Zhantan·Avatar",
++    Priority = 5,
++    Quality = 3,
++    RetrieveId = 0,
++    Type = 1
+   }
+ }
+ 
+chunk: XLS/player/player_avatar.lua
+targets: cn
+@@
+     Quality = 4,
+     RetrieveId = 0,
+     Type = 1
++  },
++  [700073] = {
++    BuddyID = 1001030,
++    CodeKey = "",
++    Desc = "检索旃檀后获得。",
++    HeapCount = 1,
++    Icon = "tx_player_30",
++    Id = 700070,
++    MaxCount = 1,
++    Name = "旃檀·头像",
++    Priority = 5,
++    Quality = 3,
++    RetrieveId = 0,
++    Type = 1
+   }
+ }
+ 
+chunk: XLS/title/title.lua
+targets: global ios
+@@
+     Type = 1,
+     UnlockingMethod = LanguageMgr:get_text("1918")
+   },
+-  [913001] = {
+-    BaseMap = "Icon/Title/C100102701",
+-    BaseMapPreview = "Icon/Title/C100102701",
+-    BuddyID = 1001030,
+-    Describe = "A symbol of experiences shared with Zhantan.",
+-    GroupId = 1001030,
+-    Id = 913001,
+-    Jump = 1,
+-    Level = 1,
+-    Name = "Master of a Hundred Schemes",
+-    Priority = 1,
+-    Quality = 1,
+-    ShowLevel = 1,
+-    Type = 1,
+-    UnlockingMethod = "Obtained by completing the \"Master of a Hundred Schemes\" series of achievements."
+-  },
+-  [913002] = {
+-    BaseMap = "Icon/Title/C100102701",
+-    BaseMapPreview = "Icon/Title/C100102701",
+-    BuddyID = 1001030,
+-    Describe = "A symbol of experiences shared with Zhantan.",
+-    GroupId = 1001030,
+-    Id = 913002,
+-    Jump = 1,
+-    Level = 2,
+-    Name = "Master of a Hundred Schemes",
+-    Priority = 1,
+-    Quality = 2,
+-    ShowLevel = 1,
+-    Type = 1,
+-    UnlockingMethod = "Obtained by completing the \"Master of a Hundred Schemes\" series of achievements."
+-  },
+-  [913003] = {
+-    BaseMap = "Icon/Title/C100102701",
+-    BaseMapPreview = "Icon/Title/C100102701",
+-    BuddyID = 1001030,
+-    Describe = "A symbol of experiences shared with Zhantan.",
+-    GroupId = 1001030,
+-    Id = 913003,
+-    Jump = 1,
+-    Level = 3,
+-    Name = "Master of a Hundred Schemes",
+-    Priority = 1,
+-    Quality = 3,
+-    ShowLevel = 1,
+-    Type = 1,
+-    UnlockingMethod = "Obtained by completing the \"Master of a Hundred Schemes\" series of achievements."
+-  }
++  [913001] = {["BaseMap"]="Icon/Title/C100103001",["BaseMapPreview"]="Icon/Title/C100103001",["BuddyID"]=1001030,["Describe"]="A symbol of experiences shared with Zhantan.",["GroupId"]=1001030,["Id"]=913001,["Jump"]=1,["Level"]=1,["Name"]="Master of a Hundred Schemes",["Priority"]=1,["Quality"]=1,["ShowLevel"]=1,["Type"]=1,["UnlockingMethod"]="Obtained by completing the \"Master of a Hundred Schemes\" series of achievements."},
++  [913002] = {["BaseMap"]="Icon/Title/C100103001",["BaseMapPreview"]="Icon/Title/C100103001",["BuddyID"]=1001030,["Describe"]="A symbol of experiences shared with Zhantan.",["GroupId"]=1001030,["Id"]=913002,["Jump"]=1,["Level"]=2,["Name"]="Master of a Hundred Schemes",["Priority"]=1,["Quality"]=2,["ShowLevel"]=1,["Type"]=1,["UnlockingMethod"]="Obtained by completing the \"Master of a Hundred Schemes\" series of achievements."},
++  [913003] = {["BaseMap"]="Icon/Title/C100103001",["BaseMapPreview"]="Icon/Title/C100103001",["BuddyID"]=1001030,["Describe"]="A symbol of experiences shared with Zhantan.",["GroupId"]=1001030,["Id"]=913003,["Jump"]=1,["Level"]=3,["Name"]="Master of a Hundred Schemes",["Priority"]=1,["Quality"]=3,["ShowLevel"]=1,["Type"]=1,["UnlockingMethod"]="Obtained by completing the \"Master of a Hundred Schemes\" series of achievements."}
+ }
+ 
+chunk: XLS/title/title.lua
+targets: cn
+@@
+     UnlockingMethod = "\231\180\175\232\174\161\229\174\140\230\136\144\226\128\156\229\164\167\228\188\160\232\176\149\232\128\133\226\128\157\231\179\187\229\136\151\230\136\144\229\176\177\232\142\183\229\190\151"
+   },
+   [913001] = {
+-    BaseMap = "Icon/Title/C100102701",
+-    BaseMapPreview = "Icon/Title/C100102701",
++    BaseMap = "Icon/Title/C100103001",
++    BaseMapPreview = "Icon/Title/C100103001",
+     BuddyID = 1001030,
+     Describe = "\228\184\142\230\151\131\230\170\128\229\133\177\229\144\140\231\187\143\229\142\134\231\154\132\232\177\161\229\190\129\227\128\130",
+     GroupId = 1001030,
+@@
+     UnlockingMethod = "\231\180\175\232\174\161\229\174\140\230\136\144\226\128\156\231\153\190\232\176\139\228\185\139\229\184\136\226\128\157\231\179\187\229\136\151\230\136\144\229\176\177\232\142\183\229\190\151"
+   },
+   [913002] = {
+-    BaseMap = "Icon/Title/C100102701",
+-    BaseMapPreview = "Icon/Title/C100102701",
++    BaseMap = "Icon/Title/C100103001",
++    BaseMapPreview = "Icon/Title/C100103001",
+     BuddyID = 1001030,
+     Describe = "\228\184\142\230\151\131\230\170\128\229\133\177\229\144\140\231\187\143\229\142\134\231\154\132\232\177\161\229\190\129\227\128\130",
+     GroupId = 1001030,
+@@
+     UnlockingMethod = "\231\180\175\232\174\161\229\174\140\230\136\144\226\128\156\231\153\190\232\176\139\228\185\139\229\184\136\226\128\157\231\179\187\229\136\151\230\136\144\229\176\177\232\142\183\229\190\151"
+   },
+   [913003] = {
+-    BaseMap = "Icon/Title/C100102701",
+-    BaseMapPreview = "Icon/Title/C100102701",
++    BaseMap = "Icon/Title/C100103001",
++    BaseMapPreview = "Icon/Title/C100103001",
+     BuddyID = 1001030,
+     Describe = "\228\184\142\230\151\131\230\170\128\229\133\177\229\144\140\231\187\143\229\142\134\231\154\132\232\177\161\229\190\129\227\128\130",
+     GroupId = 1001030,

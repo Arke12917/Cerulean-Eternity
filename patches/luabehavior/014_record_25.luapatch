@@ -1,0 +1,61 @@
+# Patch record #25: character/base/base_linkManager.lua : hold stage TWO
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Why: the combo link state is a stage (ONE / TWO) plus a child state (charging = 1 / full = 2 / burst = 3), derived
+# from the meter at the thresholds `LinkStageEnergy` 0.38 and 0.99999 and moved by bursts. A stage-ONE burst ending
+# moves it to stage TWO charging (big chance enabled, its QTE off, until the meter is full) without touching the meter;
+# only a stage-TWO burst ending clears the meter (CLEAR159). A new scene creates the link manager at ONE / charging with
+# `energyStage` -1, and the first read of a meter above 38% runs `do_energy_stage_change[1]` = `setStage(ONE, FULL)`,
+# which turns the small QTE back on. Stage TWO charging at a mid meter cannot be reached from the meter, so a restored
+# run lost it (live proof: forcing `setStage(2, 1)` at 584 was overwritten with ONE / FULL by the next frame).
+# Change (diff `25_base_linkmanager_hold_stage_two.diff`): `isHoldStageTwo` (marker magic `1999086`, a no-logic
+# persistent magic nothing else references, present on the God npc) and `releaseHold`. `do_energy_stage_change[1]` calls
+# `setStage(TWO, CHARGINE)` instead of `setStage(ONE, FULL)` while the marker is present; `[0]` (meter at or below 38%)
+# and `[2]` (meter full) remove it first. Without the marker nothing changes.
+patch: 14
+title: character/base/base_linkManager.lua : hold stage TWO
+pack: luabehavior
+chunk: character/base/base_linkManager.lua
+@@
+ local STAGE = Const.LINK_STAGE
+ local CHILD_STAGE = Const.LINK_CHILD_STAGE
+ local TIMER_ACTION = Const.LINK_TIMER_ACTION
++local HOLD_MARKER = 1999086
+ 
+ function linkMgr.setUp(linkMgr)
+   local linkMgr = linkMgr
+@@ linkMgr.energyToStage
+   end
+ end
+ 
++function linkMgr.isHoldStageTwo(mgr)
++  local godNpc = mgr.godNpc
++  if not godNpc or not godNpc.magic_mgr then
++    return false
++  end
++  return godNpc.magic_mgr:get_magic_num(HOLD_MARKER) > 0
++end
++
++function linkMgr.releaseHold(mgr)
++  local godNpc = mgr.godNpc
++  if godNpc and mgr:isHoldStageTwo() then
++    abort_magic_by_id(godNpc, HOLD_MARKER, 99)
++  end
++end
++
+ linkMgr.do_energy_stage_change = {
+   [0] = function(mgr, newStage, oldStage)
++    mgr:releaseHold()
+     return mgr:setStage(mgr.STAGE.ONE, mgr.CHILD_STAGE.CHARGINE)
+   end,
+   [1] = function(mgr, newStage, oldStage)
++    if mgr:isHoldStageTwo() then
++      return mgr:setStage(mgr.STAGE.TWO, mgr.CHILD_STAGE.CHARGINE)
++    end
+     return mgr:setStage(mgr.STAGE.ONE, mgr.CHILD_STAGE.FULL)
+   end,
+   [2] = function(mgr, newStage, oldStage)
++    mgr:releaseHold()
+     local STAGE, CHILD_STAGE = mgr.STAGE, mgr.CHILD_STAGE
+     if mgr.stage == STAGE.ONE and mgr:isBurst() then
+       return

@@ -1,0 +1,25 @@
+# Patch record #34: Gift Shop pack windows that already ended are reopened
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 53
+title: Gift Shop pack windows that already ended are reopened [zt_giftwin]
+pack: luaconfig
+chunk: XLS/time/time_scheme.lua
+targets: global
+@@
+   [70011] = {CN = 1590805800, Id = 70011},
+   [70012] = {CN = 1593484200, Id = 70012},
+   [70013] = {
+-    Abroad = 1756512000,
++    Abroad = 1902009600,
+     CN = 1756508400,
+     Id = 70013
+   },
+@@
+     Id = 70014
+   },
+   [70015] = {
+-    Abroad = 1760400000,
++    Abroad = 1902009600,
+     CN = 1760385599,
+     Id = 70015
+   },

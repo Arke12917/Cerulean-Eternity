@@ -1,0 +1,493 @@
+# Patch record #109: Training Room: dummy character, point row, monster group, icon asset
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 160
+title: Training Room: dummy character, point row, monster group, icon asset [fltab]
+pack: luaconfig
+chunk: XLS/draw/draw_pool.lua
+targets: global
+@@
+     Type = 2,
+     UI = "UIDrawCard_Weapon_1001025"
+   },
+-  [1007] = {
+-    Arg = {
+-      [1] = 0
+-    },
+-    BeginTime = 998,
+-    Bg = "Draw/1001027/Draw_db_xdkc_jinlv",
+-    BuddyId = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    CostCnt = 1,
+-    CostId = 22,
+-    Discount = 1,
+-    DrawCnt = {
+-      [1] = 1,
+-      [2] = 10
+-    },
+-    DropList = {
+-      [1] = {cnt = 1, id = 1007}
+-    },
+-    EndTime = 999,
+-    FreeCount = {
+-      [1] = 0,
+-      [2] = 0
+-    },
+-    Group = 4,
+-    Guarantee = {
+-      [1] = 3,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Id = 1007,
+-    MajorBuddy = 1001030,
+-    MajorBuddyIcon = "Hero/1001030",
+-    MajorBuddyIconOffset = {
+-      [1] = -163.3,
+-      [2] = -67.8,
+-      [3] = 0,
+-      [4] = 1
+-    },
+-    MajorBuddyInfoOffset = {
+-      [1] = 100,
+-      [2] = -77,
+-      [3] = 0
+-    },
+-    MaxGuarantee = 0,
+-    MaxUnhitCnt = 0,
+-    MaxWatchId = 0,
+-    Name = "Flawless Strategy",
+-    Sort = 301,
+-    TagIcon = "Draw_yq_Zhantan",
+-    TagTipsName = "TagSpecific",
+-    Tips = {
+-      [1] = LanguageMgr:get_text("567"),
+-      [2] = LanguageMgr:get_text("568")
+-    },
+-    Title = "Flawless Strategy",
+-    Type = 2,
+-    UI = "UIDrawCard_Char_1001030"
+-  },
+-  [3008] = {
+-    Arg = {
+-      [1] = 0
+-    },
+-    BeginTime = 998,
+-    Bg = "Draw/Draw_db_wqzx_di",
+-    BuddyId = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    CostCnt = 1,
+-    CostId = 22,
+-    Discount = 1,
+-    DrawCnt = {
+-      [1] = 1,
+-      [2] = 10
+-    },
+-    DropList = {
+-      [1] = {cnt = 1, id = 128}
+-    },
+-    EndTime = 999,
+-    FreeCount = {
+-      [1] = 0,
+-      [2] = 0
+-    },
+-    Group = 5,
+-    Guarantee = {
+-      [1] = 6,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Id = 3008,
+-    MajorBuddy = 2010302,
+-    MajorBuddyIcon = "Weapon/2010302",
+-    MajorBuddyIconOffset = {
+-      [1] = 373,
+-      [2] = 23,
+-      [3] = 0,
+-      [4] = 0.6
+-    },
+-    MaxGuarantee = 0,
+-    MaxUnhitCnt = 0,
+-    MaxWatchId = 0,
+-    MoreTips = "The selected weapon has a <color=#ffd09b>boosted rate</color>",
+-    Name = "Turn the Wind, Gather the Clouds",
+-    Sort = 200,
+-    TagIcon = "Draw_yq_xdwq_Zhantan",
+-    TagTipsName = "TagSpecific",
+-    Tips = {
+-      [1] = LanguageMgr:get_text("584"),
+-      [2] = LanguageMgr:get_text("6543")
+-    },
+-    Title = "Turn the Wind, Gather the Clouds",
+-    Type = 2,
+-    UI = "UIDrawCard_Weapon_1001030"
+-  },
+-  [1008] = {
+-    Arg = {
+-      [1] = 0
+-    },
+-    BeginTime = 998,
+-    Bg = "Draw/1001027/Draw_db_xdkc_jinlv",
+-    BuddyId = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    CostCnt = 1,
+-    CostId = 22,
+-    Discount = 1,
+-    DrawCnt = {
+-      [1] = 1,
+-      [2] = 10
+-    },
+-    DropList = {
+-      [1] = {cnt = 1, id = 1008}
+-    },
+-    EndTime = 999,
+-    FreeCount = {
+-      [1] = 0,
+-      [2] = 0
+-    },
+-    Group = 4,
+-    Guarantee = {
+-      [1] = 3,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Id = 1008,
+-    MajorBuddy = 1001029,
+-    MajorBuddyIcon = "Hero/1001029",
+-    MajorBuddyIconOffset = {
+-      [1] = -163.3,
+-      [2] = -67.8,
+-      [3] = 0,
+-      [4] = 1
+-    },
+-    MajorBuddyInfoOffset = {
+-      [1] = 100,
+-      [2] = -77,
+-      [3] = 0
+-    },
+-    MaxGuarantee = 0,
+-    MaxUnhitCnt = 0,
+-    MaxWatchId = 0,
+-    Name = "Crownless Verdict",
+-    Sort = 302,
+-    TagIcon = "Draw_yq_Zhantan",
+-    TagTipsName = "TagSpecific",
+-    Tips = {
+-      [1] = LanguageMgr:get_text("567"),
+-      [2] = LanguageMgr:get_text("568")
+-    },
+-    Title = "Crownless Verdict",
+-    Type = 2,
+-    UI = "UIDrawCard_Char_1001029"
+-  },
+-  [3009] = {
+-    Arg = {
+-      [1] = 0
+-    },
+-    BeginTime = 998,
+-    Bg = "Draw/Draw_db_wqzx_di",
+-    BuddyId = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    CostCnt = 1,
+-    CostId = 22,
+-    Discount = 1,
+-    DrawCnt = {
+-      [1] = 1,
+-      [2] = 10
+-    },
+-    DropList = {
+-      [1] = {cnt = 1, id = 129}
+-    },
+-    EndTime = 999,
+-    FreeCount = {
+-      [1] = 0,
+-      [2] = 0
+-    },
+-    Group = 5,
+-    Guarantee = {
+-      [1] = 6,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Id = 3009,
+-    MajorBuddy = 2010292,
+-    MajorBuddyIcon = "Weapon/2010292",
+-    MajorBuddyIconOffset = {
+-      [1] = 373,
+-      [2] = 23,
+-      [3] = 0,
+-      [4] = 0.75
+-    },
+-    MaxGuarantee = 0,
+-    MaxUnhitCnt = 0,
+-    MaxWatchId = 0,
+-    MoreTips = "The selected weapon has a <color=#ffd09b>boosted rate</color>",
+-    Name = "Sunder the Night",
+-    Sort = 200,
+-    TagIcon = "Draw_yq_xdwq_Zhantan",
+-    TagTipsName = "TagSpecific",
+-    Tips = {
+-      [1] = LanguageMgr:get_text("584"),
+-      [2] = LanguageMgr:get_text("6543")
+-    },
+-    Title = "Sunder the Night",
+-    Type = 2,
+-    UI = "UIDrawCard_Weapon_1001030"
+-  },
+-  [54001] = {
+-    Arg = {
+-      [1] = 0
+-    },
+-    BeginTime = 54001,
+-    Bg = "Draw/1001027/Draw_db_xdkc_jinlv",
+-    BuddyId = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    CostCnt = 1,
+-    CostId = 22,
+-    Discount = 1,
+-    DrawCnt = {
+-      [1] = 1,
+-      [2] = 10
+-    },
+-    DropList = {
+-      [1] = {cnt = 1, id = 1007}
+-    },
+-    EndTime = 54002,
+-    FreeCount = {
+-      [1] = 0,
+-      [2] = 0
+-    },
+-    Group = 4,
+-    Guarantee = {
+-      [1] = 3,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Id = 54001,
+-    MajorBuddy = 1001030,
+-    MajorBuddyIcon = "Hero/1001030",
+-    MajorBuddyIconOffset = {
+-      [1] = -163.3,
+-      [2] = -67.8,
+-      [3] = 0,
+-      [4] = 1
+-    },
+-    MajorBuddyInfoOffset = {
+-      [1] = 100,
+-      [2] = -77,
+-      [3] = 0
+-    },
+-    MaxGuarantee = 0,
+-    MaxUnhitCnt = 0,
+-    MaxWatchId = 0,
+-    Name = "Flawless Strategy",
+-    Sort = 301,
+-    TagIcon = "Draw_yq_Zhantan",
+-    TagTipsName = "TagSpecific",
+-    Tips = {
+-      [1] = LanguageMgr:get_text("567"),
+-      [2] = LanguageMgr:get_text("568")
+-    },
+-    Title = "Flawless Strategy",
+-    Type = 2,
+-    UI = "UIDrawCard_Char_1001030"
+-  },
+-  [54002] = {
+-    Arg = {
+-      [1] = 0
+-    },
+-    BeginTime = 54001,
+-    Bg = "Draw/Draw_db_wqzx_di",
+-    BuddyId = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    CostCnt = 1,
+-    CostId = 22,
+-    Discount = 1,
+-    DrawCnt = {
+-      [1] = 1,
+-      [2] = 10
+-    },
+-    DropList = {
+-      [1] = {cnt = 1, id = 128}
+-    },
+-    EndTime = 54002,
+-    FreeCount = {
+-      [1] = 0,
+-      [2] = 0
+-    },
+-    Group = 5,
+-    Guarantee = {
+-      [1] = 6,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Id = 54002,
+-    MajorBuddy = 2010302,
+-    MajorBuddyIcon = "Weapon/2010302",
+-    MajorBuddyIconOffset = {
+-      [1] = 373,
+-      [2] = 23,
+-      [3] = 0,
+-      [4] = 0.6
+-    },
+-    MaxGuarantee = 0,
+-    MaxUnhitCnt = 0,
+-    MaxWatchId = 0,
+-    MoreTips = "The selected weapon has a <color=#ffd09b>boosted rate</color>",
+-    Name = "Turn the Wind, Gather the Clouds",
+-    Sort = 200,
+-    TagIcon = "Draw_yq_xdwq_Zhantan",
+-    TagTipsName = "TagSpecific",
+-    Tips = {
+-      [1] = LanguageMgr:get_text("584"),
+-      [2] = LanguageMgr:get_text("6543")
+-    },
+-    Title = "Turn the Wind, Gather the Clouds",
+-    Type = 2,
+-    UI = "UIDrawCard_Weapon_1001030"
+-  },
+-  [59001] = {
+-    Arg = {
+-      [1] = 0
+-    },
+-    BeginTime = 58001,
+-    Bg = "Draw/1001027/Draw_db_xdkc_jinlv",
+-    BuddyId = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    CostCnt = 1,
+-    CostId = 22,
+-    Discount = 1,
+-    DrawCnt = {
+-      [1] = 1,
+-      [2] = 10
+-    },
+-    DropList = {
+-      [1] = {cnt = 1, id = 1007}
+-    },
+-    EndTime = 58002,
+-    FreeCount = {
+-      [1] = 0,
+-      [2] = 0
+-    },
+-    Group = 4,
+-    Guarantee = {
+-      [1] = 3,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Id = 59001,
+-    MajorBuddy = 1001030,
+-    MajorBuddyIcon = "Hero/1001030",
+-    MajorBuddyIconOffset = {
+-      [1] = -163.3,
+-      [2] = -67.8,
+-      [3] = 0,
+-      [4] = 1
+-    },
+-    MajorBuddyInfoOffset = {
+-      [1] = 100,
+-      [2] = -77,
+-      [3] = 0
+-    },
+-    MaxGuarantee = 0,
+-    MaxUnhitCnt = 0,
+-    MaxWatchId = 0,
+-    Name = "Flawless Strategy",
+-    Sort = 301,
+-    TagIcon = "Draw_yq_Zhantan",
+-    TagTipsName = "TagSpecific",
+-    Tips = {
+-      [1] = LanguageMgr:get_text("567"),
+-      [2] = LanguageMgr:get_text("568")
+-    },
+-    Title = "Flawless Strategy",
+-    Type = 2,
+-    UI = "UIDrawCard_Char_1001030"
+-  },
+-  [59002] = {
+-    Arg = {
+-      [1] = 0
+-    },
+-    BeginTime = 58001,
+-    Bg = "Draw/Draw_db_wqzx_di",
+-    BuddyId = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    CostCnt = 1,
+-    CostId = 22,
+-    Discount = 1,
+-    DrawCnt = {
+-      [1] = 1,
+-      [2] = 10
+-    },
+-    DropList = {
+-      [1] = {cnt = 1, id = 128}
+-    },
+-    EndTime = 58002,
+-    FreeCount = {
+-      [1] = 0,
+-      [2] = 0
+-    },
+-    Group = 5,
+-    Guarantee = {
+-      [1] = 6,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Id = 59002,
+-    MajorBuddy = 2010302,
+-    MajorBuddyIcon = "Weapon/2010302",
+-    MajorBuddyIconOffset = {
+-      [1] = 373,
+-      [2] = 23,
+-      [3] = 0,
+-      [4] = 0.6
+-    },
+-    MaxGuarantee = 0,
+-    MaxUnhitCnt = 0,
+-    MaxWatchId = 0,
+-    MoreTips = "The selected weapon has a <color=#ffd09b>boosted rate</color>",
+-    Name = "Turn the Wind, Gather the Clouds",
+-    Sort = 200,
+-    TagIcon = "Draw_yq_xdwq_Zhantan",
+-    TagTipsName = "TagSpecific",
+-    Tips = {
+-      [1] = LanguageMgr:get_text("584"),
+-      [2] = LanguageMgr:get_text("6543")
+-    },
+-    Title = "Turn the Wind, Gather the Clouds",
+-    Type = 2,
+-    UI = "UIDrawCard_Weapon_1001030"
+-  }
++  [1007] = {["Arg"]={[1]=0},["BeginTime"]=998,["Bg"]="Draw/1001027/Draw_db_xdkc_jinlv",["BuddyId"]={[1]=0,[2]=0,[3]=0},["CostCnt"]=1,["CostId"]=22,["Discount"]=1,["DrawCnt"]={[1]=1,[2]=10},["DropList"]={[1]={["cnt"]=1,["id"]=1007}},["EndTime"]=999,["FreeCount"]={[1]=0,[2]=0},["Group"]=4,["Guarantee"]={[1]=3,[2]=0,[3]=0},["Id"]=1007,["MajorBuddy"]=1001030,["MajorBuddyIcon"]="Hero/1001030",["MajorBuddyIconOffset"]={[1]=-163.3,[2]=-67.8,[3]=0,[4]=1},["MajorBuddyInfoOffset"]={[1]=100,[2]=-77,[3]=0},["MaxGuarantee"]=0,["MaxUnhitCnt"]=0,["MaxWatchId"]=0,["Name"]="Flawless Strategy",["Sort"]=301,["TagIcon"]="Draw_yq_Zhantan",["TagTipsName"]="TagSpecific",["Tips"]={[1]=LanguageMgr:get_text("567"),[2]=LanguageMgr:get_text("568")},["Title"]="Flawless Strategy",["Type"]=2,["UI"]="UIDrawCard_Char_1001030"},
++  [3008] = {["Arg"]={[1]=0},["BeginTime"]=998,["Bg"]="Draw/Draw_db_wqzx_di",["BuddyId"]={[1]=0,[2]=0,[3]=0},["CostCnt"]=1,["CostId"]=22,["Discount"]=1,["DrawCnt"]={[1]=1,[2]=10},["DropList"]={[1]={["cnt"]=1,["id"]=128}},["EndTime"]=999,["FreeCount"]={[1]=0,[2]=0},["Group"]=5,["Guarantee"]={[1]=6,[2]=0,[3]=0},["Id"]=3008,["MajorBuddy"]=2010302,["MajorBuddyIcon"]="Weapon/2010302",["MajorBuddyIconOffset"]={[1]=373,[2]=23,[3]=0,[4]=0.6},["MaxGuarantee"]=0,["MaxUnhitCnt"]=0,["MaxWatchId"]=0,["MoreTips"]="The selected weapon has a <color=#ffd09b>boosted rate</color>",["Name"]="Turn the Wind, Gather the Clouds",["Sort"]=200,["TagIcon"]="Draw_yq_xdwq_Zhantan",["TagTipsName"]="TagSpecific",["Tips"]={[1]=LanguageMgr:get_text("584"),[2]=LanguageMgr:get_text("6543")},["Title"]="Turn the Wind, Gather the Clouds",["Type"]=2,["UI"]="UIDrawCard_Weapon_1001030"},
++  [1008] = {["Arg"]={[1]=0},["BeginTime"]=998,["Bg"]="Draw/1001027/Draw_db_xdkc_jinlv",["BuddyId"]={[1]=0,[2]=0,[3]=0},["CostCnt"]=1,["CostId"]=22,["Discount"]=1,["DrawCnt"]={[1]=1,[2]=10},["DropList"]={[1]={["cnt"]=1,["id"]=1008}},["EndTime"]=999,["FreeCount"]={[1]=0,[2]=0},["Group"]=4,["Guarantee"]={[1]=3,[2]=0,[3]=0},["Id"]=1008,["MajorBuddy"]=1001029,["MajorBuddyIcon"]="Hero/1001029",["MajorBuddyIconOffset"]={[1]=-163.3,[2]=-67.8,[3]=0,[4]=1},["MajorBuddyInfoOffset"]={[1]=100,[2]=-77,[3]=0},["MaxGuarantee"]=0,["MaxUnhitCnt"]=0,["MaxWatchId"]=0,["Name"]="Crownless Verdict",["Sort"]=302,["TagIcon"]="Draw_yq_florence",["TagTipsName"]="TagSpecific",["Tips"]={[1]=LanguageMgr:get_text("567"),[2]=LanguageMgr:get_text("568")},["Title"]="Crownless Verdict",["Type"]=2,["UI"]="UIDrawCard_Char_1001029"},
++  [3009] = {["Arg"]={[1]=0},["BeginTime"]=998,["Bg"]="Draw/Draw_db_wqzx_di",["BuddyId"]={[1]=0,[2]=0,[3]=0},["CostCnt"]=1,["CostId"]=22,["Discount"]=1,["DrawCnt"]={[1]=1,[2]=10},["DropList"]={[1]={["cnt"]=1,["id"]=129}},["EndTime"]=999,["FreeCount"]={[1]=0,[2]=0},["Group"]=5,["Guarantee"]={[1]=6,[2]=0,[3]=0},["Id"]=3009,["MajorBuddy"]=2010292,["MajorBuddyIcon"]="Weapon/2010292",["MajorBuddyIconOffset"]={[1]=373,[2]=23,[3]=0,[4]=0.75},["MaxGuarantee"]=0,["MaxUnhitCnt"]=0,["MaxWatchId"]=0,["MoreTips"]="The selected weapon has a <color=#ffd09b>boosted rate</color>",["Name"]="Sunder the Night",["Sort"]=200,["TagIcon"]="Draw_yq_xdwq_florence",["TagTipsName"]="TagSpecific",["Tips"]={[1]=LanguageMgr:get_text("584"),[2]=LanguageMgr:get_text("6543")},["Title"]="Sunder the Night",["Type"]=2,["UI"]="UIDrawCard_Weapon_1001030"},
++  [54001] = {["Arg"]={[1]=0},["BeginTime"]=54001,["Bg"]="Draw/1001027/Draw_db_xdkc_jinlv",["BuddyId"]={[1]=0,[2]=0,[3]=0},["CostCnt"]=1,["CostId"]=22,["Discount"]=1,["DrawCnt"]={[1]=1,[2]=10},["DropList"]={[1]={["cnt"]=1,["id"]=1007}},["EndTime"]=54002,["FreeCount"]={[1]=0,[2]=0},["Group"]=4,["Guarantee"]={[1]=3,[2]=0,[3]=0},["Id"]=54001,["MajorBuddy"]=1001030,["MajorBuddyIcon"]="Hero/1001030",["MajorBuddyIconOffset"]={[1]=-163.3,[2]=-67.8,[3]=0,[4]=1},["MajorBuddyInfoOffset"]={[1]=100,[2]=-77,[3]=0},["MaxGuarantee"]=0,["MaxUnhitCnt"]=0,["MaxWatchId"]=0,["Name"]="Flawless Strategy",["Sort"]=301,["TagIcon"]="Draw_yq_Zhantan",["TagTipsName"]="TagSpecific",["Tips"]={[1]=LanguageMgr:get_text("567"),[2]=LanguageMgr:get_text("568")},["Title"]="Flawless Strategy",["Type"]=2,["UI"]="UIDrawCard_Char_1001030"},
++  [54002] = {["Arg"]={[1]=0},["BeginTime"]=54001,["Bg"]="Draw/Draw_db_wqzx_di",["BuddyId"]={[1]=0,[2]=0,[3]=0},["CostCnt"]=1,["CostId"]=22,["Discount"]=1,["DrawCnt"]={[1]=1,[2]=10},["DropList"]={[1]={["cnt"]=1,["id"]=128}},["EndTime"]=54002,["FreeCount"]={[1]=0,[2]=0},["Group"]=5,["Guarantee"]={[1]=6,[2]=0,[3]=0},["Id"]=54002,["MajorBuddy"]=2010302,["MajorBuddyIcon"]="Weapon/2010302",["MajorBuddyIconOffset"]={[1]=373,[2]=23,[3]=0,[4]=0.6},["MaxGuarantee"]=0,["MaxUnhitCnt"]=0,["MaxWatchId"]=0,["MoreTips"]="The selected weapon has a <color=#ffd09b>boosted rate</color>",["Name"]="Turn the Wind, Gather the Clouds",["Sort"]=200,["TagIcon"]="Draw_yq_xdwq_Zhantan",["TagTipsName"]="TagSpecific",["Tips"]={[1]=LanguageMgr:get_text("584"),[2]=LanguageMgr:get_text("6543")},["Title"]="Turn the Wind, Gather the Clouds",["Type"]=2,["UI"]="UIDrawCard_Weapon_1001030"},
++  [59001] = {["Arg"]={[1]=0},["BeginTime"]=58001,["Bg"]="Draw/1001027/Draw_db_xdkc_jinlv",["BuddyId"]={[1]=0,[2]=0,[3]=0},["CostCnt"]=1,["CostId"]=22,["Discount"]=1,["DrawCnt"]={[1]=1,[2]=10},["DropList"]={[1]={["cnt"]=1,["id"]=1007}},["EndTime"]=58002,["FreeCount"]={[1]=0,[2]=0},["Group"]=4,["Guarantee"]={[1]=3,[2]=0,[3]=0},["Id"]=59001,["MajorBuddy"]=1001030,["MajorBuddyIcon"]="Hero/1001030",["MajorBuddyIconOffset"]={[1]=-163.3,[2]=-67.8,[3]=0,[4]=1},["MajorBuddyInfoOffset"]={[1]=100,[2]=-77,[3]=0},["MaxGuarantee"]=0,["MaxUnhitCnt"]=0,["MaxWatchId"]=0,["Name"]="Flawless Strategy",["Sort"]=301,["TagIcon"]="Draw_yq_Zhantan",["TagTipsName"]="TagSpecific",["Tips"]={[1]=LanguageMgr:get_text("567"),[2]=LanguageMgr:get_text("568")},["Title"]="Flawless Strategy",["Type"]=2,["UI"]="UIDrawCard_Char_1001030"},
++  [59002] = {["Arg"]={[1]=0},["BeginTime"]=58001,["Bg"]="Draw/Draw_db_wqzx_di",["BuddyId"]={[1]=0,[2]=0,[3]=0},["CostCnt"]=1,["CostId"]=22,["Discount"]=1,["DrawCnt"]={[1]=1,[2]=10},["DropList"]={[1]={["cnt"]=1,["id"]=128}},["EndTime"]=58002,["FreeCount"]={[1]=0,[2]=0},["Group"]=5,["Guarantee"]={[1]=6,[2]=0,[3]=0},["Id"]=59002,["MajorBuddy"]=2010302,["MajorBuddyIcon"]="Weapon/2010302",["MajorBuddyIconOffset"]={[1]=373,[2]=23,[3]=0,[4]=0.6},["MaxGuarantee"]=0,["MaxUnhitCnt"]=0,["MaxWatchId"]=0,["MoreTips"]="The selected weapon has a <color=#ffd09b>boosted rate</color>",["Name"]="Turn the Wind, Gather the Clouds",["Sort"]=200,["TagIcon"]="Draw_yq_xdwq_Zhantan",["TagTipsName"]="TagSpecific",["Tips"]={[1]=LanguageMgr:get_text("584"),[2]=LanguageMgr:get_text("6543")},["Title"]="Turn the Wind, Gather the Clouds",["Type"]=2,["UI"]="UIDrawCard_Weapon_1001030"}
+ }
+ 

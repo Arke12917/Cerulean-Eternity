@@ -1,0 +1,32 @@
+# Patch record #79: Retrieval pull no longer leaves the hub on the base scene
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Symptom: a Retrieval pull with a Form / Lost Time reward popup switched the hub (and the linked retrieval background)
+# from the Decoration summer scene to the base scene, while the Decoration screen still showed summer as current. Item-
+# only pulls were fine.
+# Cause (traced with a temporary `[fz]` stack-trace build): `ui_on_show` ended with
+# `FashionMgr:refresh_main_scene_fashion(0)` (force the base lighting for the pull) AFTER `do_skip()`. A skipped multi-
+# item pull shows `uidrawcard_multi_rlt` synchronously inside `do_skip()`, which hides the movie panel, whose
+# `ui_on_hide` runs `reset_main_scene_fashion()` (restore summer); the refresh(0) then ran last and stuck.
+# Fix: the refresh(0) now runs before the skip / load branch, so the hide's restore always comes last. CN's original
+# already orders it that way (bug absent): CN only had the diagnostic removed.
+patch: 27
+title: Retrieval pull no longer leaves the hub on the base scene
+chunk: uimodule/ui_draw_card/uidrawcard_movie_panel.lua
+targets: global ios
+@@ ui:ui_on_show
+ end
+ 
+ function ui:ui_on_show(data_list, do_skip, show_extra_when_end, show_white_mask, hide_cb)
+-  FashionMgr:refresh_main_scene_fashion(0)
+   self:reset_info_view()
+   self.v_hide_cb = hide_cb
+   self.v_uiobjects.WhiteMask:SetActive(true == show_white_mask)
+@@ ui:ui_on_show
+   Global.render_mgr:set_post_process_param(ShareRes.get_post_process_cfg_by_ui_name("character_enter"))
+   self.v_data_list = data_list
+   self:init_container()
++  FashionMgr:refresh_main_scene_fashion(0)
+   if do_skip then
+     self.v_cur_idx = 0
+     self:check_gold_or_skip()

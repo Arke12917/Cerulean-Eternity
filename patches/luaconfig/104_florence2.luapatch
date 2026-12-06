@@ -1,0 +1,49 @@
+# Step FLORENCE2 of the build chain. The patch record has no entry for it yet.
+patch: 104
+title: florence2 (not described in the patch record yet)
+pack: luaconfig
+chunk: XLS/buddy/buddy.lua
+targets: global
+@@
+       -283,
+       1.4
+     },
+-    SettleViewOffset1 = {
+-      -226,
+-      -283,
+-      1.4
+-    },
++    SettleViewOffset1 = {-226, -283, 1.4},
+     SettleViewSpine1 = 1001025,
+     ShowFightResType = 2,
+     SpineId = 1001025,
+@@
+   },
+   [1001029] = {
+     AdvanceItem = 20029,
+-    ArchiveIsShow = 1,
++    ArchiveIsShow = 0,
+     CV = LanguageMgr:get_text("770"),
+     CV_EN = "",
+     CV_JP = "",
+@@
+     },
+     Id = 1001029,
+     IsChargedRes = 0,
+-    IsShow = 1,
++    IsShow = 0,
+     Job = 1,
+     ModelId = 1001029,
+     Name = LanguageMgr:get_text("8135"),
+@@
+       "Rune_red_com1_",
+       "Rune_blue_com1_"
+     },
+-    RuneName = {
+-      LanguageMgr:get_text("1295"),
+-      LanguageMgr:get_text("796")
+-    },
++    RuneName = {LanguageMgr:get_text("1295"), LanguageMgr:get_text("796")},
+     RuneType = {1, 3},
+     SettleViewOffset1 = {
+       -226,

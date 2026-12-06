@@ -1,0 +1,142 @@
+# Patch record #132: Alive Beacon's own debug switches
+patch: 107
+title: Alive Beacon's own debug switches [dbgtoggle]
+chunk: gamemode/game_mode.lua
+targets: global cn
+@@ M:gd_on_enter
+ 
+ function M:gd_on_enter()
+   Base.gd_on_enter(self)
+-  if GAME_DEBUG or UNITY_EDITOR or PUBLISH_GM then
++  if BEACON_DEBUG and BEACON_DEBUG.debug_menu and (GAME_DEBUG or UNITY_EDITOR or PUBLISH_GM) then
+     UIMgr:get_ui("ui_debug_info"):ui_show()
+   end
+   Global.is_enter_room_failed = false
+chunk: gamemode/game_mode.lua
+targets: ios
+@@ M:gd_on_enter
+   Base.gd_on_enter(self)
+   Global.v_publish_gm_backup = PUBLISH_GM
+   _G.PUBLISH_GM = true
+-  if GAME_DEBUG or UNITY_EDITOR or PUBLISH_GM then
++  if BEACON_DEBUG and BEACON_DEBUG.debug_menu and (GAME_DEBUG or UNITY_EDITOR or PUBLISH_GM) then
+     UIMgr:get_ui("ui_debug_info"):ui_show()
+   end
+   Global.is_enter_room_failed = false
+chunk: main.lua
+targets: global cn
+@@ game_world:init
+   if _G.GAME_RELEASE then
+     _G.GAME_DEBUG = false
+   end
++  _G.BEACON_DEBUG = {
++    debug_menu = false,
++    profiler = false,
++    log_writing = false
++  }
++  if not BEACON_DEBUG.profiler then
++    pcall(function()
++      local viewer = CS.UnityEngine.GameObject.Find("UnityLogsViewer")
++      if nil ~= viewer then
++        viewer:SetActive(false)
++      end
++    end)
++  end
+   Path = require("utils.path")
+   Global.uiconfig = require("ui.uiconfig")
+   Global.timer = require("utils.timer"):new()
+@@ game_world:init
+   Global.share_res = require("utils.share_res")
+   ShareRes = Global.share_res
+   Log.load_log_flag()
++  Global.is_open_writer_log = BEACON_DEBUG.log_writing
++  require("utils.localstorage"):save_int(Global.config.WRITER_LOG_KEY, BEACON_DEBUG.log_writing and 1 or 0)
+   Log.check_filter()
+   Global.real_time = UnityTime.realtimeSinceStartup
+   Global.player_uuid = 0
+chunk: main.lua
+targets: ios
+@@ dbg_init
+     CS.System.IO.Directory.CreateDirectory(CSUnityEngine.Application.persistentDataPath .. "/debug")
+   end)
+   pcall(function()
+-    require("utils.localstorage"):save_int(Global.config.WRITER_LOG_KEY, 1)
++    require("utils.localstorage"):save_int(Global.config.WRITER_LOG_KEY, BEACON_DEBUG.log_writing and 1 or 0)
+   end)
+   pcall(function()
+     local map = {
+@@ game_world:init
+   if _G.GAME_RELEASE then
+     _G.GAME_DEBUG = false
+   end
++  _G.BEACON_DEBUG = {
++    debug_menu = false,
++    profiler = false,
++    log_writing = false
++  }
++  if not BEACON_DEBUG.profiler then
++    pcall(function()
++      local viewer = CS.UnityEngine.GameObject.Find("UnityLogsViewer")
++      if nil ~= viewer then
++        viewer:SetActive(false)
++      end
++    end)
++  end
+   Path = require("utils.path")
+   Global.uiconfig = require("ui.uiconfig")
+   Global.timer = require("utils.timer"):new()
+@@ game_world:init
+   Global.share_res = require("utils.share_res")
+   ShareRes = Global.share_res
+   Log.load_log_flag()
+-  Global.is_open_writer_log = true
++  Global.is_open_writer_log = BEACON_DEBUG.log_writing
++  require("utils.localstorage"):save_int(Global.config.WRITER_LOG_KEY, BEACON_DEBUG.log_writing and 1 or 0)
+   Log.check_filter()
+-  dbg_init()
++  if BEACON_DEBUG.debug_menu then
++    dbg_init()
++  end
+   Global.real_time = UnityTime.realtimeSinceStartup
+   Global.player_uuid = 0
+   Global.stop_update = false
+@@ game_world.on_update
+ end
+ 
+ function game_world.on_update(elapsed)
+-  dbg_tick()
++  if BEACON_DEBUG and BEACON_DEBUG.debug_menu then
++    dbg_tick()
++  end
+   if NetworkHelper then
+     NetworkHelper:update()
+   end
+chunk: ui/uimanager.lua
+@@ M:hide_other_uis
+   end
+   self:_destroy_marked_uis()
+   self:clear_ui_stack(UI_STACK_TYPE.FIGHT_SCENE)
+-  if GAME_DEBUG or UNITY_EDITOR or PUBLISH_GM then
++  if BEACON_DEBUG and BEACON_DEBUG.debug_menu and (GAME_DEBUG or UNITY_EDITOR or PUBLISH_GM) then
+     UIMgr:get_ui("ui_debug_info"):ui_show()
+   end
+ end
+chunk: uimodule/ui_debug_info/ui_debug_info.lua
+@@ ui:ui_finish_load
+ local TEMPLATEKEY = "DEBUGINFOTEXT"
+ 
+ function ui:ui_finish_load()
+-  if GAME_DEBUG then
++  if GAME_DEBUG and BEACON_DEBUG and BEACON_DEBUG.log_writing then
+     Global.is_open_writer_log = true
+     self:save_int_writer_log()
+   end
+@@ ui:start_record_performance
+ end
+ 
+ function ui:start_record_performance()
+-  if GAME_DEBUG and not Util.is_client_only() and not PUBLISH_GM then
++  if BEACON_DEBUG and BEACON_DEBUG.profiler and GAME_DEBUG and not Util.is_client_only() and not PUBLISH_GM then
+     self.v_performance_monitor_go = ResMgr:create_emptygameobj("PerformanceMonitor", true)
+     self.v_performance_monitor_go:AddComponent(typeof(CS.Game.PerformanceMonitor))
+     local tower = TowerMgr and TowerMgr:get_tower()

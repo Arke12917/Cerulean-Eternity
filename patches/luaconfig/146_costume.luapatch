@@ -1,0 +1,326 @@
+# Patch record #94: Black Florence default costume = the static portrait of the "Radiant series"; the Radiant
+# Change: buddy 1001029 `Icon` -> `{"tx_f_29_", "tx_l2_29", "Hero/1001029_half2", {0,-260,1}, "Hero/1001029_Skin01",
+# "Hero/1001029_Skin01"}` and `SpineId = 1001009` removed; `buddy_fashion` 3001029 `SpriteId` ->
+# `Hero/Skin/1001029_F_2`, row 3002029 deleted; `buddy_fashion_list` 1001029 = the base entry only; `player_spine` row
+# 3002029 deleted; server `buddy_data.json all_fashions [3001029, 3002029]` -> `[3001029]` (no account stored 3002029;
+# server restarted). 266 likely tables scanned: no other reference to the Radiant ids.
+patch: 146
+title: Black Florence default costume = the static portrait of the "Radiant series"; the Radiant [costume]
+pack: luaconfig
+chunk: XLS/buddy/buddy.lua
+targets: global
+@@
+       -283,
+       1.4
+     },
+-    SettleViewOffset1 = {
+-      -226,
+-      -283,
+-      1.4
+-    },
++    SettleViewOffset1 = {-226, -283, 1.4},
+     SettleViewSpine1 = 1001025,
+     ShowFightResType = 2,
+     SpineId = 1001025,
+@@
+     HideType = 3,
+     Icon = {
+       "tx_f_29_",
+-      "tx_l_29",
+-      "Hero/1001029_half",
++      "tx_l2_29",
++      "Hero/1001029_half2",
+       {
+         0,
+         -260,
+         1
+       },
+-      "Hero/1001029",
+-      "Hero/1001029"
++      "Hero/1001029_Skin01",
++      "Hero/1001029_Skin01"
+     },
+     Id = 1001029,
+     IsChargedRes = 0,
+@@
+       1.4
+     },
+     ShowFightResType = 2,
+-    SpineId = 1001009,
+     Tag = {4, 12},
+     WeaponInitId = 2010290,
+     WeaponSubType = 29,
+@@
+       "Rune_red_com1_",
+       "Rune_blue_com1_"
+     },
+-    RuneName = {
+-      LanguageMgr:get_text("1295"),
+-      LanguageMgr:get_text("796")
+-    },
++    RuneName = {LanguageMgr:get_text("1295"), LanguageMgr:get_text("796")},
+     RuneType = {1, 3},
+     SettleViewOffset1 = {
+       -226,
+chunk: XLS/buddy/buddy_fashion.lua
+targets: global
+@@
+     Quality = 3,
+     ShopBgType = 1,
+     ShowPriority = 2,
+-    SpriteId = "Hero/Skin/1001029_F_1",
++    SpriteId = "Hero/Skin/1001029_F_2",
+     Tag = 0,
+     Type = 1,
+     Year = 1
+   },
+-  [3001030] = {
+-    Batch = 1,
+-    BuddyId = 1001030,
+-    Describe = [[
+-The Secret Alliances have no mandatory uniform.
+-Members freely choose outfits that suit their own taste.]],
+-    DisplayRegionCfg = 1,
+-    GetDesc = LanguageMgr:get_text("214"),
+-    Icon = {},
+-    Id = 3001030,
+-    IsBase = 1,
+-    ModelId = "H1001030",
+-    Name = LanguageMgr:get_text("8545"),
+-    Painter = "\226\128\148\226\128\148",
+-    Quality = 3,
+-    ShopBgType = 1,
+-    ShowPriority = 2,
+-    SpriteId = "Hero/Skin/1001030_F_1",
+-    Tag = 0,
+-    Type = 1,
+-    Year = 1
+-  },
++  [3001030] = {["Batch"]=1,["BuddyId"]=1001030,["Describe"]="The Secret Alliances have no mandatory uniform.\nMembers freely choose outfits that suit their own taste.",["DisplayRegionCfg"]=1,["GetDesc"]=LanguageMgr:get_text("214"),["Icon"]={},["Id"]=3001030,["IsBase"]=1,["ModelId"]="H1001030",["Name"]=LanguageMgr:get_text("8545"),["Painter"]="——",["Quality"]=3,["ShopBgType"]=1,["ShowPriority"]=2,["SpriteId"]="Hero/Skin/1001030_F_1",["Tag"]=0,["Type"]=1,["Year"]=1},
+   [3002001] = {
+     Batch = 1,
+     BuddyId = 1001001,
+@@
+     Type = 2,
+     Year = 1
+   },
+-  [3002029] = {
+-    Batch = 2,
+-    BuddyId = 1001029,
+-    Describe = LanguageMgr:get_text("14341"),
+-    DisplayRegionCfg = 1,
+-    GetDesc = LanguageMgr:get_text("14663"),
+-    Icon = {
+-      [2] = "tx_l2_29",
+-      [3] = "Hero/1001029_half2",
+-      [5] = "Hero/1001029_Skin01"
+-    },
+-    Id = 3002029,
+-    ItemIcon = "tx_f2_29_",
+-    ModelId = "H1001029",
+-    Name = LanguageMgr:get_text("8546"),
+-    Painter = "\226\128\148\226\128\148",
+-    Quality = 4,
+-    ShopBgType = 1,
+-    ShowPriority = 1,
+-    SpriteId = "Hero/Skin/1001029_F_2",
+-    Tag = 0,
+-    Type = 2,
+-    Year = 1
+-  },
+-  [3002030] = {
+-    Batch = 1,
+-    BuddyId = 1001030,
+-    Describe = [[
+-The Secret Alliances have no mandatory uniform.
+-Members freely choose outfits that suit their own taste.
+-Everyone has a different idea of "color".]],
+-    DisplayRegionCfg = 1,
+-    DisplayViewOffset2 = {
+-      [1] = 4,
+-      [2] = -44,
+-      [3] = 0.482
+-    },
+-    GetDesc = LanguageMgr:get_text("14663"),
+-    Icon = {
+-      [2] = "tx_l2_30",
+-      [3] = "Hero/1001030_half2",
+-      [5] = "Hero/1001030_Skin01"
+-    },
+-    Id = 3002030,
+-    ItemIcon = "tx_f2_30_",
+-    ModelId = "H1001030",
+-    Name = LanguageMgr:get_text("8546"),
+-    Painter = "\226\128\148\226\128\148",
+-    Quality = 4,
+-    ReleaseTime = 997,
+-    ShopBgType = 1,
+-    ShowPriority = 1,
+-    SpriteId = "Hero/Skin/1001030_F_2",
+-    Tag = 0,
+-    Type = 2,
+-    Year = 1
+-  },
++  [3002030] = {["Batch"]=1,["BuddyId"]=1001030,["Describe"]="The Secret Alliances have no mandatory uniform.\nMembers freely choose outfits that suit their own taste.\nEveryone has a different idea of \"color\".",["DisplayRegionCfg"]=1,["DisplayViewOffset2"]={[1]=4,[2]=-44,[3]=0.482},["GetDesc"]=LanguageMgr:get_text("14663"),["Icon"]={[2]="tx_l2_30",[3]="Hero/1001030_half2",[5]="Hero/1001030_Skin01"},["Id"]=3002030,["ItemIcon"]="tx_f2_30_",["ModelId"]="H1001030",["Name"]=LanguageMgr:get_text("8546"),["Painter"]="——",["Quality"]=4,["ReleaseTime"]=997,["ShopBgType"]=1,["ShowPriority"]=1,["SpriteId"]="Hero/Skin/1001030_F_2",["Tag"]=0,["Type"]=2,["Year"]=1},
+   [3003001] = {
+     Batch = 1,
+     BuddyId = 1001001,
+chunk: XLS/buddy/buddy_fashion_list.lua
+targets: global
+@@
+       Quality = 3,
+       ShopBgType = 1,
+       ShowPriority = 2,
+-      SpriteId = "Hero/Skin/1001029_F_1",
++      SpriteId = "Hero/Skin/1001029_F_2",
+       Tag = 0,
+       Type = 1,
+       Year = 1
+-    },
+-    {
+-      Batch = 2,
+-      BuddyId = 1001029,
+-      Describe = LanguageMgr:get_text("14341"),
+-      DisplayRegionCfg = 1,
+-      GetDesc = LanguageMgr:get_text("14663"),
+-      Icon = {
+-        [2] = "tx_l2_29",
+-        [3] = "Hero/1001029_half2",
+-        [5] = "Hero/1001029_Skin01"
+-      },
+-      Id = 3002029,
+-      ItemIcon = "tx_f2_29_",
+-      ModelId = "H1001029",
+-      Name = LanguageMgr:get_text("8546"),
+-      Painter = "\226\128\148\226\128\148",
+-      Quality = 4,
+-      ShopBgType = 1,
+-      ShowPriority = 1,
+-      SpriteId = "Hero/Skin/1001029_F_2",
+-      Tag = 0,
+-      Type = 2,
+-      Year = 1
+     }
+   },
+-  [1001030] = {
+-    [1] = {
+-      Batch = 1,
+-      BuddyId = 1001030,
+-      Describe = [[
+-The Secret Alliances have no mandatory uniform.
+-Members freely choose outfits that suit their own taste.]],
+-      DisplayRegionCfg = 1,
+-      GetDesc = LanguageMgr:get_text("214"),
+-      Icon = {},
+-      Id = 3001030,
+-      IsBase = 1,
+-      ModelId = "H1001030",
+-      Name = LanguageMgr:get_text("8545"),
+-      Painter = "\226\128\148\226\128\148",
+-      Quality = 3,
+-      ShopBgType = 1,
+-      ShowPriority = 2,
+-      SpriteId = "Hero/Skin/1001030_F_1",
+-      Tag = 0,
+-      Type = 1,
+-      Year = 1
+-    },
+-    [2] = {
+-      Batch = 1,
+-      BuddyId = 1001030,
+-      Describe = [[
+-The Secret Alliances have no mandatory uniform.
+-Members freely choose outfits that suit their own taste.
+-Everyone has a different idea of "color".]],
+-      DisplayRegionCfg = 1,
+-      DisplayViewOffset2 = {
+-        [1] = 4,
+-        [2] = -44,
+-        [3] = 0.482
+-      },
+-      GetDesc = LanguageMgr:get_text("14663"),
+-      Icon = {
+-        [2] = "tx_l2_30",
+-        [3] = "Hero/1001030_half2",
+-        [5] = "Hero/1001030_Skin01"
+-      },
+-      Id = 3002030,
+-      ItemIcon = "tx_f2_30_",
+-      ModelId = "H1001030",
+-      Name = LanguageMgr:get_text("8546"),
+-      Painter = "\226\128\148\226\128\148",
+-      Quality = 4,
+-      ReleaseTime = 997,
+-      ShopBgType = 1,
+-      ShowPriority = 1,
+-      SpriteId = "Hero/Skin/1001030_F_2",
+-      Tag = 0,
+-      Type = 2,
+-      Year = 1
+-    }
+-  }
++  [1001030] = {[1]={["Batch"]=1,["BuddyId"]=1001030,["Describe"]="The Secret Alliances have no mandatory uniform.\nMembers freely choose outfits that suit their own taste.",["DisplayRegionCfg"]=1,["GetDesc"]=LanguageMgr:get_text("214"),["Icon"]={},["Id"]=3001030,["IsBase"]=1,["ModelId"]="H1001030",["Name"]=LanguageMgr:get_text("8545"),["Painter"]="——",["Quality"]=3,["ShopBgType"]=1,["ShowPriority"]=2,["SpriteId"]="Hero/Skin/1001030_F_1",["Tag"]=0,["Type"]=1,["Year"]=1},[2]={["Batch"]=1,["BuddyId"]=1001030,["Describe"]="The Secret Alliances have no mandatory uniform.\nMembers freely choose outfits that suit their own taste.\nEveryone has a different idea of \"color\".",["DisplayRegionCfg"]=1,["DisplayViewOffset2"]={[1]=4,[2]=-44,[3]=0.482},["GetDesc"]=LanguageMgr:get_text("14663"),["Icon"]={[2]="tx_l2_30",[3]="Hero/1001030_half2",[5]="Hero/1001030_Skin01"},["Id"]=3002030,["ItemIcon"]="tx_f2_30_",["ModelId"]="H1001030",["Name"]=LanguageMgr:get_text("8546"),["Painter"]="——",["Quality"]=4,["ReleaseTime"]=997,["ShopBgType"]=1,["ShowPriority"]=1,["SpriteId"]="Hero/Skin/1001030_F_2",["Tag"]=0,["Type"]=2,["Year"]=1}}
+ }
+ do
+   local r = __T[1001030][2]
+chunk: XLS/player/player_spine.lua
+targets: global
+@@
+     PosZ = 0,
+     Scale = 1
+   },
+-  [3001029] = {
+-    BuddyID = 1001029,
+-    BuddyName = "\233\187\145\233\147\130\233\184\162",
+-    FashionId = 3001029,
+-    IsBase = 1,
+-    Name = "\229\136\157\229\167\139\230\151\182\232\163\133",
+-    PosZ = 0,
+-    PosZ1 = 0,
+-    Scale = 1,
+-    Scale1 = 1
+-  },
+-  [3001030] = {
+-    BuddyID = 1001030,
+-    BuddyName = LanguageMgr:get_text("14130"),
+-    FashionId = 3001030,
+-    IsBase = 1,
+-    Name = LanguageMgr:get_text("8545"),
+-    PosZ = 0,
+-    PosZ1 = 0,
+-    Scale = 1,
+-    Scale1 = 1
+-  },
++  [3001029] = {["BuddyID"]=1001029,["BuddyName"]="黑铂鸢",["FashionId"]=3001029,["IsBase"]=1,["Name"]="初始时装",["PosZ"]=0,["PosZ1"]=0,["Scale"]=1,["Scale1"]=1},
++  [3001030] = {["BuddyID"]=1001030,["BuddyName"]=LanguageMgr:get_text("14130"),["FashionId"]=3001030,["IsBase"]=1,["Name"]=LanguageMgr:get_text("8545"),["PosZ"]=0,["PosZ1"]=0,["Scale"]=1,["Scale1"]=1},
+   [3002001] = {
+     BuddyID = 1001001,
+     BuddyName = LanguageMgr:get_text("8"),
+@@
+     PosZ = 0,
+     Scale = 1
+   },
+-  [3002029] = {
+-    BuddyID = 1001029,
+-    BuddyName = "\233\187\145\233\147\130\233\184\162",
+-    FashionId = 3002029,
+-    Name = "\231\188\164\231\186\183\232\137\178\229\189\169",
+-    PosZ = 0,
+-    PosZ1 = 0,
+-    Scale = 1,
+-    Scale1 = 1
+-  },
+-  [3002030] = {
+-    BuddyID = 1001030,
+-    BuddyName = LanguageMgr:get_text("14130"),
+-    FashionId = 3002030,
+-    Name = LanguageMgr:get_text("8546"),
+-    PosZ = 0,
+-    PosZ1 = 0,
+-    Scale = 1,
+-    Scale1 = 1
+-  },
++  [3002030] = {["BuddyID"]=1001030,["BuddyName"]=LanguageMgr:get_text("14130"),["FashionId"]=3002030,["Name"]=LanguageMgr:get_text("8546"),["PosZ"]=0,["PosZ1"]=0,["Scale"]=1,["Scale1"]=1},
+   [3003001] = {
+     BuddyID = 1001001,
+     BuddyName = LanguageMgr:get_text("8"),

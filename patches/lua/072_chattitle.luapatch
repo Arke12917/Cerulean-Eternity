@@ -1,0 +1,24 @@
+# Patch record #98: Chat title badge survives a title id with no row
+# Symptom (ipad console, `e:15`): `chat_player_title.lua:37: attempt to index a nil value (local 'title_cfg')` aborted
+# the whole chat list refresh (`dynamic_loop_list.refresh_data` -> friend / world rows), so chat never loaded.
+# Cause: `set_data(title)` dereferences `ShareRes.get_title(title)` at once; a row carrying a title id missing from
+# `title.title` throws. The ids the server sends (912403, 913001, 0) all exist in the iOS pack served, and the iPad had
+# fetched the newest luaconfig a minute earlier, so WHICH id was missing is not established.
+# Fix: nil guard: shows the no-title badge and logs `chat title missing from title.title: <id>` with `Log.Error` (the
+# console names the id if it recurs).
+patch: 72
+title: Chat title badge survives a title id with no row [chattitle]
+chunk: uimodule/chat/chat_player_title.lua
+@@ ui:set_data
+     self.v_no_title:SetActive(true)
+   else
+     local title_cfg = ShareRes.get_title(title)
++    if not title_cfg then
++      Log.Error("chat title missing from title.title:", title)
++      self.v_object:SetActive(false)
++      self.v_no_title:SetActive(true)
++      return
++    end
+     self.v_member_title:SetActive(1 == title_cfg.Type)
+     self.v_course_title:SetActive(2 == title_cfg.Type)
+     local suffix

@@ -1,0 +1,1923 @@
+# Patch record #40: Zhantan's pause-menu Move List
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 64
+title: Zhantan's pause-menu Move List [zt_movelist]
+pack: luaconfig
+chunk: XLS/buddy/buddy.lua
+targets: global ios
+@@
+       -283,
+       1.4
+     },
+-    SettleViewOffset1 = {
+-      -226,
+-      -283,
+-      1.4
+-    },
++    SettleViewOffset1 = {-226, -283, 1.4},
+     SettleViewSpine1 = 1001025,
+     ShowFightResType = 2,
+     SpineId = 1001025,
+@@
+     CV_EN = "",
+     CV_JP = "",
+     ChargePointCount = 2,
+-    ComboId = {1},
++    ComboId = {30},
+     Desc = LanguageMgr:get_text("14130"),
+     DisplayViewOffset2 = {
+       22,
+@@
+       "Rune_red_com1_",
+       "Rune_blue_com1_"
+     },
+-    RuneName = {
+-      LanguageMgr:get_text("1295"),
+-      LanguageMgr:get_text("796")
+-    },
++    RuneName = {LanguageMgr:get_text("1295"), LanguageMgr:get_text("796")},
+     RuneType = {1, 3},
+     SettleViewOffset1 = {
+       -226,
+chunk: XLS/buddy/buddy.lua
+targets: cn
+@@
+     CV_EN = "",
+     CV_JP = "",
+     ChargePointCount = 2,
+-    ComboId = {1},
++    ComboId = {30},
+     Desc = "\230\151\131\230\170\128",
+     DisplayViewOffset2 = {
+       22,
+chunk: XLS/buddy/buddy_combo_table.lua
+targets: global ios
+@@
+-return {
+-  {
+-    ArrowDesc = {
+-      LanguageMgr:get_text("11366"),
+-      LanguageMgr:get_text("10910"),
+-      LanguageMgr:get_text("452"),
+-      LanguageMgr:get_text("11390")
+-    },
+-    ComboDesc = LanguageMgr:get_text("11349"),
+-    ComboIcon = {
+-      "Skill/UI_H1001001_skill2_1",
+-      "Skill/UI_H1001001_skill2_2",
+-      "Skill/UI_H1001001_skill03_1",
+-      "Skill/UI_H1001001_atk",
+-      "Skill/UI_H1001001_skill03_2"
+-    },
+-    ComboId = 1,
+-    ComboName = LanguageMgr:get_text("8"),
+-    ShowArrow = {
+-      true,
+-      true,
+-      true,
+-      true,
+-      false,
+-      false
+-    },
+-    SkillType = {
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("1681"),
+-      LanguageMgr:get_text("393"),
+-      LanguageMgr:get_text("1681")
+-    }
++return {
++  {
++    ArrowDesc = {
++      LanguageMgr:get_text("11366"),
++      LanguageMgr:get_text("10910"),
++      LanguageMgr:get_text("452"),
++      LanguageMgr:get_text("11390")
++    },
++    ComboDesc = LanguageMgr:get_text("11349"),
++    ComboIcon = {
++      "Skill/UI_H1001001_skill2_1",
++      "Skill/UI_H1001001_skill2_2",
++      "Skill/UI_H1001001_skill03_1",
++      "Skill/UI_H1001001_atk",
++      "Skill/UI_H1001001_skill03_2"
++    },
++    ComboId = 1,
++    ComboName = LanguageMgr:get_text("8"),
++    ShowArrow = {
++      true,
++      true,
++      true,
++      true,
++      false,
++      false
++    },
++    SkillType = {
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("1681"),
++      LanguageMgr:get_text("393"),
++      LanguageMgr:get_text("1681")
++    }
++  },
++  {
++    ArrowDesc = {
++      LanguageMgr:get_text("11367"),
++      LanguageMgr:get_text("11374"),
++      LanguageMgr:get_text("11374"),
++      LanguageMgr:get_text("11374"),
++      LanguageMgr:get_text("11374")
++    },
++    ComboDesc = LanguageMgr:get_text("11350"),
++    ComboIcon = {
++      "Skill/UI_H1001008_ultimate",
++      "Skill/UI_H1001008_skill1",
++      "Skill/UI_H1001008_skill1",
++      "Skill/UI_H1001008_skill1",
++      "Skill/UI_H1001008_skill1"
++    },
++    ComboId = 2,
++    ComboName = LanguageMgr:get_text("8"),
++    ShowArrow = {
++      true,
++      true,
++      true,
++      true,
++      true,
++      false
++    },
++    SkillType = {}
++  },
++  {
++    ArrowDesc = {
++      LanguageMgr:get_text("11367"),
++      LanguageMgr:get_text("11374"),
++      LanguageMgr:get_text("11374"),
++      LanguageMgr:get_text("11374"),
++      LanguageMgr:get_text("11374")
++    },
++    ComboDesc = LanguageMgr:get_text("11351"),
++    ComboIcon = {
++      "Skill/UI_H1001008_ultimate",
++      "Skill/UI_H1001008_skill1",
++      "Skill/UI_H1001008_skill1",
++      "Skill/UI_H1001008_skill1",
++      "Skill/UI_H1001008_skill1"
++    },
++    ComboId = 3,
++    ComboName = LanguageMgr:get_text("11392"),
++    ShowArrow = {
++      true,
++      true,
++      true,
++      true,
++      true,
++      false
++    },
++    SkillType = {}
++  },
++  {
++    ArrowDesc = {
++      LanguageMgr:get_text("11368"),
++      LanguageMgr:get_text("11375")
++    },
++    ComboDesc = LanguageMgr:get_text("7175"),
++    ComboIcon = {
++      "Skill/UI_H1001004_skill2",
++      "Skill/UI_H1001004_skill3",
++      "Skill/UI_H1001004_passive"
++    },
++    ComboId = 4,
++    ComboName = LanguageMgr:get_text("2221"),
++    ShowArrow = {
++      true,
++      true,
++      false,
++      false,
++      false,
++      false
++    },
++    SkillType = {
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("1681"),
++      LanguageMgr:get_text("393")
++    }
++  },
++  [8] = {
++    ArrowDesc = {
++      LanguageMgr:get_text("11369"),
++      LanguageMgr:get_text("10910"),
++      LanguageMgr:get_text("11387")
++    },
++    ComboDesc = LanguageMgr:get_text("11352"),
++    ComboIcon = {
++      "Skill/UI_H1001008_skill2",
++      "Skill/UI_H1001008_skill1",
++      "Skill/UI_H1001008_skill3",
++      "Skill/UI_H1001008_skill1"
++    },
++    ComboId = 8,
++    ComboName = LanguageMgr:get_text("10"),
++    ShowArrow = {
++      true,
++      true,
++      true,
++      false,
++      false,
++      false
++    },
++    SkillType = {
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("1681"),
++      LanguageMgr:get_text("798")
++    }
+   },
+-  {
+-    ArrowDesc = {
+-      LanguageMgr:get_text("11367"),
+-      LanguageMgr:get_text("11374"),
+-      LanguageMgr:get_text("11374"),
+-      LanguageMgr:get_text("11374"),
+-      LanguageMgr:get_text("11374")
+-    },
+-    ComboDesc = LanguageMgr:get_text("11350"),
+-    ComboIcon = {
+-      "Skill/UI_H1001008_ultimate",
+-      "Skill/UI_H1001008_skill1",
+-      "Skill/UI_H1001008_skill1",
+-      "Skill/UI_H1001008_skill1",
+-      "Skill/UI_H1001008_skill1"
+-    },
+-    ComboId = 2,
+-    ComboName = LanguageMgr:get_text("8"),
+-    ShowArrow = {
+-      true,
+-      true,
+-      true,
+-      true,
+-      true,
+-      false
+-    },
+-    SkillType = {}
++  [9] = {
++    ArrowDesc = {
++      [2] = LanguageMgr:get_text("11376")
++    },
++    ComboDesc = LanguageMgr:get_text("7186"),
++    ComboIcon = {
++      "Skill/UI_H1001009_skill2_1",
++      "Skill/UI_H1001009_skill3_1",
++      "Skill/UI_H1001009_skill2_2",
++      "Skill/UI_H1001009_skill3_2"
++    },
++    ComboId = 9,
++    ComboName = LanguageMgr:get_text("160"),
++    ShowArrow = {
++      false,
++      true,
++      false,
++      false,
++      false,
++      false
++    },
++    SkillType = {
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("1681"),
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("1681")
++    }
+   },
+-  {
+-    ArrowDesc = {
+-      LanguageMgr:get_text("11367"),
+-      LanguageMgr:get_text("11374"),
+-      LanguageMgr:get_text("11374"),
+-      LanguageMgr:get_text("11374"),
+-      LanguageMgr:get_text("11374")
+-    },
+-    ComboDesc = LanguageMgr:get_text("11351"),
+-    ComboIcon = {
+-      "Skill/UI_H1001008_ultimate",
+-      "Skill/UI_H1001008_skill1",
+-      "Skill/UI_H1001008_skill1",
+-      "Skill/UI_H1001008_skill1",
+-      "Skill/UI_H1001008_skill1"
+-    },
+-    ComboId = 3,
+-    ComboName = LanguageMgr:get_text("11392"),
+-    ShowArrow = {
+-      true,
+-      true,
+-      true,
+-      true,
+-      true,
+-      false
+-    },
+-    SkillType = {}
++  [10] = {
++    ArrowDesc = {
++      LanguageMgr:get_text("10910"),
++      LanguageMgr:get_text("11377")
++    },
++    ComboDesc = LanguageMgr:get_text("11353"),
++    ComboIcon = {
++      "Skill/UI_H1001010_skill2",
++      "Skill/UI_H1001010_skill3",
++      "Skill/UI_H1001010_passive"
++    },
++    ComboId = 10,
++    ComboName = LanguageMgr:get_text("2222"),
++    ShowArrow = {
++      true,
++      true,
++      false,
++      false,
++      false,
++      false
++    },
++    SkillType = {
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("1681"),
++      LanguageMgr:get_text("6842")
++    }
+   },
+-  {
+-    ArrowDesc = {
+-      LanguageMgr:get_text("11368"),
+-      LanguageMgr:get_text("11375")
+-    },
+-    ComboDesc = LanguageMgr:get_text("7175"),
+-    ComboIcon = {
+-      "Skill/UI_H1001004_skill2",
+-      "Skill/UI_H1001004_skill3",
+-      "Skill/UI_H1001004_passive"
+-    },
+-    ComboId = 4,
+-    ComboName = LanguageMgr:get_text("2221"),
+-    ShowArrow = {
+-      true,
+-      true,
+-      false,
+-      false,
+-      false,
+-      false
+-    },
+-    SkillType = {
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("1681"),
+-      LanguageMgr:get_text("393")
+-    }
++  [11] = {
++    ArrowDesc = {
++      LanguageMgr:get_text("11370"),
++      LanguageMgr:get_text("10910")
++    },
++    ComboDesc = LanguageMgr:get_text("11354"),
++    ComboIcon = {
++      "Skill/UI_H1001011_atk2",
++      "Skill/UI_H1001011_skill02",
++      "Skill/UI_H1001011_skill03"
++    },
++    ComboId = 11,
++    ComboName = LanguageMgr:get_text("2223"),
++    ShowArrow = {
++      true,
++      true,
++      false,
++      false,
++      false,
++      false
++    },
++    SkillType = {
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("1681")
++    }
+   },
+-  [8] = {
+-    ArrowDesc = {
+-      LanguageMgr:get_text("11369"),
+-      LanguageMgr:get_text("10910"),
+-      LanguageMgr:get_text("11387")
+-    },
+-    ComboDesc = LanguageMgr:get_text("11352"),
+-    ComboIcon = {
+-      "Skill/UI_H1001008_skill2",
+-      "Skill/UI_H1001008_skill1",
+-      "Skill/UI_H1001008_skill3",
+-      "Skill/UI_H1001008_skill1"
+-    },
+-    ComboId = 8,
+-    ComboName = LanguageMgr:get_text("10"),
+-    ShowArrow = {
+-      true,
+-      true,
+-      true,
+-      false,
+-      false,
+-      false
+-    },
+-    SkillType = {
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("1681"),
+-      LanguageMgr:get_text("798")
+-    }
++  [12] = {
++    ArrowDesc = {
++      LanguageMgr:get_text("452"),
++      LanguageMgr:get_text("452")
++    },
++    ComboDesc = LanguageMgr:get_text("11355"),
++    ComboIcon = {
++      "Skill/UI_H1001012_skill2_1",
++      "Skill/UI_H1001012_skill2_2",
++      "Skill/UI_H1001012_exatk"
++    },
++    ComboId = 12,
++    ComboName = LanguageMgr:get_text("11393"),
++    ShowArrow = {
++      true,
++      true,
++      false,
++      false,
++      false,
++      false
++    },
++    SkillType = {
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("393")
++    }
+   },
+-  [9] = {
+-    ArrowDesc = {
+-      [2] = LanguageMgr:get_text("11376")
+-    },
+-    ComboDesc = LanguageMgr:get_text("7186"),
+-    ComboIcon = {
+-      "Skill/UI_H1001009_skill2_1",
+-      "Skill/UI_H1001009_skill3_1",
+-      "Skill/UI_H1001009_skill2_2",
+-      "Skill/UI_H1001009_skill3_2"
+-    },
+-    ComboId = 9,
+-    ComboName = LanguageMgr:get_text("160"),
+-    ShowArrow = {
+-      false,
+-      true,
+-      false,
+-      false,
+-      false,
+-      false
+-    },
+-    SkillType = {
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("1681"),
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("1681")
+-    }
++  [13] = {
++    ArrowDesc = {
++      LanguageMgr:get_text("8003"),
++      LanguageMgr:get_text("11378")
++    },
++    ComboDesc = LanguageMgr:get_text("11357"),
++    ComboIcon = {
++      "Skill/UI_H1001013_skill3_1",
++      "Skill/UI_H1001013_skill2",
++      "Skill/UI_H1001013_passive"
++    },
++    ComboId = 13,
++    ComboName = LanguageMgr:get_text("2225"),
++    ShowArrow = {
++      true,
++      true,
++      false,
++      false,
++      false,
++      false
++    },
++    SkillType = {
++      LanguageMgr:get_text("1681"),
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("6842")
++    }
+   },
+-  [10] = {
+-    ArrowDesc = {
+-      LanguageMgr:get_text("10910"),
+-      LanguageMgr:get_text("11377")
+-    },
+-    ComboDesc = LanguageMgr:get_text("11353"),
+-    ComboIcon = {
+-      "Skill/UI_H1001010_skill2",
+-      "Skill/UI_H1001010_skill3",
+-      "Skill/UI_H1001010_passive"
+-    },
+-    ComboId = 10,
+-    ComboName = LanguageMgr:get_text("2222"),
+-    ShowArrow = {
+-      true,
+-      true,
+-      false,
+-      false,
+-      false,
+-      false
+-    },
+-    SkillType = {
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("1681"),
+-      LanguageMgr:get_text("6842")
+-    }
++  [14] = {
++    ArrowDesc = {
++      [3] = LanguageMgr:get_text("11388")
++    },
++    ComboDesc = LanguageMgr:get_text("11358"),
++    ComboIcon = {
++      "Skill/UI_H1001014_atk_1",
++      "Skill/UI_H1001014_skill03_1",
++      "Skill/UI_H1001014_passive_4",
++      "Skill/UI_H1001014_skill03_1",
++      "Skill/UI_H1001014_passive_4"
++    },
++    ComboId = 14,
++    ComboName = LanguageMgr:get_text("11395"),
++    ShowArrow = {
++      false,
++      false,
++      true,
++      false,
++      false,
++      false
++    },
++    SkillType = {
++      LanguageMgr:get_text("393"),
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("1681"),
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("1681")
++    }
+   },
+-  [11] = {
+-    ArrowDesc = {
+-      LanguageMgr:get_text("11370"),
+-      LanguageMgr:get_text("10910")
+-    },
+-    ComboDesc = LanguageMgr:get_text("11354"),
+-    ComboIcon = {
+-      "Skill/UI_H1001011_atk2",
+-      "Skill/UI_H1001011_skill02",
+-      "Skill/UI_H1001011_skill03"
+-    },
+-    ComboId = 11,
+-    ComboName = LanguageMgr:get_text("2223"),
+-    ShowArrow = {
+-      true,
+-      true,
+-      false,
+-      false,
+-      false,
+-      false
+-    },
+-    SkillType = {
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("1681")
+-    }
++  [15] = {
++    ArrowDesc = {
++      [3] = LanguageMgr:get_text("1044"),
++      [4] = LanguageMgr:get_text("452")
++    },
++    ComboDesc = LanguageMgr:get_text("11351"),
++    ComboIcon = {
++      "Skill/UI_H1001015_atk",
++      "Skill/UI_H1001015_skill02_2",
++      "Skill/UI_H1001015_skill03_2",
++      "Skill/UI_H1001015_passive",
++      "Skill/UI_H1001015_atk_pro"
++    },
++    ComboId = 15,
++    ComboName = LanguageMgr:get_text("2226"),
++    ShowArrow = {
++      false,
++      false,
++      true,
++      true,
++      false,
++      false
++    },
++    SkillType = {
++      LanguageMgr:get_text("393"),
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("1681"),
++      LanguageMgr:get_text("6842"),
++      LanguageMgr:get_text("393")
++    }
+   },
+-  [12] = {
+-    ArrowDesc = {
+-      LanguageMgr:get_text("452"),
+-      LanguageMgr:get_text("452")
+-    },
+-    ComboDesc = LanguageMgr:get_text("11355"),
+-    ComboIcon = {
+-      "Skill/UI_H1001012_skill2_1",
+-      "Skill/UI_H1001012_skill2_2",
+-      "Skill/UI_H1001012_exatk"
+-    },
+-    ComboId = 12,
+-    ComboName = LanguageMgr:get_text("11393"),
+-    ShowArrow = {
+-      true,
+-      true,
+-      false,
+-      false,
+-      false,
+-      false
+-    },
+-    SkillType = {
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("393")
+-    }
++  [16] = {
++    ArrowDesc = {
++      [2] = LanguageMgr:get_text("11379"),
++      [3] = LanguageMgr:get_text("11386")
++    },
++    ComboDesc = LanguageMgr:get_text("11360"),
++    ComboIcon = {
++      "Skill/UI_H1001016_skill2_1",
++      "Skill/UI_H1001016_skill3_2",
++      "Skill/UI_H1001016_skill2_1",
++      "Skill/UI_H1001016_skill3_3"
++    },
++    ComboId = 16,
++    ComboName = LanguageMgr:get_text("566"),
++    ShowArrow = {
++      true,
++      true,
++      true,
++      false,
++      false,
++      false
++    },
++    SkillType = {
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("1681"),
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("6842")
++    }
+   },
+-  [13] = {
+-    ArrowDesc = {
+-      LanguageMgr:get_text("8003"),
+-      LanguageMgr:get_text("11378")
+-    },
+-    ComboDesc = LanguageMgr:get_text("11357"),
+-    ComboIcon = {
+-      "Skill/UI_H1001013_skill3_1",
+-      "Skill/UI_H1001013_skill2",
+-      "Skill/UI_H1001013_passive"
+-    },
+-    ComboId = 13,
+-    ComboName = LanguageMgr:get_text("2225"),
+-    ShowArrow = {
+-      true,
+-      true,
+-      false,
+-      false,
+-      false,
+-      false
+-    },
+-    SkillType = {
+-      LanguageMgr:get_text("1681"),
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("6842")
+-    }
++  [17] = {
++    ArrowDesc = {
++      LanguageMgr:get_text("11371"),
++      LanguageMgr:get_text("11380")
++    },
++    ComboDesc = LanguageMgr:get_text("11361"),
++    ComboIcon = {
++      "Skill/UI_H1001017_skill02_1",
++      "Skill/UI_H1001017_skill02_2",
++      "Skill/UI_H1001017_skill03_1"
++    },
++    ComboId = 17,
++    ComboName = LanguageMgr:get_text("2227"),
++    ShowArrow = {
++      true,
++      true,
++      false,
++      false,
++      false,
++      false
++    },
++    SkillType = {
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("1681")
++    }
+   },
+-  [14] = {
+-    ArrowDesc = {
+-      [3] = LanguageMgr:get_text("11388")
+-    },
+-    ComboDesc = LanguageMgr:get_text("11358"),
+-    ComboIcon = {
+-      "Skill/UI_H1001014_atk_1",
+-      "Skill/UI_H1001014_skill03_1",
+-      "Skill/UI_H1001014_passive_4",
+-      "Skill/UI_H1001014_skill03_1",
+-      "Skill/UI_H1001014_passive_4"
+-    },
+-    ComboId = 14,
+-    ComboName = LanguageMgr:get_text("11395"),
+-    ShowArrow = {
+-      false,
+-      false,
+-      true,
+-      false,
+-      false,
+-      false
+-    },
+-    SkillType = {
+-      LanguageMgr:get_text("393"),
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("1681"),
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("1681")
+-    }
++  [18] = {
++    ArrowDesc = {
++      LanguageMgr:get_text("11372"),
++      LanguageMgr:get_text("11381"),
++      LanguageMgr:get_text("11389")
++    },
++    ComboDesc = LanguageMgr:get_text("11362"),
++    ComboIcon = {
++      "Skill/UI_H1001018_skill02",
++      "Skill/UI_H1001018_skill03_2",
++      "Skill/UI_H1001018_skill03_2",
++      "Skill/UI_H1001018_passive"
++    },
++    ComboId = 18,
++    ComboName = LanguageMgr:get_text("2228"),
++    ShowArrow = {
++      true,
++      true,
++      true,
++      false,
++      false,
++      false
++    },
++    SkillType = {
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("1681"),
++      LanguageMgr:get_text("1681"),
++      LanguageMgr:get_text("6842")
++    }
+   },
+-  [15] = {
+-    ArrowDesc = {
+-      [3] = LanguageMgr:get_text("1044"),
+-      [4] = LanguageMgr:get_text("452")
+-    },
+-    ComboDesc = LanguageMgr:get_text("11351"),
+-    ComboIcon = {
+-      "Skill/UI_H1001015_atk",
+-      "Skill/UI_H1001015_skill02_2",
+-      "Skill/UI_H1001015_skill03_2",
+-      "Skill/UI_H1001015_passive",
+-      "Skill/UI_H1001015_atk_pro"
+-    },
+-    ComboId = 15,
+-    ComboName = LanguageMgr:get_text("2226"),
+-    ShowArrow = {
+-      false,
+-      false,
+-      true,
+-      true,
+-      false,
+-      false
+-    },
+-    SkillType = {
+-      LanguageMgr:get_text("393"),
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("1681"),
+-      LanguageMgr:get_text("6842"),
+-      LanguageMgr:get_text("393")
+-    }
++  [19] = {
++    ArrowDesc = {
++      [2] = LanguageMgr:get_text("10910")
++    },
++    ComboDesc = LanguageMgr:get_text("11363"),
++    ComboIcon = {
++      "Skill/UI_H1001019_skill1",
++      "Skill/UI_H1001019_atk",
++      "Skill/UI_H1001019_skill2"
++    },
++    ComboId = 19,
++    ComboName = LanguageMgr:get_text("2229"),
++    ShowArrow = {
++      false,
++      true,
++      false,
++      false,
++      false,
++      false
++    },
++    SkillType = {
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("393"),
++      LanguageMgr:get_text("1681")
++    }
+   },
+-  [16] = {
+-    ArrowDesc = {
+-      [2] = LanguageMgr:get_text("11379"),
+-      [3] = LanguageMgr:get_text("11386")
+-    },
+-    ComboDesc = LanguageMgr:get_text("11360"),
+-    ComboIcon = {
+-      "Skill/UI_H1001016_skill2_1",
+-      "Skill/UI_H1001016_skill3_2",
+-      "Skill/UI_H1001016_skill2_1",
+-      "Skill/UI_H1001016_skill3_3"
+-    },
+-    ComboId = 16,
+-    ComboName = LanguageMgr:get_text("566"),
+-    ShowArrow = {
+-      true,
+-      true,
+-      true,
+-      false,
+-      false,
+-      false
+-    },
+-    SkillType = {
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("1681"),
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("6842")
+-    }
++  [20] = {
++    ArrowDesc = {},
++    ComboDesc = LanguageMgr:get_text("7221"),
++    ComboIcon = {
++      "Skill/UI_H1001020_skill03_1",
++      "Skill/UI_H1001020_skill02_1",
++      "Skill/UI_H1001020_passiveAtk",
++      "Skill/UI_H1001020_skill02_2",
++      "Skill/UI_H1001020_skill03_2",
++      "Skill/UI_H1001020_skill03_3"
++    },
++    ComboId = 20,
++    ComboName = LanguageMgr:get_text("2230"),
++    ShowArrow = {
++      true,
++      true,
++      true,
++      true,
++      true,
++      false
++    },
++    SkillType = {
++      LanguageMgr:get_text("1681"),
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("393"),
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("1681"),
++      LanguageMgr:get_text("1681")
++    }
+   },
+-  [17] = {
+-    ArrowDesc = {
+-      LanguageMgr:get_text("11371"),
+-      LanguageMgr:get_text("11380")
+-    },
+-    ComboDesc = LanguageMgr:get_text("11361"),
+-    ComboIcon = {
+-      "Skill/UI_H1001017_skill02_1",
+-      "Skill/UI_H1001017_skill02_2",
+-      "Skill/UI_H1001017_skill03_1"
+-    },
+-    ComboId = 17,
+-    ComboName = LanguageMgr:get_text("2227"),
+-    ShowArrow = {
+-      true,
+-      true,
+-      false,
+-      false,
+-      false,
+-      false
+-    },
+-    SkillType = {
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("1681")
+-    }
++  [21] = {
++    ArrowDesc = {
++      LanguageMgr:get_text("11373"),
++      LanguageMgr:get_text("11382")
++    },
++    ComboDesc = LanguageMgr:get_text("11364"),
++    ComboIcon = {
++      "Skill/UI_H1001021_skill2_1",
++      "Skill/UI_H1001021_skill2_2",
++      "Skill/UI_H1001021_skill3"
++    },
++    ComboId = 21,
++    ComboName = LanguageMgr:get_text("2231"),
++    ShowArrow = {
++      true,
++      true,
++      false,
++      false,
++      false,
++      false
++    },
++    SkillType = {
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("1681")
++    }
+   },
+-  [18] = {
+-    ArrowDesc = {
+-      LanguageMgr:get_text("11372"),
+-      LanguageMgr:get_text("11381"),
+-      LanguageMgr:get_text("11389")
+-    },
+-    ComboDesc = LanguageMgr:get_text("11362"),
+-    ComboIcon = {
+-      "Skill/UI_H1001018_skill02",
+-      "Skill/UI_H1001018_skill03_2",
+-      "Skill/UI_H1001018_skill03_2",
+-      "Skill/UI_H1001018_passive"
+-    },
+-    ComboId = 18,
+-    ComboName = LanguageMgr:get_text("2228"),
+-    ShowArrow = {
+-      true,
+-      true,
+-      true,
+-      false,
+-      false,
+-      false
+-    },
+-    SkillType = {
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("1681"),
+-      LanguageMgr:get_text("1681"),
+-      LanguageMgr:get_text("6842")
+-    }
++  [22] = {
++    ArrowDesc = {
++      [2] = LanguageMgr:get_text("11383"),
++      [3] = LanguageMgr:get_text("8029"),
++      [4] = LanguageMgr:get_text("11391")
++    },
++    ComboDesc = LanguageMgr:get_text("7224"),
++    ComboIcon = {
++      "Skill/UI_H1001022_skill3_1",
++      "Skill/UI_H1001022_atk",
++      "Skill/UI_H1001022_fury",
++      "Skill/UI_H1001022_atk",
++      "Skill/UI_H1001022_passive"
++    },
++    ComboId = 22,
++    ComboName = LanguageMgr:get_text("2232"),
++    ShowArrow = {
++      false,
++      true,
++      true,
++      true,
++      false,
++      false
++    },
++    SkillType = {
++      LanguageMgr:get_text("1681"),
++      LanguageMgr:get_text("393"),
++      LanguageMgr:get_text("1681"),
++      LanguageMgr:get_text("393"),
++      LanguageMgr:get_text("6842")
++    }
+   },
+-  [19] = {
+-    ArrowDesc = {
+-      [2] = LanguageMgr:get_text("10910")
+-    },
+-    ComboDesc = LanguageMgr:get_text("11363"),
+-    ComboIcon = {
+-      "Skill/UI_H1001019_skill1",
+-      "Skill/UI_H1001019_atk",
+-      "Skill/UI_H1001019_skill2"
+-    },
+-    ComboId = 19,
+-    ComboName = LanguageMgr:get_text("2229"),
+-    ShowArrow = {
+-      false,
+-      true,
+-      false,
+-      false,
+-      false,
+-      false
+-    },
+-    SkillType = {
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("393"),
+-      LanguageMgr:get_text("1681")
+-    }
++  [23] = {
++    ArrowDesc = {
++      [2] = LanguageMgr:get_text("11384")
++    },
++    ComboDesc = LanguageMgr:get_text("7225"),
++    ComboIcon = {
++      "Skill/UI_H1001023_skill02",
++      "Skill/UI_H1001023_skill03",
++      "Skill/UI_H1001023_passive"
++    },
++    ComboId = 23,
++    ComboName = LanguageMgr:get_text("2233"),
++    ShowArrow = {
++      true,
++      true,
++      false,
++      false,
++      false,
++      false
++    },
++    SkillType = {
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("1681"),
++      LanguageMgr:get_text("6842")
++    }
+   },
+-  [20] = {
+-    ArrowDesc = {},
+-    ComboDesc = LanguageMgr:get_text("7221"),
+-    ComboIcon = {
+-      "Skill/UI_H1001020_skill03_1",
+-      "Skill/UI_H1001020_skill02_1",
+-      "Skill/UI_H1001020_passiveAtk",
+-      "Skill/UI_H1001020_skill02_2",
+-      "Skill/UI_H1001020_skill03_2",
+-      "Skill/UI_H1001020_skill03_3"
+-    },
+-    ComboId = 20,
+-    ComboName = LanguageMgr:get_text("2230"),
+-    ShowArrow = {
+-      true,
+-      true,
+-      true,
+-      true,
+-      true,
+-      false
+-    },
+-    SkillType = {
+-      LanguageMgr:get_text("1681"),
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("393"),
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("1681"),
+-      LanguageMgr:get_text("1681")
+-    }
++  [24] = {
++    ArrowDesc = {
++      [2] = LanguageMgr:get_text("11385"),
++      [3] = LanguageMgr:get_text("11371")
++    },
++    ComboDesc = LanguageMgr:get_text("11365"),
++    ComboIcon = {
++      "Skill/UI_H1001024_skill02",
++      "Skill/UI_H1001024_skill03",
++      "Skill/UI_H1001024_passive1",
++      "Skill/UI_H1001024_passive2"
++    },
++    ComboId = 24,
++    ComboName = LanguageMgr:get_text("2234"),
++    ShowArrow = {
++      false,
++      true,
++      true,
++      false,
++      false,
++      false
++    },
++    SkillType = {
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("1681"),
++      LanguageMgr:get_text("393"),
++      LanguageMgr:get_text("393")
++    }
+   },
+-  [21] = {
+-    ArrowDesc = {
+-      LanguageMgr:get_text("11373"),
+-      LanguageMgr:get_text("11382")
+-    },
+-    ComboDesc = LanguageMgr:get_text("11364"),
+-    ComboIcon = {
+-      "Skill/UI_H1001021_skill2_1",
+-      "Skill/UI_H1001021_skill2_2",
+-      "Skill/UI_H1001021_skill3"
+-    },
+-    ComboId = 21,
+-    ComboName = LanguageMgr:get_text("2231"),
+-    ShowArrow = {
+-      true,
+-      true,
+-      false,
+-      false,
+-      false,
+-      false
+-    },
+-    SkillType = {
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("1681")
+-    }
++  [25] = {
++    ArrowDesc = {"Derive", "Enhance", "Max Lance Flame"},
++    ComboDesc = "Skill 1 <color=#476DBB>[Knee Strike]</color> unlocks the Skill 1 derived form <color=#476DBB>[Derived Knee Strike]</color>; <color=#476DBB>[Derived Knee Strike]</color> then enhances Skill 2 into <color=#476DBB>[Derived Lance Throw]</color>.\nSkill 2, the enhanced Skill 1 <color=#476DBB>[Derived Knee Strike]</color>, and the enhanced Skill 2 <color=#476DBB>[Derived Lance Throw]</color> all build <color=#476DBB>[Lance Flame]</color> stacks;\nAt 3 stacks of Lance Flame, the enhanced Normal Attack <color=#476DBB>[Barrier Break]</color> is unlocked;\nAfter using <color=#476DBB>[Barrier Break]</color>, switching the character to standby automatically summons <color=#476DBB>[Ablaze Lance]</color> 3 times to aid the active character in battle; summon the maid back into the field again to unleash the enhanced entry attack <color=#476DBB>[Maid in Position]</color>.",
++    ComboIcon = {"Skill/UI_H1001025_skill1_1", "Skill/UI_H1001025_skill1_2", "Skill/UI_H1001025_skill2_2", "Skill/UI_H1001025_skill2_3"},
++    ComboId = 25,
++    ComboName = "Balalaika",
++    ShowArrow = {true, true, true, false, false, false},
++    SkillType = {"Skill 1", "Skill 1", "Skill 2", "Enhanced Normal Attack"}
+   },
+-  [22] = {
+-    ArrowDesc = {
+-      [2] = LanguageMgr:get_text("11383"),
+-      [3] = LanguageMgr:get_text("8029"),
+-      [4] = LanguageMgr:get_text("11391")
+-    },
+-    ComboDesc = LanguageMgr:get_text("7224"),
+-    ComboIcon = {
+-      "Skill/UI_H1001022_skill3_1",
+-      "Skill/UI_H1001022_atk",
+-      "Skill/UI_H1001022_fury",
+-      "Skill/UI_H1001022_atk",
+-      "Skill/UI_H1001022_passive"
+-    },
+-    ComboId = 22,
+-    ComboName = LanguageMgr:get_text("2232"),
+-    ShowArrow = {
+-      false,
+-      true,
+-      true,
+-      true,
+-      false,
+-      false
+-    },
+-    SkillType = {
+-      LanguageMgr:get_text("1681"),
+-      LanguageMgr:get_text("393"),
+-      LanguageMgr:get_text("1681"),
+-      LanguageMgr:get_text("393"),
+-      LanguageMgr:get_text("6842")
+-    }
++  [26] = {
++    ArrowDesc = {
++      [3] = LanguageMgr:get_text("17065"),
++      [4] = LanguageMgr:get_text("1044"),
++      [5] = LanguageMgr:get_text("17066")
++    },
++    ComboDesc = LanguageMgr:get_text("17005"),
++    ComboIcon = {
++      "Skill/UI_H1001026_atk",
++      "Skill/UI_H1001026_atk",
++      "Skill/UI_skill_counter_1",
++      "Skill/UI_H1001026_skill02",
++      "Skill/UI_H1001026_skill03",
++      "Skill/UI_H1001026_skill03_2"
++    },
++    ComboId = 26,
++    ComboName = LanguageMgr:get_text("8132"),
++    ShowArrow = {
++      false,
++      false,
++      true,
++      true,
++      true,
++      false
++    },
++    SkillType = {
++      LanguageMgr:get_text("393"),
++      LanguageMgr:get_text("2476"),
++      LanguageMgr:get_text("13744"),
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("1681"),
++      LanguageMgr:get_text("1681")
++    }
+   },
+-  [23] = {
+-    ArrowDesc = {
+-      [2] = LanguageMgr:get_text("11384")
+-    },
+-    ComboDesc = LanguageMgr:get_text("7225"),
+-    ComboIcon = {
+-      "Skill/UI_H1001023_skill02",
+-      "Skill/UI_H1001023_skill03",
+-      "Skill/UI_H1001023_passive"
+-    },
+-    ComboId = 23,
+-    ComboName = LanguageMgr:get_text("2233"),
+-    ShowArrow = {
+-      true,
+-      true,
+-      false,
+-      false,
+-      false,
+-      false
+-    },
+-    SkillType = {
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("1681"),
+-      LanguageMgr:get_text("6842")
+-    }
++  [27] = {
++    ArrowDesc = {
++      LanguageMgr:get_text("11371")
++    },
++    ComboDesc = LanguageMgr:get_text("17063"),
++    ComboIcon = {
++      "Skill/UI_H1001027_skill1_1",
++      "Skill/UI_H1001027_skill1_2"
++    },
++    ComboId = 27,
++    ComboName = LanguageMgr:get_text("17613"),
++    ShowArrow = {
++      true,
++      false,
++      false,
++      false,
++      false,
++      false
++    },
++    SkillType = {
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("798")
++    }
+   },
+-  [24] = {
+-    ArrowDesc = {
+-      [2] = LanguageMgr:get_text("11385"),
+-      [3] = LanguageMgr:get_text("11371")
+-    },
+-    ComboDesc = LanguageMgr:get_text("11365"),
+-    ComboIcon = {
+-      "Skill/UI_H1001024_skill02",
+-      "Skill/UI_H1001024_skill03",
+-      "Skill/UI_H1001024_passive1",
+-      "Skill/UI_H1001024_passive2"
+-    },
+-    ComboId = 24,
+-    ComboName = LanguageMgr:get_text("2234"),
+-    ShowArrow = {
+-      false,
+-      true,
+-      true,
+-      false,
+-      false,
+-      false
+-    },
+-    SkillType = {
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("1681"),
+-      LanguageMgr:get_text("393"),
+-      LanguageMgr:get_text("393")
+-    }
++  [1001] = {
++    ArrowDesc = {
++      LanguageMgr:get_text("11366"),
++      LanguageMgr:get_text("10910"),
++      LanguageMgr:get_text("452"),
++      LanguageMgr:get_text("11390")
++    },
++    ComboDesc = LanguageMgr:get_text("11349"),
++    ComboIcon = {
++      "Skill/UI_H1001001_skill2_1",
++      "Skill/UI_H1001001_skill2_2",
++      "Skill/UI_H1001001_skill03_1",
++      "Skill/UI_H1001001_atk",
++      "Skill/UI_H1001001_skill03_2"
++    },
++    ComboId = 1001,
++    ComboName = "\230\181\139\232\175\1491",
++    ShowArrow = {
++      true,
++      true,
++      true,
++      true,
++      false,
++      false
++    },
++    SkillType = {}
+   },
+-  [25] = {
+-    ArrowDesc = {
+-      "Derive",
+-      "Enhance",
+-      "Max Lance Flame"
+-    },
+-    ComboDesc = [[
+-Skill 1 <color=#476DBB>[Knee Strike]</color> unlocks the Skill 1 derived form <color=#476DBB>[Derived Knee Strike]</color>; <color=#476DBB>[Derived Knee Strike]</color> then enhances Skill 2 into <color=#476DBB>[Derived Lance Throw]</color>.
+-Skill 2, the enhanced Skill 1 <color=#476DBB>[Derived Knee Strike]</color>, and the enhanced Skill 2 <color=#476DBB>[Derived Lance Throw]</color> all build <color=#476DBB>[Lance Flame]</color> stacks;
+-At 3 stacks of Lance Flame, the enhanced Normal Attack <color=#476DBB>[Barrier Break]</color> is unlocked;
+-After using <color=#476DBB>[Barrier Break]</color>, switching the character to standby automatically summons <color=#476DBB>[Ablaze Lance]</color> 3 times to aid the active character in battle; summon the maid back into the field again to unleash the enhanced entry attack <color=#476DBB>[Maid in Position]</color>.]],
+-    ComboIcon = {
+-      "Skill/UI_H1001025_skill1_1",
+-      "Skill/UI_H1001025_skill1_2",
+-      "Skill/UI_H1001025_skill2_2",
+-      "Skill/UI_H1001025_skill2_3"
+-    },
+-    ComboId = 25,
+-    ComboName = "Balalaika",
+-    ShowArrow = {
+-      true,
+-      true,
+-      true,
+-      false,
+-      false,
+-      false
+-    },
+-    SkillType = {
+-      "Skill 1",
+-      "Skill 1",
+-      "Skill 2",
+-      "Enhanced Normal Attack"
+-    }
++  [1002] = {
++    ArrowDesc = {
++      LanguageMgr:get_text("11367"),
++      LanguageMgr:get_text("11374"),
++      LanguageMgr:get_text("11374"),
++      LanguageMgr:get_text("11374"),
++      LanguageMgr:get_text("11374")
++    },
++    ComboDesc = LanguageMgr:get_text("11350"),
++    ComboIcon = {
++      "Skill/UI_H1001008_ultimate",
++      "Skill/UI_H1001008_skill1",
++      "Skill/UI_H1001008_skill1",
++      "Skill/UI_H1001008_skill1",
++      "Skill/UI_H1001008_skill1"
++    },
++    ComboId = 1002,
++    ComboName = "\230\181\139\232\175\1492",
++    ShowArrow = {
++      true,
++      true,
++      true,
++      true,
++      true,
++      false
++    },
++    SkillType = {}
+   },
+-  [26] = {
+-    ArrowDesc = {
+-      [3] = LanguageMgr:get_text("17065"),
+-      [4] = LanguageMgr:get_text("1044"),
+-      [5] = LanguageMgr:get_text("17066")
+-    },
+-    ComboDesc = LanguageMgr:get_text("17005"),
+-    ComboIcon = {
+-      "Skill/UI_H1001026_atk",
+-      "Skill/UI_H1001026_atk",
+-      "Skill/UI_skill_counter_1",
+-      "Skill/UI_H1001026_skill02",
+-      "Skill/UI_H1001026_skill03",
+-      "Skill/UI_H1001026_skill03_2"
+-    },
+-    ComboId = 26,
+-    ComboName = LanguageMgr:get_text("8132"),
+-    ShowArrow = {
+-      false,
+-      false,
+-      true,
+-      true,
+-      true,
+-      false
+-    },
+-    SkillType = {
+-      LanguageMgr:get_text("393"),
+-      LanguageMgr:get_text("2476"),
+-      LanguageMgr:get_text("13744"),
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("1681"),
+-      LanguageMgr:get_text("1681")
+-    }
++  [1003] = {
++    ArrowDesc = {},
++    ComboDesc = LanguageMgr:get_text("11351"),
++    ComboIcon = {},
++    ComboId = 1003,
++    ComboName = "\230\181\139\232\175\1493-\231\169\186\229\155\190",
++    ShowArrow = {
++      false,
++      false,
++      false,
++      false,
++      false,
++      false
++    },
++    SkillType = {}
+   },
+-  [27] = {
+-    ArrowDesc = {
+-      LanguageMgr:get_text("11371")
+-    },
+-    ComboDesc = LanguageMgr:get_text("17063"),
+-    ComboIcon = {
+-      "Skill/UI_H1001027_skill1_1",
+-      "Skill/UI_H1001027_skill1_2"
+-    },
+-    ComboId = 27,
+-    ComboName = LanguageMgr:get_text("17613"),
+-    ShowArrow = {
+-      true,
+-      false,
+-      false,
+-      false,
+-      false,
+-      false
+-    },
+-    SkillType = {
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("798")
+-    }
++  [1202] = {
++    ArrowDesc = {
++      LanguageMgr:get_text("452"),
++      LanguageMgr:get_text("452")
++    },
++    ComboDesc = LanguageMgr:get_text("11356"),
++    ComboIcon = {
++      "Skill/UI_H1001012_skill3_1",
++      "Skill/UI_H1001012_skill3_2",
++      "Skill/UI_H1001012_exatk"
++    },
++    ComboId = 1202,
++    ComboName = LanguageMgr:get_text("11394"),
++    ShowArrow = {
++      true,
++      true,
++      false,
++      false,
++      false,
++      false
++    },
++    SkillType = {
++      LanguageMgr:get_text("1681"),
++      LanguageMgr:get_text("1681"),
++      LanguageMgr:get_text("393")
++    }
+   },
+-  [1001] = {
+-    ArrowDesc = {
+-      LanguageMgr:get_text("11366"),
+-      LanguageMgr:get_text("10910"),
+-      LanguageMgr:get_text("452"),
+-      LanguageMgr:get_text("11390")
+-    },
+-    ComboDesc = LanguageMgr:get_text("11349"),
+-    ComboIcon = {
+-      "Skill/UI_H1001001_skill2_1",
+-      "Skill/UI_H1001001_skill2_2",
+-      "Skill/UI_H1001001_skill03_1",
+-      "Skill/UI_H1001001_atk",
+-      "Skill/UI_H1001001_skill03_2"
+-    },
+-    ComboId = 1001,
+-    ComboName = "\230\181\139\232\175\1491",
+-    ShowArrow = {
+-      true,
+-      true,
+-      true,
+-      true,
+-      false,
+-      false
+-    },
+-    SkillType = {}
++  [1402] = {
++    ArrowDesc = {
++      [3] = LanguageMgr:get_text("1044")
++    },
++    ComboDesc = LanguageMgr:get_text("11359"),
++    ComboIcon = {
++      "Skill/UI_H1001014_atk_1",
++      "Skill/UI_H1001014_skill03_1",
++      "Skill/UI_H1001014_passive_4",
++      "Skill/UI_H1001014_passive_5"
++    },
++    ComboId = 1402,
++    ComboName = LanguageMgr:get_text("11396"),
++    ShowArrow = {
++      false,
++      false,
++      true,
++      false,
++      false,
++      false
++    },
++    SkillType = {
++      LanguageMgr:get_text("393"),
++      LanguageMgr:get_text("798"),
++      LanguageMgr:get_text("1681"),
++      LanguageMgr:get_text("393")
++    }
+   },
+-  [1002] = {
+-    ArrowDesc = {
+-      LanguageMgr:get_text("11367"),
+-      LanguageMgr:get_text("11374"),
+-      LanguageMgr:get_text("11374"),
+-      LanguageMgr:get_text("11374"),
+-      LanguageMgr:get_text("11374")
+-    },
+-    ComboDesc = LanguageMgr:get_text("11350"),
+-    ComboIcon = {
+-      "Skill/UI_H1001008_ultimate",
+-      "Skill/UI_H1001008_skill1",
+-      "Skill/UI_H1001008_skill1",
+-      "Skill/UI_H1001008_skill1",
+-      "Skill/UI_H1001008_skill1"
+-    },
+-    ComboId = 1002,
+-    ComboName = "\230\181\139\232\175\1492",
+-    ShowArrow = {
+-      true,
+-      true,
+-      true,
+-      true,
+-      true,
+-      false
+-    },
+-    SkillType = {}
++  [2702] = {
++    ArrowDesc = {
++      LanguageMgr:get_text("11371")
++    },
++    ComboDesc = LanguageMgr:get_text("17064"),
++    ComboIcon = {
++      "Skill/UI_H1001027_skill2_1",
++      "Skill/UI_H1001027_skill2_2"
++    },
++    ComboId = 2702,
++    ComboName = LanguageMgr:get_text("17614"),
++    ShowArrow = {
++      true,
++      false,
++      false,
++      false,
++      false,
++      false
++    },
++    SkillType = {
++      LanguageMgr:get_text("1681"),
++      LanguageMgr:get_text("1681")
++    }
+   },
+-  [1003] = {
+-    ArrowDesc = {},
+-    ComboDesc = LanguageMgr:get_text("11351"),
+-    ComboIcon = {},
+-    ComboId = 1003,
+-    ComboName = "\230\181\139\232\175\1493-\231\169\186\229\155\190",
+-    ShowArrow = {
+-      false,
+-      false,
+-      false,
+-      false,
+-      false,
+-      false
+-    },
+-    SkillType = {}
++  [40321001] = {
++    ArrowDesc = {},
++    ComboDesc = LanguageMgr:get_text("14428"),
++    ComboIcon = {},
++    ComboId = 40321001,
++    ComboName = LanguageMgr:get_text("11397"),
++    ShowArrow = {
++      false,
++      false,
++      false,
++      false,
++      false,
++      false
++    },
++    SkillType = {}
+   },
+-  [1202] = {
+-    ArrowDesc = {
+-      LanguageMgr:get_text("452"),
+-      LanguageMgr:get_text("452")
+-    },
+-    ComboDesc = LanguageMgr:get_text("11356"),
+-    ComboIcon = {
+-      "Skill/UI_H1001012_skill3_1",
+-      "Skill/UI_H1001012_skill3_2",
+-      "Skill/UI_H1001012_exatk"
+-    },
+-    ComboId = 1202,
+-    ComboName = LanguageMgr:get_text("11394"),
+-    ShowArrow = {
+-      true,
+-      true,
+-      false,
+-      false,
+-      false,
+-      false
+-    },
+-    SkillType = {
+-      LanguageMgr:get_text("1681"),
+-      LanguageMgr:get_text("1681"),
+-      LanguageMgr:get_text("393")
+-    }
++  [40321002] = {
++    ArrowDesc = {},
++    ComboDesc = LanguageMgr:get_text("14429"),
++    ComboIcon = {},
++    ComboId = 40321002,
++    ComboName = LanguageMgr:get_text("11398"),
++    ShowArrow = {
++      false,
++      false,
++      false,
++      false,
++      false,
++      false
++    },
++    SkillType = {}
+   },
+-  [1402] = {
+-    ArrowDesc = {
+-      [3] = LanguageMgr:get_text("1044")
+-    },
+-    ComboDesc = LanguageMgr:get_text("11359"),
+-    ComboIcon = {
+-      "Skill/UI_H1001014_atk_1",
+-      "Skill/UI_H1001014_skill03_1",
+-      "Skill/UI_H1001014_passive_4",
+-      "Skill/UI_H1001014_passive_5"
+-    },
+-    ComboId = 1402,
+-    ComboName = LanguageMgr:get_text("11396"),
+-    ShowArrow = {
+-      false,
+-      false,
+-      true,
+-      false,
+-      false,
+-      false
+-    },
+-    SkillType = {
+-      LanguageMgr:get_text("393"),
+-      LanguageMgr:get_text("798"),
+-      LanguageMgr:get_text("1681"),
+-      LanguageMgr:get_text("393")
+-    }
++  [40321003] = {
++    ArrowDesc = {},
++    ComboDesc = LanguageMgr:get_text("14430"),
++    ComboIcon = {},
++    ComboId = 40321003,
++    ComboName = LanguageMgr:get_text("11399"),
++    ShowArrow = {
++      false,
++      false,
++      false,
++      false,
++      false,
++      false
++    },
++    SkillType = {}
+   },
+-  [2702] = {
+-    ArrowDesc = {
+-      LanguageMgr:get_text("11371")
+-    },
+-    ComboDesc = LanguageMgr:get_text("17064"),
+-    ComboIcon = {
+-      "Skill/UI_H1001027_skill2_1",
+-      "Skill/UI_H1001027_skill2_2"
+-    },
+-    ComboId = 2702,
+-    ComboName = LanguageMgr:get_text("17614"),
+-    ShowArrow = {
+-      true,
+-      false,
+-      false,
+-      false,
+-      false,
+-      false
+-    },
+-    SkillType = {
+-      LanguageMgr:get_text("1681"),
+-      LanguageMgr:get_text("1681")
+-    }
++  [2501] = {
++    ArrowDesc = {"Trigger", "Chain", "Chain"},
++    ComboDesc = "Heavy Strike and the post-Dodge-Counter basic attack both become the 3rd hit of the basic attack; landing the 3rd hit builds <color=#476DBB>[Lance Flame]</color>",
++    ComboIcon = {
++      "Skill/UI_skill_counter_1",
++      "Skill/UI_H1001025_atk",
++      "Skill/UI_H1001025_atk",
++      "Skill/UI_H1001025_atk",
++      "Skill/UI_H1001025_atk"
++    },
++    ComboId = 2501,
++    ComboName = "Balalaika-1",
++    ShowArrow = {true, true, false, true, false, false},
++    SkillType = {"Perfect Dodge", "Dodge Counter", "3rd Hit of Basic Attack", "Heavy Strike", "3rd Hit of Basic Attack"}
+   },
+-  [40321001] = {
+-    ArrowDesc = {},
+-    ComboDesc = LanguageMgr:get_text("14428"),
+-    ComboIcon = {},
+-    ComboId = 40321001,
+-    ComboName = LanguageMgr:get_text("11397"),
+-    ShowArrow = {
+-      false,
+-      false,
+-      false,
+-      false,
+-      false,
+-      false
+-    },
+-    SkillType = {}
++  [2502] = {
++    ArrowDesc = {"Derive", "Enhance"},
++    ComboDesc = "Skill 1 <color=#476DBB>[Knee Strike]</color> unlocks the Skill 1 derived form <color=#476DBB>[Derived Knee Strike]</color>. <color=#476DBB>[Derived Knee Strike]</color> then enhances Skill 2 into <color=#476DBB>[Derived Lance Throw]</color>; Skill 2, the enhanced Skill 1 <color=#476DBB>[Derived Knee Strike]</color>, and the enhanced Skill 2 <color=#476DBB>[Derived Lance Throw]</color> all build <color=#476DBB>[Lance Flame]</color>",
++    ComboIcon = {
++      "Skill/UI_H1001025_skill1_1",
++      "Skill/UI_H1001025_skill1_2",
++      "Skill/UI_H1001025_skill2_2"
++    },
++    ComboId = 2502,
++    ComboName = "Balalaika-2",
++    ShowArrow = {true, true, false, false, false, false},
++    SkillType = {"Skill 1", "Skill 1", "Skill 2"}
+   },
+-  [40321002] = {
+-    ArrowDesc = {},
+-    ComboDesc = LanguageMgr:get_text("14429"),
+-    ComboIcon = {},
+-    ComboId = 40321002,
+-    ComboName = LanguageMgr:get_text("11398"),
+-    ShowArrow = {
+-      false,
+-      false,
+-      false,
+-      false,
+-      false,
+-      false
+-    },
+-    SkillType = {}
++  [2503] = {
++    ArrowDesc = {},
++    ComboDesc = "3 stacks of Lance Flame unlock the enhanced basic attack <color=#476DBB>[Barrier Break]</color>;\nAfter using <color=#476DBB>[Barrier Break]</color>, switching the character to standby automatically summons <color=#476DBB>[Ablaze Lance]</color> 3 times to aid the active character in battle; summon the maid back into the field again to unleash the enhanced entry attack <color=#476DBB>[Maid in Position]</color>",
++    ComboIcon = {
++      "Skill/UI_H1001025_skill2_3"
++    },
++    ComboId = 2503,
++    ComboName = "Balalaika-3",
++    ShowArrow = {false, false, false, false, false, false},
++    SkillType = {"Enhanced Basic Attack"}
+   },
+-  [40321003] = {
+-    ArrowDesc = {},
+-    ComboDesc = LanguageMgr:get_text("14430"),
+-    ComboIcon = {},
+-    ComboId = 40321003,
+-    ComboName = LanguageMgr:get_text("11399"),
+-    ShowArrow = {
+-      false,
+-      false,
+-      false,
+-      false,
+-      false,
+-      false
+-    },
+-    SkillType = {}
+-  },
+-  [2501] = {
+-    ArrowDesc = {
+-      "Trigger",
+-      "Chain",
+-      "Chain"
+-    },
+-    ComboDesc = "Heavy Strike and the post-Dodge-Counter basic attack both become the 3rd hit of the basic attack; landing the 3rd hit builds <color=#476DBB>[Lance Flame]</color>",
+-    ComboIcon = {
+-      "Skill/UI_skill_counter_1",
+-      "Skill/UI_H1001025_atk",
+-      "Skill/UI_H1001025_atk",
+-      "Skill/UI_H1001025_atk",
+-      "Skill/UI_H1001025_atk"
+-    },
+-    ComboId = 2501,
+-    ComboName = "Balalaika-1",
+-    ShowArrow = {
+-      true,
+-      true,
+-      false,
+-      true,
+-      false,
+-      false
+-    },
+-    SkillType = {
+-      "Perfect Dodge",
+-      "Dodge Counter",
+-      "3rd Hit of Basic Attack",
+-      "Heavy Strike",
+-      "3rd Hit of Basic Attack"
+-    }
+-  },
+-  [2502] = {
+-    ArrowDesc = {"Derive", "Enhance"},
+-    ComboDesc = "Skill 1 <color=#476DBB>[Knee Strike]</color> unlocks the Skill 1 derived form <color=#476DBB>[Derived Knee Strike]</color>. <color=#476DBB>[Derived Knee Strike]</color> then enhances Skill 2 into <color=#476DBB>[Derived Lance Throw]</color>; Skill 2, the enhanced Skill 1 <color=#476DBB>[Derived Knee Strike]</color>, and the enhanced Skill 2 <color=#476DBB>[Derived Lance Throw]</color> all build <color=#476DBB>[Lance Flame]</color>",
+-    ComboIcon = {
+-      "Skill/UI_H1001025_skill1_1",
+-      "Skill/UI_H1001025_skill1_2",
+-      "Skill/UI_H1001025_skill2_2"
+-    },
+-    ComboId = 2502,
+-    ComboName = "Balalaika-2",
+-    ShowArrow = {
+-      true,
+-      true,
+-      false,
+-      false,
+-      false,
+-      false
+-    },
+-    SkillType = {
+-      "Skill 1",
+-      "Skill 1",
+-      "Skill 2"
+-    }
+-  },
+-  [2503] = {
+-    ArrowDesc = {},
+-    ComboDesc = [[
+-3 stacks of Lance Flame unlock the enhanced basic attack <color=#476DBB>[Barrier Break]</color>;
+-After using <color=#476DBB>[Barrier Break]</color>, switching the character to standby automatically summons <color=#476DBB>[Ablaze Lance]</color> 3 times to aid the active character in battle; summon the maid back into the field again to unleash the enhanced entry attack <color=#476DBB>[Maid in Position]</color>]],
+-    ComboIcon = {
+-      "Skill/UI_H1001025_skill2_3"
+-    },
+-    ComboId = 2503,
+-    ComboName = "Balalaika-3",
+-    ShowArrow = {
+-      false,
+-      false,
+-      false,
+-      false,
+-      false,
+-      false
+-    },
+-    SkillType = {
+-      "Enhanced Basic Attack"
+-    }
++  [30] = {
++    ArrowDesc = {"On hit", "Flame Lure", "Backflip", "Golden Scales"},
++    ComboDesc = "Skill 1 <color=#476DBB>[Blazing Advance]</color>: the thrown fan marks an enemy and the skill becomes a dash; the knee strike applies <color=#476DBB>[Flame Lure]</color>;\nSkill 2 <color=#476DBB>[Fanned Flame]</color>: when the sweep hits, the skill becomes a backflip leap that applies <color=#476DBB>[Flame Lure]</color> and <color=#476DBB>[Plume]</color>;\nWhen an enemy carries both <color=#476DBB>[Flame Lure]</color> and <color=#476DBB>[Plume]</color>, <color=#476DBB>[Golden Scales in Flame]</color> triggers: Zhantan gains a shield and her enhanced Basic Attack summons the koi.",
++    ComboIcon = {"Skill/UI_H1001030_skill1_1", "Skill/UI_H1001030_skill1_2", "Skill/UI_H1001030_skill2_1", "Skill/UI_H1001030_skill2_2", "Skill/UI_H1001030_atk"},
++    ComboId = 30,
++    ComboName = "Zhantan",
++    ShowArrow = {true, true, true, true, false, false},
++    SkillType = {"Skill 1", "Skill 1", "Skill 2", "Skill 2", "Enhanced Basic Attack"}
+   }
+ }
+-
+chunk: XLS/buddy/buddy_combo_table.lua
+targets: cn
+@@
+       false
+     },
+     SkillType = {}
++  },
++  [30] = {
++    ArrowDesc = {"命中后", "添加引焰", "后空翻", "金鳞浴火"},
++    ComboDesc = "技能1【急火长驱】：甩出扇子标记敌人，命中后变为突进顶膝，为敌人添加<color=#476DBB>【引焰】</color>；\n技能2【煞风转焰】：横扫命中后变为后空翻跃起，并为敌人添加<color=#476DBB>【引焰】</color>、<color=#476DBB>【添绒】</color>；\n敌人同时带有<color=#476DBB>【引焰】</color>与<color=#476DBB>【添绒】</color>时触发<color=#476DBB>【金鳞浴火】</color>，旃檀获得护盾，强化普攻可召唤锦鲤攻击。",
++    ComboIcon = {"Skill/UI_H1001030_skill1_1", "Skill/UI_H1001030_skill1_2", "Skill/UI_H1001030_skill2_1", "Skill/UI_H1001030_skill2_2", "Skill/UI_H1001030_atk"},
++    ComboId = 30,
++    ComboName = "旃檀",
++    ShowArrow = {true, true, true, true, false, false},
++    SkillType = {"技能1", "技能1", "技能2", "技能2", "强化普攻"}
+   }
+ }
+ 

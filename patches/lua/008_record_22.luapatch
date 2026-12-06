@@ -1,0 +1,49 @@
+# Patch record #22: gamelogic/tower_mgr/tower_mgr.lua : check_fight_progress's cancel_callback
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Why (supersedes #21, not a bug fix on top of it): #21 routed `LONG_CHAPTER` through `NOT_PROGRESS_BATTLE_TYPE`, which
+# shows a dedicated settle SCREEN (`not_progress_battle_suc_settle`/`_def_settle`). Tracing every other real
+# `LONG_CHAPTER` exit path in this codebase (session discussion, 2026-09-26) shows the client's own established pattern
+# is to show nothing for this challenge type and settle silently instead: - `fight_pause_common.lua`/`_v2.lua`'s own
+# `_exit_tower` special-cases `LONG_CHAPTER` (`cancal_return = true`) so declining just returns to the pause menu, no
+# popup; its own confirm path (`long_chapter_exit()`) sends `c2gs_slated_settlement` + `c2gs_chapter_quit` and silently
+# returns to the main scene -- no settle screen at all. - `fight.lua`'s own auto-"tower fully passed" check
+# (`response_secen_load_finish_event`) has a literal `if fight_info.type == CommonDefine.CHALLENGE_TYPE.
+# Fix: in `cancel_callback`, add (right before the final `else`): ```lua elseif fight_progress and
+# fight_progress.challenge_type == CommonDefine.CHALLENGE_TYPE.LONG_CHAPTER then TowerMgr:get_fight_reward() ```
+# `NOT_PROGRESS_BATTLE_TYPE`'s own table is left exactly as shipped (`LONG_CHAPTER` NOT added back to it) -- this branch
+# is checked BEFORE that `elseif` is even reached in the chain, so it's moot either way for this challenge type, but
+# leaving the table untouched keeps this patch's isolation diff to a single file/function instead of two.
+patch: 8
+title: gamelogic/tower_mgr/tower_mgr.lua : check_fight_progress's cancel_callback
+chunk: gamelogic/tower_mgr/tower_mgr.lua
+targets: global ios
+@@ cb
+       end
+       
+       self:req_tower_info(tower_id, cb)
++    elseif fight_progress and fight_progress.challenge_type == CommonDefine.CHALLENGE_TYPE.LONG_CHAPTER then
++      TowerMgr:get_fight_reward()
+     else
+       UIMgr:get_ui("fight_settlement"):ui_show(CHAPTER_CONFIG.POINTSTATE.quit)
+     end
+@@ M:is_need_show_re_fight_btn
+   end
+   if fight_type == CommonDefine.CHALLENGE_TYPE.LONG_CHAPTER then
+     return not is_fail
+-  elseif fight_type == CommonDefine.CHALLENGE_TYPE.WEEK_ACTY_PERPARE_EPI or fight_type == CommonDefine.CHALLENGE_TYPE.WEEK_ACTY_PVP_EPI or fight_type == CommonDefine.CHALLENGE_TYPE.NEW_MATERIAL or fight_type == CommonDefine.CHALLENGE_TYPE.INFINITE or fight_type == CommonDefine.CHALLENGE_TYPE.CHAPTER or fight_type == CommonDefine.CHALLENGE_TYPE.BOSS or fight_type == CommonDefine.CHALLENGE_TYPE.LINEAR or fight_type == CommonDefine.CHALLENGE_TYPE.CLIMBING_TOWER or fight_type == CommonDefine.CHALLENGE_TYPE.ACTIVITY_MINESWEEPER or fight_type == CommonDefine.CHALLENGE_TYPE.VERSION_EPISODE or fight_type == CommonDefine.CHALLENGE_TYPE.ACTIVITY_PONDER then
++  elseif fight_type == CommonDefine.CHALLENGE_TYPE.WEEK_ACTY_PERPARE_EPI or fight_type == CommonDefine.CHALLENGE_TYPE.WEEK_ACTY_PVP_EPI or fight_type == CommonDefine.CHALLENGE_TYPE.NEW_MATERIAL or fight_type == CommonDefine.CHALLENGE_TYPE.INFINITE or fight_type == CommonDefine.CHALLENGE_TYPE.CHAPTER or fight_type == CommonDefine.CHALLENGE_TYPE.BOSS or fight_type == CommonDefine.CHALLENGE_TYPE.LINEAR or fight_type == CommonDefine.CHALLENGE_TYPE.CLIMBING_TOWER or fight_type == CommonDefine.CHALLENGE_TYPE.ACTIVITY_MINESWEEPER or fight_type == CommonDefine.CHALLENGE_TYPE.VERSION_EPISODE then
+     return true
+   end
+   return false
+chunk: gamelogic/tower_mgr/tower_mgr.lua
+targets: cn
+@@ cb
+       end
+       
+       self:req_tower_info(tower_id, cb)
++    elseif fight_progress and fight_progress.challenge_type == CommonDefine.CHALLENGE_TYPE.LONG_CHAPTER then
++      TowerMgr:get_fight_reward()
+     else
+       UIMgr:get_ui("fight_settlement"):ui_show(CHAPTER_CONFIG.POINTSTATE.quit)
+     end

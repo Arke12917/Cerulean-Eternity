@@ -1,0 +1,15 @@
+# Patch record #84: Time and Thoughts
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 56
+title: Time and Thoughts [maze8]
+chunk: uimodule/activity/maze_game/ui_maze_game_task.lua
+targets: global ios
+@@ ui:on_click_BtnAllGet
+   self.v_get_task_id_list = {}
+   for task_id in pairs(task_list) do
+     local task_data = TaskMgr:get_task_by_id(task_id)
+-    if task_data and task_data.state == TASK_STATE.receive then
++    if task_data and task_data.state == TASK_STATE.Complete then
+       table.insert(self.v_get_task_id_list, task_id)
+     end
+   end

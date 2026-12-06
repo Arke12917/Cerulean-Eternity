@@ -1,0 +1,45 @@
+# Patch record #85: stage_view.lua: the stage-info pause screen of the platform / minigame stages
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Symptom (live android, time and thoughts platform stage): pausing the stage opened a pause screen whose "Stage info"
+# page kept its prefab placeholders ("Stage Name", the repeated Chinese `目标文本`) and ended in "network failed". FX.log:
+# `uimodule/battle_bag/stage_view.lua:130: attempt to index a nil value (local 'cfg')`.
+# Cause: the platform / minigame stages' `chapter_star_rating` rows are `Condition = {<id>, 0, 0}` (610011-610014:
+# 8001051 / 8001061 / 8002051 + two zeros; 610001: 24003052 + zeros); Global 1.2.100's `get_starrating_data` looked
+# every entry up in `chapter_star_rating_condition`, so the zero padding gave a nil row. CN 1.2.230's function skips
+# `not id or id <= 0`. It affects every stage with padded condition lists, not only the maze's.
+# Fix: the loop is replaced by CN's exact shape. Bytecode check against the served packs: only `get_starrating_data`
+# changed and it is instruction-identical to CN's function, on both targets. CN Android: not applicable.
+patch: 33
+title: stage_view.lua: the stage-info pause screen of the platform / minigame stages
+chunk: uimodule/battle_bag/stage_view.lua
+targets: global ios
+@@ ui:get_starrating_data
+   local condition_list = ShareRes.get_point_star_condition(point_id) or {}
+   local condition_desc = {}
+   for _, id in pairs(condition_list) do
+-    if not id or id <= 0 then
+-    else
+-      local cfg = ShareRes.get_point_star_condition_cfg(id)
+-      local temp = cfg.ConditionDesc
+-      local arg = cfg.Arg[1]
+-      if cfg.ConditionType == Config.Condition_Type.HealthMoreThan then
+-        local percent_health = arg / 100
+-        percent_health = math.max(percent_health, 1)
+-        arg = string.format("%d", percent_health) .. "%"
+-      end
+-      temp = Util.format_str(temp, arg)
+-      _tinsert(condition_desc, temp)
++    local cfg = ShareRes.get_point_star_condition_cfg(id)
++    local temp = cfg.ConditionDesc
++    local arg = cfg.Arg[1]
++    if cfg.ConditionType == Config.Condition_Type.HealthMoreThan then
++      local percent_health = arg / 100
++      percent_health = math.max(percent_health, 1)
++      arg = string.format("%d", percent_health) .. "%"
+     end
++    temp = Util.format_str(temp, arg)
++    _tinsert(condition_desc, temp)
+   end
+   return condition_desc
+ end

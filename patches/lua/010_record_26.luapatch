@@ -1,0 +1,33 @@
+# Patch record #26: manager/sdk/gh_sdk_mgr.lua : notice-fetch URL
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Why: part of eliminating `beaconhosts`'s `bbglobal-cdn.glohow.com` redirect entry. All 3 occurrences shared the
+# literal string `"https://bbglobal-cdn.glohow.com"`; fixed all 3 in one edit even though 2 are dead code, since they're
+# the same file/host and leaving dead code pointed at a since-eliminated host serves no purpose.
+# Fix: `"https://bbglobal-cdn.glohow.com"` → `"https://192.168.0.115"`, all 3 occurrences (one `str.replace`, asserted
+# count == 3 beforehand).
+patch: 10
+title: manager/sdk/gh_sdk_mgr.lua : notice-fetch URL
+chunk: manager/sdk/gh_sdk_mgr.lua
+targets: global ios
+@@ M:get_server_list_json_url
+ 
+ function M:get_server_list_json_url()
+   if IS_STAGING then
+-    local url = "https://bbglobal-cdn.glohow.com/staging_list/server_list.json?time=" .. Date.server_time()
++    local url = "https://192.168.0.115/staging_list/server_list.json?time=" .. Date.server_time()
+     return url
+   else
+-    local url = "https://bbglobal-cdn.glohow.com/live_list/server_list.json?time=" .. Date.server_time()
++    local url = "https://192.168.0.115/live_list/server_list.json?time=" .. Date.server_time()
+     return url
+   end
+ end
+ 
+ function M:get_notice_url(picture)
+   local file = picture or "maintenance_notice.json"
+-  local url = "https://bbglobal-cdn.glohow.com/notice/%s/%s?time=" .. Date.server_time()
++  local url = "https://192.168.0.115/notice/%s/%s?time=" .. Date.server_time()
+   if GAME_DEBUG or PUBLISH_GM then
+     url = string.format(url, "debug", file)
+   else

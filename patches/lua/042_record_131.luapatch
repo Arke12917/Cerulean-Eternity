@@ -1,0 +1,19 @@
+# Patch record #131: Joint Operations screens made usable: room screen, English, readable buttons
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Why it looked like that: the shipped co-op prefabs have no button sprites (`sprite=none`), and `BtnRet_` is an
+# invisible full-screen button wired to close. Their texts already use the game font (SourceHanSerifCN).
+patch: 42
+title: Joint Operations screens made usable: room screen, English, readable buttons
+chunk: ui/uiconfig.lua
+targets: global ios
+@@
+     class = "activity.maze_game.ui_maze_game_main",
+     sort_order = order_cfg.System,
+     group = group_cfg.GROUP_NORMAL,
+-    sync_load = false,
+-    normal_update = true
++    sync_load = false
+   },
+   ui_maze_game_task = {
+     resource = "prefab/activity/actmaze/uiactmazetask.prefab",

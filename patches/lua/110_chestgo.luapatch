@@ -1,0 +1,24 @@
+# Treasure chest handbook: the skip button is shown only when the Adventure building is unlocked, and tapping it checks
+# that first, so it cannot open a screen the player has not unlocked.
+patch: 110
+title: treasure chest handbook: the skip button needs the Adventure building
+chunk: uimodule/treasure_chest/ui_treasure_chest_handbook.lua
+@@ ui:refresh_system_open
+   local is_open = SysOpenMgr:get_sys_is_open(59)
+   self.v_uiobjects.SystemUnlock:SetActive(not is_open)
+   local is_all_box_opened = TreasureChestMgr:get_all_chapter_treasure_chest_opened()
+-  self.v_uiobjects.BtnSkip:SetActive(is_open and not is_all_box_opened and not self.v_hide_jump)
++  self.v_uiobjects.BtnSkip:SetActive(is_open and BuildingMgr:check_building_is_unlock(Config.CommonDefine.BUILDING_TYPE.ADVENTURE) and not is_all_box_opened and not self.v_hide_jump)
+   self.v_uiobjects.Hint:SetActive(not is_all_box_opened and not self.v_hide_jump)
+   if not is_open then
+     self.v_uicompents.SystemUnlockText_txt.text = SysOpenMgr:get_sys_tips(59)
+@@ ui:on_btn_skip_click
+ end
+ 
+ function ui:on_btn_skip_click()
++  if not BuildingMgr:check_building_is_unlock(Config.CommonDefine.BUILDING_TYPE.ADVENTURE, true) then
++    return
++  end
+   self:ui_hide()
+   UIMgr:get_ui("building_adventrue_main"):ui_show(BUILDING_DISPATCH_TASK_TYPE.BOX)
+ end

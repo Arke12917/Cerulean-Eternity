@@ -1,0 +1,65 @@
+# Patch record #110: Black Florence dodge magics broadcast their begin: XLS/magic/magic.lua rows 1029012
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 182
+title: Black Florence dodge magics broadcast their begin: XLS/magic/magic.lua rows 1029012 [err9]
+pack: luaconfig
+chunk: XLS/err_code/err_code.lua
+targets: global ios
+strip-names
+@@
+ L3_1 = "BEACON_FILES_OUT_OF_DATE"
+ L2_1.type = L3_1
+ L0_1[L1_1] = L2_1
++L1_1 = 90009
++L2_1 = {}
++L2_1.error_ui = 1
++L3_1 = 90009
++L2_1.id = L3_1
++L3_1 = "Too many wrong passwords. Please wait 10 minutes and try again."
++L2_1.tips = L3_1
++L3_1 = "BEACON_LOGIN_LOCKED"
++L2_1.type = L3_1
++L0_1[L1_1] = L2_1
++L1_1 = 90010
++L2_1 = {}
++L2_1.error_ui = 1
++L3_1 = 90010
++L2_1.id = L3_1
++L3_1 = "This network address has already created the maximum number of accounts. Please contact the server owner."
++L2_1.tips = L3_1
++L3_1 = "BEACON_ADDRESS_ACCOUNT_LIMIT"
++L2_1.type = L3_1
++L0_1[L1_1] = L2_1
+ L1_1 = "ABILITY_GAINED"
+ L2_1 = 1971
+ L2_1 = L0_1[L2_1]
+chunk: XLS/err_code/err_code.lua
+targets: cn
+strip-names
+@@
+ L3_1 = "BEACON_FILES_OUT_OF_DATE"
+ L2_1.type = L3_1
+ L0_1[L1_1] = L2_1
++L1_1 = 90009
++L2_1 = {}
++L2_1.error_ui = 1
++L3_1 = 90009
++L2_1.id = L3_1
++L3_1 = "\229\175\134\231\160\129\233\148\153\232\175\175\230\172\161\230\149\176\232\191\135\229\164\154\239\188\140\232\175\183\231\173\137\229\190\13310\229\136\134\233\146\159\229\144\142\229\134\141\232\175\149\227\128\130"
++L2_1.tips = L3_1
++L3_1 = "BEACON_LOGIN_LOCKED"
++L2_1.type = L3_1
++L0_1[L1_1] = L2_1
++L1_1 = 90010
++L2_1 = {}
++L2_1.error_ui = 1
++L3_1 = 90010
++L2_1.id = L3_1
++L3_1 = "\230\173\164\231\189\145\231\187\156\229\156\176\229\157\128\229\136\155\229\187\186\231\154\132\232\180\166\229\143\183\230\149\176\233\135\143\229\183\178\232\190\190\228\184\138\233\153\144\239\188\140\232\175\183\232\129\148\231\179\187\230\156\141\229\138\161\229\153\168\231\174\161\231\144\134\229\145\152\227\128\130"
++L2_1.tips = L3_1
++L3_1 = "BEACON_ADDRESS_ACCOUNT_LIMIT"
++L2_1.type = L3_1
++L0_1[L1_1] = L2_1
+ L1_1 = "ABILITY_GAINED"
+ L2_1 = 1971
+ L2_1 = L0_1[L2_1]

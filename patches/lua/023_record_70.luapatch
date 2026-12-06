@@ -1,0 +1,41 @@
+# Patch record #70: English text for the World chat window
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# What: `gamelogic/chat/chat_mgr.lua`'s hard-coded join message is now English. Builder:
+patch: 23
+title: English text for the World chat window
+chunk: gamelogic/chat/chat_mgr.lua
+targets: global ios
+@@ M:_build_my_info
+       uuid = Global.player_uuid,
+       icon = PlayerMgr:get_player_head_id(),
+       lv = PlayerMgr:get_role_lv(),
+-      name = PlayerMgr:get_player_name()
++      name = PlayerMgr:get_player_name(),
++      title = PlayerMgr:get_wear_title() or 0,
++      guild_name = ""
+     }
+   end
+   return self.v_player_info
+@@ M:request_join_world_chat
+         local sys_msg = {
+           msg = {
+             type = -1,
+-            msg = Util.format_str("\229\183\178\232\191\155\229\133\165<color=#ec7f00>\228\184\150\231\149\140\233\162\145\233\129\147{1}</color>\239\188\140\229\156\168\231\186\191\228\186\186\230\149\176\239\188\154<color=#ec7f00>{2}</color>", resp.channel_id, resp.role_num)
++            msg = Util.format_str("Entered <color=#ec7f00>World Channel {1}</color>, players online: <color=#ec7f00>{2}</color>", resp.channel_id, resp.role_num)
+           },
+           send_time = Date.server_time(),
+           chat_type = ChatConfig.CHAT_TYPE.WORLD
+chunk: gamelogic/chat/chat_mgr.lua
+targets: cn
+@@ M:_build_my_info
+       uuid = Global.player_uuid,
+       icon = PlayerMgr:get_player_head_id(),
+       lv = PlayerMgr:get_role_lv(),
+-      name = PlayerMgr:get_player_name()
++      name = PlayerMgr:get_player_name(),
++      title = PlayerMgr:get_wear_title() or 0,
++      guild_name = ""
+     }
+   end
+   return self.v_player_info

@@ -1,0 +1,15 @@
+# The month task award choice panel keeps the last selected award between openings. The selection (object, award id and
+# item name) is now cleared when the panel is shown.
+patch: 116
+title: month task award choice forgets its last selection
+chunk: uimodule/monthtask/ui_monthtask_award_choice.lua
+@@ ui:ui_on_show
+ 
+ function ui:ui_on_show(only_show, award_group_id, lv, is_senior)
+   self.v_only_show = only_show
++  self.v_select_obj = nil
++  self.v_select_award_id = nil
++  self.v_select_item_name = nil
+   self.v_award_group_id = award_group_id
+   self.v_lv = lv
+   self.v_is_senior = is_senior

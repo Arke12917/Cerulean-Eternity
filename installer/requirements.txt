@@ -1,0 +1,9 @@
+# Libraries of the installer engine (install.py) and its window (gui.py, tkinter comes with Python on Windows / macOS; Linux: your package manager's python3-tk).
+UnityPy>=1.25
+cryptography>=42
+pycryptodome>=3.20
+# lief is only used for the iOS server address step (urlfix.ios_sdk_host)
+lief>=0.15
+# the iOS "Move Files to Device" window: talk to a USB-connected iPad (pymobiledevice3) and accept dropped folders (tkinterdnd2)
+pymobiledevice3>=11
+tkinterdnd2>=0.4

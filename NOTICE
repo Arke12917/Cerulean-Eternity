@@ -1,0 +1,18 @@
+Cerulean Eternity: what the license covers, and what it does not
+
+The MIT license in the file LICENSE covers the CODE and the DOCUMENTATION of this repository, and only those: the server (core/, features/, gate/, fight/, resource-server/, server.py,
+deploy/, tools/), the installer (installer/), the tests (tests/) and the text files written for them.
+
+It does NOT cover:
+
+1. The game. Black Beacon, its client files, its code (including code decompiled from it), its art, audio, text and data belong to their owners. This repository does not
+   contain the game and gives no right to it. Where this repository holds patches to the game's code, they are written as edits to apply to your own copy; the few lines they quote are the owners' and stay theirs.
+2. The art/ folder. Nothing in it is licensed by this repository. The fan art in art/third_party_stickers/ belongs to the artists who made it, the logos and screenshots that
+   come from the game belong to the game's owners, and the rest is shown for this project only. Ask the owner before you reuse any of it.
+3. The installer data files (payload_*.bbp). They are release assets, not part of the repository, and they carry data that is derived from the game's files.
+4. Other people's software, which keeps its own license:
+   - UnityPy (MIT), lief (Apache-2.0), cryptography (Apache-2.0 or BSD-3-Clause), pycryptodome (BSD / public domain), tkinterdnd2 (MIT), tpk-ar (MIT) and Chaquopy (MIT).
+   - pymobiledevice3 (GPL-3.0-or-later). The desktop installer program (CeruleanEternityInstaller.exe, built by installer/build_exe.py) bundles it, so that program as a
+     whole is distributed under the GPL-3.0-or-later. Its complete source is the source in this repository and the source of those libraries. The Android app does not use it.
+
+This is an unofficial, non-commercial fan project, not affiliated with or endorsed by the developers or publishers of Black Beacon.

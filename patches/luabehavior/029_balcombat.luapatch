@@ -1,0 +1,304 @@
+# Patch record #4: spell/equip/6170601.lua : register segment 11's hooks
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 29
+title: spell/equip/6170601.lua : register segment 11's hooks [balcombat]
+pack: luabehavior
+chunk: character/role/1001025.lua
+targets: global ios
+@@
+ local roleBase = import("character.base.role_base")
+ local Sevika = Util.create_child_mt(roleBase)
+ local qte_lance_num = 0
++local qte_lance_num_max = 3
++local qte_lance_num_now = 0
++local qte_lance_num_now_max = 3
+ local qte_lance_timer
+ local exQte_active = false
+ local qte_first_delay = true
+@@ Sevika.on_skill_begin
+       if skill_id ~= skills.dashIn.id or skill_id ~= skills.dashOut.id then
+         if 0 == role.traceLv and not check_magic(npc, magicIds.shiftGear_exHitCd) then
+           set_keyframe_enable_by_tag(npc, skill_id, 2, true, true)
+-          print("Sevika_Trace0\239\188\140exHit!!!, shiftGear_Stage and skill_id are ", role.shiftGear_Stage, skill_id)
+         elseif role.traceLv >= 1 and not check_magic(npc, magicIds.shiftGear_exHitCd_trace1) then
+           set_keyframe_enable_by_tag(npc, skill_id, 3, true, true)
+-          print("Sevika_Trace1\239\188\140exHit!!!, shiftGear_Stage and skill_id are ", role.shiftGear_Stage, skill_id)
+         end
+       end
+     end
+   end
+   
+   function magics.shiftGears_magic.onBegin()
+-    if check_magic(npc, magicIds.shiftGears4_magic) then
+-      return
+-    end
+     if role.shiftGear_Stage < 3 then
+       role.shiftGear_Stage = role.shiftGear_Stage + 1
+       if 1 == role.shiftGear_Stage then
+@@ magics.shiftGears_magic.onBegin
+         if role.traceLv >= 2 then
+           cast_magic(npc, npc, 102507021, 0)
+         end
+-        print("Sevika\239\188\140try stage1, shiftGear_Stage is ", role.shiftGear_Stage)
+       elseif 2 == role.shiftGear_Stage then
+         role.spBarStatus(true, 1)
+         cast_magic(npc, npc, magicIds.shiftGears2_effect, 0)
+@@ magics.shiftGears_magic.onBegin
+         if role.traceLv >= 2 then
+           cast_magic(npc, npc, 102507022, 0)
+         end
+-        print("Sevika\239\188\140try stage2, shiftGear_Stage is ", role.shiftGear_Stage)
+       elseif 3 == role.shiftGear_Stage then
+         role.spBarStatus(true, 1)
+         cast_magic(npc, npc, magicIds.shiftGears3_effect1, 0)
+@@ magics.shiftGears_magic.onBegin
+         if role.traceLv >= 2 then
+           cast_magic(npc, npc, 102507023, 0)
+         end
+-        print("Sevika\239\188\140try stage3, shiftGear_Stage is ", role.shiftGear_Stage)
+         local atkBtn = role.btns.atk
+         local smashDown = role.icons.smashDown
+         atkBtn:setIcon(smashDown)
+@@ magics.shiftGears_reset.onBegin
+   
+   function magics.shiftGears_reset.onBegin()
+     role.spBarStatus(false, 3)
+-    role.shiftGear_Stage = 4
++    role.shiftGear_Stage = 0
+     cast_magic(npc, npc, magicIds.shiftGears4_magic)
+     if role.traceLv >= 2 then
+       cast_magic(npc, npc, 102507024, 0)
+     end
+-    print("Sevika\239\188\140try stageReset, shiftGear_Stage is ", role.shiftGear_Stage)
+   end
+   
+   function magics.shiftGears4_magic.onEnd()
+-    role.shiftGear_Stage = 0
+     role.destiny1AtkUp_limit = false
+     abort_magic_by_id(npc, 102507024)
+   end
+   
+   function Sevika.spBarStatus(Status, num)
+     if false == Status then
+-      qte_lance_num = 3
++      qte_lance_num = qte_lance_num_max
+       qte_first_delay = true
+       role.spBar:decrease(num)
+       return
+@@ skActs.exQte.onBegin
+   
+   function skActs.exQte.onBegin(exQte)
+     abort_magic_by_id(npc, magicIds.shiftGears4_magic)
++    set_qte_effect_active(role.npc, "Fx_UI_H1001025_Qte", false, 1)
+     role.exQteActive = false
++    qte_lance_num_now = 0
+     if role.traceLv >= 4 then
+       cast_magic(npc, npc, 102507041, 0)
+     end
+@@ magics.spiralPrick_TransEnable.onBegin
+     
+     function magics.spiralPrick_TransEnable.onBegin()
+       skActs.spiralPrick.trans.enable.kickAss = "kickAss"
+-      if role.spiralPrickHit then
+-        role.linkup_exskill = false
+-        local sk2Btn = role.btns.sk2
+-        local kickAss = role.icons.kickAss
+-        sk2Btn:setIcon(kickAss)
+-      end
++      role.linkup_exskill = false
++      local sk2Btn = role.btns.sk2
++      local kickAss = role.icons.kickAss
++      sk2Btn:setIcon(kickAss)
+     end
+     
+     function magics.spiralPrick_TransEnable.onEnd()
+@@ skActs.smashDown.start
+       local smashDown = role.btns.atk
+       local atk = role.icons.atk
+       smashDown:setIcon(atk)
++      role.spBarStatus(false, 3)
++      role.shiftGear_Stage = 0
+     end
+     
+     local function focusCamBegin(Focus, FocusInst, owner, posX, posZ)
+@@ skActs.ult.onBegin
+     
+     misLogics.ult_2Focus.onBegin = focusCamBegin
+     
++    function skills.ult.startFrame(ult)
++      local skAct = ult.skAct
++      if skAct:isUltFast() then
++        return 1
++      else
++        return 0
++      end
++    end
++    
+     function skActs.ult.onBegin(ult)
+       if role.destinyLv >= 3 then
+-        if 4 ~= role.shiftGear_Stage then
++        if not check_magic(role.npc, magicIds.shiftGears4_magic) then
+           cast_magic(npc, npc, 102508031, 0)
+         else
+           cast_magic(npc, npc, 102508032, 0)
+@@ skActs.ult.onCastTime
+     end
+     
+     function skActs.ult.onCastTime(ult)
+-      if role.destinyLv >= 3 and 4 ~= role.shiftGear_Stage then
++      if role.destinyLv >= 3 then
++        cast_magic(npc, npc, 1025006, 0)
++        cast_magic(npc, npc, 1025006, 0)
+         cast_magic(npc, npc, 1025006, 0)
+       end
+       ult.base.onCastTime(ult)
+@@ skActs.ult.onCastTime
+   destinies[4] = function(role, tool, skills, skActs, icons, btns, misLogics, magics)
+   end
+   destinies[5] = function(role, tool, skills, skActs, icons, btns, misLogics, magics)
++    qte_lance_num_now_max = 3
++    qte_lance_num_max = 6
++  end
++  
++  function spWeapon.fun(role, tool, skills, skActs, icons, btns, misLogics, magics)
++    local function damageUp(role, target, magic_id, damage_sign, damage_type, target_camp, change_level, magic_level)
++      if 10257102 == magic_id or 10257103 == magic_id then
++        cast_magic(role.npc, role.npc, 102508061, role.spWeapon.lv)
++      end
++    end
++    
++    tool.insert(role, "before_damage_target", damageUp)
+   end
+ end
+ 
+@@ Sevika.onRampageEnd
+ function Sevika.onRampageEnd(role, stage)
+   link_up = false
+   role.linkUp_num = 0
++  cast_magic(role.npc, role.npc, 1025006, 0)
++  cast_magic(role.npc, role.npc, 1025006, 0)
++  cast_magic(role.npc, role.npc, 1025006, 0)
+ end
+ 
+ function Sevika.before_damage_target(role, target, magic_id)
+@@ Sevika.qteLance
+   set_keyframe_enable_by_tag(npc, 0, 3, false, true)
+ end
+ 
++local link_up_qte_lance_timer = 0
++
+ function Sevika.qteLance(role)
+   local qte_lance_pos
+-  local qte_lance_cd = 3
++  local qte_lance_cd = 2
++  if role.destinyLv >= 4 then
++    qte_lance_cd = 1.5
++  end
+   local qte_lance_firstCd = 0.75
+-  if qte_lance_num >= 3 and qte_first_delay then
++  if qte_lance_num >= qte_lance_num_max and qte_first_delay then
+     qte_lance_timer = get_npc_time(role.npc) + qte_lance_firstCd
+     qte_first_delay = false
+   end
+-  if link_up then
+-    local function link_lance()
+-      if role.target then
+-        qte_lance_pos = get_npc_offset_position(role.target, nil, 0, 0)
+-      else
+-        qte_lance_pos = get_npc_offset_position(role.npc, nil, 0, 5)
+-      end
+-      if not qte_lance_pos then
+-        qte_lance_pos = get_npc_offset_position(role.npc, nil, 0, 5)
+-      end
+-      if not qte_lance_pos then
+-        return
+-      end
+-      if role.destinyLv >= 2 then
+-        cast_missile3(role.npc, nil, qte_lance_pos.x, qte_lance_pos.z, 10010254211, 0)
+-        cast_missile3(role.npc, nil, qte_lance_pos.x, qte_lance_pos.z, 10010254212, 0)
+-        cast_missile3(role.npc, nil, qte_lance_pos.x, qte_lance_pos.z, 10010254213, 0)
+-      else
+-        cast_missile3(role.npc, nil, qte_lance_pos.x, qte_lance_pos.z, 10010254208, 0)
+-        cast_missile3(role.npc, nil, qte_lance_pos.x, qte_lance_pos.z, 10010254209, 0)
+-        cast_missile3(role.npc, nil, qte_lance_pos.x, qte_lance_pos.z, 10010254210, 0)
+-      end
+-      role.linkUp_num = role.linkUp_num + 1
+-      print("linkUp_num = ", role.linkUp_num)
+-    end
+-    
+-    role:doAfter(link_lance, 0.35)
+-  end
+-  if qte_lance_timer < get_npc_time(role.npc) and not link_up then
+-    if role.target then
++  if link_up and link_up_qte_lance_timer < get_npc_time(role.npc) then
++    if role.target and not check_npc_die(role.target) then
+       qte_lance_pos = get_npc_offset_position(role.target, nil, 0, 0)
+     else
+       qte_lance_pos = get_npc_offset_position(role.npc, nil, 0, 5)
+     end
+     qte_lance_pos = qte_lance_pos or get_npc_offset_position(role.npc, nil, 0, 5)
+-    if not qte_lance_pos then
+-      qte_lance_timer = get_npc_time(role.npc) + qte_lance_cd
+-      return
++    if role.destinyLv >= 2 then
++      cast_missile3(role.npc, nil, qte_lance_pos.x, qte_lance_pos.z, 10010254211, 0)
++      cast_missile3(role.npc, nil, qte_lance_pos.x, qte_lance_pos.z, 10010254212, 0)
++      cast_missile3(role.npc, nil, qte_lance_pos.x, qte_lance_pos.z, 10010254213, 0)
++    else
++      cast_missile3(role.npc, nil, qte_lance_pos.x, qte_lance_pos.z, 10010254208, 0)
++      cast_missile3(role.npc, nil, qte_lance_pos.x, qte_lance_pos.z, 10010254209, 0)
++      cast_missile3(role.npc, nil, qte_lance_pos.x, qte_lance_pos.z, 10010254210, 0)
+     end
++    role.linkUp_num = role.linkUp_num + 1
++    link_up_qte_lance_timer = get_npc_time(role.npc) + qte_lance_cd
++  end
++  if qte_lance_timer < get_npc_time(role.npc) and not link_up then
++    if role.target and not check_npc_die(role.target) then
++      qte_lance_pos = get_npc_offset_position(role.target, nil, 0, 0)
++    else
++      qte_lance_pos = get_npc_offset_position(role.npc, nil, 0, 5)
++    end
++    qte_lance_pos = qte_lance_pos or get_npc_offset_position(role.npc, nil, 0, 5)
+     if role.destinyLv >= 2 then
+       cast_missile3(role.npc, nil, qte_lance_pos.x, qte_lance_pos.z, 10010254211, 0)
+       cast_missile3(role.npc, nil, qte_lance_pos.x, qte_lance_pos.z, 10010254212, 0)
+@@ link_lance
+     qte_lance_timer = get_npc_time(role.npc) + qte_lance_cd
+     if 0 ~= qte_lance_num then
+       qte_lance_num = qte_lance_num - 1
+-      if 0 == qte_lance_num then
++      qte_lance_num_now = qte_lance_num_now + 1
++      if qte_lance_num_now == qte_lance_num_now_max then
+         role.exQteActive = true
+         set_qte_effect_active(role.npc, "Fx_UI_H1001025_Qte", true, 1)
+       end
+@@ Sevika.on_hero_enter_ground_state
+ 
+ function Sevika.on_hero_enter_ground_state(role, npc)
+   role.base.on_hero_enter_ground_state(role, npc)
+-  if npc == role.npc and 4 == role.shiftGear_Stage then
++  if npc == role.npc and check_magic(role.npc, role.magics.shiftGears4_magic.id) then
+     role.destiny1AtkUp = true
+     role.destiny1AtkUp_limit = false
+   end
+@@ Sevika.on_hero_showup_or_back
+ 
+ function Sevika.on_hero_showup_or_back(role, npc, is_showup, by_ult_change)
+   role.base.on_hero_showup_or_back(role, npc, is_showup, by_ult_change)
+-  if not is_showup then
+-    if role.exQteActive == false then
+-      set_qte_effect_active(role.npc, "Fx_UI_H1001025_Qte", false, 1)
+-    end
+-    if role.destinyLv >= 1 and role.destiny1AtkUp and not role.destiny1AtkUp_limit then
++  if not is_showup and role.destinyLv >= 1 and check_magic(role.npc, role.magics.shiftGears4_magic.id) and not role.destiny1AtkUp_limit then
++    local function Addendum()
+       local teamMate_showup = get_come_on_hero()
++      
+       role.destiny1AtkUp_limit = true
+       cast_magic(npc, teamMate_showup, 102508011, 0)
+     end
++    
++    role:doAfter(Addendum, 0.1, true)
+   end
+ end
+ 

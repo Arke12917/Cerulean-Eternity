@@ -1,0 +1,32 @@
+# Patch record #22: Ancient Marks: Balalaika's recommended layout
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Why: GLOBAL's `buddy_puzzle_area_open[1001025]` has empty `RecommendID` / `RecommendSuitID`, so the Ancient Marks
+# board shows no suggested layout for her. Everything else in the mark system is identical between CN and GLOBAL (44
+# marks, 48 attribute rows, coefficients, upgrade costs, 25 set effects, 13 piece shapes); the CN table also has 23
+# (character 1001030, not in GLOBAL) which was NOT ported.
+# Change: `XLS/buddy/buddy_puzzle_recommend.lua` +1 row (Id 22, attributes 20/76/78, effects 10030/10053),
+# `XLS/buddy/buddy_puzzle_suit_recommend.lua` +1 row (Id 22, six pieces), `XLS/buddy/buddy_puzzle_area_open.lua`
+# `[1001025]` `RecommendID = {22}`, `RecommendSuitID = {22}`. The first two are arrays whose index is the Id (21 rows
+# before). Rows copied from the decoded CN tables, not authored.
+patch: 2
+title: Ancient Marks: Balalaika's recommended layout
+pack: luaconfig
+chunk: XLS/buddy/buddy_puzzle_recommend.lua
+targets: global ios
+@@
+       4
+     },
+     RecommendEffects = {10056, 10020}
++  },
++  {
++    Id = 22,
++    RecommendAttrs = {
++      20,
++      76,
++      78
++    },
++    RecommendEffects = {10030, 10053}
+   }
+ }
+ 

@@ -1,0 +1,53 @@
+# Patch record #28: ui/uiobject.lua : ui:ui_destroy
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Why: this is the GENERIC version of the same bug class patch #27 turned out not to be (patch #27 is real and kept, but
+# was a no-op for the actual symptom — see its entry). Full chain, traced end-to-end through the real framework source
+# (not inferred from symptoms): a `cache_ui() == true` screen's `ui_on_show()` binds message-queue handlers via
+# `bind_auto_mq` (e.g. `ON_VERSION_ACTIVITY_UPDATE`, `MSG_ON_NOVICE_ACTIVITY_OPEN`) that are never unbound on mere hide
+# (correct — the screen stays cached, bindings are meant to survive). The screen is hidden normally first (`ui_on_hide`
+# fires correctly, any screen-specific cleanup like its own `clear_timer()` runs fine at this point). While it sits
+# cached-but-hidden, one of those still-bound global events can fire again elsewhere in the game, calling the screen's
+# handler (e.g. `on_version_activity_update`/`check_close`), which unconditionally calls
+# Fix: add `self:unbind_all_auto_mq()` to `ui:ui_destroy()`, right after the already-generic `self:remove_timer()` call.
+# `unbind_all_auto_mq()` is already fully generic and idempotent (`uiobject.lua`'s own implementation: iterates
+# `self.v_msg_handles`, unbinds each via `MsgGame:mq_unbind`, resets the table to `{}` — a no-op if called on an object
+# with no bindings or already unbound) and has zero interaction with any screen's own custom state, so it carries none
+# of the "double-decrement a counter" risk a broader fix (e.g. re-invoking the full `ui_on_hide()` chain on an already-
+# hidden instance) would have for screens like `ui_activity_summer_stage_info.lua`/`ui_chapter_detail_info.lua` that
+# manage `UIMgr:add_set_game_pause_count` themselves inside `ui_on_hide()`. `ui_destroy()` already does exactly this
+# kind of generic, unconditional cleanup for every other resource class (`v_instantiate_mat
+patch: 12
+title: ui/uiobject.lua : ui:ui_destroy
+chunk: ui/uiobject.lua
+targets: global ios
+@@ ui:ui_destroy
+   self:unregister_all_auto_template()
+   self:_ui_clean_up(true)
+   self:remove_timer()
++  self:unbind_all_auto_mq()
+   if self.v_instantiate_mat then
+     for _, mat in pairs(self.v_instantiate_mat) do
+       Global.res_mgr:destroy_gameobj(mat)
+@@ ui:give_back_auto_cache
+ 
+ function ui:give_back_auto_cache(template_key, change_parent)
+   assert(template_key)
+-  if not self.v_auto_cache_list[template_key] then
+-    Log.Error("give_back_auto_cache fail, no such cache by key:", template_key, debug.traceback())
+-    return
+-  end
++  assert(self.v_auto_cache_list[template_key], template_key)
+   local cache_list = self.v_auto_cache_list[template_key]
+   for i = #cache_list, 1, -1 do
+     self.v_auto_cache_to_key[cache_list[i]] = nil
+chunk: ui/uiobject.lua
+targets: cn
+@@ ui:ui_destroy
+   self:unregister_all_auto_template()
+   self:_ui_clean_up(true)
+   self:remove_timer()
++  self:unbind_all_auto_mq()
+   if self.v_instantiate_mat then
+     for _, mat in pairs(self.v_instantiate_mat) do
+       Global.res_mgr:destroy_gameobj(mat)

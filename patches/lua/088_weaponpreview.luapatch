@@ -1,0 +1,21 @@
+# Patch record #116: a UI model keeps the weapon it was asked to show
+# Symptom (user): previewing Black Florence from her Retrieval banner showed the gold 5-star weapon model next to the
+# blue starter weapon card. Cause (client source + live probe `player_hero`: `cur_weapon_res = 20102921`):
+# `ui_model_init_weapon(fixed_id, use_weapon_id, ignore_fashion)` starts with `local weapon_id = use_weapon_id` and then
+# `if not weapon_id and fixed_id then ... else weapon_id = CharacterMgr:get_weapon_id(npc_id) end`: the `else` also runs
+# when a weapon WAS passed and overwrites it with the account's EQUIPPED weapon. Callers that pass one: `player_hero`
+# (the banner's character preview = a fake Level 1 buddy with the starter weapon `WeaponInitId`, and friends' hero
+# cards), `archives/char_map` (the archive passes the starter weapon), `team` (a borrowed support character's weapon);
+# all showed the equipped weapon's model. Generic: Balalaika / Zhantan previews had it too (their
+patch: 88
+title: a UI model keeps the weapon it was asked to show [weaponpreview]
+chunk: manager/weapon_mgr/weapon_mgr.lua
+@@ M:ui_model_init_weapon
+       weapon_fashion_id = buddy_info.equip_fashion
+     end
+   else
+-    weapon_id = CharacterMgr:get_weapon_id(npc_id)
++    weapon_id = weapon_id or CharacterMgr:get_weapon_id(npc_id)
+   end
+   weapon_id = weapon_id or CharacterMgr:get_weapon_id(npc_id) or ShareRes.get_buddy_cfg(npc_id).WeaponInitId
+   local weapon_cfg = ShareRes.create("equip.equip", weapon_id)

@@ -1,0 +1,744 @@
+# Patch record #107: Title screen buttons: GitHub feedback button on every target, Repair shown on Global, no (this step
+# also relates to #117)
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 87
+title: Title screen buttons: GitHub feedback button on every target, Repair shown on Global, no [dualelement]
+chunk: gamelogic/assist/assist_mgr.lua
+@@ M:build_buddy_info
+   buddy_info.index = assist_buddy.index
+   local buddy_cfg = ShareRes.get_buddy_cfg(assist_buddy.id)
+   buddy_info.element = buddy_cfg.Element
++  buddy_info.element2 = buddy_cfg.Element2
+   buddy_info.job = buddy_cfg.Job
+   buddy_info.equip_fashion = assist_buddy.equip_fashion
+   return buddy_info
+chunk: gamelogic/building/building_mgr.lua
+@@ M:_get_init_task_dispatch_red_state
+           if Util.is_more_than_zero(buddy_count) and limit_info.BuddyLimit and limit_info.BuddyLimit[data.id] then
+             buddy_count = buddy_count - 1
+           end
+-          if element_limit and element_limit[cfg.Element] then
+-            element_limit[cfg.Element] = element_limit[cfg.Element] - 1
+-            if element_limit[cfg.Element] <= 0 then
+-              element_limit[cfg.Element] = nil
++          local limit_element = cfg.Element
++          if element_limit and not element_limit[limit_element] and cfg.Element2 and element_limit[cfg.Element2] then
++            limit_element = cfg.Element2
++          end
++          if element_limit and element_limit[limit_element] then
++            element_limit[limit_element] = element_limit[limit_element] - 1
++            if element_limit[limit_element] <= 0 then
++              element_limit[limit_element] = nil
+             end
+           end
+           if job_limit and job_limit[cfg.Job] then
+@@ M:_check_advantrue_buddy_limit
+               compare_map[data.buddy_id] = (compare_map[data.buddy_id] or 0) + 1
+             elseif limit_cfg.Type == CommonDefine.BUILDING_BUDDY_LIMIT.BUDDY_ELEMENT then
+               compare_map[buddy_cfg.Element] = (compare_map[buddy_cfg.Element] or 0) + 1
++              if buddy_cfg.Element2 then
++                compare_map[buddy_cfg.Element2] = (compare_map[buddy_cfg.Element2] or 0) + 1
++              end
+             elseif limit_cfg.Type == CommonDefine.BUILDING_BUDDY_LIMIT.BUDDY_JOB then
+               compare_map[buddy_cfg.Job] = (compare_map[buddy_cfg.Job] or 0) + 1
+             end
+@@ _char_list_sort_func
+   if a_used ~= b_used then
+     return not a_used
+   end
+-  local v1 = designated_role_map[a.id] or designated_element_map[a_cfg.Element] or designated_job_map[a_cfg.Job] or 0
+-  local v2 = designated_role_map[b.id] or designated_element_map[b_cfg.Element] or designated_job_map[b_cfg.Job] or 0
++  local v1 = designated_role_map[a.id] or designated_element_map[a_cfg.Element] or designated_element_map[a_cfg.Element2] or designated_job_map[a_cfg.Job] or 0
++  local v2 = designated_role_map[b.id] or designated_element_map[b_cfg.Element] or designated_element_map[b_cfg.Element2] or designated_job_map[b_cfg.Job] or 0
+   local w1, w2 = 0, 0
+   if target_clue_id then
+     local a_btc_cfg = ShareRes.get_building_buddy_to_clue_cfg(a.id)
+chunk: uimodule/activity/ui_return_activity_new.lua
+@@ ui:set_show_buddy_info
+   end
+   local element_icon_path = Char_Helper.get_char_element_icon(buddy_id)
+   ResMgr:load_set_icon(element_icon, element_icon_path)
++  require("uimodule.character.char_helper").refresh_second_element_icon(element_icon, buddy_id)
+   local buddy_cfg = ShareRes.get_buddy_cfg(buddy_id)
+   name_txt.text = buddy_cfg.Name
+   if self.v_spine_id and self.v_spine_id ~= self.v_cur_spine_id then
+chunk: uimodule/archives/archive_basic_info.lua
+@@ ui:ui_on_show
+   self.v_uicompents.CharName_txt.text = Util.format_quality_txt_color(buddy_cfg.Name, buddy_cfg.Quality)
+   local icon_path = Char_Helper.get_char_element_icon(buddy_id)
+   ResMgr:load_set_icon(self.v_uicompents.CharEle_img, icon_path)
++  require("uimodule.character.char_helper").refresh_second_element_icon(self.v_uicompents.CharEle_img, buddy_id, self.v_uicompents.CharEle_img.transform.sizeDelta.x * 1.1)
+   icon_path = Char_Helper.get_char_job_icon(buddy_id)
+   ResMgr:load_set_icon(self.v_uicompents.CharJob_img, icon_path)
+   Char_Helper.set_buddy_quality_star(self.v_uiobjects, nil, buddy_id)
+chunk: uimodule/archives/char_map.lua
+@@ ui:refresh_show_data
+         own = own,
+         job = cfg.Job,
+         element = cfg.Element,
++        element2 = cfg.Element2,
+         name = cfg.Name,
+         quality = cfg.Quality,
+         redpoint = redpoint
+@@ ui:refresh_buddy_content
+     end)
+   elseif element_or_job == PAGE_LIST.ELEMENT then
+     use_data = self:filter_and_sort_buddy(use_data, function(data)
+-      return data.element == element_or_job_id
++      return data.element == element_or_job_id or data.element2 == element_or_job_id
+     end)
+     self.v_pre_show_data = use_data
+   elseif element_or_job == PAGE_LIST.JOB then
+chunk: uimodule/archives/char_map_item.lua
+@@ ui:set_data
+   ResMgr:load_set_icon(self.v_uicompents.Char_icon_img, icon_path, nil, true, self)
+   icon_path = Char_Helper.get_char_element_icon(buddy_id)
+   ResMgr:load_set_icon(self.v_uicompents.EleIcon_img, icon_path)
++  require("uimodule.character.char_helper").refresh_second_element_icon(self.v_uicompents.EleIcon_img, buddy_id)
+   icon_path = Char_Helper.get_char_job_icon(buddy_id)
+   ResMgr:load_set_icon(self.v_uicompents.JobIcon_img, icon_path)
+   icon_path = Char_Helper.get_char_line_quality_icon(data.quality)
+chunk: uimodule/buddy_tryout/ui_buddy_tryout.lua
+@@ ui:refresh_char_info
+   ResMgr:load_set_icon(self.v_uicompents.JobIcon_img, char_job_icon)
+   local element_icon_path = Char_Helper.get_char_element_icon(buddy_id)
+   ResMgr:load_set_icon(self.v_uicompents.EleIcon_img, element_icon_path)
++  require("uimodule.character.char_helper").refresh_second_element_icon(self.v_uicompents.EleIcon_img, buddy_id)
+ end
+ 
+ function ui:refresh_award(award_group_id)
+chunk: uimodule/building/adventrue/building_adventrue_char_head_item.lua
+@@ ui:set_data
+     if is_must_select and nil == self.v_char_id then
+       color_str = "606060"
+       self.v_uiobjects.EleIcon:SetActive(false)
++      require("uimodule.character.char_helper").refresh_second_element_icon(self.v_uicompents.EleIcon_img, nil)
+     else
+       color_str = "ffffff"
+       self.v_uiobjects.EleIcon:SetActive(true)
+       local element_icon = Char_Helper.get_char_element_icon(show_char_id)
+       ResMgr:load_set_icon(self.v_uicompents.EleIcon_img, element_icon)
++      require("uimodule.character.char_helper").refresh_second_element_icon(self.v_uicompents.EleIcon_img, show_char_id)
+     end
+     Util.set_color(self.v_uicompents.CharIcon_img, color_str)
+   else
+chunk: uimodule/building/adventrue/building_adventrue_char_item.lua
+@@ ui:set_data
+   ResMgr:load_set_icon(self.v_uicompents.QualityBg_img, quality_icon)
+   ResMgr:load_set_icon(self.v_uicompents.CharIcon_img, head_icon)
+   ResMgr:load_set_icon(self.v_uicompents.Ele_img, element_icon)
++  require("uimodule.character.char_helper").refresh_second_element_icon(self.v_uicompents.Ele_img, char_id)
+   ResMgr:load_set_icon(self.v_uicompents.Occupation_img, job_icon)
+   self.v_uicompents.CharName_txt.text = buddy_cfg.Name
+   local has_add_ratio = self.v_parent_ui:get_add_task_ratio(char_id, buddy_cfg.Quality) > 0
+chunk: uimodule/building/adventrue/building_adventrue_room.lua
+@@ ui:refresh_limit_info
+       total_count = 1
+     elseif cfg.Type == BUILDING_BUDDY_LIMIT.BUDDY_ELEMENT then
+       for key, slot_data in pairs(self.v_select_slot_map) do
+-        if slot_data.char_id and ShareRes.get_char_element_id(slot_data.char_id) == cfg.Arg[1] then
++        if slot_data.char_id and (ShareRes.get_char_element_id(slot_data.char_id) == cfg.Arg[1] or ShareRes.get_buddy_cfg(slot_data.char_id).Element2 == cfg.Arg[1]) then
+           cur_count = cur_count + 1
+         end
+       end
+@@ ui:is_designated_role
+       if slot_data.char_id == role_id then
+         role_count = role_count + 1
+       end
+-      if buddy_cfg.Element == element_id then
++      if buddy_cfg.Element == element_id or buddy_cfg.Element2 == element_id then
+         element_count = element_count + 1
+       end
+       if buddy_cfg.Job == job_id then
+@@ ui:is_designated_role
+     end
+     if limit_info.ElementLimit and limit_info.ElementLimit[element_id] then
+       return element_count < limit_info.ElementLimit[element_id]
++    end
++    local role_element2 = ShareRes.get_buddy_cfg(role_id).Element2
++    if role_element2 and limit_info.ElementLimit and limit_info.ElementLimit[role_element2] then
++      local element2_count = 0
++      for key, slot_data in pairs(self.v_select_slot_map) do
++        if slot_data.is_select then
++          local selected_cfg = ShareRes.get_buddy_cfg(slot_data.char_id)
++          if selected_cfg.Element == role_element2 or selected_cfg.Element2 == role_element2 then
++            element2_count = element2_count + 1
++          end
++        end
++      end
++      return element2_count < limit_info.ElementLimit[role_element2]
+     end
+     if limit_info.JobLimit and limit_info.JobLimit[job_id] then
+       return job_count < limit_info.JobLimit[job_id]
+chunk: uimodule/building/adventrue/building_one_key_dispatch_tips.lua
+@@ ui:check_buddy_can_select
+ function ui:check_buddy_can_select(buddy_id, fixed_char_id, limit_info, element_check_map, job_check_map)
+   local buddy_cfg = ShareRes.get_buddy_cfg(buddy_id)
+   local element_id = buddy_cfg.Element
++  if buddy_cfg.Element2 and limit_info.ElementLimit and not limit_info.ElementLimit[element_id] and limit_info.ElementLimit[buddy_cfg.Element2] then
++    element_id = buddy_cfg.Element2
++  end
+   local job = buddy_cfg.Job
+   if BuildingMgr:check_char_is_dispatch(buddy_id) then
+     return false
+chunk: uimodule/building/adventrue/building_one_key_tips_item.lua
+@@ ui:set_data
+         elseif has_char then
+           local element_path = Char_Helper.get_char_element_icon(char_id)
+           ResMgr:load_set_icon(ele_icon, element_path)
++          require("uimodule.character.char_helper").refresh_second_element_icon(ele_icon, char_id)
+         end
+         if has_char then
+           local head_icon = UtilUI.get_hero_images(char_id, 1)
+chunk: uimodule/character/Assist/assist_select_item.lua
+@@ ui:refresh_element_icon
+ function ui:refresh_element_icon()
+   local icon_path = Char_Helper.get_char_element_icon(self.v_buddy_id)
+   ResMgr:load_set_icon(self.v_uicompents.EleIcon_img, icon_path)
++  require("uimodule.character.char_helper").refresh_second_element_icon(self.v_uicompents.EleIcon_img, self.v_buddy_id)
+ end
+ 
+ function ui:refresh_job_icon()
+chunk: uimodule/character/Assist/char_assist.lua
+@@ ui:refresh_item_visible
+       show = false
+     elseif param then
+       if page_type == PAGE_LIST.ELEMENT then
+-        if param ~= data.element then
++        if param ~= data.element and param ~= data.element2 then
+           show = false
+         end
+       elseif param ~= data.job then
+chunk: uimodule/character/advance_skill_detil.lua
+@@ ui:update_buddy_view
+   local buddy_config = ShareRes.create("buddy.buddy", buddy_data.id)
+   local path = CharacterMgr:get_buddy_element_icon_path(buddy_data.id)
+   ResMgr:load_set_icon(self.v_uicompents.Attribute_img, path)
++  require("uimodule.character.char_helper").refresh_second_element_icon(self.v_uicompents.Attribute_img, buddy_data.id)
+   self.v_uicompents.BuddyName_txt.text = buddy_config.Name
+ end
+ 
+chunk: uimodule/character/char_attr_detail.lua
+targets: cn ios
+@@ ui:update_attr_group
+   self.v_attr_item_list = {}
+ end
+ 
++function ui:collect_attr_magic_adds(equip_info, talent_lv)
++  local adds = {}
++  local MagicDefine = require("cs_share.magic_def")
++  
++  local function add_magic_attrs(magic_id)
++    if not magic_id or 0 == magic_id then
++      return
++    end
++    local magic_cfg = ShareRes.get_magic_cfg(magic_id)
++    local logic = magic_cfg and magic_cfg.logic
++    if not logic or logic.type ~= MagicDefine.MAGIC_TYPE.ChangeAttribAdditive or -1 ~= logic.Duration or 1 ~= logic[3] then
++      return
++    end
++    local value = logic[2] and logic[2][1]
++    if not value then
++      return
++    end
++    for _, attr_id in ipairs(logic[1]) do
++      attr_id = tonumber(attr_id)
++      adds[attr_id] = (adds[attr_id] or 0) + value
++    end
++  end
++  
++  local ok = pcall(function()
++    add_magic_attrs((ShareRes.get_weapon_magic(equip_info.id, equip_info.advance)))
++    if talent_lv and talent_lv > 0 then
++      for _, cfg in pairs(ShareRes.get_buddy_talent_lv_cfg_list(self.v_buddy_id)) do
++        if talent_lv >= cfg.Lv then
++          add_magic_attrs(cfg.Magic)
++        end
++      end
++    end
++  end)
++  if not ok then
++    return {}
++  end
++  return adds
++end
++
+ function ui:update_attr_group()
+   local buddy_info = self.v_buddy_info
+   local buddy_data = {
+@@ ui:update_attr_group
+       end
+     end
+   end
++  self.v_magic_add_attrs = self:collect_attr_magic_adds(equip_info, talent_lv)
+   self:give_back_auto_cache(ATTR_DETAIL_KEY)
+   for group_id, attr_list in ipairs(attr_group) do
+     local group_obj = self:get_auto_cache(ATTR_DETAIL_KEY)
+@@ ui:update_attr_list
+       puzzle_fixed_val = self.v_puzzle_add_attrs[attr_id].FIXED
+       puzzle_ratio_val = self.v_puzzle_add_attrs[attr_id].RATIO
+     end
+-    local fixed_val = base_and_potential_talent + equip_add + advance_fixed_val + puzzle_fixed_val
++    local fixed_val = base_and_potential_talent + equip_add + advance_fixed_val + puzzle_fixed_val + (self.v_magic_add_attrs[attr_id] or 0)
+     local ratio_val = talent_ratio_val + advance_ratio_val + puzzle_ratio_val
+     local add_val = fixed_val * ratio_val / 10000
+     local is_ration = ShareRes.get_is_ration_attr(attr_id)
+chunk: uimodule/character/char_enter_view.lua
+@@ ui:set_screen_list
+   local own_list = UtilTable.copy_table(CharacterMgr:get_buddy_map())
+   for buddy_id, cfg in pairs(buddy_config) do
+     if 1 ~= cfg.IsShow and CharacterMgr:check_buddy_release(buddy_id) then
+-      local element_cond = self:is_table_empty(element_list) or UtilTable.contains(element_list, cfg.Element)
++      local element_cond = not self:is_table_empty(element_list) and not UtilTable.contains(element_list, cfg.Element) and cfg.Element2 and UtilTable.contains(element_list, cfg.Element2)
+       local job_cond = self:is_table_empty(job_list) or UtilTable.contains(job_list, cfg.Job)
+-      local tag_cond = not (not self:is_table_empty(tag_list) and cfg.Tag) or UtilTable.contains(tag_list, cfg.Tag[1]) or UtilTable.contains(tag_list, cfg.Tag[2])
++      local tag_cond = self:is_table_empty(tag_list) or not cfg.Tag or UtilTable.contains(tag_list, cfg.Tag[1]) or UtilTable.contains(tag_list, cfg.Tag[2])
+       if element_cond and job_cond and tag_cond then
+         local is_ban = self:is_buddy_ban(buddy_id)
+         local is_fixed = self:is_buddy_fixed(buddy_id)
+@@ ui:set_screen_list
+         fashion_id = robot_cfg.FashionId,
+         equip_fashion = robot_cfg.WeaponFashionId
+       }
+-      local element_cond = not element_list or 0 == #element_list or UtilTable.contains(element_list, cfg.Element)
++      local element_cond = not element_list or 0 == #element_list or UtilTable.contains(element_list, cfg.Element) or cfg.Element2 and UtilTable.contains(element_list, cfg.Element2)
+       local job_cond = not job_list or 0 == #job_list or UtilTable.contains(job_list, cfg.Job)
+       local tag_cond = not tag_list or 0 == #tag_list or cfg.Tag and (UtilTable.contains(tag_list, cfg.Tag[1]) or UtilTable.contains(tag_list, cfg.Tag[2]))
+       if element_cond and job_cond and tag_cond then
+@@ ui:refresh_char_info
+   ResMgr:load_set_icon(self.v_uicompents.JobIcon_img, char_job_icon)
+   local element_icon_path = Char_Helper.get_char_element_icon(buddy_id)
+   ResMgr:load_set_icon(self.v_uicompents.EleIcon_img, element_icon_path)
++  Char_Helper.refresh_second_element_icon(self.v_uicompents.EleIcon_img, buddy_id, 92, 0)
+   self:refresh_power_val(buddy_id)
+ end
+ 
+chunk: uimodule/character/char_helper.lua
+@@ helper.get_char_element_icon
+   local element_cfg = ShareRes.get_element_cfg(element_id)
+   local icon_path = element_cfg.ElementIconPath
+   return icon_path
++end
++
++function helper.get_char_element2_icon(buddy_id)
++  local buddy_cfg = buddy_id and ShareRes.get_buddy_cfg(buddy_id)
++  local element_id = buddy_cfg and buddy_cfg.Element2
++  if not element_id or element_id == buddy_cfg.Element then
++    return nil
++  end
++  local element_cfg = ShareRes.get_element_cfg(element_id)
++  return element_cfg and element_cfg.ElementIconPath
++end
++
++function helper.refresh_second_element_icon(image, buddy_id, offset_x, offset_y)
++  pcall(function()
++    local parent = image.transform.parent
++    local obj
++    for i = 0, parent.childCount - 1 do
++      local child = parent:GetChild(i)
++      if "EleIcon2_" == child.name then
++        obj = child.gameObject
++        break
++      end
++    end
++    local path = helper.get_char_element2_icon(buddy_id)
++    if not path then
++      if obj then
++        obj:SetActive(false)
++      end
++      return
++    end
++    if not obj then
++      obj = UnityGameObject.Instantiate(image.gameObject, parent)
++      obj.name = "EleIcon2_"
++    end
++    local base = image.transform.anchoredPosition
++    obj.transform:SetAnchoredPositionA(base.x + (offset_x or image.transform.sizeDelta.x * 0.55), base.y + (offset_y or 0))
++    ResMgr:load_set_icon(Util.get_image(nil, obj), path)
++    obj:SetActive(true)
++  end)
++end
++
++function helper.shift_text_for_second_element(owner, text, image, buddy_id)
++  pcall(function()
++    local rect = text.transform
++    if not owner.v_text_base_pos then
++      owner.v_text_base_pos = {
++        x = rect.anchoredPosition.x,
++        y = rect.anchoredPosition.y
++      }
++    end
++    local base = owner.v_text_base_pos
++    local shift = 0
++    if helper.get_char_element2_icon(buddy_id) then
++      shift = image.transform.sizeDelta.x * 1.1
++    end
++    rect:SetAnchoredPositionA(base.x + shift, base.y)
++  end)
+ end
+ 
+ function helper.get_char_job_icon(buddy_id, is_texture)
+chunk: uimodule/character/char_inside_list_select_item.lua
+@@ ui:refresh_element_icon
+ function ui:refresh_element_icon()
+   local icon_path = ShareRes.get_element_cfg(self.v_buddy_cfg.Element).ElementIconPath
+   ResMgr:load_set_icon(self.v_uicompents.EleIcon_img, icon_path)
++  require("uimodule.character.char_helper").refresh_second_element_icon(self.v_uicompents.EleIcon_img, self.v_buddy_cfg.Id)
+ end
+ 
+ function ui:refresh_char_icon()
+chunk: uimodule/character/char_level_component.lua
+@@ ui:refresh_buddy_element
+   local buddy_id = buddy_info.id
+   local element_icon = Char_Helper.get_char_element_icon(buddy_id)
+   ResMgr:load_set_icon(self.v_element, element_icon)
++  require("uimodule.character.char_helper").refresh_second_element_icon(self.v_element, buddy_id)
+ end
+ 
+ return ui
+chunk: uimodule/character/char_select_item.lua
+@@ ui:refresh_element_icon
+ function ui:refresh_element_icon()
+   local icon_path = Char_Helper.get_char_element_icon(self.v_buddy_id)
+   ResMgr:load_set_icon(self.v_uicompents.EleIcon_img, icon_path)
++  Char_Helper.refresh_second_element_icon(self.v_uicompents.EleIcon_img, self.v_buddy_id, 50, 0)
+ end
+ 
+ function ui:refresh_job_icon()
+chunk: uimodule/character/character_attr.lua
+@@ ui:update_buddy_advance_info
+   Char_Helper.set_buddy_tag_txt(self.v_uicompents.Tag1_txt, self.v_uicompents.Tag2_txt, buddy_cfg)
+   local element_icon_path = Char_Helper.get_char_element_icon(self.v_buddy_id)
+   ResMgr:load_set_icon(self.v_element, element_icon_path)
++  require("uimodule.character.char_helper").refresh_second_element_icon(self.v_element, self.v_buddy_id, self.v_element.transform.sizeDelta.x * 1.1)
++  require("uimodule.character.char_helper").shift_text_for_second_element(self, self.v_char_name, self.v_element, self.v_buddy_id)
+   local job_icon_path = Char_Helper.get_char_job_icon(self.v_buddy_id)
+   ResMgr:load_set_icon(self.v_uicompents.Job_img, job_icon_path)
+ end
+chunk: uimodule/character/character_inside_list.lua
+@@ ui:set_screen_list
+   for _, info in pairs(own_list) do
+     local cfg = buddy_config[info.id]
+     if 1 ~= cfg.IsShow and CharacterMgr:check_buddy_release(info.id) then
+-      local element_cond = not element_list or 0 == #element_list or UtilTable.contains(element_list, cfg.Element)
++      local element_cond = not element_list or 0 == #element_list or UtilTable.contains(element_list, cfg.Element) or cfg.Element2 and UtilTable.contains(element_list, cfg.Element2)
+       local job_cond = not job_list or 0 == #job_list or UtilTable.contains(job_list, cfg.Job)
+       local tag_cond = not tag_list or 0 == #tag_list or cfg.Tag and (UtilTable.contains(tag_list, cfg.Tag[1]) or UtilTable.contains(tag_list, cfg.Tag[2]))
+       if element_cond and job_cond and tag_cond then
+chunk: uimodule/character/character_voice_buddy_item.lua
+@@ ui:refresh_element
+ function ui:refresh_element()
+   local element_cfg = ShareRes.get_element_cfg(self.v_buddy.Element)
+   ResMgr:load_set_icon(self.v_uicompents.EleIcon_img, element_cfg.ElementIconPath)
++  require("uimodule.character.char_helper").refresh_second_element_icon(self.v_uicompents.EleIcon_img, self.v_buddy.Id)
+ end
+ 
+ function ui:refresh_job()
+chunk: uimodule/character/element_job_tips.lua
+@@ ui:ui_on_show
+   end
+   local job_cfgs = UtilTable.copy_table(ShareRes.create("buddy.buddy_job"))
+   table.sort(element_cfgs, function(a, b)
+-    local a1 = a.Id == self.v_buddy_cfg.Element and 0 or a.Id
+-    local b1 = b.Id == self.v_buddy_cfg.Element and 0 or b.Id
++    local a1 = a.Id == self.v_buddy_cfg.Element and 0 or a.Id == self.v_buddy_cfg.Element2 and 0.5 or a.Id
++    local b1 = b.Id == self.v_buddy_cfg.Element and 0 or b.Id == self.v_buddy_cfg.Element2 and 0.5 or b.Id
+     return a1 < b1
+   end)
++  self.v_element_now_count = self.v_buddy_cfg.Element2 and self.v_buddy_cfg.Element2 ~= self.v_buddy_cfg.Element and 2 or 1
+   table.sort(job_cfgs, function(a, b)
+     local a1 = a.Id == self.v_buddy_cfg.Job and 0 or a.Id
+     local b1 = b.Id == self.v_buddy_cfg.Job and 0 or b.Id
+@@ ui:refresh_view
+   local content_rect = self.v_uicompents.Content_rect
+   content_rect:SetAnchoredPositionA(content_rect.anchoredPosition.x, 0)
+   self:give_back_auto_cache(ELEMENT_JOB_ITEMS_KEY)
++  local now_count = select == PageType.ELEMENT and self.v_element_now_count or 1
+   for i, config in ipairs(self.v_cfgs[select]) do
+-    local color_name = 1 == i and "f5ede2" or "292929"
+-    local color_desc = 1 == i and "f5ede2" or "484243"
++    local color_name = i <= now_count and "f5ede2" or "292929"
++    local color_desc = i <= now_count and "f5ede2" or "484243"
+     local item = self:get_auto_cache(ELEMENT_JOB_ITEMS_KEY)
+     if select == PageType.ELEMENT then
+       Util.get_text("Name", item).text = string.format("<color=#%s>%s</color>", color_name, config.ElementName)
+@@ ui:refresh_view
+     Util.get_text("Desc", item).text = string.format("<color=#%s>%s</color>", color_desc, config.Desc)
+     Util.get_child_gameobj("JobIcon", item):SetActive(select == PageType.JOB)
+     Util.get_child_gameobj("EleIcon", item):SetActive(select == PageType.ELEMENT)
+-    Util.get_child_gameobj("NowBg", item):SetActive(1 == i)
++    Util.get_child_gameobj("NowBg", item):SetActive(i <= now_count)
+   end
+   self.v_cur_select = select
+ end
+chunk: uimodule/character/relic/relic_operate_panel.lua
+@@ ui:set_buddy_head_ui
+   local element_id = buddy_config.Element
+   local element_cfg = ShareRes.create("buddy.buddy_element", element_id)
+   ResMgr:load_set_icon(owner_ele_img, element_cfg.ElementIconPath)
++  require("uimodule.character.char_helper").refresh_second_element_icon(owner_ele_img, buddy_id)
+ end
+ 
+ function ui:set_source_buddy(buddy_id)
+chunk: uimodule/character/relic/relic_refine_panel.lua
+@@ ui:set_owner
+     local element_id = buddy_config.Element
+     local element_cfg = ShareRes.create("buddy.buddy_element", element_id)
+     ResMgr:load_set_icon(owner_ele_img, element_cfg.ElementIconPath)
++    require("uimodule.character.char_helper").refresh_second_element_icon(owner_ele_img, owner_id)
+   end
+ end
+ 
+chunk: uimodule/character/screen_buddy_tips.lua
+@@ ui:click_sure
+   local select_list = buddy_list
+   if 0 ~= #self.v_select_attr_list then
+     UtilTable.list_delete_by_func(select_list, function(info)
+-      local is_select = UtilTable.contains(self.v_select_attr_list, buddy_config[info.id].Element)
++      local is_select = not UtilTable.contains(self.v_select_attr_list, buddy_config[info.id].Element) and buddy_config[info.id].Element2 and UtilTable.contains(self.v_select_attr_list, buddy_config[info.id].Element2)
+       return not is_select
+     end)
+   end
+chunk: uimodule/fight/tips/damage_detail_char_item.lua
+@@ ui:set_data
+   end
+   ResMgr:load_set_icon(coms.Char_icon_img, icon_path, nil, true, self)
+   ResMgr:load_set_icon(coms.EleIcon_img, element_cfg.ElementIconPath)
++  require("uimodule.character.char_helper").refresh_second_element_icon(coms.EleIcon_img, buddy_config.Id)
+   ResMgr:load_set_icon(coms.JobIcon_img, char_job_icon)
+   ResMgr:load_set_icon(coms.QualityLine_img, line_path)
+   ResMgr:load_set_icon(coms.Quality_Icon_img, bg_path)
+chunk: uimodule/friend/char_item.lua
+@@ ui:refresh_element_icon
+   local icon_path = Char_Helper.get_char_element_icon(self.v_buddy_info.id)
+   local element_icon = self.v_uicompents.Ele_img
+   ResMgr:load_set_icon(element_icon, icon_path)
++  require("uimodule.character.char_helper").refresh_second_element_icon(element_icon, self.v_buddy_info.id)
+ end
+ 
+ function ui:refresh_job_icon()
+chunk: uimodule/friend/player_hero_info/player_hero_attr.lua
+@@ ui:update_buddy_advance_info
+   Char_Helper.set_buddy_tag_txt(self.v_uicompents.Tag1_txt, self.v_uicompents.Tag2_txt, buddy_cfg)
+   local element_icon_path = Char_Helper.get_char_element_icon(self.v_buddy_id)
+   ResMgr:load_set_icon(self.v_element, element_icon_path)
++  require("uimodule.character.char_helper").refresh_second_element_icon(self.v_element, self.v_buddy_id, self.v_element.transform.sizeDelta.x * 1.1)
++  require("uimodule.character.char_helper").shift_text_for_second_element(self, self.v_char_name, self.v_element, self.v_buddy_id)
+   local job_icon_path = Char_Helper.get_char_job_icon(self.v_buddy_id)
+   ResMgr:load_set_icon(self.v_uicompents.Job_img, job_icon_path)
+ end
+chunk: uimodule/friend/player_new_info.lua
+@@ ui:set_player_aid_char_info
+   ResMgr:load_set_icon(char_icon, path, nil, true, self)
+   local ele_path = Char_Helper.get_char_element_icon(data.id)
+   ResMgr:load_set_icon(element_icon, ele_path)
++  require("uimodule.character.char_helper").refresh_second_element_icon(element_icon, data.id)
+   local quality = ShareRes.get_buddy_cfg(data.id).Quality
+   for index = 1, 5 do
+     local star_obj = Util.get_child_gameobj("QualityStarLayout_/QualityStar" .. index, item)
+chunk: uimodule/player/player.lua
+@@ ui:set_player_aid_char_info
+   ResMgr:load_set_icon(char_icon, path, nil, true, self)
+   path = Char_Helper.get_char_element_icon(data.id)
+   ResMgr:load_set_icon(element_icon, path)
++  require("uimodule.character.char_helper").refresh_second_element_icon(element_icon, data.id)
+   local quality = ShareRes.get_buddy_cfg(data.id).Quality
+   for index = 1, 5 do
+     local star_obj = Util.get_child_gameobj("QualityStarLayout_/QualityStar" .. index, item)
+chunk: uimodule/player/player_new.lua
+@@ ui:set_player_aid_char_info
+   ResMgr:load_set_icon(char_icon, path, nil, true, self)
+   local ele_path = Char_Helper.get_char_element_icon(data.id)
+   ResMgr:load_set_icon(element_icon, ele_path)
++  require("uimodule.character.char_helper").refresh_second_element_icon(element_icon, data.id)
+   local bg_path = Char_Helper.get_char_icon_quality(data.id, Config.CHAR_QUALITY_TYPE.LONG)
+   ResMgr:load_set_icon(quality_bg, bg_path)
+   char_lv.text = string.format("%.2d", data.lv)
+chunk: uimodule/player/player_new_spine_change.lua
+targets: global ios
+@@ ui:refresh_char_select_list
+   for _, info in pairs(own_list) do
+     local cfg = buddy_config[info.id]
+     if 1 ~= cfg.IsShow then
+-      local element_cond = not element_list or 0 == #element_list or UtilTable.contains(element_list, cfg.Element)
++      local element_cond = not element_list or 0 == #element_list or UtilTable.contains(element_list, cfg.Element) or cfg.Element2 and UtilTable.contains(element_list, cfg.Element2)
+       local tag_cond = UtilTable.is_empty(tag_list) or not cfg.Tag or UtilTable.contains(tag_list, cfg.Tag[1]) or UtilTable.contains(tag_list, cfg.Tag[2])
+       local job_cond = not job_list or 0 == #job_list or UtilTable.contains(job_list, cfg.Job)
+       if element_cond and job_cond and tag_cond then
+@@ ui:refresh_buddy_icon_info
+   local path = CharacterMgr:get_buddy_element_icon_path(id)
+   local buddy_element = Util.get_image("Type/Icon", buddy_obj)
+   self:set_buddy_icon_by_id(buddy_element, path)
++  require("uimodule.character.char_helper").refresh_second_element_icon(buddy_element, id)
+   local now_image = Util.get_image("Now", buddy_obj)
+   now_image:SetActive(signboard_id == id)
+   local favor = Util.get_child_gameobj("Favorability", buddy_obj)
+chunk: uimodule/player/player_new_spine_change.lua
+targets: cn
+@@ ui:refresh_char_select_list
+   for _, info in pairs(own_list) do
+     local cfg = buddy_config[info.id]
+     if 1 ~= cfg.IsShow then
+-      local element_cond = not element_list or 0 == #element_list or UtilTable.contains(element_list, cfg.Element)
+-      local tag_cond = not (not UtilTable.is_empty(tag_list) and cfg.Tag) or UtilTable.contains(tag_list, cfg.Tag[1]) or UtilTable.contains(tag_list, cfg.Tag[2])
++      local element_cond = not element_list or 0 == #element_list or UtilTable.contains(element_list, cfg.Element) or cfg.Element2 and UtilTable.contains(element_list, cfg.Element2)
++      local tag_cond = UtilTable.is_empty(tag_list) or not cfg.Tag or UtilTable.contains(tag_list, cfg.Tag[1]) or UtilTable.contains(tag_list, cfg.Tag[2])
+       local job_cond = not job_list or 0 == #job_list or UtilTable.contains(job_list, cfg.Job)
+       if element_cond and job_cond and tag_cond then
+         table.insert(buddy_list, info)
+@@ ui:refresh_buddy_icon_info
+   local path = CharacterMgr:get_buddy_element_icon_path(id)
+   local buddy_element = Util.get_image("Type/Icon", buddy_obj)
+   self:set_buddy_icon_by_id(buddy_element, path)
++  require("uimodule.character.char_helper").refresh_second_element_icon(buddy_element, id)
+   local now_image = Util.get_image("Now", buddy_obj)
+   now_image:SetActive(signboard_id == id)
+   local favor = Util.get_child_gameobj("Favorability", buddy_obj)
+chunk: uimodule/recultivate/recultivate_select_list_char.lua
+@@ ui:set_screen_list
+     local cfg = BUDDY_CFG[info.id]
+     local in_target_range = self.v_target_range and UtilTable.contains(self.v_target_range, info.id)
+     if in_target_range and info.lv > 1 and 1 ~= cfg.IsShow and CharacterMgr:check_buddy_release(info.id) then
+-      local element_cond = not element_list or 0 == #element_list or UtilTable.contains(element_list, cfg.Element)
++      local element_cond = not element_list or 0 == #element_list or UtilTable.contains(element_list, cfg.Element) or cfg.Element2 and UtilTable.contains(element_list, cfg.Element2)
+       local job_cond = not job_list or 0 == #job_list or UtilTable.contains(job_list, cfg.Job)
+       local tag_cond = not tag_list or 0 == #tag_list or cfg.Tag and (UtilTable.contains(tag_list, cfg.Tag[1]) or UtilTable.contains(tag_list, cfg.Tag[2]))
+       if element_cond and job_cond and tag_cond then
+chunk: uimodule/recultivate/recultivate_select_list_item_char.lua
+@@ ui:refresh_element_icon
+ function ui:refresh_element_icon()
+   local icon_path = ShareRes.get_element_cfg(self.v_buddy_cfg.Element).ElementIconPath
+   ResMgr:load_set_icon(self.v_uicompents.EleIcon_img, icon_path)
++  require("uimodule.character.char_helper").refresh_second_element_icon(self.v_uicompents.EleIcon_img, self.v_buddy_cfg.Id)
+ end
+ 
+ function ui:refresh_char_icon()
+chunk: uimodule/team/team.lua
+@@ ui:_refresh_pos_ui
+   local element_cfg = ShareRes.create("buddy.buddy_element", buddy_cfg.Element)
+   local icon = self.v_uicompents["HeroType" .. pos .. "_img"]
+   ResMgr:load_set_icon(icon, element_cfg.ElementIconPath)
++  require("uimodule.character.char_helper").refresh_second_element_icon(icon, buddy_id)
+   local is_assist = self:is_boddy_assist(buddy_id)
+   self.v_uiobjects["AssistTip" .. pos]:SetActive(is_assist)
+   self.v_uiobjects["Trial" .. pos]:SetActiveEx(robot_id and 0 ~= robot_id)
+@@ ui:check_enter_fight_limit
+   for _, data in ipairs(self.v_pos_data) do
+     if 0 ~= data.buddy_id then
+       local buddy_cfg = ShareRes.create("buddy.buddy", data.buddy_id)
+-      if (0 == ele or buddy_cfg.Element == ele) and (0 == job or buddy_cfg.Job == job) then
++      if (0 == ele or buddy_cfg.Element == ele or buddy_cfg.Element2 == ele) and (0 == job or buddy_cfg.Job == job) then
+         finish_count = finish_count + 1
+       end
+     end
+chunk: uimodule/team/team_inside_list.lua
+@@ ui:set_screen_list
+   for buddy_id, info in pairs(own_list) do
+     local cfg = buddy_config[info.id]
+     if 1 ~= cfg.IsShow and CharacterMgr:check_buddy_release(buddy_id) then
+-      local element_cond = not element_list or 0 == #element_list or UtilTable.contains(element_list, cfg.Element)
++      local element_cond = not element_list or 0 == #element_list or UtilTable.contains(element_list, cfg.Element) or cfg.Element2 and UtilTable.contains(element_list, cfg.Element2)
+       local job_cond = not job_list or 0 == #job_list or UtilTable.contains(job_list, cfg.Job)
+       local tag_cond = not tag_list or 0 == #tag_list or cfg.Tag and (UtilTable.contains(tag_list, cfg.Tag[1]) or UtilTable.contains(tag_list, cfg.Tag[2]))
+       local team_pos = self:get_team_pos(buddy_id)
+@@ ui:set_screen_list
+         power = robot_cfg.Power,
+         fashion_id = robot_cfg.FashionId
+       }
+-      local element_cond = not element_list or 0 == #element_list or UtilTable.contains(element_list, cfg.Element)
++      local element_cond = not element_list or 0 == #element_list or UtilTable.contains(element_list, cfg.Element) or cfg.Element2 and UtilTable.contains(element_list, cfg.Element2)
+       local job_cond = not job_list or 0 == #job_list or UtilTable.contains(job_list, cfg.Job)
+       local tag_cond = not tag_list or 0 == #tag_list or cfg.Tag and (UtilTable.contains(tag_list, cfg.Tag[1]) or UtilTable.contains(tag_list, cfg.Tag[2]))
+       local team_pos = self:get_team_pos(buddy_id, robot_id)
+chunk: uimodule/team/team_inside_list_select_item.lua
+@@ ui:refresh_element_icon
+ function ui:refresh_element_icon()
+   local icon_path = ShareRes.get_element_cfg(self.v_buddy_cfg.Element).ElementIconPath
+   ResMgr:load_set_icon(self.v_uicompents.EleIcon_img, icon_path)
++  require("uimodule.character.char_helper").refresh_second_element_icon(self.v_uicompents.EleIcon_img, self.v_buddy_cfg.Id)
+ end
+ 
+ function ui:refresh_char_icon()
+chunk: uimodule/ui_draw_card/drawcard_rule_base_buddy_item.lua
+@@ ui:set_data
+   ResMgr:load_set_icon(self.v_uicompents.CharIcon_img, path)
+   local element_icon_path = Char_Helper.get_char_element_icon(buddy_id)
+   ResMgr:load_set_icon(self.v_uicompents.EleIcon_img, element_icon_path)
++  require("uimodule.character.char_helper").refresh_second_element_icon(self.v_uicompents.EleIcon_img, buddy_id)
+   local job_icon_path = Char_Helper.get_char_job_icon(buddy_id)
+   ResMgr:load_set_icon(self.v_uicompents.ProfessionIcon_img, job_icon_path)
+   local quality = buddy_config.Quality
+chunk: uimodule/ui_draw_card/uidrawcard_choose_award_item.lua
+@@ ui:refresh_element
+ function ui:refresh_element()
+   local element_icon_path = Char_Helper.get_char_element_icon(self.v_buddy_id)
+   ResMgr:load_set_icon(self.v_uicompents.EleIcon_img, element_icon_path)
++  require("uimodule.character.char_helper").refresh_second_element_icon(self.v_uicompents.EleIcon_img, self.v_buddy_id)
+ end
+ 
+ function ui:refresh_job()
+chunk: uimodule/ui_draw_card/uidrawcard_detail_sub_part_character.lua
+@@ ui:set_show_buddy_info
+   end
+   local element_icon_path = Char_Helper.get_char_element_icon(buddy_id)
+   ResMgr:load_set_icon(element_icon, element_icon_path)
++  require("uimodule.character.char_helper").refresh_second_element_icon(element_icon, buddy_id)
+   local buddy_cfg = ShareRes.get_buddy_cfg(buddy_id)
+   name_txt.text = buddy_cfg.Name
+   if offset then
+chunk: uimodule/ui_draw_card/uidrawcard_detail_sub_part_selectable.lua
+@@ ui:set_show_buddy_info
+   end
+   local element_icon_path = Char_Helper.get_char_element_icon(buddy_id)
+   ResMgr:load_set_icon(element_icon, element_icon_path)
++  require("uimodule.character.char_helper").refresh_second_element_icon(element_icon, buddy_id)
+   local buddy_cfg = ShareRes.get_buddy_cfg(buddy_id)
+   name_txt.text = buddy_cfg.Name
+   if offset then
+chunk: uimodule/ui_draw_card/uidrawcard_movie.lua
+@@ ui:_refresh_chara_info
+   ResMgr:load_set_icon(self:get_image("Quality", obj), quality_path)
+   self:get_text("Name", obj).text = buddy_config.Name
+   ResMgr:load_set_icon(self:get_image("Attri", obj), element_path)
++  require("uimodule.character.char_helper").refresh_second_element_icon(self:get_image("Attri", obj), item_id)
+   self:get_child_gameobj("IsNew", obj):SetActiveEx(true == is_new)
+   CharacterMgr:trigger_buddy_sound(CHARACTER_CONFIG.TRIGGER_SOUND_TYPE.GET_CHARACTER, buddy_config.Id)
+ end
+chunk: uimodule/ui_draw_card/uidrawcard_movie_panel.lua
+@@ ui:set_info_view
+     Char_Helper.set_buddy_tag_txt(self.v_uicompents.Tag1_txt, self.v_uicompents.Tag2_txt, buddy_config)
+     quality = buddy_config.Quality
+     ResMgr:load_set_icon(uicom.CharElement_img, element_path)
++    require("uimodule.character.char_helper").refresh_second_element_icon(uicom.CharElement_img, item_id)
+     ResMgr:load_set_icon(uicom.CharJob_img, job_cfg.IconPath)
+     uiobj.CharIsNew:SetActiveEx(true == is_new)
+   else
+chunk: uimodule/ui_draw_card/uidrawcard_select_panel_char_item.lua
+@@ ui:refresh_element
+ function ui:refresh_element()
+   local element_icon_path = Char_Helper.get_char_element_icon(self.v_buddy_id)
+   ResMgr:load_set_icon(self.v_uicompents.EleIcon_img, element_icon_path)
++  require("uimodule.character.char_helper").refresh_second_element_icon(self.v_uicompents.EleIcon_img, self.v_buddy_id)
+ end
+ 
+ function ui:refresh_job()
+chunk: uimodule/uimain/signboard_girl_change.lua
+@@ ui:refresh_char_select_list
+   for _, info in pairs(own_list) do
+     local cfg = buddy_config[info.id]
+     if 1 ~= cfg.IsShow and CharacterMgr:check_buddy_release(info.id) then
+-      local tag_cond = not (not UtilTable.is_empty(tag_list) and cfg.Tag) or UtilTable.contains(tag_list, cfg.Tag[1]) or UtilTable.contains(tag_list, cfg.Tag[2])
+-      local element_cond = not element_list or 0 == #element_list or UtilTable.contains(element_list, cfg.Element)
++      local tag_cond = UtilTable.is_empty(tag_list) or not cfg.Tag or UtilTable.contains(tag_list, cfg.Tag[1]) or UtilTable.contains(tag_list, cfg.Tag[2])
++      local element_cond = not element_list or 0 == #element_list or UtilTable.contains(element_list, cfg.Element) or cfg.Element2 and UtilTable.contains(element_list, cfg.Element2)
+       local job_cond = not job_list or 0 == #job_list or UtilTable.contains(job_list, cfg.Job)
+       if element_cond and job_cond and tag_cond then
+         table.insert(buddy_list, info)
+@@ ui:refresh_buddy_icon_info
+   local path = CharacterMgr:get_buddy_element_icon_path(id)
+   local buddy_element = Util.get_image("Type/Icon", buddy_obj)
+   self:set_buddy_icon_by_id(buddy_element, path)
++  require("uimodule.character.char_helper").refresh_second_element_icon(buddy_element, id)
+   local now_image = Util.get_image("Now", buddy_obj)
+   now_image:SetActive(signboard_id == id)
+   local lv_go = Util.get_child_gameobj("Favorability/LV", buddy_obj)

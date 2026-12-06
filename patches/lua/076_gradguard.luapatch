@@ -1,0 +1,47 @@
+# Patch record #102: Dark-gradient NaN guard for cutscenes
+# Bug (user-reported, device-confirmed): in the ex7-5 cutscene `TIMELINE7.5_1_1_0` every character model rendered as a
+# flat dark silhouette on the hybrid iOS build at Graphics Level Medium and up (Low fine; Global/CN Android fine; every
+# other cutscene fine).
+# Root cause (full write-up and evidence in `docs/graphics-rendering.md`): the menu's Graphics Level only selects a
+# Unity preset and calls `GameMgr.SetCurQuality`, which sets `Shader.maximumLOD` of `Character/Character` from `{100,
+# 100, 300, 500, 600}`. The LOD >= 300 sub-shaders contain a main-scene-gradient term `g = exp2(log2(clamp(screenY +
+# Offset, 0, 1) + Base + BaseGlobal) * Pow)`; LOD 100 has none. ex7-5's `TimeLineRenderHelper` (per-timeline lighting
+# controller, writes onto the character materials every frame) authors `Offset -2, Base 0, Pow 0`, so `g = 0` and
+# `log2(0) * 0 = (-inf) * 0 = NaN` -> black. Android's fp16 saturates `log2(0)` (finite), Apple's GPU is IEEE (NaN). The
+# author means `pow(x, 0) = 1`.
+# Fix: `M.guard_dark_gradient(obj)` runs in `do_play` before `PlayTimeLineSeq`: for every `TimeLineRenderHelper` with
+# `openDarkGradient`, `mainSceneGradientPow == 0` and `mainSceneGradientBase <= 0`, `mainSceneGradientBase = 0.001`
+# (finite log, `* 0 = 0`, `exp2(0) = 1`). Fires only on that degenerate combination; no quality loss; no per-timeline
+# name. (A `Character/Character` LOD cap of 250 also fixes it but gives every cutscene the Low shading; it was the
+# interim workaround.)
+patch: 76
+title: Dark-gradient NaN guard for cutscenes [gradguard]
+chunk: manager/utility/timeline_seq_player.lua
+targets: ios
+@@ fade_out_cb
+     if can_skip or not is_show_ui then
+       MsgGame:mq_publish2(Const.MSG_CG_TIMELINE_START)
+     end
++    M.guard_dark_gradient(obj)
+     root_trans:PlayTimeLineSeq(M.stop)
+   end
+   
+@@ add_load_count
+       lua_obj:set_playing_cg(true, add_load_count)
+     end
+   end
++end
++
++function M.guard_dark_gradient(obj)
++  pcall(function()
++    local helpers = obj:GetComponentsInChildren(typeof(CS.Game.TimeLineRenderHelper), true)
++    for i = 0, helpers.Length - 1 do
++      local c = helpers[i]
++      if c.openDarkGradient and 0 == c.mainSceneGradientPow and c.mainSceneGradientBase <= 0 then
++        c.mainSceneGradientBase = 0.001
++      end
++    end
++  end)
+ end
+ 
+ function M.execution_do_play(cb, before_black_fade_in, before_black_fade_out, before_black_hold, is_white)

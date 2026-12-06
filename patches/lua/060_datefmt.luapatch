@@ -1,0 +1,15 @@
+# Patch record #86: utils/date.lua: the "month/day" text of a not-yet-open hub node
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 60
+title: utils/date.lua: the "month/day" text of a not-yet-open hub node [datefmt]
+chunk: utils/date.lua
+targets: global ios
+@@ M.get_time_formate_3_2
+ 
+ function M.get_time_formate_3_2(seconds)
+   local time_table = os.date("*t", seconds)
+-  return string.format("%d\230\156\136%d\230\151\165", time_table.month, time_table.day)
++  return string.format(LanguageMgr:get_code_text("1097"), time_table.month, time_table.day)
+ end
+ 
+ function M.get_time_formate_4(seconds, need_sec, single_day)

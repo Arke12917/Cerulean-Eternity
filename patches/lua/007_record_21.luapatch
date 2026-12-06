@@ -1,0 +1,45 @@
+# Patch record #21: Jconfig.lua
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Why (real client gap, not a guessed heuristic): `tower_mgr.lua: check_fight_progress()`'s `cancel_callback` (the "give
+# up"/"instant settlement" path off the main chapter's own resume popup, and the equivalent bag-menu/pause-menu give-up
+# paths) branches on `NOT_PROGRESS_BATTLE_TYPE[fight_progress.challenge_type]` to route CHAPTER/
+# BUDDY_TEACH/PROBATION_BUDDY/NEW_MATERIAL/WEEK_ACTY_* runs to a dedicated
+# `not_progress_battle_suc_settle`/`_def_settle` UI instead of the generic `fight_settlement` panel. `LONG_CHAPTER`
+# (=10, the real persistent main story -- ch1/ch2/ch3 as built) was source-confirmed ABSENT from this table
+# (`Jconfig.lua:1503` in the decompiled tree, reconfirmed against the LIVE pack's own `config.lua` chunk before patching
+# -- see below), so a `LONG_CHAPTER` run instead falls through to the generic `fight_settlement` panel via
+# `CHAPTER_CONFIG.POINTSTATE.quit`, which reads `Towe
+# Fix: add `[CommonDef.CHALLENGE_TYPE.LONG_CHAPTER] = CommonDef.CHALLENGE_TYPE.LONG_CHAPTER` as a 7th entry in
+# `config.NOT_PROGRESS_BATTLE_TYPE`'s table constructor -- identical shape to every existing entry (self-keyed by the
+# same enum value, matching `CHAPTER`/`BUDDY_TEACH`/etc already in the table).
+patch: 7
+title: Jconfig.lua
+chunk: config.lua
+targets: global ios
+@@ config.get_camp
+   ui_maze_game_start_click_UI_SOUND = "ui_maze_game_start_click_UI_SOUND",
+   ui_maze_game_view_click_UI_SOUND = "ui_maze_game_view_click_UI_SOUND",
+   ui_maze_game_illustrated_UI_SOUND = "ui_maze_game_illustrated_UI_SOUND",
++  ui_act_minesweeper_UI_SOUND = "ui_act_minesweeper_UI_SOUND",
++  ui_act_minesweeper_rank_UI_SOUND = "ui_act_minesweeper_rank_UI_SOUND",
++  ui_act_minesweeper_handbook_UI_SOUND = "ui_act_minesweeper_handbook_UI_SOUND",
+   ui_minesweeper_settle_suc_UI_SOUND = "ui_minesweeper_settle_suc_UI_SOUND",
+   ui_minesweeper_settle_fail_UI_SOUND = "ui_minesweeper_settle_fail_UI_SOUND",
++  ui_minesweeper_battle_suc_UI_SOUND = "ui_minesweeper_battle_suc_UI_SOUND",
++  ui_minesweeper_buff_UI_SOUND = "ui_minesweeper_buff_UI_SOUND",
++  ui_minesweeper_shop_UI_SOUND = "ui_minesweeper_shop_UI_SOUND",
++  ui_minesweeper_battle_UI_SOUND = "ui_minesweeper_battle_UI_SOUND",
+   minesweeper_grid_flip_SOUND = "minesweeper_grid_flip_SOUND",
+   minesweeper_grid_in_SOUND = "minesweeper_grid_in_SOUND",
+   minesweeper_grid_out_SOUND = "minesweeper_grid_out_SOUND",
+@@ config.get_camp
+     6,
+     9,
+     10
+-  },
+-  [CommonDef.CHALLENGE_TYPE.ACTIVITY_MINESWEEPER] = {3, 10}
++  }
+ }
+ config.NUMBER_TO_CHINESE = {
+   [1] = "\228\184\128",

@@ -1,0 +1,12 @@
+# The folder chooser starts with the game (D14). `BBPicker.start(activity)` is called from the main activity's onCreate, right after the call to the parent's onCreate.
+# BBPicker (patches/apk/picker/BBPicker.java, compiled to its own dex that the APK gets as classes5.dex) polls for the file the updater writes when it needs the folder with the
+# installer's files, shows the choice, and saves the folder's path for the updater, so the player picks the folder once instead of copying it to a fixed place.
+# Global's main activity is com.hive.HiveUnityPlayerActivity, in classes2.dex.
+patch: 3
+title: Folder chooser hook (Global)
+dex: classes2.dex
+targets: global
+class: Lcom/hive/HiveUnityPlayerActivity;
+insert: .method protected onCreate(Landroid/os/Bundle;)V @@ invoke-super {p0, p1}, Lcom/unity3d/player/UnityPlayerActivity;->onCreate(Landroid/os/Bundle;)V
+    invoke-static {p0}, Lcom/beacon/picker/BBPicker;->start(Landroid/app/Activity;)V
+end

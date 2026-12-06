@@ -1,0 +1,64 @@
+# Step FLORENCE4 of the build chain. The patch record has no entry for it yet.
+patch: 106
+title: florence4 (not described in the patch record yet)
+pack: luaconfig
+chunk: XLS/battle/battle_skill.lua
+targets: global
+@@
+     SkillId = 100102703,
+     SkillType = 1
+   },
+-  [100103001] = {
+-    BuddyId = 1001030,
++  [100103001] = {["BuddyId"]=1001030,["EffectId"]=3,["Icon"]="UI_skill_counter_1",["MasteryType"]="小技能",["Name"]="闪避",["SkillDesc"]="习得青闪避",["SkillId"]=100103001,["SkillType"]=1},
++  [100103002] = {["BuddyId"]=1001030,["EffectId"]=4,["Icon"]="UI_H1001030_skill1_1",["MasteryType"]="小技能",["Name"]="技能2",["SkillDesc"]="习得青技能2",["SkillId"]=100103002,["SkillType"]=1},
++  [100103003] = {["BuddyId"]=1001030,["EffectId"]=5,["Icon"]="UI_H1001030_skill2_1",["MasteryType"]="小技能",["Name"]="技能3",["SkillDesc"]="习得青技能3",["SkillId"]=100103003,["SkillType"]=1},
++  [100102901] = {
++    BuddyId = 1001029,
+     EffectId = 3,
+     Icon = "UI_skill_counter_1",
+-    MasteryType = "\229\176\143\230\138\128\232\131\189",
+-    Name = "\233\151\170\233\129\191",
+-    SkillDesc = "\228\185\160\229\190\151\233\157\146\233\151\170\233\129\191",
+-    SkillId = 100103001,
++    MasteryType = "Minor Skill",
++    Name = LanguageMgr:get_text("13744"),
++    SkillDesc = "Learn Black Florence's dodge",
++    SkillId = 100102901,
+     SkillType = 1
+   },
+-  [100103002] = {
+-    BuddyId = 1001030,
++  [100102902] = {
++    BuddyId = 1001029,
+     EffectId = 4,
+-    Icon = "UI_H1001030_skill1_1",
+-    MasteryType = "\229\176\143\230\138\128\232\131\189",
+-    Name = "\230\138\128\232\131\1892",
+-    SkillDesc = "\228\185\160\229\190\151\233\157\146\230\138\128\232\131\1892",
+-    SkillId = 100103002,
++    Icon = "UI_H1001009_skill1",
++    MasteryType = "Minor Skill",
++    Name = LanguageMgr:get_text("1681"),
++    SkillDesc = "Learn Black Florence's skill 2",
++    SkillId = 100102902,
+     SkillType = 1
+   },
+-  [100103003] = {
+-    BuddyId = 1001030,
++  [100102903] = {
++    BuddyId = 1001029,
+     EffectId = 5,
+-    Icon = "UI_H1001030_skill2_1",
+-    MasteryType = "\229\176\143\230\138\128\232\131\189",
+-    Name = "\230\138\128\232\131\1893",
+-    SkillDesc = "\228\185\160\229\190\151\233\157\146\230\138\128\232\131\1893",
+-    SkillId = 100103003,
++    Icon = "UI_H1001009_skill3_2",
++    MasteryType = "Minor Skill",
++    Name = "Skill 3",
++    SkillDesc = "Learn Black Florence's skill 3",
++    SkillId = 100102903,
+     SkillType = 1
+   }
+ }

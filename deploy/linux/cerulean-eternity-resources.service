@@ -1,0 +1,22 @@
+# systemd unit for the update (resource) server, which the game contacts first. It is a separate process from the game server.
+# Copy it to /etc/systemd/system/, adjust the paths, then: systemctl daemon-reload && systemctl enable --now cerulean-eternity-resources
+# Port 443 is below 1024, so the unit grants only the right to bind such ports, and the process does not run as root.
+[Unit]
+Description=Cerulean Eternity update server
+After=network.target
+
+[Service]
+User=beacon
+# The server writes its access log and notice files relative to this folder.
+WorkingDirectory=/opt/cerulean-eternity/resource-server
+# --root is the folder with the game's update files, --cert a PEM file with the certificate and its key (neither is in the repository).
+ExecStart=/opt/cerulean-eternity/venv/bin/python -B -u beacon_resource_server.py --root /srv/beacon/update --cert /etc/cerulean-eternity/beacon-leaf.pem --port 443
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

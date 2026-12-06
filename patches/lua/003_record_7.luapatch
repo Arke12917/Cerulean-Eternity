@@ -1,0 +1,25 @@
+# Patch record #7: character_mgr.lua : check_buddy_release
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Why: CN→GLOBAL character backport. Balalaika (buddy `1001025`) is config-complete in GLOBAL v1.2.100 but parked behind
+# `buddy.buddy[1001025].ReleaseTime = 997` — `time_scheme[997]` = 2030-04-10 for both region columns, a "never"
+# sentinel. The roster grid filter (`get_buddy_list_show`, same file line 924) drops a buddy when `1 == IsShow or not
+# check_buddy_release(id)`; for `1001025` (`IsShow = 0`) it is `check_buddy_release` → `false` that hides her. Source-
+# confirmed chain: `check_buddy_release` → `Date.check_time_pass_by_ scheme_id(997)` → `time_stamp and time_stamp <
+# server_time()` → false.
+# Change: early-return `true` from `check_buddy_release` for `1001025`, before the `ReleaseTime` lookup. Whitelist, not
+# a blanket bypass — every other future-`ReleaseTime` buddy/fashion/puzzle stays gated.
+patch: 3
+title: character_mgr.lua : check_buddy_release
+chunk: gamelogic/character/character_mgr.lua
+targets: global ios
+@@ M:check_buddy_release
+   if not buddy_id or 0 == buddy_id then
+     return false
+   end
++  if 1001025 == buddy_id then
++    return true
++  end
+   local buddy_cfg = ShareRes.get_buddy_cfg(buddy_id)
+   if buddy_cfg and buddy_cfg.ReleaseTime then
+     return Date.check_time_pass_by_scheme_id(buddy_cfg.ReleaseTime)

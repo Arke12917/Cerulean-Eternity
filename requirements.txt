@@ -1,0 +1,2 @@
+# The stream cipher of the game connection. The server also runs without it, with a slower pure-Python cipher.
+pycryptodome>=3.20

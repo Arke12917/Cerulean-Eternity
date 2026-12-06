@@ -1,0 +1,27 @@
+# Patch record #59: Echoes of the Past boss 8
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 100
+title: Echoes of the Past boss 8 [ic]
+pack: luaconfig
+chunk: XLS/main_scene_video/chartlet.lua
+targets: global ios
+@@
+   },
+   [991003] = {
+     Desc = LanguageMgr:get_text("17225"),
+-    Icon = "991003",
++    Icon = "991009",
+     Id = 991003,
+     MaxWidth = 600,
+     Name = LanguageMgr:get_text("2855"),
+chunk: XLS/main_scene_video/chartlet.lua
+targets: cn
+@@
+   },
+   [991003] = {
+     Desc = "\231\148\168\228\186\142\232\163\133\233\165\176\229\138\158\229\133\172\229\174\164\231\154\132\231\155\184\230\161\134\239\188\140\233\128\154\229\133\179\229\164\150\231\175\135\229\137\167\230\131\133\232\142\183\229\190\151",
+-    Icon = "991003",
++    Icon = "991009",
+     Id = 991003,
+     MaxWidth = 600,
+     Name = "\229\143\140\230\152\159",

@@ -1,0 +1,1143 @@
+# Patch record #106: Black Florence profile set: avatar, 3-level title "Crownless", name card, achievements
+patch: 162
+title: Black Florence profile set: avatar, 3-level title "Crownless", name card, achievements [fl_profile]
+pack: luaconfig
+chunk: XLS/achievement/achievement.lua
+targets: global
+@@
+     TaskId = 4001008010,
+     UnlockCondition = {0}
+   },
+-  [1001030001] = {
+-    GroupId = 1001030,
+-    Id = 1001030001,
+-    IsHide = 0,
+-    Name = "Cunning Schemes I",
+-    Priority = 0,
+-    TaskId = 1001030001,
+-    UnlockCondition = {
+-      [1] = 0
+-    }
+-  },
+-  [1001030002] = {
+-    GroupId = 1001030,
+-    Id = 1001030002,
+-    IsHide = 0,
+-    Name = "Cunning Schemes II",
+-    Priority = 0,
+-    TaskId = 1001030002,
+-    UnlockCondition = {
+-      [1] = 0
+-    }
+-  },
+-  [1001030003] = {
+-    GroupId = 1001030,
+-    Id = 1001030003,
+-    IsHide = 0,
+-    Name = "Cunning Schemes III",
+-    Priority = 0,
+-    TaskId = 1001030003,
+-    UnlockCondition = {
+-      [1] = 0
+-    }
+-  },
+-  [1001030004] = {
+-    GroupId = 1001030,
+-    Id = 1001030004,
+-    IsHide = 0,
+-    Name = "Planning for All Things",
+-    Priority = 0,
+-    TaskId = 1001030004,
+-    UnlockCondition = {
+-      [1] = 0
+-    }
+-  },
+-  [1001030005] = {
+-    GroupId = 1001030,
+-    Id = 1001030005,
+-    IsHide = 0,
+-    Name = "Forging Alliances I",
+-    Priority = 0,
+-    TaskId = 1001030005,
+-    UnlockCondition = {
+-      [1] = 0
+-    }
+-  },
+-  [1001030006] = {
+-    GroupId = 1001030,
+-    Id = 1001030006,
+-    IsHide = 0,
+-    Name = "Forging Alliances II",
+-    Priority = 0,
+-    TaskId = 1001030006,
+-    UnlockCondition = {
+-      [1] = 0
+-    }
+-  },
+-  [1001030007] = {
+-    GroupId = 1001030,
+-    Id = 1001030007,
+-    IsHide = 0,
+-    Name = "Blazing Bloom",
+-    Priority = 0,
+-    TaskId = 1001030007,
+-    UnlockCondition = {
+-      [1] = 0
+-    }
+-  },
+-  [1001030008] = {
+-    GroupId = 1001030,
+-    Id = 1001030008,
+-    IsHide = 0,
+-    Name = "Blazing Bloom: Sync",
+-    Priority = 0,
+-    TaskId = 1001030008,
+-    UnlockCondition = {
+-      [1] = 0
+-    }
+-  },
+-  [1001030009] = {
+-    GroupId = 1001030,
+-    Id = 1001030009,
+-    IsHide = 0,
+-    Name = "Blazing Bloom: Breakthrough",
+-    Priority = 0,
+-    TaskId = 1001030009,
+-    UnlockCondition = {
+-      [1] = 0
+-    }
+-  }
++  [1001030001] = {["GroupId"]=1001030,["Id"]=1001030001,["IsHide"]=0,["Name"]="Cunning Schemes I",["Priority"]=0,["TaskId"]=1001030001,["UnlockCondition"]={[1]=0}},
++  [1001030002] = {["GroupId"]=1001030,["Id"]=1001030002,["IsHide"]=0,["Name"]="Cunning Schemes II",["Priority"]=0,["TaskId"]=1001030002,["UnlockCondition"]={[1]=0}},
++  [1001030003] = {["GroupId"]=1001030,["Id"]=1001030003,["IsHide"]=0,["Name"]="Cunning Schemes III",["Priority"]=0,["TaskId"]=1001030003,["UnlockCondition"]={[1]=0}},
++  [1001030004] = {["GroupId"]=1001030,["Id"]=1001030004,["IsHide"]=0,["Name"]="Planning for All Things",["Priority"]=0,["TaskId"]=1001030004,["UnlockCondition"]={[1]=0}},
++  [1001030005] = {["GroupId"]=1001030,["Id"]=1001030005,["IsHide"]=0,["Name"]="Forging Alliances I",["Priority"]=0,["TaskId"]=1001030005,["UnlockCondition"]={[1]=0}},
++  [1001030006] = {["GroupId"]=1001030,["Id"]=1001030006,["IsHide"]=0,["Name"]="Forging Alliances II",["Priority"]=0,["TaskId"]=1001030006,["UnlockCondition"]={[1]=0}},
++  [1001030007] = {["GroupId"]=1001030,["Id"]=1001030007,["IsHide"]=0,["Name"]="Blazing Bloom",["Priority"]=0,["TaskId"]=1001030007,["UnlockCondition"]={[1]=0}},
++  [1001030008] = {["GroupId"]=1001030,["Id"]=1001030008,["IsHide"]=0,["Name"]="Blazing Bloom: Sync",["Priority"]=0,["TaskId"]=1001030008,["UnlockCondition"]={[1]=0}},
++  [1001030009] = {["GroupId"]=1001030,["Id"]=1001030009,["IsHide"]=0,["Name"]="Blazing Bloom: Breakthrough",["Priority"]=0,["TaskId"]=1001030009,["UnlockCondition"]={[1]=0}},
++  [1001029001] = {["GroupId"]=1001029,["Id"]=1001029001,["IsHide"]=0,["Name"]="Crownless I",["Priority"]=0,["TaskId"]=1001029001,["UnlockCondition"]={[1]=0}},
++  [1001029002] = {["GroupId"]=1001029,["Id"]=1001029002,["IsHide"]=0,["Name"]="Crownless II",["Priority"]=0,["TaskId"]=1001029002,["UnlockCondition"]={[1]=0}},
++  [1001029003] = {["GroupId"]=1001029,["Id"]=1001029003,["IsHide"]=0,["Name"]="Crownless III",["Priority"]=0,["TaskId"]=1001029003,["UnlockCondition"]={[1]=0}},
++  [1001029004] = {["GroupId"]=1001029,["Id"]=1001029004,["IsHide"]=0,["Name"]="A Verdict Without a Throne",["Priority"]=0,["TaskId"]=1001029004,["UnlockCondition"]={[1]=0}},
++  [1001029005] = {["GroupId"]=1001029,["Id"]=1001029005,["IsHide"]=0,["Name"]="Thorns of the Crown I",["Priority"]=0,["TaskId"]=1001029005,["UnlockCondition"]={[1]=0}},
++  [1001029006] = {["GroupId"]=1001029,["Id"]=1001029006,["IsHide"]=0,["Name"]="Thorns of the Crown II",["Priority"]=0,["TaskId"]=1001029006,["UnlockCondition"]={[1]=0}},
++  [1001029007] = {["GroupId"]=1001029,["Id"]=1001029007,["IsHide"]=0,["Name"]="The Veiled Verdict",["Priority"]=0,["TaskId"]=1001029007,["UnlockCondition"]={[1]=0}},
++  [1001029008] = {["GroupId"]=1001029,["Id"]=1001029008,["IsHide"]=0,["Name"]="The Veiled Verdict: Sync",["Priority"]=0,["TaskId"]=1001029008,["UnlockCondition"]={[1]=0}},
++  [1001029009] = {["GroupId"]=1001029,["Id"]=1001029009,["IsHide"]=0,["Name"]="The Veiled Verdict: Breakthrough",["Priority"]=0,["TaskId"]=1001029009,["UnlockCondition"]={[1]=0}}
+ }
+ 
+chunk: XLS/achievement/achievement_group.lua
+targets: global
+@@
+       0
+     }
+   },
+-  [1001030] = {
+-    Classify = 1,
+-    Condition = 1001100103001,
+-    DetaillPhoto = "Hero/1001030_half",
+-    EnName = "Z H A N T A N",
+-    Id = 1001030,
+-    IsRoutine = 2,
+-    Name = LanguageMgr:get_text("14130"),
+-    Photo = "Hero/1001030_half",
+-    Priority = 1,
+-    ProgressTask = {
+-      [1] = 1060103001,
+-      [2] = 1060103002,
+-      [3] = 1060103003,
+-      [4] = 0
+-    }
+-  }
++  [1001030] = {["Classify"]=1,["Condition"]=1001100103001,["DetaillPhoto"]="Hero/1001030_half",["EnName"]="Z H A N T A N",["Id"]=1001030,["IsRoutine"]=2,["Name"]=LanguageMgr:get_text("14130"),["Photo"]="Hero/1001030_half",["Priority"]=1,["ProgressTask"]={[1]=1060103001,[2]=1060103002,[3]=1060103003,[4]=0}},
++  [1001029] = {["Classify"]=1,["Condition"]=1001100102901,["DetaillPhoto"]="Hero/1001029_half",["EnName"]="B L A C K  F L O R E N C E",["Id"]=1001029,["IsRoutine"]=2,["Name"]="Black Florence",["Photo"]="Hero/1001029_half",["Priority"]=1,["ProgressTask"]={[1]=1060102901,[2]=1060102902,[3]=1060102903,[4]=0}}
+ }
+ 
+chunk: XLS/achievement/achievement_map.lua
+targets: global
+@@
+ return {
+-  GroupIdToAchievements = {
++  ["GroupIdToAchievements"] = {
+     [1] = {
+       [1] = 1022,
+       [2] = 1023,
+@@
+       [7] = 1001030003,
+       [8] = 1001030002,
+       [9] = 1001030001
++    },
++    [1001029] = {
++      [1] = 1001029009,
++      [2] = 1001029008,
++      [3] = 1001029007,
++      [4] = 1001029006,
++      [5] = 1001029005,
++      [6] = 1001029004,
++      [7] = 1001029003,
++      [8] = 1001029002,
++      [9] = 1001029001
+     }
+   },
+-  TaskIdToGroupId = {
++  ["TaskIdToGroupId"] = {
+     [4001002] = 1,
+     [4001003] = 1,
+     [4001005] = 1,
+@@
+     [1001030007] = 1001030,
+     [1001030008] = 1001030,
+     [1001030009] = 1001030,
++    [1001029001] = 1001029,
++    [1001029002] = 1001029,
++    [1001029003] = 1001029,
++    [1001029004] = 1001029,
++    [1001029005] = 1001029,
++    [1001029006] = 1001029,
++    [1001029007] = 1001029,
++    [1001029008] = 1001029,
++    [1001029009] = 1001029,
+     [4001001001] = 1001001,
+     [4001001002] = 1001001,
+     [4001001003] = 1001001,
+chunk: XLS/achievement/achievement_progress_map.lua
+targets: global
+@@
+   [1060102701] = {Col = 1, GroupId = 1001027},
+   [1060102702] = {Col = 2, GroupId = 1001027},
+   [1060102703] = {Col = 3, GroupId = 1001027},
+-  [1060103001] = {Col = 1, GroupId = 1001030},
+-  [1060103002] = {Col = 2, GroupId = 1001030},
+-  [1060103003] = {Col = 3, GroupId = 1001030}
++  [1060103001] = {["Col"]=1,["GroupId"]=1001030},
++  [1060103002] = {["Col"]=2,["GroupId"]=1001030},
++  [1060103003] = {["Col"]=3,["GroupId"]=1001030},
++  [1060102901] = {["Col"]=1,["GroupId"]=1001029},
++  [1060102902] = {["Col"]=2,["GroupId"]=1001029},
++  [1060102903] = {["Col"]=3,["GroupId"]=1001029}
+ }
+ 
+chunk: XLS/achievement/achievement_progress_task.lua
+targets: global
+@@
+     Condition = 1060102703,
+     Id = 1060102703
+   },
+-  [1060103001] = {
+-    Award = 34124,
+-    Condition = 1060103001,
+-    Id = 1060103001
+-  },
+-  [1060103002] = {
+-    Award = 34125,
+-    Condition = 1060103002,
+-    Id = 1060103002
+-  },
+-  [1060103003] = {
+-    Award = 34126,
+-    Condition = 1060103003,
+-    Id = 1060103003
+-  }
++  [1060103001] = {["Award"]=34124,["Condition"]=1060103001,["Id"]=1060103001},
++  [1060103002] = {["Award"]=34125,["Condition"]=1060103002,["Id"]=1060103002},
++  [1060103003] = {["Award"]=34126,["Condition"]=1060103003,["Id"]=1060103003},
++  [1060102901] = {["Award"]=34128,["Condition"]=1060102901,["Id"]=1060102901},
++  [1060102902] = {["Award"]=34129,["Condition"]=1060102902,["Id"]=1060102902},
++  [1060102903] = {["Award"]=34130,["Condition"]=1060102903,["Id"]=1060102903}
+ }
+ 
+chunk: XLS/award/award.lua
+targets: global
+@@
+     Name = LanguageMgr:get_text("3092"),
+     Num = 12
+   },
+-  [3001030] = {
+-    Arg = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Id = 3001030,
+-    ItemId = 3,
+-    Limit = 30,
+-    Name = LanguageMgr:get_text("959"),
+-    Num = 30
+-  },
++  [3001030] = {["Arg"]={[1]=0,[2]=0,[3]=0},["Id"]=3001030,["ItemId"]=3,["Limit"]=30,["Name"]=LanguageMgr:get_text("959"),["Num"]=30},
+   [3001031] = {
+     Arg = {
+       0,
+@@
+     Name = LanguageMgr:get_text("3092"),
+     Num = 12
+   },
+-  [3002030] = {
+-    Arg = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Id = 3002030,
+-    ItemId = 3,
+-    Limit = 30,
+-    Name = LanguageMgr:get_text("959"),
+-    Num = 30
+-  },
++  [3002030] = {["Arg"]={[1]=0,[2]=0,[3]=0},["Id"]=3002030,["ItemId"]=3,["Limit"]=30,["Name"]=LanguageMgr:get_text("959"),["Num"]=30},
+   [3002031] = {
+     Arg = {
+       0,
+@@
+     Name = LanguageMgr:get_text("2058"),
+     Num = 3
+   },
+-  [1582] = {
+-    Arg = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Id = 1582,
+-    ItemId = 2010302,
+-    Limit = 1,
+-    Name = "Zhantan's Exclusive Weapon",
+-    Num = 1
+-  },
++  [1582] = {["Arg"]={[1]=0,[2]=0,[3]=0},["Id"]=1582,["ItemId"]=2010302,["Limit"]=1,["Name"]="Zhantan's Exclusive Weapon",["Num"]=1},
+   [341240] = {
+     Arg = {
+       0,
+@@
+     Limit = 2,
+     Name = "Capable Candlestick",
+     Num = 2
++  },
++  [341280] = {
++    Arg = {
++      0,
++      0,
++      0
++    },
++    Id = 341280,
++    ItemId = 912901,
++    Limit = 1,
++    Name = "Crownless",
++    Num = 1
++  },
++  [341290] = {
++    Arg = {
++      0,
++      0,
++      0
++    },
++    Id = 341290,
++    ItemId = 912902,
++    Limit = 1,
++    Name = "Crownless",
++    Num = 1
++  },
++  [341300] = {
++    Arg = {
++      0,
++      0,
++      0
++    },
++    Id = 341300,
++    ItemId = 912903,
++    Limit = 1,
++    Name = "Crownless",
++    Num = 1
++  },
++  [341310] = {
++    Arg = {
++      0,
++      0,
++      0
++    },
++    Id = 341310,
++    ItemId = 942029,
++    Limit = 1,
++    Name = LanguageMgr:get_text("8820"),
++    Num = 1
+   }
+ }
+ 
+chunk: XLS/award/award_group.lua
+targets: global
+@@
+     0,
+     0,
+     0
++  },
++  [34128] = {
++    341280,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0
++  },
++  [34129] = {
++    341290,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0
++  },
++  [34130] = {
++    341300,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0
++  },
++  [34131] = {
++    341310,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0
+   }
+ }
+ 
+chunk: XLS/condition/condition.lua
+targets: global
+@@
+     },
+     Type = 1071,
+     Value = 1
++  },
++  [1001029001] = {
++    Desc = "Black Florence's power reaches 3,000",
++    Id = 1001029001,
++    Param = {
++      1001029,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0
++    },
++    Type = 1124,
++    Value = 3000
++  },
++  [1001029002] = {
++    Desc = "Black Florence's power reaches 7,000",
++    Id = 1001029002,
++    Param = {
++      1001029,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0
++    },
++    Type = 1124,
++    Value = 7000
++  },
++  [1001029003] = {
++    Desc = "Black Florence's power reaches 12,000",
++    Id = 1001029003,
++    Param = {
++      1001029,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0
++    },
++    Type = 1124,
++    Value = 12000
++  },
++  [1001029004] = {
++    Desc = "All of Black Florence's skills are at the highest level",
++    Id = 1001029004,
++    Param = {
++      1001029,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0
++    },
++    Type = 1074,
++    Value = 60
++  },
++  [1001029005] = {
++    Desc = "Black Florence's potential: Level 3",
++    Id = 1001029005,
++    Param = {
++      1001029,
++      4,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0
++    },
++    Type = 1016,
++    Value = 1
++  },
++  [1001029006] = {
++    Desc = "Black Florence's potential: Highest level",
++    Id = 1001029006,
++    Param = {
++      1001029,
++      7,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0
++    },
++    Type = 1016,
++    Value = 1
++  },
++  [1001029007] = {
++    Desc = "Get Black Florence's 5-Star weapon",
++    Id = 1001029007,
++    Param = {
++      2010292,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0
++    },
++    Type = 1028,
++    Value = 1
++  },
++  [1001029008] = {
++    Desc = "Black Florence's 5-Star weapon synchronization: Level 5",
++    Id = 1001029008,
++    Param = {
++      2010292,
++      5,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0
++    },
++    Type = 1088,
++    Value = 1
++  },
++  [1001029009] = {
++    Desc = "Black Florence's 5-Star weapon: Level 90",
++    Id = 1001029009,
++    Param = {
++      2010292,
++      90,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0
++    },
++    Type = 1026,
++    Value = 1
++  },
++  [1060102901] = {
++    Desc = LanguageMgr:get_text("5077"),
++    Id = 1060102901,
++    Param = {
++      1001029,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0
++    },
++    Type = 1060,
++    Value = 3
++  },
++  [1060102902] = {
++    Desc = LanguageMgr:get_text("5076"),
++    Id = 1060102902,
++    Param = {
++      1001029,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0
++    },
++    Type = 1060,
++    Value = 6
++  },
++  [1060102903] = {
++    Desc = LanguageMgr:get_text("5078"),
++    Id = 1060102903,
++    Param = {
++      1001029,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0
++    },
++    Type = 1060,
++    Value = 9
++  },
++  [1001100102901] = {
++    Desc = "Unlock after obtaining Black Florence",
++    Id = 1001100102901,
++    Param = {
++      1001029,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0
++    },
++    Type = 1077,
++    Value = 1
+   }
+ }
+ 
+chunk: XLS/condition/task.lua
+targets: global
+@@
+     Priority = 0,
+     RestTime = ""
+   },
+-  [1001030001] = {
+-    Award = 34000,
+-    Condition = {
+-      [1] = 1001030001,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Zhantan's power reaches 3,000",
+-    Duration = 0,
+-    Id = 1001030001,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030002] = {
+-    Award = 34001,
+-    Condition = {
+-      [1] = 1001030002,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Zhantan's power reaches 7,000",
+-    Duration = 0,
+-    Id = 1001030002,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030003] = {
+-    Award = 34127,
+-    Condition = {
+-      [1] = 1001030003,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Zhantan's power reaches 12,000",
+-    Duration = 0,
+-    Id = 1001030003,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030004] = {
+-    Award = 34000,
+-    Condition = {
+-      [1] = 1001030004,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "All of Zhantan's skills are at the highest level",
+-    Duration = 0,
+-    Id = 1001030004,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030005] = {
+-    Award = 34001,
+-    Condition = {
+-      [1] = 1001030005,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Zhantan's potential: Level 3",
+-    Duration = 0,
+-    Id = 1001030005,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030006] = {
+-    Award = 34002,
+-    Condition = {
+-      [1] = 1001030006,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Zhantan's potential: Highest level",
+-    Duration = 0,
+-    Id = 1001030006,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030007] = {
+-    Award = 34000,
+-    Condition = {
+-      [1] = 1001030007,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Get Zhantan's 5-Star weapon",
+-    Duration = 0,
+-    Id = 1001030007,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030008] = {
+-    Award = 34002,
+-    Condition = {
+-      [1] = 1001030008,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Zhantan's 5-Star weapon synchronization: Level 5",
+-    Duration = 0,
+-    Id = 1001030008,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030009] = {
+-    Award = 34001,
+-    Condition = {
+-      [1] = 1001030009,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Zhantan's 5-Star weapon: Level 90",
+-    Duration = 0,
+-    Id = 1001030009,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
++  [1001030001] = {["Award"]=34000,["Condition"]={[1]=1001030001,[2]=0,[3]=0},["Desc"]="Zhantan's power reaches 3,000",["Duration"]=0,["Id"]=1001030001,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030002] = {["Award"]=34001,["Condition"]={[1]=1001030002,[2]=0,[3]=0},["Desc"]="Zhantan's power reaches 7,000",["Duration"]=0,["Id"]=1001030002,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030003] = {["Award"]=34127,["Condition"]={[1]=1001030003,[2]=0,[3]=0},["Desc"]="Zhantan's power reaches 12,000",["Duration"]=0,["Id"]=1001030003,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030004] = {["Award"]=34000,["Condition"]={[1]=1001030004,[2]=0,[3]=0},["Desc"]="All of Zhantan's skills are at the highest level",["Duration"]=0,["Id"]=1001030004,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030005] = {["Award"]=34001,["Condition"]={[1]=1001030005,[2]=0,[3]=0},["Desc"]="Zhantan's potential: Level 3",["Duration"]=0,["Id"]=1001030005,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030006] = {["Award"]=34002,["Condition"]={[1]=1001030006,[2]=0,[3]=0},["Desc"]="Zhantan's potential: Highest level",["Duration"]=0,["Id"]=1001030006,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030007] = {["Award"]=34000,["Condition"]={[1]=1001030007,[2]=0,[3]=0},["Desc"]="Get Zhantan's 5-Star weapon",["Duration"]=0,["Id"]=1001030007,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030008] = {["Award"]=34002,["Condition"]={[1]=1001030008,[2]=0,[3]=0},["Desc"]="Zhantan's 5-Star weapon synchronization: Level 5",["Duration"]=0,["Id"]=1001030008,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030009] = {["Award"]=34001,["Condition"]={[1]=1001030009,[2]=0,[3]=0},["Desc"]="Zhantan's 5-Star weapon: Level 90",["Duration"]=0,["Id"]=1001030009,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
+   [100800] = {
+     Award = 10831,
+     Condition = {
+@@
+     Name = "Chapter 8 Main Quest 3",
+     Priority = 0,
+     RestTime = ""
+-  }
++  },
++  [1001029001] = {["Award"]=34000,["Condition"]={[1]=1001029001,[2]=0,[3]=0},["Desc"]="Black Florence's power reaches 3,000",["Duration"]=0,["Id"]=1001029001,["Jump"]=0,["Name"]="Character Achievement - Black Florence",["Priority"]=0,["RestTime"]=""},
++  [1001029002] = {["Award"]=34001,["Condition"]={[1]=1001029002,[2]=0,[3]=0},["Desc"]="Black Florence's power reaches 7,000",["Duration"]=0,["Id"]=1001029002,["Jump"]=0,["Name"]="Character Achievement - Black Florence",["Priority"]=0,["RestTime"]=""},
++  [1001029003] = {["Award"]=34131,["Condition"]={[1]=1001029003,[2]=0,[3]=0},["Desc"]="Black Florence's power reaches 12,000",["Duration"]=0,["Id"]=1001029003,["Jump"]=0,["Name"]="Character Achievement - Black Florence",["Priority"]=0,["RestTime"]=""},
++  [1001029004] = {["Award"]=34000,["Condition"]={[1]=1001029004,[2]=0,[3]=0},["Desc"]="All of Black Florence's skills are at the highest level",["Duration"]=0,["Id"]=1001029004,["Jump"]=0,["Name"]="Character Achievement - Black Florence",["Priority"]=0,["RestTime"]=""},
++  [1001029005] = {["Award"]=34001,["Condition"]={[1]=1001029005,[2]=0,[3]=0},["Desc"]="Black Florence's potential: Level 3",["Duration"]=0,["Id"]=1001029005,["Jump"]=0,["Name"]="Character Achievement - Black Florence",["Priority"]=0,["RestTime"]=""},
++  [1001029006] = {["Award"]=34002,["Condition"]={[1]=1001029006,[2]=0,[3]=0},["Desc"]="Black Florence's potential: Highest level",["Duration"]=0,["Id"]=1001029006,["Jump"]=0,["Name"]="Character Achievement - Black Florence",["Priority"]=0,["RestTime"]=""},
++  [1001029007] = {["Award"]=34000,["Condition"]={[1]=1001029007,[2]=0,[3]=0},["Desc"]="Get Black Florence's 5-Star weapon",["Duration"]=0,["Id"]=1001029007,["Jump"]=0,["Name"]="Character Achievement - Black Florence",["Priority"]=0,["RestTime"]=""},
++  [1001029008] = {["Award"]=34002,["Condition"]={[1]=1001029008,[2]=0,[3]=0},["Desc"]="Black Florence's 5-Star weapon synchronization: Level 5",["Duration"]=0,["Id"]=1001029008,["Jump"]=0,["Name"]="Character Achievement - Black Florence",["Priority"]=0,["RestTime"]=""},
++  [1001029009] = {["Award"]=34001,["Condition"]={[1]=1001029009,[2]=0,[3]=0},["Desc"]="Black Florence's 5-Star weapon: Level 90",["Duration"]=0,["Id"]=1001029009,["Jump"]=0,["Name"]="Character Achievement - Black Florence",["Priority"]=0,["RestTime"]=""}
+ }
+ 
+chunk: XLS/item/item.lua
+targets: global
+@@
+     Type = 1,
+     WorldDesc = LanguageMgr:get_text("3431")
+   },
+-  [20030] = {
+-    AbroadRecoveryTime = "",
+-    Arg = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    CodeKey = "",
+-    Desc = LanguageMgr:get_text("3287"),
+-    HeapCount = 999999,
+-    Icon = "it_01_char_pro_1001030",
+-    Id = 20030,
+-    Jump = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0,
+-      [4] = 0,
+-      [5] = 0,
+-      [6] = 0,
+-      [7] = 0,
+-      [8] = 0,
+-      [9] = 0,
+-      [10] = 0,
+-      [11] = 0
+-    },
+-    MailID = 0,
+-    MaxCount = 99999999,
+-    Name = LanguageMgr:get_text("13884"),
+-    OverdueArg = 0,
+-    OverdueType = 0,
+-    Priority = 0,
+-    Quality = 5,
+-    ReclaimType = 1,
+-    RecoveryCount = 0,
+-    RecoveryTime = "",
+-    RecoveryType = "",
+-    RetrieveId = 0,
+-    SellId = 0,
+-    Type = 1,
+-    WorldDesc = [[
+-Follow the overlapping shadows and you can glimpse that singular existence, like a flawless form, like a thought of supreme beauty, harmonious and perfect.
+-The instant one perceives the Form is the moment of stepping toward the source.]]
+-  },
++  [20030] = {["AbroadRecoveryTime"]="",["Arg"]={[1]=0,[2]=0,[3]=0},["CodeKey"]="",["Desc"]=LanguageMgr:get_text("3287"),["HeapCount"]=999999,["Icon"]="it_01_char_pro_1001030",["Id"]=20030,["Jump"]={[1]=0,[2]=0,[3]=0,[4]=0,[5]=0,[6]=0,[7]=0,[8]=0,[9]=0,[10]=0,[11]=0},["MailID"]=0,["MaxCount"]=99999999,["Name"]=LanguageMgr:get_text("13884"),["OverdueArg"]=0,["OverdueType"]=0,["Priority"]=0,["Quality"]=5,["ReclaimType"]=1,["RecoveryCount"]=0,["RecoveryTime"]="",["RecoveryType"]="",["RetrieveId"]=0,["SellId"]=0,["Type"]=1,["WorldDesc"]="Follow the overlapping shadows and you can glimpse that singular existence, like a flawless form, like a thought of supreme beauty, harmonious and perfect.\nThe instant one perceives the Form is the moment of stepping toward the source."},
+   [700001] = {
+     AbroadRecoveryTime = "",
+     Arg = {
+@@
+     HeapCount = 0,
+     Icon = "wjmp-1001030",
+     Id = 942030,
++    Jump = {
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0
++    },
++    MailID = 0,
++    MaxCount = 1,
++    Name = LanguageMgr:get_text("8820"),
++    OverdueArg = 0,
++    OverdueType = 0,
++    Priority = 97,
++    Quality = 3,
++    ReclaimType = 1,
++    RecoveryCount = 0,
++    RecoveryTime = "",
++    RecoveryType = "",
++    RetrieveId = 0,
++    SellId = 0,
++    Type = 22,
++    WorldDesc = ""
++  },
++  [942029] = {
++    AbroadRecoveryTime = "",
++    Arg = {
++      0,
++      0,
++      0
++    },
++    CodeKey = "",
++    Desc = "A decoration obtained after completing achievements related to the character Black Florence.",
++    HeapCount = 0,
++    Icon = "wjmp-1001029",
++    Id = 942029,
+     Jump = {
+       0,
+       0,
+chunk: XLS/player/business_card.lua
+targets: global
+@@
+     RankingListIcon = "mpbj-1001030",
+     Type = 1,
+     isHide = 0
++  },
++  [942029] = {
++    BuddyID = 1001029,
++    Desc = "A decoration obtained after completing achievements related to the character Black Florence.",
++    Icon = "mpbj-1001029",
++    Id = 942029,
++    Name = LanguageMgr:get_text("8820"),
++    Priority = 0,
++    Quality = 3,
++    RankingListIcon = "mpbj-1001029",
++    Type = 1,
++    isHide = 0
+   }
+ }
+ 
+chunk: XLS/player/player_avatar.lua
+targets: global
+@@
+     Icon = "tx_player_30",
+     Id = 700073,
+     MaxCount = 1,
+-    Name = "Zhantan\194\183Avatar",
++    Name = "Zhantan·Avatar",
++    Priority = 5,
++    Quality = 3,
++    RetrieveId = 0,
++    Type = 1
++  },
++  [700074] = {
++    BuddyID = 1001029,
++    CodeKey = "",
++    Desc = "A decoration obtained after retrieving Black Florence",
++    HeapCount = 1,
++    Icon = "tx_player_29",
++    Id = 700074,
++    MaxCount = 1,
++    Name = "Black Florence·Avatar",
+     Priority = 5,
+     Quality = 3,
+     RetrieveId = 0,
+chunk: XLS/title/title.lua
+targets: global
+@@
+     Type = 1,
+     UnlockingMethod = LanguageMgr:get_text("1918")
+   },
+-  [913001] = {
+-    BaseMap = "Icon/Title/C100103001",
+-    BaseMapPreview = "Icon/Title/C100103001",
+-    BuddyID = 1001030,
+-    Describe = "A symbol of experiences shared with Zhantan.",
+-    GroupId = 1001030,
+-    Id = 913001,
+-    Jump = 1,
+-    Level = 1,
+-    Name = "Master of a Hundred Schemes",
+-    Priority = 1,
+-    Quality = 1,
+-    ShowLevel = 1,
+-    Type = 1,
+-    UnlockingMethod = "Obtained by completing the \"Master of a Hundred Schemes\" series of achievements."
+-  },
+-  [913002] = {
+-    BaseMap = "Icon/Title/C100103001",
+-    BaseMapPreview = "Icon/Title/C100103001",
+-    BuddyID = 1001030,
+-    Describe = "A symbol of experiences shared with Zhantan.",
+-    GroupId = 1001030,
+-    Id = 913002,
+-    Jump = 1,
+-    Level = 2,
+-    Name = "Master of a Hundred Schemes",
+-    Priority = 1,
+-    Quality = 2,
+-    ShowLevel = 1,
+-    Type = 1,
+-    UnlockingMethod = "Obtained by completing the \"Master of a Hundred Schemes\" series of achievements."
+-  },
+-  [913003] = {
+-    BaseMap = "Icon/Title/C100103001",
+-    BaseMapPreview = "Icon/Title/C100103001",
+-    BuddyID = 1001030,
+-    Describe = "A symbol of experiences shared with Zhantan.",
+-    GroupId = 1001030,
+-    Id = 913003,
+-    Jump = 1,
+-    Level = 3,
+-    Name = "Master of a Hundred Schemes",
+-    Priority = 1,
+-    Quality = 3,
+-    ShowLevel = 1,
+-    Type = 1,
+-    UnlockingMethod = "Obtained by completing the \"Master of a Hundred Schemes\" series of achievements."
+-  }
++  [913001] = {["BaseMap"]="Icon/Title/C100103001",["BaseMapPreview"]="Icon/Title/C100103001",["BuddyID"]=1001030,["Describe"]="A symbol of experiences shared with Zhantan.",["GroupId"]=1001030,["Id"]=913001,["Jump"]=1,["Level"]=1,["Name"]="Master of a Hundred Schemes",["Priority"]=1,["Quality"]=1,["ShowLevel"]=1,["Type"]=1,["UnlockingMethod"]="Obtained by completing the \"Master of a Hundred Schemes\" series of achievements."},
++  [913002] = {["BaseMap"]="Icon/Title/C100103001",["BaseMapPreview"]="Icon/Title/C100103001",["BuddyID"]=1001030,["Describe"]="A symbol of experiences shared with Zhantan.",["GroupId"]=1001030,["Id"]=913002,["Jump"]=1,["Level"]=2,["Name"]="Master of a Hundred Schemes",["Priority"]=1,["Quality"]=2,["ShowLevel"]=1,["Type"]=1,["UnlockingMethod"]="Obtained by completing the \"Master of a Hundred Schemes\" series of achievements."},
++  [913003] = {["BaseMap"]="Icon/Title/C100103001",["BaseMapPreview"]="Icon/Title/C100103001",["BuddyID"]=1001030,["Describe"]="A symbol of experiences shared with Zhantan.",["GroupId"]=1001030,["Id"]=913003,["Jump"]=1,["Level"]=3,["Name"]="Master of a Hundred Schemes",["Priority"]=1,["Quality"]=3,["ShowLevel"]=1,["Type"]=1,["UnlockingMethod"]="Obtained by completing the \"Master of a Hundred Schemes\" series of achievements."},
++  [912901] = {["BaseMap"]="Icon/Title/C100102901",["BaseMapPreview"]="Icon/Title/C100102901",["BuddyID"]=1001029,["Describe"]="A symbol of experiences shared with Black Florence.",["GroupId"]=1001029,["Id"]=912901,["Jump"]=1,["Level"]=1,["Name"]="Crownless",["Priority"]=1,["Quality"]=1,["ShowLevel"]=1,["Type"]=1,["UnlockingMethod"]="Obtained by completing the \"Crownless\" series of achievements."},
++  [912902] = {["BaseMap"]="Icon/Title/C100102901",["BaseMapPreview"]="Icon/Title/C100102901",["BuddyID"]=1001029,["Describe"]="A symbol of experiences shared with Black Florence.",["GroupId"]=1001029,["Id"]=912902,["Jump"]=1,["Level"]=2,["Name"]="Crownless",["Priority"]=1,["Quality"]=2,["ShowLevel"]=1,["Type"]=1,["UnlockingMethod"]="Obtained by completing the \"Crownless\" series of achievements."},
++  [912903] = {["BaseMap"]="Icon/Title/C100102901",["BaseMapPreview"]="Icon/Title/C100102901",["BuddyID"]=1001029,["Describe"]="A symbol of experiences shared with Black Florence.",["GroupId"]=1001029,["Id"]=912903,["Jump"]=1,["Level"]=3,["Name"]="Crownless",["Priority"]=1,["Quality"]=3,["ShowLevel"]=1,["Type"]=1,["UnlockingMethod"]="Obtained by completing the \"Crownless\" series of achievements."}
+ }
+ 

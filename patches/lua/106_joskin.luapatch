@@ -1,0 +1,877 @@
+# Patch record #131: Joint Operations screens made usable: room screen, English, readable buttons
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 106
+title: Joint Operations screens made usable: room screen, English, readable buttons [joskin]
+chunk: gamelogic/activity/online_battle_act.lua
+@@ M:on_roominfo
+     end
+   end
+   UIMgr:try_hide_ui("online_battle_match_tips")
++  if self.v_waiting_math then
++    UIMgr:try_hide_ui("online_battle_tips")
++    UIMgr:try_hide_ui("online_battle_point_detail")
++  end
+   UIMgr:try_hide_ui("online_battle_point")
+   UIMgr:get_ui("online_team"):ui_show(data.epi_id)
+   self.v_waiting_math = nil
+chunk: uimodule/chapter/sub_panels/chapter_challenge.lua
+@@ ui:_create_joint_tile
+       kong:SetActive(false)
+     end
+     Util.get_child_gameobj("Content/Red", obj):SetActive(false)
++    require("uimodule.stage_activity.online_battle.online_battle_helper").tile_art(self, obj)
+     self:set_ui_lock(obj, false)
+     self:set_button_listener(Util.get_button(nil, obj), function()
+       require("uimodule.stage_activity.online_battle.online_battle_helper").open_roster(20030101)
+chunk: uimodule/stage_activity/online_battle/online_battle_helper.lua
+@@ helper.show_joint_reward
+   end
+ end
+ 
++local JO_ART = {
++  background = "UIChapter/Weekly_dbg",
++  tile = "UIBossChal/bosstz_bg_boss_4",
++  back_arrow = "UICommon2/Btn/Common_an_fh02",
++  frame = "UICommon2/Bg/Common_bg_bdkuang",
++  money_bar = "UICommon2/Com/Main_bg_huobi",
++  panel = "Common/Common_db_tytc03"
++}
++local JO_TILE = {
++  w = 516,
++  h = 314,
++  x = 144,
++  shown_w = 309,
++  shown_h = 300
++}
++local JO_TILE_HEIGHT, JO_TILE_BOTTOM, JO_TILE_CENTRE = 310, -120, -5
++local JO_LIFT = 0.09
++local JO_POP_W, JO_POP_H = 888, 552
++local JO_POP_BTN_W, JO_POP_BTN_H, JO_POP_BTN_X, JO_POP_BTN_UP = 352, 81, 189, 91
++local JO_INK = {
++  0.16,
++  0.16,
++  0.16
++}
++local JO_BG_W, JO_BG_H = 1920, 1080
++local JO_CREAM = {
++  1,
++  0.94,
++  0.84
++}
++local JO_BUTTONS = {
++  main = {
++    art = "UICommon2/Btn/Stage_btn_middle_light",
++    tint = 1,
++    text = {
++      1,
++      1,
++      1
++    }
++  },
++  alt = {
++    art = "UICommon2/Btn/Stage_btn_middle_white",
++    tint = 1,
++    text = {
++      0.16,
++      0.16,
++      0.16
++    }
++  },
++  dark = {
++    art = "UICommon2/Btn/Stage_btn_middle_dark",
++    tint = 1,
++    text = {
++      0.96,
++      0.93,
++      0.89
++    }
++  },
++  off = {
++    art = "UICommon2/Btn/Stage_btn_middle_dark",
++    tint = 0.75,
++    text = {
++      0.62,
++      0.59,
++      0.55
++    }
++  }
++}
++
++local function jo_color(rgb, a)
++  return UnityEngine.Color(rgb[1], rgb[2], rgb[3], a or 1)
++end
++
++local function jo_rect(obj, ax, ay, px, py, x, y, w, h)
++  local rect = Util.get_rect_transform(nil, obj)
++  rect.component:SetAnchoredMinMax(ax, ay, ax, ay)
++  rect.component:SetPivot(px, py)
++  rect.component:SetAnchoredPositionA(x, y)
++  if nil ~= w then
++    rect:SetSizeDeltaA(w, h)
++  end
++end
++
++local function jo_image(obj)
++  return obj:GetComponent("UnityEngine.UI.Image")
++end
++
++local function jo_hide_children(obj, keep)
++  for i = 0, obj.transform.childCount - 1 do
++    local child = obj.transform:GetChild(i)
++    if child.name ~= keep then
++      child.gameObject:SetActive(false)
++    end
++  end
++end
++
++local function jo_no_translate(obj)
++  pcall(function()
++    obj:GetComponent("UILanguage").enabled = false
++  end)
++end
++
++function helper.load_art(image, art, texture_owner)
++  local ok, err = pcall(function()
++    ResMgr:load_set_icon(image, art, nil, nil ~= texture_owner, texture_owner)
++  end)
++  if not ok then
++    Log.Error("joint ui art failed: " .. art .. " " .. tostring(err))
++  end
++  return ok
++end
++
++local function jo_picture(source, parent, name)
++  local obj = UnityGameObject.Instantiate(source, parent)
++  obj.name = name
++  obj:SetActive(true)
++  local button = obj:GetComponent("UnityEngine.UI.Button")
++  if nil ~= button then
++    button.enabled = false
++  end
++  jo_hide_children(obj)
++  return obj
++end
++
++function helper.label_lift(button_height)
++  return button_height * JO_LIFT
++end
++
++function helper.skin_button(img, text, kind)
++  local style = JO_BUTTONS[kind] or JO_BUTTONS.main
++  if helper.load_art(img, style.art) then
++    img.color = UnityEngine.Color(style.tint, style.tint, style.tint, 1)
++  end
++  text.color = jo_color(style.text)
++end
++
++function helper.fit_background(obj, area_w, area_h)
++  if nil == area_w or nil == area_h or area_w < 400 or area_h < 400 then
++    area_w, area_h = 2400, 1800
++  end
++  local k = math.max(area_w / JO_BG_W, area_h / JO_BG_H)
++  jo_rect(obj, 0.5, 0.5, 0.5, 0.5, 0, 0, JO_BG_W * k, JO_BG_H * k)
++end
++
++function helper.add_background(ui, parent, source)
++  local found = parent:Find("JtBg")
++  local obj
++  if nil ~= found then
++    obj = found.gameObject
++  else
++    obj = jo_picture(source, parent, "JtBg")
++    obj.transform:SetAsFirstSibling()
++    local img = jo_image(obj)
++    if helper.load_art(img, JO_ART.background, ui) then
++      img.color = UnityEngine.Color(1, 1, 1, 1)
++    else
++      img.color = UnityEngine.Color(0.05, 0.05, 0.07, 1)
++    end
++    img.raycastTarget = true
++  end
++  local area = ui.v_object.transform.rect
++  helper.fit_background(obj, area.width, area.height)
++  return obj
++end
++
++function helper.game_back(ui, parent, source, title, on_click)
++  if parent:Find("JtGameBack") ~= nil then
++    return
++  end
++  local obj = UnityGameObject.Instantiate(source, parent)
++  obj.name = "JtGameBack"
++  obj:SetActive(true)
++  jo_hide_children(obj, "Text")
++  jo_rect(obj, 0, 1, 0, 1, 30, -30, 520, 88)
++  local hit = jo_image(obj)
++  hit.color = UnityEngine.Color(0, 0, 0, 0)
++  hit.raycastTarget = true
++  local arrow = jo_picture(source, obj.transform, "Arrow")
++  jo_rect(arrow, 0, 0.5, 0, 0.5, 14, 0, 76, 39)
++  local arrow_img = jo_image(arrow)
++  helper.load_art(arrow_img, JO_ART.back_arrow)
++  arrow_img.color = jo_color(JO_CREAM)
++  arrow_img.raycastTarget = false
++  local label = obj.transform:Find("Text").gameObject
++  label:SetActive(true)
++  jo_no_translate(label)
++  jo_rect(label, 0, 0.5, 0, 0.5, 112, 0, 400, 60)
++  local text = Util.get_text(nil, label)
++  text.text = title
++  text.fontSize = 34
++  text.color = jo_color(JO_CREAM)
++  text.alignment = UnityEngine.TextAnchor.MiddleLeft
++  text.horizontalOverflow = UnityEngine.HorizontalWrapMode.Overflow
++  text.raycastTarget = false
++  ui:set_button_listener(Util.get_button(nil, obj), on_click)
++  obj.transform:SetAsLastSibling()
++end
++
++function helper.tile_art(ui, tile)
++  local ok, err = pcall(function()
++    local content = tile.transform:Find("Content")
++    if content:Find("JtArt") ~= nil then
++      return
++    end
++    local old = content:Find("Bg2")
++    local obj = UnityGameObject.Instantiate(old.gameObject, content)
++    obj.name = "JtArt"
++    jo_hide_children(obj)
++    local group = obj:GetComponent("CanvasGroup")
++    if nil ~= group then
++      group.alpha = 1
++    end
++    local img = jo_image(obj)
++    if not helper.load_art(img, JO_ART.tile, ui) then
++      obj:SetActive(false)
++      return
++    end
++    img.color = UnityEngine.Color(1, 1, 1, 1)
++    img.raycastTarget = false
++    local k = JO_TILE_HEIGHT / JO_TILE.shown_h
++    local off_x = (JO_TILE.x + JO_TILE.shown_w / 2 - JO_TILE.w / 2) * k
++    local off_y = (JO_TILE.shown_h / 2 - JO_TILE.h / 2) * k
++    jo_rect(obj, 0.5, 0.5, 0.5, 0.5, JO_TILE_CENTRE - off_x, JO_TILE_BOTTOM + JO_TILE_HEIGHT / 2 - off_y, JO_TILE.w * k, JO_TILE.h * k)
++    obj.transform:SetSiblingIndex(old:GetSiblingIndex() + 1)
++    jo_image(old.gameObject).enabled = false
++  end)
++  if not ok then
++    Log.Error("joint tile art failed: " .. tostring(err))
++  end
++end
++
++local jo_make_arrows = helper.add_stage_arrows
++
++function helper.add_stage_arrows(ui)
++  local ok, err = pcall(function()
++    local banner = ui.v_uicompents.Title_img.transform
++    if banner:Find("JtPrev") ~= nil then
++      return
++    end
++    jo_make_arrows(ui)
++    for _, spec in ipairs({
++      {"JtNext", 0},
++      {"JtPrev", -286}
++    }) do
++      local arrow = ui.v_object.transform:Find(spec[1])
++      arrow:SetParent(banner, false)
++      jo_rect(arrow.gameObject, 1, 0, 1, 1, spec[2], -14, 266, 61)
++      local label = arrow:Find("Text").gameObject
++      jo_rect(label, 0.5, 0.5, 0.5, 0.5, 0, helper.label_lift(61), 266, 61)
++      local text = Util.get_text(nil, label)
++      text.fontSize = 32
++      helper.skin_button(jo_image(arrow.gameObject), text, "dark")
++    end
++  end)
++  if not ok then
++    Log.Error("joint stage arrows failed: " .. tostring(err))
++  end
++end
++
++local function jo_bottom_button(ui, name, x, kind, state, need)
++  local obj = ui.v_uiobjects[name]
++  jo_rect(obj, 1, 0, 0.5, 0.5, x, 108, 340, 78)
++  local holder = nil ~= state and obj.transform:Find(state) or obj.transform
++  local label = holder:Find("Text").gameObject
++  local text = Util.get_text(nil, label)
++  helper.skin_button(jo_image(obj), text, kind)
++  local cost = holder:Find(need)
++  local free = nil ~= cost and Util.get_text(nil, cost.gameObject).text == "0"
++  for _, part in ipairs({
++    "Bg",
++    "ForceIcon",
++    need
++  }) do
++    local piece = holder:Find(part)
++    if nil ~= piece then
++      piece.gameObject:SetActive(not free)
++    end
++  end
++  if free then
++    jo_rect(label, 0.5, 0.5, 0.5, 0.5, 0, helper.label_lift(78), 340, 78)
++    text.alignment = UnityEngine.TextAnchor.MiddleCenter
++    text.fontSize = 32
++  end
++  local waiting = obj.transform:Find("MatchingState_")
++  if nil ~= waiting then
++    local dots = waiting:Find("Text")
++    if nil ~= dots then
++      Util.get_text(nil, dots.gameObject).color = jo_color(JO_BUTTONS[kind].text)
++    end
++  end
++end
++
++function helper.skin_stage_screen(ui)
++  local function step(what, fn)
++    local ok, err = pcall(fn)
++    
++    if not ok then
++      Log.Error("joint stage screen: " .. what .. " failed: " .. tostring(err))
++    end
++  end
++  
++  local root = ui.v_object.transform
++  step("no tap close", function()
++    ui.v_uiobjects.BtnRet:GetComponent("UnityEngine.UI.Button").enabled = false
++  end)
++  step("background", function()
++    helper.add_background(ui, root:Find("FullScreenBackground") or root, ui.v_uiobjects.BtnRet)
++  end)
++  step("no recommendations", function()
++    ui.v_uiobjects.InfoParent:SetActive(false)
++  end)
++  step("rewards title", function()
++    local title = root:Find("SafeArea/StInfo/SiRewardList_/Title")
++    jo_image(title.gameObject).enabled = false
++    jo_rect(title.gameObject, 1, 0.5, 1, 0.5, 0, 92)
++    local label = title:Find("Text").gameObject
++    jo_rect(label, 0.5, 0.5, 0.5, 0.5, -77, 2.5, 200, 60)
++    local text = Util.get_text(nil, label)
++    text.alignment = UnityEngine.TextAnchor.MiddleLeft
++    text.horizontalOverflow = UnityEngine.HorizontalWrapMode.Overflow
++  end)
++  step("clarity bar", function()
++    local img = jo_image(root:Find("SafeArea/Asset/Bg").gameObject)
++    if helper.load_art(img, JO_ART.money_bar) then
++      img.color = UnityEngine.Color(1, 1, 1, 0.9)
++    end
++  end)
++  step("create room button", function()
++    jo_bottom_button(ui, "BtnCreateRoom", -560, "main", nil, "CreateNeed_")
++  end)
++  step("quick match button", function()
++    jo_bottom_button(ui, "BtnMatch", -195, "alt", "NormalState_", "MatchNeed_")
++  end)
++  step("back button", function()
++    local plain = root:Find("JtBack")
++    if nil ~= plain then
++      plain.gameObject:SetActive(false)
++    end
++    helper.game_back(ui, root:Find("SafeArea") or root, ui.v_uiobjects.BtnCreateRoom, "Multiplayer Combat", function()
++      helper.stage_back(ui)
++    end)
++  end)
++end
++
++local function jo_popup_panel(ui, panel, w, h)
++  local rect = Util.get_rect_transform(nil, panel)
++  rect:SetSizeDeltaA(w, h)
++  local img = jo_image(panel)
++  if helper.load_art(img, JO_ART.panel, ui) then
++    img.color = UnityEngine.Color(1, 1, 1, 1)
++  end
++  local title = panel.transform:Find("Title")
++  for _, line in ipairs({"Line1", "Line2"}) do
++    local old = title:Find(line)
++    if nil ~= old then
++      old.gameObject:SetActive(false)
++    end
++  end
++  jo_rect(title.gameObject, 0, 1, 0.5, 0.5, 87 * w / JO_POP_W + 200, -48.5 * h / JO_POP_H, 400, 60)
++  local text = Util.get_text(nil, title.gameObject)
++  text.color = jo_color(JO_INK)
++  text.alignment = UnityEngine.TextAnchor.MiddleLeft
++  text.horizontalOverflow = UnityEngine.HorizontalWrapMode.Overflow
++end
++
++local function jo_popup_button(button, x, y, px, py, kind)
++  jo_rect(button.gameObject, 0.5, 0.5, 0.5, 0.5, x - px, y - py, JO_POP_BTN_W, JO_POP_BTN_H)
++  local label = button:Find("Text").gameObject
++  jo_rect(label, 0.5, 0.5, 0.5, 0.5, 0, helper.label_lift(JO_POP_BTN_H), JO_POP_BTN_W, 50)
++  local text = Util.get_text(nil, label)
++  text.fontSize = 30
++  text.alignment = UnityEngine.TextAnchor.MiddleCenter
++  helper.skin_button(jo_image(button.gameObject), text, kind)
++  text.color = UnityEngine.Color(1, 1, 1, 1)
++  local english = button:Find("EnText")
++  if nil ~= english then
++    english.gameObject:SetActive(false)
++  end
++end
++
++local function jo_popup(ui, what, fn)
++  local ok, err = pcall(function()
++    local root = ui.v_object.transform
++    local dim = root:Find("FullScreenBackground")
++    if nil ~= dim and nil ~= jo_image(dim.gameObject) then
++      jo_image(dim.gameObject).color = UnityEngine.Color(0, 0, 0, 0.9)
++    end
++    local outside = root:Find("SafeArea/Return_")
++    if nil ~= outside then
++      outside.gameObject:GetComponent("UnityEngine.UI.Button").enabled = false
++    end
++    fn(root)
++  end)
++  if not ok then
++    Log.Error("joint pop-up " .. what .. " failed: " .. tostring(err))
++  end
++end
++
++function helper.refresh_level_range(ui)
++  local top = 1
++  for level in pairs(ShareRes.create("player.player_upgrade")) do
++    if type(level) == "number" and top < level then
++      top = level
++    end
++  end
++  ui.v_slider.minValue = 1
++  ui.v_slider.maxValue = top
++  ui.v_slider.value = 1
++  ui.v_left_lv_num.text = 1
++  ui.v_rgith_lv_num.text = top
++  ui.v_set_lv_num.text = 1
++  ui.v_min_lv_num.text = 1
++end
++
++function helper.set_level_enabled(ui, on)
++  local ok, err = pcall(function()
++    local row = ui.v_object.transform:Find("SafeArea/Bg/QuickIntoLevel").gameObject
++    local group = row:GetComponent("CanvasGroup")
++    if nil == group then
++      group = row:AddComponent(typeof(UnityEngine.CanvasGroup))
++    end
++    group.alpha = on and 1 or 0.35
++    group.interactable = on
++    ui.v_slider.interactable = on
++  end)
++  if not ok then
++    Log.Error("joint level slider failed: " .. tostring(err))
++  end
++end
++
++local function jo_level_row(ui, panel)
++  local label = panel:Find("QuickIntoLevel/SetLevel").gameObject
++  jo_no_translate(label)
++  jo_rect(label, 0.5, 0.5, 0.5, 0.5, -328, -3, 250, 52)
++  local text = Util.get_text(nil, label)
++  text.text = "Min Seer Level"
++  text.horizontalOverflow = UnityEngine.HorizontalWrapMode.Overflow
++  panel:Find("QuickIntoLevel/MinLevel").gameObject:SetActive(false)
++  helper.set_level_enabled(ui, 1 == UnityEngine.PlayerPrefs.GetInt("auto_match_remmber", 0))
++end
++
++function helper.skin_notice(ui)
++  jo_popup(ui, "notice", function(root)
++    local panel = root:Find("SafeArea/Common_")
++    jo_popup_panel(ui, panel.gameObject, JO_POP_W, JO_POP_H)
++    local y = JO_POP_BTN_UP - JO_POP_H / 2
++    for _, group in ipairs({
++      {
++        "Invite_",
++        "BtnInviteRefuse_",
++        "BtnInviteAgree_"
++      },
++      {
++        "Matching_",
++        "BtnMatchCancel_",
++        "BtnMatchBreach_"
++      },
++      {
++        "Room_",
++        "BtnRoomCancel_",
++        "BtnRoomBreach_"
++      }
++    }) do
++      local holder = panel:Find(group[1])
++      jo_popup_button(holder:Find(group[2]), -JO_POP_BTN_X, y, 10.5, 13, "dark")
++      jo_popup_button(holder:Find(group[3]), JO_POP_BTN_X, y, 10.5, 13, "main")
++    end
++  end)
++end
++
++function helper.skin_create_room(ui)
++  jo_popup(ui, "create room", function(root)
++    local panel = root:Find("SafeArea/Bg")
++    local w, h = 1036, 625
++    jo_popup_panel(ui, panel.gameObject, w, h)
++    local y = JO_POP_BTN_UP - h / 2
++    jo_popup_button(panel:Find("BtnCreateCancel_"), -JO_POP_BTN_X, y, 0, 0, "dark")
++    jo_popup_button(panel:Find("BtnCreateBreach_"), JO_POP_BTN_X, y, 0, 0, "main")
++    for _, state in ipairs({"UnSelect", "Select_"}) do
++      local label = panel:Find("QuickInto/AutoToggle_/" .. state .. "/Label")
++      if nil ~= label then
++        jo_rect(label.gameObject, 0.5, 0.5, 0.5, 0.5, 30, 7.4)
++      end
++    end
++    jo_level_row(ui, panel)
++  end)
++end
++
++local JO_BAR_H = 64
++local JO_GOLD = {
++  0.68,
++  0.58,
++  0.47
++}
++
++local function jo_bar_look(bar)
++  local img = jo_image(bar)
++  img.color = UnityEngine.Color(0, 0, 0, 0.8)
++  if bar.transform:Find("JtFrame") == nil then
++    local frame = jo_picture(bar, bar.transform, "JtFrame")
++    local rect = Util.get_rect_transform(nil, frame)
++    rect.component:SetAnchoredMinMax(0, 0, 1, 1)
++    rect.component:SetPivot(0.5, 0.5)
++    rect.component:SetAnchoredPositionA(0, 0)
++    rect:SetSizeDeltaA(0, 0)
++    frame.transform:SetAsFirstSibling()
++    local frame_img = jo_image(frame)
++    frame_img.raycastTarget = false
++    helper.skin_frame(frame_img, jo_color(JO_GOLD))
++  end
++end
++
++local function jo_bar_caption(obj, fallback)
++  local text = Util.get_text(nil, obj)
++  text.fontSize = 26
++  text.color = jo_color(JO_CREAM)
++  text.alignment = UnityEngine.TextAnchor.MiddleLeft
++  text.horizontalOverflow = UnityEngine.HorizontalWrapMode.Overflow
++  local ok, width = pcall(function()
++    return text.preferredWidth
++  end)
++  if not ok or type(width) ~= "number" or width < 50 then
++    width = fallback
++  end
++  return math.ceil(width) + 6
++end
++
++local function jo_bar_icon(obj, x, w, h, color)
++  jo_rect(obj, 0.5, 0.5, 0.5, 0.5, x, 0, w, h)
++  jo_image(obj).color = color
++end
++
++function helper.skin_match_bar(ui)
++  local function step(what, fn)
++    local ok, err = pcall(fn)
++    
++    if not ok then
++      Log.Error("joint match bar: " .. what .. " failed: " .. tostring(err))
++    end
++  end
++  
++  local root = ui.v_object.transform
++  step("matching", function()
++    local bar = root:Find("SafeArea/Matching_").gameObject
++    jo_bar_look(bar)
++    local caption = bar.transform:Find("Text").gameObject
++    local cw = jo_bar_caption(caption, 460)
++    local w = 64 + cw + 100
++    Util.get_rect_transform(nil, bar):SetSizeDeltaA(w, JO_BAR_H)
++    jo_rect(caption, 0.5, 0.5, 0.5, 0.5, -w / 2 + 64 + cw / 2, 0, cw, JO_BAR_H)
++    local time = caption.transform:Find("MatchTime_").gameObject
++    jo_rect(time, 1, 0.5, 0, 0.5, 4, 0, 90, JO_BAR_H)
++    local clock = Util.get_text(nil, time)
++    clock.color = UnityEngine.Color(1, 0.72, 0.42, 1)
++    clock.alignment = UnityEngine.TextAnchor.MiddleLeft
++    jo_bar_icon(bar.transform:Find("QuitMatchBtn_").gameObject, -w / 2 + 34, 36, 36, jo_color(JO_CREAM))
++  end)
++  step("invitation", function()
++    local bar = root:Find("SafeArea/Invited_").gameObject
++    jo_bar_look(bar)
++    local caption = bar.transform:Find("Text").gameObject
++    local cw = jo_bar_caption(caption, 390)
++    local w = 140 + cw + 70
++    Util.get_rect_transform(nil, bar):SetSizeDeltaA(w, JO_BAR_H)
++    jo_rect(caption, 0.5, 0.5, 0.5, 0.5, -w / 2 + 140 + cw / 2, 0, cw, JO_BAR_H)
++    jo_bar_icon(bar.transform:Find("BtnRefuse_").gameObject, -w / 2 + 40, 38, 39, UnityEngine.Color(0.9, 0.42, 0.36, 1))
++    jo_bar_icon(bar.transform:Find("BtnAccept_").gameObject, -w / 2 + 100, 38, 39, UnityEngine.Color(0.45, 0.85, 0.68, 1))
++    local spinner = bar.transform:Find("Waitting").gameObject
++    jo_rect(spinner, 0.5, 0.5, 0.5, 0.5, w / 2 - 34, 0, 24, 24)
++    jo_image(spinner).color = UnityEngine.Color(1, 1, 1, 0.12)
++    jo_image(spinner.transform:Find("Spin_/Icon").gameObject).color = jo_color(JO_CREAM)
++  end)
++end
++
++function helper.stage_back(ui)
++  if ActivityMgr:invoke(Act_ID, "get_in_matching") then
++    helper.quit_match(ui, function()
++    end)
++    return
++  end
++  ui:ui_hide()
++end
++
++function helper.skin_frame(img, color)
++  if helper.load_art(img, JO_ART.frame) then
++    pcall(function()
++      img.type = UnityEngine.UI.Image.Type.Sliced
++    end)
++    img.color = color
++  else
++    img.color = UnityEngine.Color(0, 0, 0, 0)
++  end
++end
++
+ return helper
+ 
+chunk: uimodule/stage_activity/online_battle/online_battle_match_tips.lua
+@@ ui:ui_on_show
+   self.v_tip_type = tip_type
+   self.v_param = param
+   OnlineHelper.fix_ui(self)
++  OnlineHelper.skin_match_bar(self)
+   self.v_invited:SetActive(self.v_tip_type == OnlineConfig.Quick_TIPS_TYPE.INVITATION)
+   self.v_matching:SetActive(self.v_tip_type == OnlineConfig.Quick_TIPS_TYPE.MATCH)
+   if self.v_tip_type == OnlineConfig.Quick_TIPS_TYPE.MATCH then
+chunk: uimodule/stage_activity/online_battle/online_battle_point_detail.lua
+@@ ui:ui_on_show
+   OnlineHelper.fix_ui(self)
+   OnlineHelper.add_back(self, "BtnCreateRoom")
+   OnlineHelper.add_stage_arrows(self)
++  OnlineHelper.skin_stage_screen(self)
+ end
+ 
+ function ui:ui_on_hide()
+chunk: uimodule/stage_activity/online_battle/online_battle_tips.lua
+@@ ui:ui_on_show
+   self.v_tip_type = tip_type
+   self.v_param = param
+   OnlineHelper.fix_ui(self)
++  OnlineHelper.skin_notice(self)
+   self.v_invite:SetActive(self.v_tip_type == OnlineConfig.Notice_TIPS_TYPE.INVITATION)
+   self.v_matching:SetActive(self.v_tip_type == OnlineConfig.Notice_TIPS_TYPE.MATCH)
+   self.v_room:SetActive(self.v_tip_type == OnlineConfig.Notice_TIPS_TYPE.ROOM)
+chunk: uimodule/stage_activity/online_battle/online_create_room_tips.lua
+@@ ui:ui_on_show
+   self.v_online_cfg = ShareRes.create("activity.online_battle", 1)
+   OnlineHelper.refresh_level_range(self)
+   OnlineHelper.fix_ui(self)
++  OnlineHelper.skin_create_room(self)
+ end
+ 
+ function ui:ui_on_hide()
+@@ ui:_onclick_create_room_btn
+ end
+ 
+ function ui:_onclick_create_room_btn()
+-  ActivityMgr:invoke(Act_ID, "request_create_room", self.v_point_id, self.v_slider.minValue, function()
++  ActivityMgr:invoke(Act_ID, "request_create_room", self.v_point_id, math.floor(self.v_slider.value), function()
+     self:ui_hide()
+     UIMgr:try_hide_ui("online_battle_point_detail")
+     UIMgr:get_ui("online_team"):ui_show(self.v_point_id)
+@@ ui:_onclick_auto_toggle
+ function ui:_onclick_auto_toggle(isOn)
+   local auto = isOn and 1 or 0
+   UnityPlayerPrefs.SetInt("auto_match_remmber", auto)
++  OnlineHelper.set_level_enabled(self, isOn)
+ end
+ 
+ function ui:_ondrag_slider()
+chunk: uimodule/stage_activity/online_battle/online_team.lua
+@@
+ local MAX_ROWS = 4
+ local CHG_DIFFICULTY = 90
+ local DIFF_EASY, DIFF_HARD = 1, 2
+-local DIFF_TEXT = {
+-  [DIFF_EASY] = "Easy   (suggested for Seer Lv. 1-40)",
+-  [DIFF_HARD] = "Hard   (suggested for Seer Lv. 40+)"
++local DIFF_NAME = {
++  [DIFF_EASY] = "Easy",
++  [DIFF_HARD] = "Hard"
+ }
+-local COL_TITLE = UnityEngine.Color(0.96, 0.86, 0.6, 1)
++local DIFF_ADVICE = {
++  [DIFF_EASY] = "Suggested for Seer Lv. 1-40",
++  [DIFF_HARD] = "Suggested for Seer Lv. 40+"
++}
++local COL_TITLE = UnityEngine.Color(1, 0.94, 0.84, 1)
+ local COL_TEXT = UnityEngine.Color(1, 1, 1, 1)
+ local COL_DIM = UnityEngine.Color(0.72, 0.72, 0.72, 1)
+ local COL_OK = UnityEngine.Color(0.55, 0.92, 0.55, 1)
+ local COL_WARN = UnityEngine.Color(1, 0.78, 0.4, 1)
+ local COL_BTN = UnityEngine.Color(0.55, 0.42, 0.28, 1)
+-local COL_BTN_OFF = UnityEngine.Color(0.28, 0.28, 0.3, 1)
+ local COL_BACK = UnityEngine.Color(0.05, 0.05, 0.07, 1)
+-local COL_ROW = UnityEngine.Color(1, 1, 1, 0.1)
++local COL_ROW = UnityEngine.Color(0, 0, 0, 0.6)
++local COL_FRAME = UnityEngine.Color(0.68, 0.58, 0.47, 1)
++local BTN_SHAPE = 4.35
+ local STATE_TEXT = {
+   [STATE.NOT_READY] = "Not ready",
+   [STATE.CHOICE_ROLE] = "Choosing character",
+@@ ui:_build
+   brect:SetSizeDeltaA(0, 0)
+   local bimg = back:GetComponent("UnityEngine.UI.Image")
+   bimg.color = COL_BACK
++  local bbtn = back:GetComponent("UnityEngine.UI.Button")
++  if bbtn then
++    bbtn.enabled = false
++  end
++  for i = 0, back.transform.childCount - 1 do
++    back.transform:GetChild(i).gameObject:SetActive(false)
++  end
+   self.v_jt_back = back
+   self.v_jt_rect = brect.component
+   local top = back.transform
++  self.v_jt_bg = OnlineHelper.add_background(self, top, self.v_uiobjects.Return)
+   self.v_jt_title = self:_clone_text(top, "JtTitle", 64, COL_TITLE, UnityEngine.TextAnchor.MiddleCenter)
+   self.v_jt_sub = self:_clone_text(top, "JtSub", 38, COL_DIM, UnityEngine.TextAnchor.MiddleCenter)
+   self.v_jt_hint = self:_clone_text(top, "JtHint", 32, COL_DIM, UnityEngine.TextAnchor.MiddleCenter)
++  self.v_jt_advice = self:_clone_text(top, "JtAdvice", 32, COL_TITLE, UnityEngine.TextAnchor.MiddleCenter)
+   self.v_jt_rows = {}
+   for i = 1, MAX_ROWS do
+     local row = {}
+@@ ui:_build
+     if rb then
+       rb.enabled = false
+     end
++    row.frame = UnityGameObject.Instantiate(self.v_uiobjects.Return, row.bg.transform)
++    row.frame.name = "Frame"
++    row.frame:SetActive(true)
++    local fb = row.frame:GetComponent("UnityEngine.UI.Button")
++    if fb then
++      fb.enabled = false
++    end
++    local fimg = row.frame:GetComponent("UnityEngine.UI.Image")
++    fimg.raycastTarget = false
++    OnlineHelper.skin_frame(fimg, COL_FRAME)
+     row.info = self:_clone_text(row.bg.transform, "Info", 40, COL_TEXT, UnityEngine.TextAnchor.MiddleLeft)
+     row.state = self:_clone_text(row.bg.transform, "State", 40, COL_TEXT, UnityEngine.TextAnchor.MiddleCenter)
+     row.kick = self:_clone_button(row.bg.transform, "Kick", function()
+@@ ui:_build
+     end)
+     self.v_jt_rows[i] = row
+   end
+-  self.v_jt_btn_leave = self:_clone_button(top, "JtLeave", function()
+-    OnlineHelper.quit_room(self)
+-  end)
+   self.v_jt_btn_ready = self:_clone_button(top, "JtReady", function()
+     self:_toggle_ready()
+   end)
+@@ ui:_build
+     end
+   end
+   back.transform:SetAsLastSibling()
++  OnlineHelper.game_back(self, top, self.v_jt_btn_src, "Leave Room", function()
++    OnlineHelper.quit_room(self)
++  end)
+ end
+ 
+ function ui:_layout()
+@@ ui:_layout
+   if w < 400 or h < 400 then
+     w, h = 1770, 1599
+   end
++  OnlineHelper.fit_background(self.v_jt_bg, w, h)
+   local rw = w - 160
+-  place(self.v_jt_title, 0, h / 2 - 100, w - 200, 90)
+-  place(self.v_jt_sub, 0, h / 2 - 180, w - 200, 56)
+-  place(self.v_jt_btn_leave.obj, -w / 2 + 190, h / 2 - 100, 290, 90)
+-  place(self.v_jt_btn_leave.label, 0, 0, 290, 90)
+-  for i, row in ipairs(self.v_jt_rows) do
+-    place(row.bg, 0, h / 2 - 340 - (i - 1) * 150, rw, 130)
+-    place(row.info, -rw / 2 + 440, 0, 840, 130)
+-    place(row.state, 110, 0, 360, 130)
+-    place(row.kick.obj, rw / 2 - 360, 0, 200, 90)
+-    place(row.kick.label, 0, 0, 200, 90)
+-    place(row.lead.obj, rw / 2 - 130, 0, 220, 90)
+-    place(row.lead.label, 0, 0, 220, 90)
+-  end
+-  local by = -h / 2 + 150
+-  local bw = (rw - 60) / 3
++  place(self.v_jt_title, 0, h / 2 - 140, w - 200, 90)
++  place(self.v_jt_sub, 0, h / 2 - 220, w - 200, 56)
++  local bw = math.min((rw - 80) / 3, 440)
++  local bh = bw / BTN_SHAPE
++  local by = -h / 2 + 130
+   for i, b in ipairs({
+     self.v_jt_btn_ready,
+     self.v_jt_btn_invite,
+     self.v_jt_btn_start
+   }) do
+-    local x = -rw / 2 + bw / 2 + (i - 1) * (bw + 30)
+-    place(b.obj, x, by, bw, 100)
+-    place(b.label, 0, 0, bw, 100)
++    place(b.obj, (i - 2) * (bw + 40), by, bw, bh)
++    place(b.label, 0, OnlineHelper.label_lift(bh), bw, bh)
+   end
+-  place(self.v_jt_hint, 0, by + 110, w - 160, 50)
+-  place(self.v_jt_btn_diff.obj, 0, by + 215, 900, 90)
+-  place(self.v_jt_btn_diff.label, 0, 0, 900, 90)
++  place(self.v_jt_hint, 0, by + 100, w - 160, 50)
++  place(self.v_jt_advice, 0, by + 170, w - 160, 44)
++  local dw, dh = 440, 440 / BTN_SHAPE
++  place(self.v_jt_btn_diff.obj, 0, by + 250, dw, dh)
++  place(self.v_jt_btn_diff.label, 0, OnlineHelper.label_lift(dh), dw, dh)
++  local top, bottom = h / 2 - 270, by + 250 + dh / 2 + 20
++  local step = math.min(150, (top - bottom) / 3)
++  local rh = step - 18
++  for i, row in ipairs(self.v_jt_rows) do
++    place(row.bg, 0, top - step / 2 - (i - 1) * step, rw, rh)
++    place(row.frame, 0, 0, rw, rh)
++    place(row.info, -rw / 2 + 440, 0, 840, rh)
++    place(row.state, 110, 0, 360, rh)
++    place(row.kick.obj, rw / 2 - 400, 0, 230, 230 / BTN_SHAPE)
++    place(row.kick.label, 0, OnlineHelper.label_lift(230 / BTN_SHAPE), 230, 230 / BTN_SHAPE)
++    place(row.lead.obj, rw / 2 - 145, 0, 250, 250 / BTN_SHAPE)
++    place(row.lead.label, 0, OnlineHelper.label_lift(250 / BTN_SHAPE), 250, 250 / BTN_SHAPE)
++  end
+ end
+ 
+-function ui:_set_btn(b, text, enabled)
++function ui:_set_btn(b, text, enabled, kind)
+   b.txt.horizontalOverflow = UnityEngine.HorizontalWrapMode.Overflow
+   b.txt.verticalOverflow = UnityEngine.VerticalWrapMode.Overflow
+-  b.txt.fontSize = 38
+-  b.txt.color = COL_TEXT
++  b.txt.fontSize = 32
+   b.txt.alignment = UnityEngine.TextAnchor.MiddleCenter
+   b.txt.raycastTarget = false
+   b.txt.text = text
+-  b.img.color = enabled and COL_BTN or COL_BTN_OFF
++  if enabled then
++  end
++  local want = kind or "main" or "off"
++  if b.kind ~= want then
++    b.kind = want
++    OnlineHelper.skin_button(b.img, b.txt, want)
++  end
+ end
+ 
+ function ui:_players()
+@@ ui:_refresh
+       row.kick.obj:SetActive(can_manage)
+       row.lead.obj:SetActive(can_manage)
+       if can_manage then
+-        self:_set_btn(row.kick, "Kick", true)
+-        self:_set_btn(row.lead, "Make Leader", true)
++        self:_set_btn(row.kick, "Kick", true, "dark")
++        self:_set_btn(row.lead, "Make Leader", true, "alt")
+       end
+     end
+   end
+-  self:_set_btn(self.v_jt_btn_leave, "< Leave Room", true)
+   local my_ready = nil ~= me and me.state == STATE.READY
+-  self:_set_btn(self.v_jt_btn_ready, my_ready and "Cancel Ready" or "Ready", true)
+-  self:_set_btn(self.v_jt_btn_invite, "Invite Friends", true)
++  self:_set_btn(self.v_jt_btn_ready, my_ready and "Cancel Ready" or "Ready", true, my_ready and "alt" or "main")
++  self:_set_btn(self.v_jt_btn_invite, "Invite Friends", true, "alt")
+   local can_start = is_leader and all_ready and #players >= 1
+   self:_set_btn(self.v_jt_btn_start, is_leader and "Start Battle" or "Leader starts", can_start)
+   local diff = info.jo_difficulty or DIFF_EASY
+-  self:_set_btn(self.v_jt_btn_diff, "Difficulty: " .. (DIFF_TEXT[diff] or DIFF_TEXT[DIFF_EASY]) .. (is_leader and "   (tap to change)" or ""), is_leader)
++  self:_set_btn(self.v_jt_btn_diff, "Difficulty: " .. (DIFF_NAME[diff] or DIFF_NAME[DIFF_EASY]), is_leader, "alt")
++  Util.get_text(nil, self.v_jt_advice).text = (DIFF_ADVICE[diff] or DIFF_ADVICE[DIFF_EASY]) .. (is_leader and "  -  tap the button to change" or "  -  the room leader chooses")
+   local hint = "Press Ready, then the leader presses Start Battle."
+   if is_leader and all_ready and #players < 2 then
+     hint = "Everyone is ready. You can start alone, or tap Invite Friends to wait for another player."

@@ -1,0 +1,17 @@
+# Patch record #84: Time and Thoughts
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 52
+title: Time and Thoughts [maze4]
+chunk: uimodule/activity/maze_game/ui_maze_game_task.lua
+targets: global ios
+@@ ui:refresh_task
+ end
+ 
+ function ui:refresh_task(task_group_id)
+-  self.v_task_group_id = task_group_id
++  if task_group_id then
++    self.v_task_group_id = task_group_id
++  end
+   self:clear_item()
+   local task_list = ShareRes.get_task_group_cfg(self.v_task_group_id)
+   local task_id_list = {}

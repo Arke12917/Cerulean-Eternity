@@ -1,0 +1,19 @@
+# Patch record #90: Home-screen frame 0 keeps Forsaken Eternity after a Character Trial
+# Symptom: after selecting a character trial and pressing Back (not Home) the Forsaken Eternity frame on the home screen
+# shows the Whispers of the Stars art until the home screen is rebuilt (the next `go_to_main`, "hub reload").
+# Fix: once the second frame exists (`self.v_second_act_frame_created`) the override in `main_scene_set_tex` uses
+# activity 25 (texture and ActName), the same activity #12 puts on frame 0, so a later `main_scene_set_tex` is a no-op
+# for it.
+patch: 64
+title: Home-screen frame 0 keeps Forsaken Eternity after a Character Trial [frameoverride]
+chunk: uimodule/uimain/uimain.lua
+@@ ui:main_scene_set_tex
+   end
+   local version_activity_id = TimeLimitedActMgr:get_version_activity_id()
+   if version_activity_id then
++    if self.v_second_act_frame_created then
++      version_activity_id = 25
++    end
+     local target = MR[0]
+     local time_limited_activity_cfg = ShareRes.create("activity.time_limited_activity")[version_activity_id]
+     ResMgr:load_set_mat_texture(target, time_limited_activity_cfg.TexturePath)

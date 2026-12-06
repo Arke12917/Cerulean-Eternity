@@ -1,0 +1,15 @@
+# Step ZT_M22B of the build chain. The patch record has no entry for it yet.
+patch: 50
+title: zt_m22b (not described in the patch record yet)
+pack: luaconfig
+chunk: XLS/condition/condition.lua
+targets: global
+@@
+     Value = 1
+   },
+   [670125] = {
+-    Desc = "\230\139\165\230\156\137\229\183\180\230\139\137\232\142\177\229\141\161\229\144\142\232\167\163\233\148\129",
++    Desc = LanguageMgr:get_text("16909"),
+     Id = 670125,
+     Param = {
+       1001025,

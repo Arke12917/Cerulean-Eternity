@@ -1,0 +1,77 @@
+# Patch record #117: the single-pull character reveal shows the second element icon
+# Symptom (user, ipad photo of her reveal): only the Fire icon, no Dark, although #115 put `refresh_second_element_icon`
+# into `set_info_view`. Cause (prefab + clip decode): the info block is revealed by a PlayableDirector
+# (`UIDraw_movie.prefab`, clip `Recorded (1)`, 0.7 s) that animates the ORIGINAL icon's scale (Transform attr 3) and
+# colour / alpha on `InfoView_/CharInfo_/CharElement_` from 0 to 1; the helper clones the icon with `Instantiate` at
+# `set_info_view` time, while the original is still at its t = 0 state (scale 0 / alpha 0), nothing animates the clone,
+# so it stays invisible. Rule for any screen whose icon is animated in: clone AFTER the animation.
+patch: 89
+title: the single-pull character reveal shows the second element icon [revealel2]
+chunk: uimodule/ui_draw_card/uidrawcard_movie_panel.lua
+@@ ui:clear_timer
+     Timer:remove_timer(self.v_timer_info_show)
+     self.v_timer_info_show = nil
+   end
++  self.v_ele2_sync = nil
+ end
+ 
+ function ui:release_model_obj()
+@@ ui:do_load_next
+       self:add_shadow_mat()
+       self.v_timer_light = Timer:add_timer("uidrawcard_movie_panel_timer_light", 1.35, function()
+         self.v_info_show_pd:Play()
++        local ele2_char_id = self.v_char_id
++        local ele2_image = self.v_uicompents.CharElement_img
++        require("uimodule.character.char_helper").refresh_second_element_icon(ele2_image, ele2_char_id)
++        
++        function self.v_ele2_sync()
++          pcall(function()
++            local ele2_parent = ele2_image.transform.parent
++            for i = 0, ele2_parent.childCount - 1 do
++              local child = ele2_parent:GetChild(i)
++              if "EleIcon2_" == child.name then
++                child.localScale = ele2_image.transform.localScale
++                local c = ele2_image.color
++                Util.get_image(nil, child.gameObject):SetGraphicColor(c.r, c.g, c.b, c.a)
++              end
++            end
++          end)
++        end
++        
++        self.v_ele2_char = ele2_char_id
++        self.v_ele2_until = Global.time + 2.0
++        self.v_ele2_sync()
+         if self.v_timeline_helper then
+           self.v_timeline_helper.enabled = false
+           self:point_light_mat_set()
+@@ ui:set_info_view
+     Char_Helper.set_buddy_tag_txt(self.v_uicompents.Tag1_txt, self.v_uicompents.Tag2_txt, buddy_config)
+     quality = buddy_config.Quality
+     ResMgr:load_set_icon(uicom.CharElement_img, element_path)
+-    require("uimodule.character.char_helper").refresh_second_element_icon(uicom.CharElement_img, item_id)
++    pcall(function()
++      local ele_parent = uicom.CharElement_img.transform.parent
++      for i = 0, ele_parent.childCount - 1 do
++        local child = ele_parent:GetChild(i)
++        if "EleIcon2_" == child.name then
++          child.gameObject:SetActive(false)
++        end
++      end
++    end)
+     ResMgr:load_set_icon(uicom.CharJob_img, job_cfg.IconPath)
+     uiobj.CharIsNew:SetActiveEx(true == is_new)
+   else
+@@ ui:ui_on_update
+ end
+ 
+ function ui:ui_on_update()
++  if self.v_ele2_sync then
++    if Global.time > self.v_ele2_until or self.v_char_id ~= self.v_ele2_char then
++      self.v_ele2_sync = nil
++    else
++      self.v_ele2_sync()
++    end
++  end
+   local custom_rot = 0
+   local custom_height = 0
+   local npc = self.v_model_obj

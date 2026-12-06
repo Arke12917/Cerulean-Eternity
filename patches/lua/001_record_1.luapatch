@@ -1,0 +1,54 @@
+# Patch record #1: ui_chapter_detail_info.lua : open_chapter_detail_view
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Change: in the `else` branch, `ui_chapter_detail:refresh(...)` was only called when the panel was already visible.
+# Move it out so `refresh()` runs unconditionally after `ui_show()` too. Fixes the settle-screen chapter list not
+# scrolling to the just-cleared node.
+patch: 1
+title: ui_chapter_detail_info.lua : open_chapter_detail_view
+chunk: uimodule/chapter/chapter_detail/ui_chapter_detail_info.lua
+targets: global ios
+@@ cb
+     
+     self:set_no_click_active(false)
+     if self.v_is_settle then
+-      self:check_ui_chapter_detail()
++      Timer:add_timer("cud_defer", 0, self.check_ui_chapter_detail, self)
+     end
+     local in_pd = self.v_settle_param and self.v_uicompents.UIStageInfoNew_Settle_In_pd or self.v_uicompents.UIStageInfoNew_In_pd
+     in_pd:ResetPD()
+@@ ui:check_ui_chapter_detail
+       local ui_chapter_detail = UIMgr:get_ui("ui_chapter_detail", true)
+       if not ui_chapter_detail:visible() then
+         ui_chapter_detail:ui_show(chapter_id, pass_param)
+-      else
+-        ui_chapter_detail:refresh(chapter_id, false, pass_param)
+       end
++      ui_chapter_detail:refresh(chapter_id, false, pass_param)
+     end
+   end
+ end
+@@ ui:check_need_destory_story
+   self.v_is_close_story = false
+   if not StoryMgr:is_playing_story() then
+     self.v_is_close_story = UIMgr:try_get_visible_ui("uistory") ~= nil
++    if self.v_is_close_story then
++      UIMgr:try_destory_ui("uistory")
++      UIMgr:try_destory_ui("ui_blackfade")
++    end
+   end
+ end
+ 
+chunk: uimodule/chapter/chapter_detail/ui_chapter_detail_info.lua
+targets: cn
+@@ ui:check_need_destory_story
+   self.v_is_close_story = false
+   if not StoryMgr:is_playing_story() then
+     self.v_is_close_story = UIMgr:try_get_visible_ui("uistory") ~= nil
++    if self.v_is_close_story then
++      UIMgr:try_destory_ui("uistory")
++      UIMgr:try_destory_ui("ui_blackfade")
++    end
+   end
+ end
+ 

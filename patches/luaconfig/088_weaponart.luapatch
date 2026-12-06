@@ -1,0 +1,320 @@
+# Patch record #57: Balalaika weapon icon / art rows (this step also relates to #78)
+# Symptom: all three of Balalaika's weapons showed Xin's placeholder icon in the equipment list and the costume tab.
+# Global's rows 2010250 / 2010251 / 2010252 carried Xin's art fields (`Icon Char_weapon_400 / 402`, `Painting
+# {2010040_draw, 2010040}` / `{2010042_draw, 2010042}`, Xin's `MultiPosRotate`); the costume tab lists the same rows
+# (Icon / Painting / SkinName), so one row fix covers both tabs.
+# Fix (same as zhantan's: cn's art fields on the row): only `Icon`, `MultiPosRotate` and `Painting` of the three rows
+# take CN's values (`Char_weapon_2502` for Q3 / Q4, `Char_weapon_2500` for Q5; `{2010250_draw, 2010250}` for Q3 + Q4,
+# `{2010252_draw, 2010252}` for Q5; `{-6, 1, 0.8, 28}`); the rows differ from CN in nothing else but text, and the story
+# / names from #56 are kept. No asset work was needed: sprites `char_weapon_2500` / `_2502` (bundle `1aa31508`), the
+# four weapon art bundles and the asset-table rows are already served on both platforms (checked).
+patch: 88
+title: Balalaika weapon icon / art rows [weaponart]
+pack: luaconfig
+chunk: XLS/equip/equip.lua
+targets: global ios
+@@
+       26,
+       1
+     },
+-    Icon = "Char_weapon_400",
++    Icon = "Char_weapon_2502",
+     Id = 2010250,
+     ModelPath = "H1001025_Weapon_1",
+     MultiPosRotate = {
+-      -3,
+-      -10,
+-      0.6,
+-      24
++      -6,
++      1,
++      0.8,
++      28
+     },
+     Name = LanguageMgr:get_text("16920"),
+     Painting = {
+-      "2010040_draw",
+-      "2010040"
++      "2010250_draw",
++      "2010250"
+     },
+     Priority = 3,
+     Quality = 3,
+@@
+     SkinName = LanguageMgr:get_text("5276"),
+     SmallIcon = "H1001004",
+     SubType = 25,
+-    WorldDesc = [[
+-A refinement of the traditional standard-issue spear of the Japheth army from the days of Emperor Thurinus's rule.
+-As the times changed, war gradually faded from people's sight, yet weapons never quite left the lives of people... some people, at least.
+-"You're saying that where you come from, this is a cleaning tool for sweeping?"]]
++    WorldDesc = "A refinement of the traditional standard-issue spear of the Japheth army from the days of Emperor Thurinus's rule.\nAs the times changed, war gradually faded from people's sight, yet weapons never quite left the lives of people... some people, at least.\n\"You're saying that where you come from, this is a cleaning tool for sweeping?\""
+   },
+   [2010251] = {
+     BaseAttrList = {20, 22},
+@@
+       26,
+       1
+     },
+-    Icon = "Char_weapon_400",
++    Icon = "Char_weapon_2502",
+     Id = 2010251,
+     ModelPath = "H1001025_Weapon_1",
+     MultiPosRotate = {
+-      -3,
+-      -10,
+-      0.6,
+-      24
++      -6,
++      1,
++      0.8,
++      28
+     },
+     Name = LanguageMgr:get_text("16921"),
+     Painting = {
+-      "2010040_draw",
+-      "2010040"
++      "2010250_draw",
++      "2010250"
+     },
+     Priority = 3,
+     Quality = 4,
+@@
+     SkinName = LanguageMgr:get_text("5277"),
+     SmallIcon = "H1001004",
+     SubType = 25,
+-    WorldDesc = [[
+-A refinement of the traditional standard-issue spear of the Japheth army from the days of Emperor Thurinus's rule.
+-As the times changed, war gradually faded from people's sight, yet weapons never quite left the lives of people... some people, at least.
+-"You're saying that where you come from, this is a cleaning tool for sweeping?"]]
++    WorldDesc = "A refinement of the traditional standard-issue spear of the Japheth army from the days of Emperor Thurinus's rule.\nAs the times changed, war gradually faded from people's sight, yet weapons never quite left the lives of people... some people, at least.\n\"You're saying that where you come from, this is a cleaning tool for sweeping?\""
+   },
+   [2010252] = {
+     BaseAttrList = {20, 22},
+@@
+       26,
+       1
+     },
+-    Icon = "Char_weapon_402",
++    Icon = "Char_weapon_2500",
+     Id = 2010252,
+     ModelPath = "H1001025_Weapon_1_2",
+     MultiPosRotate = {
+-      -3,
+-      -10,
+-      0.6,
+-      24
++      -6,
++      1,
++      0.8,
++      28
+     },
+     Name = LanguageMgr:get_text("16714"),
+     Painting = {
+-      "2010042_draw",
+-      "2010042"
++      "2010252_draw",
++      "2010252"
+     },
+     Priority = 3,
+     Quality = 5,
+@@
+     SkinName = LanguageMgr:get_text("5278"),
+     SmallIcon = "H1001004",
+     SubType = 25,
+-    WorldDesc = [[
+-A nostalgic old companion, packed away at the bottom of a chest once its owner's status changed.
+-But she and it both knew that one day it would see the light again, roaring as it shattered every obstacle its spearhead touched, like the hooves of the God of War's charge that no one could stop.
+-The engine's roar is deafening. "One day"... is today.]]
++    WorldDesc = "A nostalgic old companion, packed away at the bottom of a chest once its owner's status changed.\nBut she and it both knew that one day it would see the light again, roaring as it shattered every obstacle its spearhead touched, like the hooves of the God of War's charge that no one could stop.\nThe engine's roar is deafening. \"One day\"... is today."
+   },
+   [2010260] = {
+     BaseAttrList = {20, 22},
+@@
+     SubType = 29,
+     WorldDesc = LanguageMgr:get_text("14570")
+   },
+-  [2010300] = {
+-    BaseAttrList = {
+-      [1] = 20,
+-      [2] = 22
+-    },
+-    BrandName = LanguageMgr:get_text("241"),
+-    BuddyID = 1001030,
+-    DecomposeId = 110,
+-    Desc = LanguageMgr:get_text("13959"),
+-    EquipType = 3,
+-    FashionTransform = {
+-      [1] = -29.5,
+-      [2] = -55.6,
+-      [3] = 26,
+-      [4] = 1
+-    },
+-    Icon = "Char_weapon_3000",
+-    Id = 2010300,
+-    ModelPath = "H1001030_Weapon_1",
+-    MultiPosRotate = {
+-      [1] = 6,
+-      [2] = 0,
+-      [3] = 0.6,
+-      [4] = 0
+-    },
+-    Name = "Defying Frost",
+-    Painting = {
+-      [1] = "2010300_draw",
+-      [2] = "2010300"
+-    },
+-    Priority = 3,
+-    Quality = 3,
+-    ResId = {
+-      [1] = 20103001
+-    },
+-    ShowInArchive = 1,
+-    SinglePosRotate = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0,
+-      [4] = 0
+-    },
+-    SkillCondition = {
+-      [1] = "",
+-      [2] = "Unlock Condition 2"
+-    },
+-    SkillId = {
+-      [1] = 0,
+-      [2] = 101
+-    },
+-    SkillNum = 2,
+-    SkinName = "Defying Frost",
+-    SmallIcon = "H1001001",
+-    SubType = 30,
+-    WorldDesc = [[
+-An elegant folding fan with sandalwood ribs and a silk-damask face; when opened it seems to carry the quiet fragrance of plum blossoms.
+-The plum blossom is a proud, stern flower, and its fearlessness of the cold is often used to express one's own noble character.
+-Does the flower standing tall in such bitter cold also wait for the traveler trudging through the snow?]]
+-  },
+-  [2010301] = {
+-    BaseAttrList = {
+-      [1] = 20,
+-      [2] = 22
+-    },
+-    BrandName = LanguageMgr:get_text("241"),
+-    BuddyID = 1001030,
+-    DecomposeId = 111,
+-    Desc = LanguageMgr:get_text("13959"),
+-    EquipType = 3,
+-    FashionTransform = {
+-      [1] = -29.5,
+-      [2] = -55.6,
+-      [3] = 26,
+-      [4] = 1
+-    },
+-    Icon = "Char_weapon_3000",
+-    Id = 2010301,
+-    ModelPath = "H1001030_Weapon_1",
+-    MultiPosRotate = {
+-      [1] = 6,
+-      [2] = 0,
+-      [3] = 0.6,
+-      [4] = 0
+-    },
+-    Name = "Defying Frost: Refined",
+-    Painting = {
+-      [1] = "2010300_draw",
+-      [2] = "2010300"
+-    },
+-    Priority = 3,
+-    Quality = 4,
+-    ResId = {
+-      [1] = 20103011
+-    },
+-    ShowInArchive = 1,
+-    SinglePosRotate = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0,
+-      [4] = 0
+-    },
+-    SkillCondition = {
+-      [1] = "",
+-      [2] = "Unlock Condition 2"
+-    },
+-    SkillId = {
+-      [1] = 0,
+-      [2] = 101
+-    },
+-    SkillNum = 2,
+-    SkinName = "Defying Frost: Refined",
+-    SmallIcon = "H1001001",
+-    SubType = 30,
+-    WorldDesc = [[
+-An elegant folding fan with sandalwood ribs and a silk-damask face; when opened it seems to carry the quiet fragrance of plum blossoms.
+-The plum blossom is a proud, stern flower, and its fearlessness of the cold is often used to express one's own noble character.
+-Does the flower standing tall in such bitter cold also wait for the traveler trudging through the snow?]]
+-  },
+-  [2010302] = {
+-    BaseAttrList = {
+-      [1] = 20,
+-      [2] = 22
+-    },
+-    BirthGemstoneId = 971029,
+-    BirthGemstoneQuality = 6,
+-    BrandName = LanguageMgr:get_text("241"),
+-    BuddyID = 1001030,
+-    DecomposeId = 112,
+-    Desc = LanguageMgr:get_text("13959"),
+-    EquipType = 3,
+-    FashionTransform = {
+-      [1] = -29.5,
+-      [2] = -55.6,
+-      [3] = 26,
+-      [4] = 1
+-    },
+-    Icon = "Char_weapon_3002",
+-    Id = 2010302,
+-    ModelPath = "H1001030_Weapon_1",
+-    MultiPosRotate = {
+-      [1] = -6,
+-      [2] = -25,
+-      [3] = 0.6,
+-      [4] = 0
+-    },
+-    Name = "Blazing Bloom",
+-    Painting = {
+-      [1] = "2010302_draw",
+-      [2] = "2010302"
+-    },
+-    Priority = 3,
+-    Quality = 5,
+-    ResId = {
+-      [1] = 20103021
+-    },
+-    ShowInArchive = 1,
+-    SinglePosRotate = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0,
+-      [4] = 0
+-    },
+-    SkillCondition = {
+-      [1] = "",
+-      [2] = "Unlock Condition 2"
+-    },
+-    SkillId = {
+-      [1] = 0,
+-      [2] = 101
+-    },
+-    SkillNum = 2,
+-    SkinName = "Blazing Bloom",
+-    SmallIcon = "H1001001",
+-    SubType = 30,
+-    WorldDesc = [[
+-A folding fan Zhantan made herself. Departing from the plain, antique elegance, its face is bright and dazzling, like a profusion of flowers, or like wildfire on a barren plain.
+-But the world's eyes are easily drawn to visible things like blossoms and wildfire, never knowing what fierce wind drives the flowers to bud and the sparks to burst.
+-And it is precisely that unseen, untouchable wind that can lift an ambition soaring ninety thousand li.]]
+-  }
++  [2010300] = {["BaseAttrList"]={[1]=20,[2]=22},["BrandName"]=LanguageMgr:get_text("241"),["BuddyID"]=1001030,["DecomposeId"]=110,["Desc"]=LanguageMgr:get_text("13959"),["EquipType"]=3,["FashionTransform"]={[1]=-29.5,[2]=-55.6,[3]=26,[4]=1},["Icon"]="Char_weapon_3000",["Id"]=2010300,["ModelPath"]="H1001030_Weapon_1",["MultiPosRotate"]={[1]=6,[2]=0,[3]=0.6,[4]=0},["Name"]="Defying Frost",["Painting"]={[1]="2010300_draw",[2]="2010300"},["Priority"]=3,["Quality"]=3,["ResId"]={[1]=20103001},["ShowInArchive"]=1,["SinglePosRotate"]={[1]=0,[2]=0,[3]=0,[4]=0},["SkillCondition"]={[1]="",[2]="Unlock Condition 2"},["SkillId"]={[1]=0,[2]=101},["SkillNum"]=2,["SkinName"]="Defying Frost",["SmallIcon"]="H1001001",["SubType"]=30,["WorldDesc"]="An elegant folding fan with sandalwood ribs and a silk-damask face; when opened it seems to carry the quiet fragrance of plum blossoms.\nThe plum blossom is a proud, stern flower, and its fearlessness of the cold is often used to express one's own noble character.\nDoes the flower standing tall in such bitter cold also wait for the traveler trudging through the snow?"},
++  [2010301] = {["BaseAttrList"]={[1]=20,[2]=22},["BrandName"]=LanguageMgr:get_text("241"),["BuddyID"]=1001030,["DecomposeId"]=111,["Desc"]=LanguageMgr:get_text("13959"),["EquipType"]=3,["FashionTransform"]={[1]=-29.5,[2]=-55.6,[3]=26,[4]=1},["Icon"]="Char_weapon_3000",["Id"]=2010301,["ModelPath"]="H1001030_Weapon_1",["MultiPosRotate"]={[1]=6,[2]=0,[3]=0.6,[4]=0},["Name"]="Defying Frost: Refined",["Painting"]={[1]="2010300_draw",[2]="2010300"},["Priority"]=3,["Quality"]=4,["ResId"]={[1]=20103011},["ShowInArchive"]=1,["SinglePosRotate"]={[1]=0,[2]=0,[3]=0,[4]=0},["SkillCondition"]={[1]="",[2]="Unlock Condition 2"},["SkillId"]={[1]=0,[2]=101},["SkillNum"]=2,["SkinName"]="Defying Frost: Refined",["SmallIcon"]="H1001001",["SubType"]=30,["WorldDesc"]="An elegant folding fan with sandalwood ribs and a silk-damask face; when opened it seems to carry the quiet fragrance of plum blossoms.\nThe plum blossom is a proud, stern flower, and its fearlessness of the cold is often used to express one's own noble character.\nDoes the flower standing tall in such bitter cold also wait for the traveler trudging through the snow?"},
++  [2010302] = {["BaseAttrList"]={[1]=20,[2]=22},["BirthGemstoneId"]=971029,["BirthGemstoneQuality"]=6,["BrandName"]=LanguageMgr:get_text("241"),["BuddyID"]=1001030,["DecomposeId"]=112,["Desc"]=LanguageMgr:get_text("13959"),["EquipType"]=3,["FashionTransform"]={[1]=-29.5,[2]=-55.6,[3]=26,[4]=1},["Icon"]="Char_weapon_3002",["Id"]=2010302,["ModelPath"]="H1001030_Weapon_1",["MultiPosRotate"]={[1]=-6,[2]=-25,[3]=0.6,[4]=0},["Name"]="Blazing Bloom",["Painting"]={[1]="2010302_draw",[2]="2010302"},["Priority"]=3,["Quality"]=5,["ResId"]={[1]=20103021},["ShowInArchive"]=1,["SinglePosRotate"]={[1]=0,[2]=0,[3]=0,[4]=0},["SkillCondition"]={[1]="",[2]="Unlock Condition 2"},["SkillId"]={[1]=0,[2]=101},["SkillNum"]=2,["SkinName"]="Blazing Bloom",["SmallIcon"]="H1001001",["SubType"]=30,["WorldDesc"]="A folding fan Zhantan made herself. Departing from the plain, antique elegance, its face is bright and dazzling, like a profusion of flowers, or like wildfire on a barren plain.\nBut the world's eyes are easily drawn to visible things like blossoms and wildfire, never knowing what fierce wind drives the flowers to bud and the sparks to burst.\nAnd it is precisely that unseen, untouchable wind that can lift an ambition soaring ninety thousand li."}
+ }
+ 

@@ -1,0 +1,19 @@
+# Patch record #96: Gift Shop packs priced in real money are bought through the server
+# Why: `_onclick_buy_btn` sent a pack with an `sdkkey` to `RechargeMgr:request_buy_product` -> the store SDK (a real
+# payment, impossible here); the other packs go `request_buy_gift` -> `c2gs_gift_shop_buy`. The server now grants every
+# pack.
+# Fix: `if RechargeMgr:is_recharge_product(self.v_gift_cfg) then` -> `if false and ...` (the dead SDK branch is dropped
+# by the compiler); the CostItem check of the else-branch is unchanged. Only that chunk differs on each target (j1 / 119
+# builders verify it).
+patch: 70
+title: Gift Shop packs priced in real money are bought through the server [giftpack]
+chunk: uimodule/shop/gift_shop/gift_goods_detail.lua
+@@ ui:_onclick_buy_btn
+     Util.show_message_tip(2273)
+     return
+   end
+-  if RechargeMgr:is_recharge_product(self.v_gift_cfg) then
++  if false and RechargeMgr:is_recharge_product(self.v_gift_cfg) then
+     RechargeMgr:request_buy_product(self.v_gift_cfg, function()
+       UIMgr:try_hide_ui("gift_shop_tips")
+     end)

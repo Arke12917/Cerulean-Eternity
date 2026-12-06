@@ -1,0 +1,34 @@
+# Patch record #107: Title screen buttons: GitHub feedback button on every target, Repair shown on Global, no
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 109
+title: Title screen buttons: GitHub feedback button on every target, Repair shown on Global, no [fbfetch]
+chunk: uimodule/login/login.lua
+@@ ui:_onclick_feedback_btn
+   local url = ui.v_feedback_url
+   if url and "" ~= url then
+     SDKManager:open_web_view(url)
++    return
+   end
++  if ui.v_feedback_fetching then
++    return
++  end
++  ui.v_feedback_fetching = true
++  CSHelper.RequestContent(SDKManager:get_server_list_json_url(), function(content)
++    ui.v_feedback_fetching = false
++    local data = content and "" ~= content and Json.decode(content)
++    if type(data) ~= "table" then
++      return
++    end
++    for _, entry in pairs(data) do
++      if type(entry) == "table" and type(entry.feedback_url) == "string" then
++        ui.v_feedback_url = entry.feedback_url
++      end
++    end
++    local found = ui.v_feedback_url
++    if found and "" ~= found then
++      SDKManager:open_web_view(found)
++    end
++  end)
+ end
+ 
+ function ui:remove_feedback_timer()

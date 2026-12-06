@@ -1,0 +1,37 @@
+# Patch record #37: Zhantan profile set: avatar, 3-level title, name card, achievements
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 59
+title: Zhantan profile set: avatar, 3-level title, name card, achievements [zt_avatarid]
+pack: luaconfig
+chunk: XLS/player/player_avatar.lua
+targets: global ios
+@@
+     Desc = "A decoration obtained after retrieving Zhantan",
+     HeapCount = 1,
+     Icon = "tx_player_30",
+-    Id = 700070,
++    Id = 700073,
+     MaxCount = 1,
+-    Name = "Zhantan\194\183Avatar",
++    Name = "Zhantan·Avatar",
+     Priority = 5,
+     Quality = 3,
+     RetrieveId = 0,
+chunk: XLS/player/player_avatar.lua
+targets: cn
+@@
+   [700073] = {
+     BuddyID = 1001030,
+     CodeKey = "",
+-    Desc = "\230\163\128\231\180\162\230\151\131\230\170\128\229\144\142\232\142\183\229\190\151\227\128\130",
++    Desc = "检索旃檀后获得。",
+     HeapCount = 1,
+     Icon = "tx_player_30",
+-    Id = 700070,
++    Id = 700073,
+     MaxCount = 1,
+-    Name = "\230\151\131\230\170\128\194\183\229\164\180\229\131\143",
++    Name = "旃檀·头像",
+     Priority = 5,
+     Quality = 3,
+     RetrieveId = 0,

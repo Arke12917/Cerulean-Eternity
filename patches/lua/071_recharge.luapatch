@@ -1,0 +1,18 @@
+# Patch record #97: Real-money products
+# Why: `RechargeMgr:request_buy_product` hands the product to the store SDK (a real payment, impossible here), so Rune
+# Stone top-ups and the monthly card did nothing and the first-recharge awards never registered.
+# Fix: the one SDK call `SDKManager:buy_product(config, cb)` -> `self:simulate_request_buy_product(sdkkey, cb)`, the
+# client's own debug path (`c2gs_simulate_recharge{product_id}`). Server: Source diff is the single line; each target
+# uses its own decompiled chunk.
+patch: 71
+title: Real-money products [recharge]
+chunk: gamelogic/shop/recharge_mgr.lua
+@@ M:request_buy_product
+         cb(false)
+       end
+     else
+-      SDKManager:buy_product(config, cb)
++      self:simulate_request_buy_product(sdkkey, cb)
+     end
+   end
+ end

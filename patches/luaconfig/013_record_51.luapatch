@@ -1,0 +1,58 @@
+# Patch record #51: XLS/buddy/buddy_skill_details.lua / buddy_skill_level.lua / buddy_keyword.lua:
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Changed: - `buddy_skill_level` rows 102501-102506: CN's row verbatim (verified: `DataVal`, `ConsumeList` / `ItemId`
+# and the text are the only fields in which the two builds differ), so the percentages are CN's and the upgrade material
+# is 1089 (Blossoms books) instead of 1086; every Chinese string translated through the table in `bl5` (labels Global
+# already had keep their `LanguageMgr:get_text` ids, new ones are literals: Derived Knee Strike / Derived Lance Throw /
+# Barrier Break / Ablaze Lance / Maid in Position / Explosion Stage 1 / 2). CN's level text has a drag-fill artefact
+# (the keyword blue drifts `#477DBB`, `#478DBB` ... per level); normalised to `#476DBB`. - `buddy_skill_details`
+# 102501-102506: English `Desc` (CN meaning, Global keyword prose and terms, `<color>` tags like the Zhantan rows), real
+# skill names (Lance Combat Arts / Purge Operation / Knee Strike / Long-Range Assault /
+patch: 13
+title: XLS/buddy/buddy_skill_details.lua / buddy_skill_level.lua / buddy_keyword.lua:
+pack: luaconfig
+chunk: XLS/buddy/buddy_keyword.lua
+targets: global ios
+@@
+     Desc = LanguageMgr:get_text("8126"),
+     Id = 60053,
+     Name = LanguageMgr:get_text("13646")
++  },
++  [2501] = {
++    Desc = "[Passive] Each of Balalaika's attacks lands an extra hit of damage after the initial strike, with a 1-second cooldown. This bonus damage scales up with her [Lance Flame] stack count.",
++    Id = 2501,
++    Name = "[Lance Flame]"
++  },
++  [2502] = {
++    Desc = "[Passive] After entering the [Lance Overload] state, switching Balalaika to standby brings down three [Ablaze Lance] strikes.",
++    Id = 2502,
++    Name = "[Ablaze Lance]"
++  },
++  [2503] = {
++    Desc = "[Skill 1] The derived enhanced-basic-attack form unlocked by [Knee Strike].",
++    Id = 2503,
++    Name = "[Derived Knee Strike]"
++  },
++  [2504] = {
++    Desc = "[Skill 2] The derived enhanced-basic-attack form unlocked by [Lance Throw].",
++    Id = 2504,
++    Name = "[Derived Lance Throw]"
++  },
++  [2505] = {
++    Desc = "[Passive] When [Lance Flame] is at max stacks, an enhanced Normal Attack is unlocked that deals heavy damage to enemies.",
++    Id = 2505,
++    Name = "[Barrier Break]"
++  },
++  [2506] = {
++    Desc = "[Passive] The state entered after consuming all [Lance Flame] stacks.",
++    Id = 2506,
++    Name = "[Lance Overload]"
++  },
++  [2507] = {
++    Desc = "[Passive] The character portrait bursts into flame, and upon swapping in triggers a powerful diving attack.",
++    Id = 2507,
++    Name = "[Maid in Position]"
+   }
+ }
+ 

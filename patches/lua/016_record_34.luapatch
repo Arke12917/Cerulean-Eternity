@@ -1,0 +1,28 @@
+# Patch record #34: uiforcerecharg.lua : ui_on_show
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Symptom: user-reported ("it and the currency panel for tower sand are either not showing or sometimes behind the UI")
+# and screenshot-confirmed: the Celestial Orchard / stamina-recharge panel renders behind the Babel Tower hub UI unless
+# the user navigates away and back once.
+# Root cause: identical mechanism to patch #33 -- `uibase.lua`'s `ui_show` only calls `set_panel_order()` (the only code
+# path that assigns `canvas.sortingOrder` from `Config.UI_SORT_ORDER`) when `not last_visible`. This screen's own
+# `ui_on_show` never re-asserts the order itself, so a reused/cached instance that's already `visible` on a subsequent
+# open keeps whatever sortingOrder it last had (prefab default 0) instead of its real configured value (`order_cfg.Tip`,
+# confirmed in `uiconfig.lua`).
+# Fix: `ui_on_show` now unconditionally force-sets `self:get_canvas().sortingOrder = Config.UI_SORT_ORDER.Tip` as its
+# first statement, before any of the panel's own existing setup logic. Same minimal, self-correcting shape as patch #33
+# -- doesn't touch `uibase.lua`/`uimanager.lua`.
+patch: 16
+title: uiforcerecharg.lua : ui_on_show
+chunk: uimodule/uimain/uiforcerecharg.lua
+@@ ui:ui_on_show
+ end
+ 
+ function ui:ui_on_show(deafult_index, need_sp_count)
++  local canvas = self:get_canvas()
++  if canvas then
++    canvas.sortingOrder = Config.UI_SORT_ORDER.Tip
++  end
+   self.v_uiobjects.AdditionGroup:SetActive(false)
+   local list = Shop_Helper.get_asset_list({
+     Config.DIAMOND_ITEMID

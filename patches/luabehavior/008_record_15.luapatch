@@ -1,0 +1,43 @@
+# Patch record #15: Light Dust implementation fixes
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Changes (diff `15_light_dust_fixes.diff`), each found by reading the script against its text: 1.
+# `common/rogueManager.lua` `device_add_money` (phrase 50017 Mechanism Light Dust): rolled a hard-coded `0.3 + crit
+# bonus` and never read `add_money_possible`, so Lv2 ("50% chance") stayed at 30%. Now uses
+# `rogueMgr.add_money_possible`. 2. `character/trap/6170892.lua`: only rolled the Light Dust and Locked Resources mark
+# on kind 3/4 (elite, boss); its siblings `6170893/4` accept kind 2 too. Now kinds 2/3/4; the toughness line keeps its
+# old 3/4 scope. 3. `spell/equip/6170821.lua` (phrase 50012 mark): `2==kind or 3==kind or 4==kind and not die and not
+# marked` bound the dead / already-marked checks to kind 4 only. Parenthesised. 4. `spell/equip/61708011.lua`
+# `calculate_Value` (fragment 14 1402 Lv2 AoE tier from the Light Dust balance): `1 + ceil(num/100)` skipped tier 2 and
+# hit 6 at 401. Now `1 +
+patch: 8
+title: Light Dust implementation fixes
+pack: luabehavior
+chunk: character/trap/6170892.lua
+@@ monster.after_damage_target
+ end
+ 
+ function monster.after_damage_target(monster, target, magic_id, damage_sign, damage_type, is_crit)
+-  if 3 == get_role_kind(target) or 4 == get_role_kind(target) then
++  if 2 == get_role_kind(target) or 3 == get_role_kind(target) or 4 == get_role_kind(target) then
+     rogueMgr:device_add_money(monster.summoner)
+     rogueMgr:device_add_baojin(monster.npc, target)
+-    if rogueMgr.toughness_damage_up and check_npc_status(target, 14) then
+-      monster.init_time = get_npc_time(monster.npc)
+-    end
++  end
++  if (3 == get_role_kind(target) or 4 == get_role_kind(target)) and rogueMgr.toughness_damage_up and check_npc_status(target, 14) then
++    monster.init_time = get_npc_time(monster.npc)
+   end
+ end
+ 
+chunk: common/rogueManager.lua
+@@ rogueMgr.device_add_money
+   rogueMgr.add_money_possible = rogueMgr.add_money_possible or 0.3
+   local crit_rate = get_npc_attr(summoner, 76) / 10000
+   local pro_add = math.min(math.max(crit_rate - 0.5, 0), 0.2)
+-  if math.random() < 0.3 + pro_add then
++  if math.random() < rogueMgr.add_money_possible + pro_add then
+     cast_magic(summoner, summoner, rogueMgr.jiaguangchen5)
+   end
+ end

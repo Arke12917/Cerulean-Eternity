@@ -1,0 +1,26 @@
+# Patch record #44: Login refusal texts
+patch: 70
+title: Login refusal texts [loginpw]
+pack: luaconfig
+chunk: XLS/err_code/err_code.lua
+@@
+   WEEK_ACTY_PVP_NOT_USE_ASSISTANT = nil,
+   WEEK_ACTY_PVP_STAGE_NOT_OPEN = nil,
+   XICODE_SIGN_ERROR = nil,
+-  XICODE_SIGN_NOT_FIND = nil
++  XICODE_SIGN_NOT_FIND = nil,
++  [90002] = {
++    error_ui = 1,
++    id = 90002,
++    tips = "Incorrect password for this account.",
++    type = "BEACON_BAD_PASSWORD"
++  },
++  [90003] = {
++    error_ui = 1,
++    id = 90003,
++    tips = "This account needs a password. Tap Log Out, then enter your account name and password.",
++    type = "BEACON_NO_PASSWORD"
++  }
+ }
+ t.ABILITY_GAINED = t[1971]
+ t.ABILITY_GRADE_IN_LINIT = t[1850]

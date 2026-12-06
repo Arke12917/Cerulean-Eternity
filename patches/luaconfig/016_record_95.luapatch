@@ -1,0 +1,82 @@
+# Patch record #95: Black Florence costume follow-ups: settlement placement, story page
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+patch: 16
+title: Black Florence costume follow-ups: settlement placement, story page
+pack: luaconfig
+chunk: XLS/buddy/buddy_archives.lua
+targets: global ios
+@@
+   },
+   [100102501] = {
+     BuddyID = 1001025,
+-    Desc = LanguageMgr:get_text("8221"),
++    Desc = "Balalaika was born in Cyril, and appears to have some connection to the Kessler Zero Bureau — though the Bureau's own records claim any information about her was destroyed long ago.\nAs a maid personally hired by Cosimo, Balalaika carries herself with poise and elegance, yet is unexpectedly clumsy — she can somehow botch even the simplest cleaning task while maintaining an air of graceful composure. She doesn't seem especially suited to a maid's actual duties; if anything, her behavior suggests she's far more skilled at... other things.\nAs for what happened to her before she came to the Florentine household, neither Cosimo nor the previous head maid will speak of it, and staff are asked not to keep any visual records related to Balalaika — so much so that even the current head maid, Asti, knows little about this \"clumsy\" maid. Young Duchess Florence seems to sense something is off, but has no intention of pressing the matter.\nThe only certainty is that Balalaika once fled Cyril while being hunted by the Kessler Zero Bureau. Passing through Japh, she struck some kind of agreement with Cosimo, who promised her sanctuary from her pursuers.\nEver since, she has remained with the Florentine household — and, purely out of personal preference, become a maid in good standing.",
+     Event = "ADD",
+     ID = 100102501,
+     Name = "\230\151\160\231\148\168",
+     Priority = 1,
+     SecondRightDay = 0,
+     SecondRightMonth = 0,
+-    SpineGroupID = 404,
++    SpineGroupID = 525,
+     Style = 1,
+-    TitleName = LanguageMgr:get_text("8172")
++    TitleName = "General Archive"
+   },
+   [100102502] = {
+     Arg = 2,
+     BuddyID = 1001025,
+-    Desc = LanguageMgr:get_text("8222"),
++    Desc = "\"First, ensure a stable power supply — proper interior lighting is essential, since good visibility greatly aids any operation.\"\n\"...What is she talking about?\"\n\"I think... she means turn on the lights?\"\n\"Before reaching the target area, maintain distance between the broom and the door — avoid revealing your position too early, and try not to get caught in an unfavorable position right at the doorway.\"\n\"Caught in an... unfavorable position? At the doorway?\"\n\"...Once you've entered the room through the doorway, sweep the entire area to gather sufficient information before beginning methodical cleaning. Reserve the heavy-duty brush for the final blind spots.\"\n\"...Throughout the process of clearing blind spots, never expose your back to a vulnerability, and continuously monitor your surroundings to ensure a clear retreat route at all times.\"\n\"...When leaving the area for the next one, unnecessary lighting may be switched off.\"\n\"Oh — oh, I understood that one! She means turn off the lights!\"\n\"...That concludes my thoughts on the subject of cleaning a room.\"\n\"...\"\n\"...\"\nAt the Florentine estate, during a warm and sunny afternoon tea break, the maids gathered in a circle and gave their newest colleague a round of awed applause.",
+     Event = "FAVOR",
+     ID = 100102502,
+-    LefgBgIcon = "Char/CharFile_100100411",
+     Name = "",
+     Priority = 2,
+     SecondRightDay = 0,
+     SecondRightMonth = 0,
+-    Style = 3,
+-    TitleName = LanguageMgr:get_text("8173")
++    SpineGroupID = 525,
++    Style = 1,
++    TitleName = "The Art of Cleaning a Room"
+   },
+   [100102503] = {
+     Arg = 3,
+     BuddyID = 1001025,
+-    Desc = LanguageMgr:get_text("8223"),
++    Desc = "\"Good afternoon, esteemed guest. We're the tailoring service Lord Cosimo arranged for you. We'll need to collect some basic information first so we can make something to your exact measurements.\"\n\"Acknowledged. First, confirm this channel is secure.\"\n\"A signal concern? Rest assured, for quality control purposes we keep a written record of every consultation—\"\n\"How confidential is that information kept?\"\n\"Ah — ah, please rest assured, all personal information will be kept strictly confidential.\"\n\"Confirmed. I will now transmit the requirements.\"\n\"Wonderful, go ahead.\"\n\"One: the outer layer must be a waterproof, cut-resistant fabric able to withstand standard bladed weapons and prevent liquid penetration, while retaining a silk-like texture suitable for passing close-range security screening. Two: the inner lining requires ultra-high-molecular-weight polyethylene fiber for protection against low-velocity impacts, reducing blunt trauma to the body. Three: the interior of the skirt must incorporate multiple concealed mounting points for standard-issue tactical equipment. Four: the headpiece must reserve space to simultaneously house a micro-communicator and a personal combat radar unit—\"\n\"Wait — wait wait wait! Ma'am! This is a custom MAID OUTFIT!\"\n\"Is there a technical limitation?\"\n\"None of what you just described falls within our services at all! We just wanted to ask whether you'd prefer cotton-satin or chiffon, a classic or modern silhouette, whether you'll need a hoop skirt, and your personal measurements!\"\n\"...Oh.\"",
+     Event = "FAVOR",
+     ID = 100102503,
+-    LefgBgIcon = "Char/CharFile_100100421",
+     Name = "",
+     Priority = 3,
+     SecondRightDay = 0,
+     SecondRightMonth = 0,
+-    Style = 3,
+-    TitleName = LanguageMgr:get_text("8174")
++    SpineGroupID = 525,
++    Style = 1,
++    TitleName = "Tailored to Fit"
+   },
+   [100102504] = {
+     Arg = 5,
+     BuddyID = 1001025,
+-    Desc = LanguageMgr:get_text("8224"),
++    Desc = "Not every one of Balalaika's cleaning assignments ends in immeasurable destruction.\nOne day, Balalaika was assigned to clean the study, and Cosimo happened to be playing a record with an unsettling reputation — supposedly, the record always brings misfortune to whoever hears it. Perhaps because of that rumor, he made sure everyone else stayed well away from the study while he listened... except Balalaika.\nWhile the record played, Balalaika quietly listened from one side of the room. Once it finished, she offered no comment on its contents — but Cosimo asked her, unprompted, what should be done with it.\nBalalaika didn't offer any specific solution. She only told him the record could be sent to Delphi, Obed, or Qian — but wherever it ended up, it must never be allowed to return to Cyril.\n\"Return to Cyril, hm...\" Cosimo, ever considerate, didn't press her further on why she'd connected the record to Cyril, but he took her advice all the same.\nSo the record was sent to Delphi, and from there redirected to Obed...\nA few days later, Cosimo told Balalaika that a musician residing with the Cuneiform Society had accepted the record. Balalaika nodded and said nothing more.\nThat day, Balalaika's cleaning work caused no damage at all.",
+     Event = "FAVOR",
+     ID = 100102504,
+-    LefgBgIcon = "Char/CharFile_100100431",
+     Name = "",
+     Priority = 4,
+     SecondRightDay = 0,
+     SecondRightMonth = 0,
+-    Style = 3,
+-    TitleName = LanguageMgr:get_text("8175")
++    SpineGroupID = 525,
++    Style = 1,
++    TitleName = "Where the Record Went"
+   },
+   [100102601] = {
+     BuddyID = 1001026,

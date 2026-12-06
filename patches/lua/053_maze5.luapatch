@@ -1,0 +1,24 @@
+# Patch record #84: Time and Thoughts
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 53
+title: Time and Thoughts [maze5]
+chunk: gamelogic/novice/novice_mgr.lua
+targets: global ios
+@@ M:get_ponder_maze_node_battle_pass
+   local data_list = self.v_maze_activity_data_list
+   local activity_data = data_list[activity_id]
+   if activity_data then
+-    return activity_data.ponder_points and activity_data.ponder_points[battle_param] == true or false
++    return activity_data.pass_fight_nodes and activity_data.pass_fight_nodes[battle_param] ~= nil or false
+   end
+   return false
+ end
+@@ M:get_ponder_is_unlock
+   local data_list = self.v_maze_activity_data_list
+   local activity_data = data_list[activity_id]
+   if activity_data then
+-    return activity_data.ponder_id_list and activity_data.ponder_id_list[ponder_id] == true or false
++    return activity_data.ponder_id_list and activity_data.ponder_id_list[ponder_id] ~= nil or false
+   end
+   return false
+ end

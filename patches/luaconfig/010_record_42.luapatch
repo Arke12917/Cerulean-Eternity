@@ -1,0 +1,78 @@
+# Patch record #42: Zhantan tutorial guide bar + chain pop-up
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+patch: 10
+title: Zhantan tutorial guide bar + chain pop-up
+pack: luaconfig
+chunk: XLS/activity/buddy_skill_info.lua
+targets: global ios
+@@
+       Skill_Step = 4,
+       Step_Type = 1
+     }
++  },
++  [102501] = {
++    {
++      Icon = "UI_H1001025_atk",
++      Id = 10250101,
++      Skill_Id = 102501,
++      Skill_Step = 1,
++      Step_Type = 1
++    },
++    {
++      Icon = "UI_H1001025_atk",
++      Id = 10250102,
++      Skill_Id = 102501,
++      Skill_Step = 2,
++      Step_Type = 1
++    },
++    {
++      Icon = "UI_H1001025_atk",
++      Id = 10250103,
++      Skill_Id = 102501,
++      Skill_Step = 3,
++      Step_Type = 1
++    }
++  },
++  [102502] = {
++    {
++      Icon = "UI_skill_counter_1",
++      Id = 10250201,
++      Skill_Id = 102502,
++      Skill_Step = 1,
++      Step_Type = 1
++    },
++    {
++      Icon = "UI_H1001025_atk",
++      Id = 10250202,
++      Skill_Id = 102502,
++      Skill_Step = 2,
++      Step_Type = 1
++    },
++    {
++      Icon = "UI_H1001025_atk",
++      Id = 10250203,
++      Skill_Id = 102502,
++      Skill_Step = 3,
++      Step_Type = 1
++    }
++  },
++  [102504] = {
++    {
++      Click_Time = 0.15,
++      Icon = "UI_H1001025_atk",
++      Id = 10250401,
++      Skill_Id = 102504,
++      Skill_Step = 1,
++      Step_Type = 1
++    },
++    {
++      Icon = "UI_H1001025_atk",
++      Id = 10250402,
++      Skill_Id = 102504,
++      Skill_Step = 2,
++      Step_Type = 1
++    }
+   }
+ }
+ 

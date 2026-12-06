@@ -1,0 +1,175 @@
+# Patch record #74: Notice window fixes
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+patch: 24
+title: Notice window fixes
+chunk: manager/sdk/tsi_sdk_mgr.lua
+targets: global
+@@ custom_cb
+   [SDKConst.OnNoExitProvider] = {
+     custom_cb = function(mgr, response)
+       mgr:show_exit_game_popup()
+-    end
++    end,
++    dont_destroy = true
+   },
+   [SDKConst.PaySuccess] = {},
+   [SDKConst.PayFailed] = {},
+@@ M:_on_sdk_callback
+   if config then
+     if handler then
+       handler:process(response)
++      if not config.dont_destroy then
++        handler:on_destroy()
++        self.v_handler_dic[type] = nil
++      end
+     elseif config.event then
+       local msg = MsgGame:mq_publish2(config.event)
+       msg.mm_obj = response
+@@ M:is_enable_qrcode_login
+ end
+ 
+ function M:is_enable_qrcode_login()
+-  if self:is_simulator() or IS_STAGING then
++  if self:is_simulator() then
+     return false
+   end
+   return true
+@@ M:is_show_community_btn_in_more_entry
+ end
+ 
+ function M:is_show_community_btn_in_more_entry()
+-  return false
++  if UNITY_EDITOR or UNITY_STANDALONE_WIN then
++    return false
++  end
++  return true
+ end
+ 
+ function M:clear_sensitive_cache()
+chunk: manager/sdk/tsi_sdk_mgr.lua
+targets: cn
+@@ M:get_server_list_json_url
+ 
+ function M:get_server_list_json_url()
+   if IS_STAGING then
+-    return "https://cdnblackbeacon.mtiancity.com/sliebiao/shen/server_list.json?time=" .. Date.server_time()
++    return "https://192.168.0.115:8444/sliebiao/swt/server_list.json?time=" .. Date.server_time()
+   elseif self:_is_use_official_server() then
+-    return "https://cdnblackbeacon.mtiancity.com/sliebiao/live/server_list.json?time=" .. Date.server_time()
++    return "https://192.168.0.115:8444/sliebiao/swt/server_list.json?time=" .. Date.server_time()
+   else
+-    return "https://cdnblackbeacon.mtiancity.com/sliebiao/live-qd/server_list.json?time=" .. Date.server_time()
++    return "https://192.168.0.115:8444/sliebiao/swt/server_list.json?time=" .. Date.server_time()
+   end
+ end
+ 
+ function M:get_notice_url(picture)
+   local file = picture or "maintenance_notice.json"
+-  local url = "https://cdnblackbeacon.mtiancity.com/notice/%s/%s?time=" .. Date.server_time()
++  local url = "https://192.168.0.115:8444/notice/%s/%s?time=" .. Date.server_time()
+   if GAME_DEBUG or PUBLISH_GM then
+     url = string.format(url, "debug", file)
+   else
+chunk: manager/sdk/tsi_sdk_mgr.lua
+targets: ios
+@@ custom_cb
+   [SDKConst.OnNoExitProvider] = {
+     custom_cb = function(mgr, response)
+       mgr:show_exit_game_popup()
+-    end
++    end,
++    dont_destroy = true
+   },
+   [SDKConst.PaySuccess] = {},
+   [SDKConst.PayFailed] = {},
+@@ M:_on_sdk_callback
+   if config then
+     if handler then
+       handler:process(response)
++      if not config.dont_destroy then
++        handler:on_destroy()
++        self.v_handler_dic[type] = nil
++      end
+     elseif config.event then
+       local msg = MsgGame:mq_publish2(config.event)
+       msg.mm_obj = response
+@@ M:get_server_list_json_url
+ end
+ 
+ function M:get_server_list_json_url()
+-  return "https://cdnblackbeacon.mtiancity.com/sliebiao/swt/server_list.json?time=" .. Date.server_time()
++  return "https://192.168.0.115:8443/sliebiao/swt/server_list.json?time=" .. Date.server_time()
+ end
+ 
+ function M:get_notice_url(picture)
+   local file = picture or "maintenance_notice.json"
+-  local url = "https://cdnblackbeacon.mtiancity.com/notice/%s/%s?time=" .. Date.server_time()
++  local url = "https://192.168.0.115:8443/notice/%s/%s?time=" .. Date.server_time()
+   if GAME_DEBUG or PUBLISH_GM then
+     url = string.format(url, "debug", file)
+   else
+@@ M:is_enable_qrcode_login
+ end
+ 
+ function M:is_enable_qrcode_login()
+-  if self:is_simulator() or IS_STAGING then
++  if self:is_simulator() then
+     return false
+   end
+   return true
+@@ M:is_show_community_btn_in_more_entry
+ end
+ 
+ function M:is_show_community_btn_in_more_entry()
+-  return false
++  if UNITY_EDITOR or UNITY_STANDALONE_WIN then
++    return false
++  end
++  return true
+ end
+ 
+ function M:clear_sensitive_cache()
+chunk: uimodule/notice/notice_main.lua
+@@ activity_sort
+   if a.priority == b.priority then
+     if a.start_time == b.start_time then
+       if a.id == b.id then
+-        return a.cdn_index > b.cdn_index
++        return (a.cdn_index or 0) > (b.cdn_index or 0)
+       end
+       return a.id > b.id
+     else
+chunk: uimodule/uimain/more_entry_panel.lua
+targets: global ios
+@@ ui:ui_finish_load
+   self:set_button("BtnCancelLation", function()
+     SDKManager:show_delete_account_popup()
+   end)
+-  self.v_uiobjects.BtnScanQRCode:SetActive(SDKManager:is_enable_qrcode_login() and not Util.is_windows_plat() and not SDKManager:is_google_play_games() and not SDKManager:is_simulator())
+-  self:set_button_listener(self.v_uicompents.BtnScanQRCode_btn, function()
+-    CSSDKManager.ScanOrCode()
+-  end)
+   self:set_button("Btn_Achievement", function()
+     if SysOpenMgr:get_sys_is_open(ACHIEVEMENT_SYS_ID) then
+       if PlayerMgr:whether_get_achievement_list() then
+@@ ui:ui_finish_load
+     if not SysOpenMgr:get_sys_is_open(NOTICE_SYS_ID, true) then
+       return
+     end
+-    if SDKType == Config.SDK_TYPE.HIVE_SDK then
++    if SDKType == Config.SDK_TYPE.HIVE_SDK and Global.notice_data then
+       UIMgr:get_ui("ui_notice_login"):ui_show()
+       return
+     end
+chunk: uimodule/uimain/more_entry_panel.lua
+targets: cn
+@@ ui:ui_finish_load
+     if not SysOpenMgr:get_sys_is_open(NOTICE_SYS_ID, true) then
+       return
+     end
+-    if SDKType == Config.SDK_TYPE.HIVE_SDK then
++    if SDKType == Config.SDK_TYPE.HIVE_SDK and Global.notice_data then
+       UIMgr:get_ui("ui_notice_login"):ui_show()
+       return
+     end

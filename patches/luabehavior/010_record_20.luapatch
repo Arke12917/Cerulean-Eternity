@@ -1,0 +1,30 @@
+# Patch record #20: spell/equip/6170801.lua : the barrier follows the hero
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Why: the Lv2 text (14098) says "The barrier now follows your character", but the barrier missile `61708910101` has no
+# `BindLauncher`/`BindTarget`/`BornPosition` (position probe: begin and end positions identical, the hero walked away).
+# The Flowstream follow zone `61709920401` is the same call shape (`cast_missile3(hero, hero, nil, nil, id)`) with
+# `BindLauncher = 1, BindTarget = 1 (TARGET), BornPosition = 1 (TARGET)`.
+# Change (`on_skill_begin`): before each barrier cast, via `pcall`: read `get_equation_branch_info(14)` and set those
+# three fields on the shared config table `ShareRes.get_missile(61708910101)` to 1 only for branch 1402 level 2, and to
+# 0 otherwise (so 1401 and Lv1 keep the shipped stationary barrier). The bound barrier still fires the catch/release
+# events (`in_shield`, Counter Light Dust and AoE all work).
+patch: 10
+title: spell/equip/6170801.lua : the barrier follows the hero
+pack: luabehavior
+chunk: spell/equip/6170801.lua
+@@ M:on_skill_begin
+ 
+ function M:on_skill_begin(npc, skill_id, skill_type)
+   if npc == get_god_npc() and get_npc_time(self.npc) > self.curr_time + self.CD then
++    pcall(function()
++      local branch_id, branch_level = get_equation_branch_info(14)
++      local cfg = ShareRes.get_missile(shield_missile)
++      local follow = 1402 == branch_id and 2 == branch_level and 1 or 0
++      cfg.BindLauncher = follow
++      cfg.BindTarget = follow
++      cfg.BornPosition = follow
++    end)
+     cast_missile3(self.npc, self.npc, nil, nil, shield_missile)
+     self.curr_time = get_npc_time(self.npc)
+     self.CD = 15

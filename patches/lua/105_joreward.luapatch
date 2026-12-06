@@ -1,0 +1,63 @@
+# Patch record #131: Joint Operations screens made usable: room screen, English, readable buttons
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 105
+title: Joint Operations screens made usable: room screen, English, readable buttons [joreward]
+chunk: uimodule/stage_activity/online_battle/online_battle_helper.lua
+@@ helper.start_stage
+   end
+ end
+ 
++local JO_REWARD_ITEM = 37
++local JO_REWARD_TEXT = "x 1-3 (Scales With Difficulty)"
++
++function helper.show_joint_reward(ui)
++  local ok, err = pcall(function()
++    local award = ui:get_auto_cache(ui.template_key)
++    ui:update_item_info(award, JO_REWARD_ITEM, 0, false)
++    local amount = award.transform:Find("SiItemAmount")
++    if nil ~= amount then
++      amount.gameObject:SetActive(false)
++    end
++    ui.v_uiobjects.NoRewardDesc:SetActive(false)
++    if nil ~= award.transform:Find("JtRewardNote") then
++      return
++    end
++    local obj = UnityGameObject.Instantiate(ui.v_uiobjects.NoRewardDesc, award.transform)
++    obj.name = "JtRewardNote"
++    pcall(function()
++      obj:GetComponent("UILanguage").enabled = false
++    end)
++    local rect = Util.get_rect_transform(nil, obj)
++    rect.component:SetAnchoredMinMax(1, 0.5, 1, 0.5)
++    rect.component:SetPivot(0, 0.5)
++    rect.component:SetAnchoredPositionA(12, 0)
++    rect:SetSizeDeltaA(310, 40)
++    local label = obj:GetComponent("UnityEngine.UI.Text")
++    label.text = JO_REWARD_TEXT
++    label.color = UnityEngine.Color(1, 1, 1, 1)
++    label.alignment = UnityEngine.TextAnchor.MiddleLeft
++    label.fontSize = 26
++    label.horizontalOverflow = UnityEngine.HorizontalWrapMode.Wrap
++    label.verticalOverflow = UnityEngine.VerticalWrapMode.Truncate
++    label.resizeTextForBestFit = true
++    label.resizeTextMinSize = 16
++    label.resizeTextMaxSize = 26
++    label.raycastTarget = false
++    obj:SetActive(true)
++  end)
++  if not ok then
++    Log.Error("joint reward display failed: " .. tostring(err))
++  end
++end
++
+ return helper
+ 
+chunk: uimodule/stage_activity/online_battle/online_battle_point_detail.lua
+@@ ui:_refresh_drop_award
+     end
+   end
+   self.v_uiobjects.NoRewardDesc:SetActive(not has_reward)
++  OnlineHelper.show_joint_reward(self)
+ end
+ 
+ function ui:update_item_info(award_ui, item_id, num, is_first)

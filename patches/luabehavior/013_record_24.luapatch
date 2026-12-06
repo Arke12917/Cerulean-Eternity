@@ -1,0 +1,49 @@
+# Patch record #24: character/role/1001025.lua : nil guard for the QTE lance position
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Symptom (device logcat, 2026-10-10): `character/role/1001025.lua:801: attempt to index a nil value (local
+# 'qte_lance_pos')`, traceback `qteLance` <- `on_frame_background` <- `behaviormgr.update`, about 20 per second for
+# roughly 50 seconds, with visible stutter in character movement and animation. 1001025 is Balalaika (uuid 2002 in the
+# Tome run), the CN backport.
+# Why: after her special bar is spent (`spBarStatus(false)`) the script arms three background lances (`qte_lance_num =
+# 3`). Every frame in the background, `qteLance` waits for a 3 s timer and then throws a lance at
+# `get_npc_offset_position(role.target, nil, 0, 0)` (or 5 units ahead of her when there is no target) and reads
+# `qte_lance_pos.x/.z`. When `role.target` is set but that enemy has since died or been removed, the position is nil,
+# the read throws, and because the timer is only advanced after the cast, it throws again on every following frame until
+# the target or the counter changes. The traceback is in `qteLance` itself (the timer branch), not in the `link_lance`
+# closure, so it is not the switch-in (`link_up`) path. The root cause (a stale `role.target`) was inferred from the
+# code and the error, not captured live; the trigger is too rare to catch.
+# Change (diff `24_role_1001025_qte_lance_nil_guard.diff`): in both places the position is computed (the timer branch
+# and the `link_lance` closure): if it is nil, fall back to the point in front of her
+# (`get_npc_offset_position(role.npc, nil, 0, 5)`); if that is nil as well, skip the cast (the timer branch also
+# advances the timer by the normal 3 s cooldown first, so it cannot repeat every frame).
+patch: 13
+title: character/role/1001025.lua : nil guard for the QTE lance position
+pack: luabehavior
+chunk: character/role/1001025.lua
+targets: global ios
+@@ link_lance
+       else
+         qte_lance_pos = get_npc_offset_position(role.npc, nil, 0, 5)
+       end
++      if not qte_lance_pos then
++        qte_lance_pos = get_npc_offset_position(role.npc, nil, 0, 5)
++      end
++      if not qte_lance_pos then
++        return
++      end
+       if role.destinyLv >= 2 then
+         cast_missile3(role.npc, nil, qte_lance_pos.x, qte_lance_pos.z, 10010254211, 0)
+         cast_missile3(role.npc, nil, qte_lance_pos.x, qte_lance_pos.z, 10010254212, 0)
+@@ link_lance
+       qte_lance_pos = get_npc_offset_position(role.target, nil, 0, 0)
+     else
+       qte_lance_pos = get_npc_offset_position(role.npc, nil, 0, 5)
++    end
++    qte_lance_pos = qte_lance_pos or get_npc_offset_position(role.npc, nil, 0, 5)
++    if not qte_lance_pos then
++      qte_lance_timer = get_npc_time(role.npc) + qte_lance_cd
++      return
+     end
+     if role.destinyLv >= 2 then
+       cast_missile3(role.npc, nil, qte_lance_pos.x, qte_lance_pos.z, 10010254211, 0)

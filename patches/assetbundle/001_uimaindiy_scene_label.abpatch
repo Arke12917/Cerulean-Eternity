@@ -1,0 +1,11 @@
+# The "Decoration" screen (`uimaindiy.prefab`) had its scene tab label baked in Chinese (场景), while the sibling "Picture Frame" toggle was already English.
+# The two Text components of that tab (unselected and selected state) now say "Scene".
+# Patch record: AssetBundle patch #1.
+patch: 1
+title: Decoration screen: the scene tab label is English
+bundle: d7199eb0b653c774e71b094dcaaaff82.ab
+targets: global ios
+object: 1232677976353145372 MonoBehaviour -
+= m_Text => "Scene"
+object: 5854635969166712290 MonoBehaviour -
+= m_Text => "Scene"

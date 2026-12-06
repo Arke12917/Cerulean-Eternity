@@ -1,0 +1,27 @@
+# Patch record #81: Enemy preview nil guard
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Symptom: tapping some Core Area episodes left the Challenge (star objectives) and the squad blank. FX.log:
+# `enemy_preview_item.lua:33: attempt to index a nil value (local 'enemy_cfg')`, thrown from
+# `weekly_pvp_stage:refresh_enemy_info`, which aborts `refresh_episode_info` before `refresh_target` /
+# `refresh_episode_hero_team`.
+# Cause: five preview monsters (20104204, 20105201, 20204301, 20204401, 20204601) of Core Area episodes have no
+# `archives.monster_arch_list` row in the Global or the CN config (a content gap; the CN client has the same defect).
+# Fix: `set_data` logs the id, hides the icon and returns when `get_enemy_cfg` is nil, and shows the icon again for a
+# valid monster (items are reused).
+patch: 29
+title: Enemy preview nil guard
+chunk: uimodule/ui_common_item/enemy_preview_item.lua
+@@ ui:set_data
+     obj:SetActive(false)
+   end
+   local enemy_cfg = ShareRes.get_enemy_cfg(enemy_id)
++  if not enemy_cfg then
++    Log.Info("enemy preview: no archive row for monster ", enemy_id)
++    self.v_uiobjects.EnemyIcon:SetActive(false)
++    return
++  end
++  self.v_uiobjects.EnemyIcon:SetActive(true)
+   local headIcon = string.format(UIArchivePath, enemy_cfg.HeadIcon)
+   local enemy_image = Util.get_image(nil, self.v_uiobjects.EnemyIcon)
+   ResMgr:load_set_icon(enemy_image, headIcon, nil, true)

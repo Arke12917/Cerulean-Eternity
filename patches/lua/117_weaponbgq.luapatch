@@ -1,0 +1,52 @@
+# Patch record #141: fashion screen: a weapon's background follows its rarity, with the compendium's art
+# Symptom (user bug list): in the fashion screen every weapon shows the same gold-looking card, whatever its rarity.
+# Cause (source + prefab): `ui_fashionable_weapon_item.lua` shows `WeaponBg` (an Image, sprite `Skin_db_wqpf` from the
+# uiskin atlas bundle abd07333, in `UIFashion.prefab`) for the default weapon and every weapon skin and never reads
+# `Quality`.
+# Change: new `set_quality_bg(quality)` (called from `set_data` and `set_data_by_weapon_cfg`) loads the compendium's own
+# card art, `ShareRes.get_equip_icon_cfg(quality).ArchiveQualityBg` (`equip.equip_quality_icon`: 1-3
+# `Archive_wqlb_bg_ldb` blue, 4 `_zdb` purple) with `ResMgr:load_set_icon`, as `archives/archive_equip_item.lua` does,
+# and resets the colour to white. Quality 5+ keeps the screen's original beige card (user decision): it is loaded again
+# by path `UISkin/20240125/Skin_db_wqpf`, because the items are pooled and may still hold a lower rarity's sprite. The
+# compendium's bottom glow strip is not added; the 234x330 sprite is stretched to the taller fashion card (check the
+# look). No-op if `WeaponBg_img` or the config row is missing.
+patch: 117
+title: fashion screen: a weapon's background follows its rarity, with the compendium's art [weaponbgq]
+chunk: uimodule/ui_fashionable_dress/ui_fashionable_weapon_item.lua
+@@ ui:set_data
+   self.v_uiobjects.WeaponBg:SetActive(true)
+   self.v_uiobjects.WeaponSkinIcon:SetActive(true)
+   self.v_fashion_cfg = cfg
++  self:set_quality_bg(cfg.Quality)
+   self.v_is_default_weapon_fashion = false
+   self.v_index = index
+   ResMgr:load_set_icon(self.v_uicompents.WeaponSkinIcon_img, cfg.Illustration, nil, true, self)
+@@ ui:set_data_by_weapon_cfg
+   self.v_uiobjects.WeaponBg:SetActive(true)
+   self.v_uiobjects.WeaponSkinIcon:SetActive(true)
+   self.v_is_default_weapon_fashion = true
++  self:set_quality_bg(cfg.Quality)
+   self.v_index = index
+   local path = UtilUI.get_weapon_tex(cfg.Painting[2])
+   ResMgr:load_set_icon(self.v_uicompents.WeaponSkinIcon_img, path, nil, true, self)
+@@ ui:set_data_by_weapon_cfg
+   rect_transform:SetAnchoredPositionA(cfg.FashionTransform[1], cfg.FashionTransform[2])
+   rect_transform:SetLocalEuler(0, 0, cfg.FashionTransform[3])
+   rect_transform:SetLocalScaleA(cfg.FashionTransform[4])
++end
++
++function ui:set_quality_bg(quality)
++  local img = self.v_uicompents.WeaponBg_img
++  local cfg = quality and ShareRes.get_equip_icon_cfg(quality)
++  if nil == img or nil == cfg then
++    return
++  end
++  img.color = Util.get_unity_color_by_hex(16777215)
++  if quality >= 5 then
++    ResMgr:load_set_icon(img, "UISkin/20240125/Skin_db_wqpf")
++  else
++    ResMgr:load_set_icon(img, cfg.ArchiveQualityBg)
++  end
+ end
+ 
+ function ui:set_discount(gift_cfg)

@@ -1,0 +1,93 @@
+# Patch record #103: Debug menu "Hide UI" also hides the hero model + guide ring
+# Why: clean screenshots for the chapter 8 chest codex pictures: the hero and the white ring under it got in the way. A
+# developer convenience, so not built for CN Android / hybrid iOS.
+# Change: `ui:_switch_enable_screen_ui()` (the "Hide UI (Click on this area again to show UI)" button,
+# `ShowUIBtn_Abroad`) is now a 3-state cycle: 0 UI shown -> 1 UI hidden (the old behaviour) -> 2 UI hidden + hero model
+# hidden (layer `Character` removed from `Global.camera.v_camera.cullingMask`) + the white ring (`Fx_indicate(Clone)`
+# child of the hero root, layer Default so a mask cannot reach it, `SetActive(false)`) -> 0 restores both. NPCs and the
+# scene stay.
+patch: 77
+title: Debug menu "Hide UI" also hides the hero model + guide ring [settlediag]
+chunk: uimodule/ui_debug_info/ui_debug_info.lua
+targets: global
+@@ ui:_switch_enable_screen_ui
+   self:_refresh_enable_corner_ui_text()
+ end
+ 
++local debug_hide_state = 0
++
++local function debug_hide_scene_fx(hide)
++  local cam = Global.camera
++  local hero = cam and cam.v_char
++  if not hero or not cam.v_camera then
++    return
++  end
++  local bit = UnityEngine.LayerMask.GetMask("Character")
++  local cur = cam.v_camera.cullingMask
++  cam.v_camera.cullingMask = hide and cur & ~bit or cur | bit
++  local htr = hero.transform
++  for i = 0, htr.childCount - 1 do
++    local child = htr:GetChild(i)
++    if child.name:sub(1, 11) == "Fx_indicate" then
++      child.gameObject:SetActive(not hide)
++    end
++  end
++  local parent = hero.transform.parent
++  if parent then
++    for i = 0, parent.childCount - 1 do
++      local unit = parent:GetChild(i)
++      if unit.name:sub(1, 8) == "T3001022" then
++        local fx = unit:Find("tx_gd")
++        if fx then
++          fx.gameObject:SetActive(not hide)
++        end
++      end
++    end
++    local empty = parent.parent and parent.parent:Find("EMPTY")
++    if empty then
++      for i = 0, empty.childCount - 1 do
++        local holder = empty:GetChild(i)
++        for k = 0, holder.childCount - 1 do
++          local ring = holder:GetChild(k)
++          if ring.name:sub(1, 12) == "Fx_ceshiquan" then
++            ring.gameObject:SetActive(not hide)
++          end
++        end
++      end
++    end
++  end
++end
++
++local function debug_hide_tick()
++  if 2 ~= debug_hide_state then
++    return
++  end
++  pcall(debug_hide_scene_fx, true)
++  Timer:add_timer("dbg_hide_scene_fx", 0.25, debug_hide_tick)
++end
++
+ function ui:_switch_enable_screen_ui()
+-  is_cull_ui = not is_cull_ui
++  debug_hide_state = (debug_hide_state + 1) % 3
++  is_cull_ui = 0 ~= debug_hide_state
+   local ui_camera = Util.get_component(nil, UIMgr.root_camera_obj, UnityCamera)
+   local mask = is_cull_ui and UnityEngine.LayerMask.GetMask("UI3D") or UnityEngine.LayerMask.GetMask("UI", "UI3D")
+   ui_camera.cullingMask = mask
++  if 2 == debug_hide_state then
++    pcall(debug_hide_scene_fx, true)
++    Timer:add_timer("dbg_hide_scene_fx", 0.25, debug_hide_tick)
++  elseif 0 == debug_hide_state then
++    pcall(debug_hide_scene_fx, false)
++  end
+ end
+ 
+ function ui:_refresh_enable_corner_ui_text()
+@@ ui:end_record_performance
+   if Util.is_empty(content) then
+     return
+   end
+-  local platform = (not UNITY_EDITOR or not "editor") and (not UNITY_ANDROID or not "android") and UNITY_IOS and "ios"
++  local platform = (not UNITY_EDITOR or false) and (not UNITY_ANDROID or false) and UNITY_IOS and "ios"
+   local gpu_name = CSUnityEngine.SystemInfo.graphicsDeviceName
+   local recommand_quality = Global.render_mgr:try_get_quality_level_from_config() or QualityCfg.QUALITY.VERY_HIGH
+   local resolution_width, resolution_height = Global.render_mgr:get_cur_resolution()

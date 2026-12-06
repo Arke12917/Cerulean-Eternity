@@ -1,0 +1,70 @@
+# Patch record #101: Stage-detail easter egg on 6-18
+# Fix: `refresh_stage_text` ends with `_egg_arm()`, which on that node lazily gives `StageName_txt` / `StageDesc_txt` a
+# transition-less `Button`; `_egg_tap()` swaps both texts on two taps within 0.6 s; `ui_on_hide` / `ui_on_destroy` reset
+# the tap / wiring state.
+patch: 75
+title: Stage-detail easter egg on 6-18 [stageegg]
+chunk: uimodule/chapter/chapter_detail/ui_chapter_detail_info.lua
+targets: global ios
+@@ ui:ui_on_hide
+   self.v_settle_param = nil
+   self.v_click_settle_cb = nil
+   self.v_module_type = nil
++  self.v_egg_last_tap = nil
+   self.v_tower_progress = nil
+   if self.v_is_settle and not SceneMgr:check_main_scene() then
+     UIMgr:try_hide_ui("ui_chapter_detail")
+@@ ui:ui_on_destroy
+ end
+ 
+ function ui:ui_on_destroy()
++  self.v_egg_wired = false
+   self.v_asset_bar:on_destory()
+ end
+ 
+@@ ui:refresh_stage_text
+     coms.ChallengeDesc_txt.text = challenge_desc
+   end
+   coms.ZhanliNum_txt.text = fight_val
++  self:_egg_arm()
++end
++
++function ui:_egg_arm()
++  self.v_egg_last_tap = nil
++  if self.v_module_type ~= Config.AREA_POINT_MODULE_TYPE.CHAPTER_NODE or self.v_module_param ~= 600018 or self.v_egg_wired then
++    return
++  end
++  pcall(function()
++    self.v_egg_wired = true
++    local coms = self.v_uicompents
++    for _, txt in ipairs({
++      coms.StageName_txt,
++      coms.StageDesc_txt
++    }) do
++      local go = txt.gameObject
++      local btn = Util.get_button(nil, go) or go:AddComponent(TypeUnityUIButton)
++      btn.transition = 0
++      txt.raycastTarget = true
++      btn.targetGraphic = txt
++      self:set_button_listener(btn, function()
++        self:_egg_tap()
++      end)
++    end
++  end)
++end
++
++function ui:_egg_tap()
++  if self.v_module_type ~= Config.AREA_POINT_MODULE_TYPE.CHAPTER_NODE or self.v_module_param ~= 600018 then
++    return
++  end
++  local now = UnityEngine.Time.realtimeSinceStartup
++  if self.v_egg_last_tap and now - self.v_egg_last_tap <= 0.6 then
++    self.v_egg_last_tap = nil
++    self.v_uicompents.StageName_txt.text = "Ji Xia"
++    self.v_uicompents.StageDesc_txt.text = "Ji Xia enters the stage aura farming on all the enemies, Li Chi falls to his knees at a Walmart after witnessing Ji Xia T-Pose to assert his dominance."
++  else
++    self.v_egg_last_tap = now
++  end
+ end
+ 
+ function ui:refresh_point_award()

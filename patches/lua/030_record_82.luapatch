@@ -1,0 +1,35 @@
+# Patch record #82: Weekly fight_end reports the HUD clear time
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Why: the Infinite Multiverse clear-time stars must follow the number the objective display shows (`fight_task_item`:
+# `FightDataMgr:get_tower_task_data(FIGHT_TIME)`, rewritten every second by `ui_ct_timer` from a clock that is shifted
+# past every pause: pause menu, ultimate animations, combo cut-ins). The server only sees some of those (suspend /
+# continue reports), so any estimate drifts.
+# Fix: `fight_end(isWin)` sends that raw value as the 3rd value of its `c2gs_call_scene("fight_end", ...)` report when
+# `WeeklyMgr:check_weekly_fight(TowerMgr:get_fight_type())` (pcall-guarded; every other mode still sends
+# `FightDataMgr:get_use_time()`). The fight server prefers it (`[fs] WEEKLY clear time ... via HUD counter`) and only
+# estimates when it is missing.
+patch: 30
+title: Weekly fight_end reports the HUD clear time
+chunk: manager/scene/base_scene_logic_runner.lua
+@@ M:fight_end
+ end
+ 
+ function M:fight_end(isWin)
+-  SceneMgr:c2gs_call_scene("fight_end", isWin, self:get_save_variable(), FightDataMgr:get_use_time())
++  local use_time = FightDataMgr:get_use_time()
++  pcall(function()
++    local fight_type = TowerMgr and TowerMgr:get_fight_type()
++    if fight_type and WeeklyMgr and WeeklyMgr:check_weekly_fight(fight_type) then
++      use_time = FightDataMgr:get_tower_task_data(Config.CommonDefine.TOWER_TASK_TYPE.FIGHT_TIME)
++    elseif fight_type == Config.CommonDefine.CHALLENGE_TYPE.CLIMBING_TOWER then
++      local board = FightDataMgr:get_tower_task_data(Config.CommonDefine.TOWER_TASK_TYPE.FIGHT_TIME)
++      if board and board > 0 then
++        use_time = board
++      end
++    end
++  end)
++  SceneMgr:c2gs_call_scene("fight_end", isWin, self:get_save_variable(), use_time)
+ end
+ 
+ return M

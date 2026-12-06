@@ -1,0 +1,86 @@
+# Patch record #10: spell/equip/6171010.lua : Enemy Seeking at the start of a Combo Burst
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Symptom / why (static + live, 2026-10-09): phrase text "Grants a 5-second [Enemy Seeking] state after a [Combo
+# Burst]". The shipped spell cast `61710022` / `61710023` only from `on_self_skill_end` after an ultimate, when
+# `linkMgr:getLinkStage() == 4`. `getLinkStage()` is `return mgr.stage, mgr.childStage`, and `setStage` clamps `stage`
+# to `STAGE.ONE..TWO` (live constants `ONE=1, TWO=2`), so the comparison can never be true: the phrase never fired, on
+# any school. The ultimate requirement is also not in the text.
+# What a combo burst is (device log, `tools/log_muzzle_brake.js`): `linkMgr:setStage(nil, 3)` (childStage 3 = BURST)
+# starts a ~15 s window with the hero in rampage; `finishLink` ends it. No ultimate is cast in it.
+# Change (diff `10_spell_equip_6171010.combo_burst_enemy_seeking.diff`): drop the skill-action listener,
+# `on_self_skill_end` and the `linkMgr` import; register a closure on the role's `onRampageStart` with `tool.insert`
+# (same pattern as spells 6171321 / 6171325), removed in `on_remove`. The handler casts `61710022` (level 1, 5 s) or
+# `61710023` (level 2) on the hero, only when that hero is the active one (`get_come_on_hero()`), because all three
+# roles fire at once. Chunk is 154 bytes smaller; container and outSize header recomputed (2138 chunks, exactly one
+# differs).
+patch: 5
+title: spell/equip/6171010.lua : Enemy Seeking at the start of a Combo Burst
+pack: luabehavior
+chunk: spell/equip/6171010.lua
+@@
+ local M = Util.create_class()
+-local linkMgr = import("character.base.base_linkManager")
++local tool = import("common.tool")
+ local hero = get_come_on_hero()
+ local team_hero_list = {
+   get_scene_hero_by_poskey(21),
+@@ M:on_start
+       cast_magic(self.npc, v, 6171001, 0)
+     end
+   end
+-  listen_custom_event_mq(Const.SKACT_EVT_TYPE.ON_BEGIN, self.npc, self.on_skact_begin, self)
++  local role = self.npc:get_behavior()
++  if role then
++    local inst = self
++    
++    function self.burst_start_fn()
++      inst:on_combo_burst_start()
++    end
++    
++    tool.insert(role, "onRampageStart", self.burst_start_fn)
++  end
+ end
+ 
+ function M:on_room_change(npc)
+@@ M:on_remove
+ end
+ 
+ function M:on_remove()
+-  unlisten_custom_event_mq(Const.SKACT_EVT_TYPE.ON_BEGIN, self.npc, self)
+-end
+-
+-function M:on_skact_begin(npc, act)
+-  if act.role.npc ~= self.npc then
+-    return
+-  end
+-  if act:deemUlt() then
+-    self.is_ult = true
++  local role = self.npc:get_behavior()
++  if role and self.burst_start_fn then
++    tool.remove(role, "onRampageStart", self.burst_start_fn)
+   end
+ end
+ 
+-function M:on_self_skill_end(skill_id, is_time_out, is_break, behavior_abort)
+-  if self.is_ult then
+-    self.is_ult = false
+-    local stage = linkMgr:getLinkStage()
+-    if 4 == stage then
+-      if self.level > 1 then
+-        cast_magic(self.npc, self.npc, 61710023, 0)
+-      elseif 1 == self.level then
+-        cast_magic(self.npc, self.npc, 61710022, 0)
+-      end
+-    end
++function M:on_combo_burst_start()
++  if self.npc ~= get_come_on_hero() then
++    return
++  end
++  if self.level > 1 then
++    cast_magic(self.npc, self.npc, 61710023, 0)
++  else
++    cast_magic(self.npc, self.npc, 61710022, 0)
+   end
+ end
+ 

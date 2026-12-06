@@ -1,0 +1,55 @@
+# Patch record #105: Scene action 142 SET_VISUAL_PREFABS_VISIBLE
+# Why: 8-16's final puzzle rooms (raw scene config `{ Visible = false, Type = 142 }` before the final-puzzle timeline)
+# use a CN-only scene-logic action; Global logged `scene_logic_runner.lua:763: not find behavior func type:142`. CN's
+# LOGIC_ACTION ids read off the CN raw configs: 140 = OPEN_CAPTURE_SYSTEM (`CfgId`), 141 = CLOSE_CAPTURE_SYSTEM, 142 =
+# SET_VISUAL_PREFABS_VISIBLE (`Visible`).
+# Change: CN's own implementation toggles the prefabs its newer controller loads via `VisiblePrefabPaths`, which
+# Global's C# lacks.
+patch: 80
+title: Scene action 142 SET_VISUAL_PREFABS_VISIBLE [visprefab]
+chunk: gamelogic/visual_gameplay/visualgame_manager.lua
+targets: global ios
+@@ M:on_login_game_server_failed
+ function M:on_login_game_server_failed()
+ end
+ 
++function M:set_visual_prefabs_visible(visible)
++  for vgc in pairs(self.v_vgc_map) do
++    local root = vgc.v_vgc_obj.transform
++    for i = 0, root.childCount - 1 do
++      local node = root:GetChild(i)
++      if node.name == "BackupLocation" then
++        for j = 0, node.childCount - 1 do
++          node:GetChild(j).gameObject:SetActive(visible and true or false)
++        end
++      end
++    end
++  end
++end
++
+ return M
+ 
+chunk: manager/scene/scene_behavior.lua
+targets: global ios
+@@ M:add_spawner_behavior
+   end
+ end
+ 
++function M:set_visual_prefabs_visible(config)
++  VisualGameManager:set_visual_prefabs_visible(config.Visible)
++end
++
+ return M
+ 
+chunk: manager/scene/scene_logic_func.lua
+targets: global ios
+@@
+   end,
+   [LOGIC_ACTION.SURVIVORS_UNIT_SPAWNER] = function(behavior, config)
+     behavior:add_spawner_behavior(config)
++  end,
++  [142] = function(behavior, config)
++    behavior:set_visual_prefabs_visible(config)
+   end
+ }
+ 

@@ -1,0 +1,150 @@
+# Patch record #84: Time and Thoughts
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 59
+title: Time and Thoughts [maze11]
+chunk: gamelogic/novice/ponder_maze_mgr.lua
+targets: global ios
+@@ M:enter_option_battle
+ end
+ 
+ function M:enter_option_battle(node_id, event_id, option_id)
+-  if self.v_is_game_stop then
+-    return
+-  end
+   local option_cfg = ShareRes.get_ponder_maze_node_option_cfg(option_id)
+   local battle_point_id = option_cfg.Param[1]
+-  local battle_param = self:get_battle_pass_id(battle_point_id, node_id)
+-  if NoviceMgr:get_ponder_maze_node_battle_pass(self.v_activity_id, battle_param) then
+-    return false
+-  end
+   self.v_battle_node_id = node_id
+   self.v_battle_option_id = option_id
+   self.v_battle_point_id = battle_point_id
+@@ M:start_battle
+   local activity_id = self.v_activity_id
+   UIMgr:get_ui("team"):ui_show(nil, self.v_battle_point_id, Config.CommonDefine.CHALLENGE_TYPE.ACTIVITY_PONDER, nil, nil, nil, {activity_id, battle_param})
+   UIMgr:set_main_scene_after_load_ui("ui_maze_game_view")
++end
++
++function M:is_game_stop()
++  return self.v_is_game_stop
+ end
+ 
+ function M:is_battle_pass()
+@@ M:open_settle_tips
+ end
+ 
+ function M:open_settle_tips()
++  if not SceneMgr:check_main_scene() then
++    self.v_settle_pending = true
++    return
++  end
++  self.v_settle_pending = nil
+   UIMgr:try_destory_ui("ui_maze_game_settle_tips")
+   UIMgr:try_show_ui("ui_maze_game_settle_tips")
++end
++
++function M:check_pending_settle()
++  if self.v_settle_pending then
++    self:open_settle_tips()
++  end
+ end
+ 
+ function M:get_ponder_result()
+chunk: uimodule/activity/maze_game/ui_maze_game_event.lua
+targets: global ios
+@@ ui:on_click_option
+     ponder_maze_mgr:add_thought_count(thought_id, add_count)
+     hide_on_comp = true
+   elseif option_cfg.OptionType == OPTION_TYPE.BATTLE then
+-    local enter_battle = ponder_maze_mgr:enter_option_battle(self.v_node_id, self.v_event_id, option_id)
+-    if not enter_battle then
+-      is_comp = true
+-      hide_on_comp = true
+-    end
++    self:on_battle_click(option_id)
+   elseif option_cfg.OptionType == OPTION_TYPE.EVENT_JUMP then
+     local event_id = option_cfg.Param[1]
+     self:set_event(event_id)
+   end
+-  if is_comp and ponder_maze_mgr:try_comp_node(self.v_node_id) and hide_on_comp then
++  if option_cfg.OptionType ~= OPTION_TYPE.BATTLE and is_comp and ponder_maze_mgr:try_comp_node(self.v_node_id) and hide_on_comp then
+     self:ui_hide()
++  end
++end
++
++function ui:on_battle_click(option_id)
++  local ponder_maze_mgr = NoviceMgr.ponder_maze_mgr
++  local is_can_skip = ponder_maze_mgr:is_game_stop()
++  if not is_can_skip then
++    local option_cfg = ShareRes.get_ponder_maze_node_option_cfg(option_id)
++    local battle_point_id = option_cfg.Param[1]
++    local battle_param = ponder_maze_mgr:get_battle_pass_id(battle_point_id, self.v_node_id)
++    is_can_skip = NoviceMgr:get_ponder_maze_node_battle_pass(self.v_activity_id, battle_param)
++  end
++  if is_can_skip then
++    local function sure_cb()
++      if ponder_maze_mgr:try_comp_node(self.v_node_id) then
++        self:ui_hide()
++      end
++    end
++    
++    local function cancel_cb()
++      ponder_maze_mgr:enter_option_battle(self.v_node_id, self.v_event_id, option_id)
++    end
++    
++    Util.show_conform_tip(LanguageMgr:get_code_text("1108"), LanguageMgr:get_code_text("58"), LanguageMgr:get_code_text("3"), cancel_cb, sure_cb)
++  else
++    ponder_maze_mgr:enter_option_battle(self.v_node_id, self.v_event_id, option_id)
+   end
+ end
+ 
+chunk: uimodule/activity/maze_game/ui_maze_game_view.lua
+targets: global ios
+@@ ui:ui_on_show
+ end
+ 
+ function ui:ui_on_show()
++  UIMgr:remove_stace_by_ui_name("ui_maze_game_event")
+   self:bind_auto_mq(Const.ON_PONDER_MAZE_NODE_UPDATE, self.on_ponder_maze_game_node_update, self)
+   self:bind_auto_mq(Const.ON_PONDER_MAZE_ITEM_UPDATE, self.on_ponder_maze_game_thought_update, self)
+   self:bind_auto_mq(Const.ON_PONDER_MAZE_RESTART, self.on_ponder_maze_restart, self)
+@@ ui:ui_on_show
+   self.v_point_cfg = ShareRes.get_ponder_maze_point_cfg(self.v_point_id)
+   self.v_map_id = self.v_point_cfg.MapID
+   self:refresh_view()
++  NoviceMgr.ponder_maze_mgr:check_pending_settle()
+ end
+ 
+ function ui:ui_on_hide()
+chunk: uimodule/battle_bag/stage_view.lua
+targets: global ios
+@@ ui:get_starrating_data
+   local condition_list = ShareRes.get_point_star_condition(point_id) or {}
+   local condition_desc = {}
+   for _, id in pairs(condition_list) do
+-    local cfg = ShareRes.get_point_star_condition_cfg(id)
+-    local temp = cfg.ConditionDesc
+-    local arg = cfg.Arg[1]
+-    if cfg.ConditionType == Config.Condition_Type.HealthMoreThan then
+-      local percent_health = arg / 100
+-      percent_health = math.max(percent_health, 1)
+-      arg = string.format("%d", percent_health) .. "%"
++    if not id or id <= 0 then
++    else
++      local cfg = ShareRes.get_point_star_condition_cfg(id)
++      local temp = cfg.ConditionDesc
++      local arg = cfg.Arg[1]
++      if cfg.ConditionType == Config.Condition_Type.HealthMoreThan then
++        local percent_health = arg / 100
++        percent_health = math.max(percent_health, 1)
++        arg = string.format("%d", percent_health) .. "%"
++      end
++      temp = Util.format_str(temp, arg)
++      _tinsert(condition_desc, temp)
+     end
+-    temp = Util.format_str(temp, arg)
+-    _tinsert(condition_desc, temp)
+   end
+   return condition_desc
+ end

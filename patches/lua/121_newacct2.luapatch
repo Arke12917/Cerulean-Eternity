@@ -1,0 +1,14 @@
+# Patch record #145: the new-account question has its own errcode, 90012: gamemode/login_mode.lua
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 121
+title: the new-account question has its own errcode, 90012: gamemode/login_mode.lua [newacct2]
+chunk: gamemode/login_mode.lua
+@@ _on_login_callbck
+   if false == is_reconnect and not Global.gamemode:gmode_is_login() then
+     return
+   end
+-  if rep.errcode == 90010 and not is_reconnect then
++  if rep.errcode == 90012 and not is_reconnect then
+     _ask_create_account(self)
+     return
+   end

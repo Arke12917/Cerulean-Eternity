@@ -1,0 +1,4 @@
+{
+  "_about": "new_account_intro: true = an account created from now on plays the opening (video, naming, prologue stage); false = new accounts go straight to the hub, and an unfinished prologue is not asked for. Read when needed, no restart. docs/prologue.md",
+  "new_account_intro": true
+}

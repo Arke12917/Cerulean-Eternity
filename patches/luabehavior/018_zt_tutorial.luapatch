@@ -1,0 +1,832 @@
+# Step ZT_TUTORIAL of the build chain. The patch record has no entry for it yet.
+patch: 18
+title: zt_tutorial (not described in the patch record yet)
+pack: luabehavior
+chunk: scene/daily/skill_teach/30/teach_zhantan_01.lua
+new-chunk
+@@ source
++local L0_1, L1_1, L2_1
++L0_1 = require
++L1_1 = "manager.scene.custom_scene_logic_runner"
++L0_1 = L0_1(L1_1)
++L1_1 = Util
++L1_1 = L1_1.create_child_mt
++L2_1 = L0_1
++L1_1 = L1_1(L2_1)
++
++function L2_1(A0_2, ...)
++  local L1_2, L2_2, L3_2
++  L1_2 = up1_0._init
++  L2_2 = A0_2
++  L3_2 = ...
++  L1_2(L2_2, L3_2)
++  L2_2 = A0_2
++  L1_2 = A0_2.get_tower_floor_info
++  L1_2, L2_2 = L1_2(L2_2)
++  A0_2.floor_num = L2_2
++  A0_2.room_num = L1_2
++  L2_2 = A0_2
++  L1_2 = A0_2.get_room_type
++  L1_2 = L1_2(L2_2)
++  A0_2.room_type = L1_2
++  L2_2 = A0_2
++  L1_2 = A0_2.get_tower_monster_level
++  L3_2 = "MonLevel1"
++  L1_2 = L1_2(L2_2, L3_2)
++  A0_2.normal_level = L1_2
++  L2_2 = A0_2
++  L1_2 = A0_2.get_tower_monster_level
++  L3_2 = "MonLevel2"
++  L1_2 = L1_2(L2_2, L3_2)
++  A0_2.rare_level = L1_2
++  L2_2 = A0_2
++  L1_2 = A0_2.get_tower_monster_level
++  L3_2 = "MonLevel3"
++  L1_2 = L1_2(L2_2, L3_2)
++  A0_2.boss_level = L1_2
++  L1_2 = {}
++  L2_2 = A0_2.normal_level
++  L1_2.monster1 = L2_2
++  L2_2 = A0_2.rare_level
++  L1_2.monster2 = L2_2
++  L2_2 = A0_2.boss_level
++  L1_2.monster3 = L2_2
++  A0_2.monster_lv = L1_2
++end
++
++L1_1._init = L2_1
++
++function L2_1(A0_2)
++  local L1_2, L2_2, L3_2, L4_2, L5_2, L6_2, L7_2, L8_2
++  L2_2 = A0_2
++  L1_2 = A0_2.set_sync_var
++  L3_2 = "cancel_born_skill"
++  L4_2 = true
++  L1_2(L2_2, L3_2, L4_2)
++  L2_2 = A0_2
++  L1_2 = A0_2.skip_finish_anim
++  L3_2 = true
++  L1_2(L2_2, L3_2)
++  L2_2 = A0_2
++  L1_2 = A0_2.get_scene_map_pos_postion
++  L3_2 = "center"
++  L1_2, L2_2 = L1_2(L2_2, L3_2)
++  L4_2 = A0_2
++  L3_2 = A0_2.lookat_position
++  L5_2 = Global
++  L5_2 = L5_2.hero
++  L6_2 = L1_2
++  L7_2 = L2_2
++  L8_2 = true
++  L3_2(L4_2, L5_2, L6_2, L7_2, L8_2)
++  L4_2 = A0_2
++  L3_2 = A0_2.actvie_obstacle
++  L5_2 = "AW1"
++  L6_2 = "wall"
++  L7_2 = true
++  L3_2(L4_2, L5_2, L6_2, L7_2)
++  L4_2 = A0_2
++  L3_2 = A0_2.set_scene_camera
++  L5_2 = 111
++  L3_2(L4_2, L5_2)
++  L4_2 = A0_2
++  L3_2 = A0_2.set_ui_object_visible
++  L5_2 = "fight"
++  L6_2 = "Btn_skill1"
++  L7_2 = false
++  L3_2(L4_2, L5_2, L6_2, L7_2)
++  L4_2 = A0_2
++  L3_2 = A0_2.set_ui_object_visible
++  L5_2 = "fight"
++  L6_2 = "Btn_skill3"
++  L7_2 = false
++  L3_2(L4_2, L5_2, L6_2, L7_2)
++  L4_2 = A0_2
++  L3_2 = A0_2.set_ui_object_visible
++  L5_2 = "fight"
++  L6_2 = "Btn_skill4"
++  L7_2 = false
++  L3_2(L4_2, L5_2, L6_2, L7_2)
++  L4_2 = A0_2
++  L3_2 = A0_2.set_ui_object_visible
++  L5_2 = "fight"
++  L6_2 = "Btn_skill5"
++  L7_2 = false
++  L3_2(L4_2, L5_2, L6_2, L7_2)
++  L4_2 = A0_2
++  L3_2 = A0_2.set_ui_object_visible
++  L5_2 = "fight"
++  L6_2 = "Btn_skill7"
++  L7_2 = false
++  L3_2(L4_2, L5_2, L6_2, L7_2)
++  L4_2 = A0_2
++  L3_2 = A0_2.set_ui_object_visible
++  L5_2 = "fight"
++  L6_2 = "Btn_skill8"
++  L7_2 = false
++  L3_2(L4_2, L5_2, L6_2, L7_2)
++  L4_2 = A0_2
++  L3_2 = A0_2.set_ui_object_visible
++  L5_2 = "fight"
++  L6_2 = "Btn_lock7"
++  L7_2 = false
++  L3_2(L4_2, L5_2, L6_2, L7_2)
++  L4_2 = A0_2
++  L3_2 = A0_2.set_ui_object_visible
++  L5_2 = "fight"
++  L6_2 = "JoystickContent"
++  L7_2 = false
++  L3_2(L4_2, L5_2, L6_2, L7_2)
++  L4_2 = A0_2
++  L3_2 = A0_2.set_ui_object_visible
++  L5_2 = "fight"
++  L6_2 = "Button_rune"
++  L7_2 = false
++  L3_2(L4_2, L5_2, L6_2, L7_2)
++  L4_2 = A0_2
++  L3_2 = A0_2.set_ui_object_visible
++  L5_2 = "fight"
++  L6_2 = "ChangHero1"
++  L7_2 = false
++  L3_2(L4_2, L5_2, L6_2, L7_2)
++  L4_2 = A0_2
++  L3_2 = A0_2.timer_call_out
++  L5_2 = nil
++  
++  function L6_2()
++    local L0_3, L1_3, L2_3, L3_3, L4_3, L5_3
++    L0_3 = up2_0
++    L1_3 = L0_3
++    L0_3 = L0_3.cast_magic
++    L2_3 = Global
++    L2_3 = L2_3.hero
++    L3_3 = SceneMgr
++    L4_3 = L3_3
++    L3_3 = L3_3.get_god_npc
++    L3_3 = L3_3(L4_3)
++    L4_3 = 4032301
++    L5_3 = 0
++    L0_3(L1_3, L2_3, L3_3, L4_3, L5_3)
++  end
++  
++  L7_2 = 1
++  L3_2(L4_2, L5_2, L6_2, L7_2)
++end
++
++L1_1.on_enter = L2_1
++
++function L2_1(A0_2, A1_2)
++end
++
++L1_1.on_npc_dead = L2_1
++
++function L2_1(A0_2)
++  local L1_2
++end
++
++L1_1.on_frame = L2_1
++
++function L2_1(A0_2, A1_2)
++  local L2_2, L3_2, L4_2
++  L3_2 = A0_2
++  L2_2 = A0_2.is_pass_room
++  L2_2 = L2_2(L3_2)
++  if L2_2 then
++    return
++  end
++  L3_2 = A0_2
++  L2_2 = A0_2.fight_end
++  L4_2 = true
++  L2_2(L3_2, L4_2)
++end
++
++L1_1.on_end_teach_level = L2_1
++
++function L2_1(A0_2, A1_2, A2_2)
++  local L3_2, L4_2, L5_2
++  L4_2 = A1_2
++  L3_2 = A1_2.is_hero
++  L3_2 = L3_2(L4_2)
++  if not L3_2 then
++    return
++  end
++  L4_2 = A0_2
++  L3_2 = A0_2.judge_all_tp
++  L5_2 = A2_2
++  L3_2(L4_2, L5_2)
++end
++
++L1_1.on_enter_area = L2_1
++
++function L2_1(A0_2, A1_2, A2_2)
++end
++
++L1_1.on_leave_area = L2_1
++
++function L2_1(A0_2)
++  local L1_2
++end
++
++L1_1.on_save = L2_1
++
++function L2_1(A0_2, A1_2)
++end
++
++L1_1.on_load = L2_1
++return L1_1
++
+chunk: spell/level/4032301.lua
+new-chunk
+@@ source
++local L0_1, L1_1, L2_1, L3_1, L4_1, L5_1, L6_1, L7_1, L8_1
++L0_1 = import
++L1_1 = "spell.base.teach_level_base"
++L0_1 = L0_1(L1_1)
++L1_1 = Util
++L1_1 = L1_1.create_child_mt
++L2_1 = L0_1
++L1_1 = L1_1(L2_1)
++L2_1 = Util
++L2_1 = L2_1.format_str
++L3_1 = "Exit the stage?"
++L2_1 = L2_1(L3_1)
++L3_1 = Util
++L3_1 = L3_1.format_str
++L4_1 = "Yes"
++L3_1 = L3_1(L4_1)
++L4_1 = Util
++L4_1 = L4_1.format_str
++L5_1 = "No"
++L4_1 = L4_1(L5_1)
++L5_1 = 8
++
++function L6_1()
++  local L0_2, L1_2, L2_2, L3_2
++  L0_2 = set_scene_tips
++  L1_2 = 801019
++  L2_2 = false
++  L3_2 = {}
++  L0_2(L1_2, L2_2, L3_2)
++  L0_2 = remove_scene_effect
++  L1_2 = "jiaohu"
++  L0_2(L1_2)
++  L0_2 = set_ui_object_visible
++  L1_2 = "fight"
++  L2_2 = "Main"
++  L3_2 = false
++  L0_2(L1_2, L2_2, L3_2)
++  L0_2 = request_end_teach_level
++  L1_2 = true
++  L0_2(L1_2)
++end
++
++function L7_1()
++  local L0_2, L1_2, L2_2, L3_2
++  L0_2 = set_ui_object_visible
++  L1_2 = "fight"
++  L2_2 = "Btn_skill5"
++  L3_2 = true
++  L0_2(L1_2, L2_2, L3_2)
++  L0_2 = set_ui_object_visible
++  L1_2 = "fight"
++  L2_2 = "JoystickContent"
++  L3_2 = true
++  L0_2(L1_2, L2_2, L3_2)
++  L0_2 = set_ui_object_visible
++  L1_2 = "fight"
++  L2_2 = "Btn_skill4"
++  L3_2 = true
++  L0_2(L1_2, L2_2, L3_2)
++  L0_2 = set_ui_object_visible
++  L1_2 = "fight"
++  L2_2 = "Btn_skill1"
++  L3_2 = true
++  L0_2(L1_2, L2_2, L3_2)
++  L0_2 = set_ui_object_visible
++  L1_2 = "fight"
++  L2_2 = "Btn_skill3"
++  L3_2 = true
++  L0_2(L1_2, L2_2, L3_2)
++  L0_2 = set_ui_object_visible
++  L1_2 = "fight"
++  L2_2 = "Btn_skill7"
++  L3_2 = true
++  L0_2(L1_2, L2_2, L3_2)
++end
++
++function L8_1(A0_2)
++  local L1_2, L2_2, L3_2, L4_2, L5_2
++  L1_2 = get_god_npc
++  L1_2 = L1_2()
++  L2_2 = cast_magic
++  L3_2 = L1_2
++  L4_2 = L1_2
++  L5_2 = 4032226
++  L2_2(L3_2, L4_2, L5_2)
++  L2_2 = up1_1._init
++  L3_2 = A0_2
++  L2_2(L3_2)
++  A0_2.init_guide = false
++  A0_2.hits = 0
++end
++
++L1_1._init = L8_1
++
++function L8_1(A0_2)
++  local L1_2, L2_2, L3_2, L4_2, L5_2
++  L2_2 = A0_2
++  L1_2 = A0_2.create_guide
++  L3_2 = "guide1"
++  L1_2 = L1_2(L2_2, L3_2)
++  L3_2 = L1_2
++  L2_2 = L1_2.add_step
++  
++  function L4_2()
++    local L0_3, L1_3, L2_3, L3_3, L4_3, L5_3, L6_3, L7_3, L8_3, L9_3, L10_3
++    L0_3 = add_npc_by_pos_key
++    L1_3 = 1
++    L2_3 = 20101502
++    L3_3 = "bornpoint"
++    L4_3 = 0
++    L5_3 = 2
++    L6_3 = "tp3"
++    L7_3 = 0
++    L8_3 = 0
++    L9_3 = 4
++    L10_3 = 99
++    L0_3 = L0_3(L1_3, L2_3, L3_3, L4_3, L5_3, L6_3, L7_3, L8_3, L9_3, L10_3)
++    up2_0.monster1 = L0_3
++    L0_3 = get_npc_pos
++    L1_3 = up2_0.monster1
++    L0_3 = L0_3(L1_3)
++    up2_0.monster1_pos = L0_3
++    L0_3 = flash_to_pos
++    L1_3 = up2_0.npc
++    L2_3 = up2_0.monster1_pos
++    L2_3 = L2_3.x
++    L3_3 = up2_0.monster1_pos
++    L3_3 = L3_3.z
++    L3_3 = L3_3 - 2
++    L0_3(L1_3, L2_3, L3_3)
++    L0_3 = lookat_npc
++    L1_3 = up2_0.npc
++    L2_3 = up2_0.monster1
++    L3_3 = true
++    L0_3(L1_3, L2_3, L3_3)
++    L0_3 = cast_magic
++    L1_3 = up2_0.monster1
++    L2_3 = up2_0.monster1
++    L3_3 = 4032905
++    L4_3 = 1
++    L0_3(L1_3, L2_3, L3_3, L4_3)
++    L0_3 = set_sync_var
++    L1_3 = "in_daze"
++    L2_3 = 1
++    L0_3(L1_3, L2_3)
++    L0_3 = set_sync_var
++    L1_3 = "close_counterattack"
++    L2_3 = 1
++    L0_3(L1_3, L2_3)
++    L0_3 = set_ui_object_visible
++    L1_3 = "fight"
++    L2_3 = "Btn_skill1"
++    L3_3 = true
++    L0_3(L1_3, L2_3, L3_3)
++    L0_3 = set_ui_object_visible
++    L1_3 = "fight"
++    L2_3 = "Btn_skill3"
++    L3_3 = true
++    L0_3(L1_3, L2_3, L3_3)
++    L0_3 = set_ui_object_visible
++    L1_3 = "fight"
++    L2_3 = "Btn_skill4"
++    L3_3 = true
++    L0_3(L1_3, L2_3, L3_3)
++    L0_3 = set_ui_object_visible
++    L1_3 = "fight"
++    L2_3 = "Btn_skill5"
++    L3_3 = true
++    L0_3(L1_3, L2_3, L3_3)
++    L0_3 = set_ui_object_visible
++    L1_3 = "fight"
++    L2_3 = "Btn_skill7"
++    L3_3 = true
++    L0_3(L1_3, L2_3, L3_3)
++    L0_3 = set_ui_object_visible
++    L1_3 = "fight"
++    L2_3 = "JoystickContent"
++    L3_3 = true
++    L0_3(L1_3, L2_3, L3_3)
++    L0_3 = up2_0
++    L1_3 = L0_3
++    L0_3 = L0_3.to_next_step
++    L2_3 = 1
++    L0_3(L1_3, L2_3)
++  end
++  
++  L2_2(L3_2, L4_2)
++  L3_2 = L1_2
++  L2_2 = L1_2.add_step
++  L2_2 = L2_2(L3_2)
++  L3_2 = L2_2
++  L2_2 = L2_2.listen
++  L4_2 = "on_skill_hit"
++  
++  function L5_2(A0_3, A1_3, A2_3, A3_3, A4_3, A5_3)
++    local L6_3, L7_3, L8_3
++    L6_3 = up2_0.hit_done
++    if L6_3 then
++      return
++    end
++    L6_3 = up2_0.hits
++    L6_3 = L6_3 + 1
++    up2_0.hits = L6_3
++    L6_3 = up2_0.hits
++    L7_3 = up1_1
++    if L6_3 >= L7_3 then
++      up2_0.hit_done = true
++      L6_3 = up2_0
++      L7_3 = L6_3
++      L6_3 = L6_3.to_next_step
++      L8_3 = 0.5
++      L6_3(L7_3, L8_3)
++    end
++  end
++  
++  L2_2(L3_2, L4_2, L5_2)
++  L3_2 = L1_2
++  L2_2 = L1_2.add_step
++  
++  function L4_2()
++    local L0_3, L1_3, L2_3, L3_3, L4_3
++    L0_3 = cast_magic
++    L1_3 = up2_1.npc
++    L2_3 = up2_1.monster1
++    L3_3 = 10001001
++    L4_3 = 0
++    L0_3(L1_3, L2_3, L3_3, L4_3)
++    L0_3 = up2_1
++    L1_3 = L0_3
++    L0_3 = L0_3.to_next_guide
++    L2_3 = "guide2"
++    L3_3 = 1
++    L0_3(L1_3, L2_3, L3_3)
++  end
++  
++  L2_2(L3_2, L4_2)
++  L3_2 = L1_2
++  L2_2 = L1_2.start
++  L2_2(L3_2)
++end
++
++L1_1.teach_guide1 = L8_1
++
++function L8_1(A0_2)
++  local L1_2, L2_2, L3_2, L4_2
++  L2_2 = A0_2
++  L1_2 = A0_2.create_guide
++  L3_2 = "guide2"
++  L1_2 = L1_2(L2_2, L3_2)
++  L3_2 = L1_2
++  L2_2 = L1_2.add_step
++  
++  function L4_2()
++    local L0_3, L1_3, L2_3, L3_3, L4_3, L5_3, L6_3, L7_3, L8_3, L9_3, L10_3
++    L0_3 = add_npc_by_pos_key
++    L1_3 = 1
++    L2_3 = 3001024
++    L3_3 = "end"
++    L4_3 = 0
++    L5_3 = 0
++    L6_3 = "end"
++    L7_3 = 0
++    L8_3 = 0
++    L9_3 = 2
++    L10_3 = 1
++    L0_3 = L0_3(L1_3, L2_3, L3_3, L4_3, L5_3, L6_3, L7_3, L8_3, L9_3, L10_3)
++    up2_0.god1 = L0_3
++    L0_3 = get_npc_pos
++    L1_3 = up2_0.god1
++    L0_3 = L0_3(L1_3)
++    up2_0.pos1 = L0_3
++    L0_3 = set_ui_object_visible
++    L1_3 = "fight"
++    L2_3 = "Btn_skill1"
++    L3_3 = true
++    L0_3(L1_3, L2_3, L3_3)
++    L0_3 = set_ui_object_visible
++    L1_3 = "fight"
++    L2_3 = "Btn_skill3"
++    L3_3 = true
++    L0_3(L1_3, L2_3, L3_3)
++    L0_3 = set_ui_object_visible
++    L1_3 = "fight"
++    L2_3 = "Btn_skill4"
++    L3_3 = true
++    L0_3(L1_3, L2_3, L3_3)
++    L0_3 = set_ui_object_visible
++    L1_3 = "fight"
++    L2_3 = "Btn_skill5"
++    L3_3 = true
++    L0_3(L1_3, L2_3, L3_3)
++    L0_3 = set_ui_object_visible
++    L1_3 = "fight"
++    L2_3 = "Btn_skill7"
++    L3_3 = true
++    L0_3(L1_3, L2_3, L3_3)
++    L0_3 = set_ui_object_visible
++    L1_3 = "fight"
++    L2_3 = "JoystickContent"
++    L3_3 = true
++    L0_3(L1_3, L2_3, L3_3)
++    L0_3 = up2_0
++    L1_3 = L0_3
++    L0_3 = L0_3.to_next_step
++    L2_3 = 1
++    L0_3(L1_3, L2_3)
++  end
++  
++  L2_2(L3_2, L4_2)
++  L3_2 = L1_2
++  L2_2 = L1_2.add_step
++  
++  function L4_2()
++    local L0_3, L1_3, L2_3, L3_3, L4_3
++    L0_3 = create_scene_effect
++    L1_3 = "Fx_Transmit2"
++    L2_3 = up2_1.pos1
++    L3_3 = 999
++    L4_3 = "jiaohu"
++    L0_3(L1_3, L2_3, L3_3, L4_3)
++    L0_3 = create_navigator_effect
++    L1_3 = "end"
++    L2_3 = true
++    L3_3 = true
++    L0_3(L1_3, L2_3, L3_3)
++    up2_1.finished_teach_guide = true
++    L0_3 = set_scene_tips
++    L1_3 = 801019
++    L2_3 = true
++    L3_3 = {}
++    L0_3(L1_3, L2_3, L3_3)
++    L0_3 = up2_1
++    L1_3 = L0_3
++    L0_3 = L0_3.end_teach_guide
++    L0_3(L1_3)
++  end
++  
++  L2_2(L3_2, L4_2)
++  L3_2 = L1_2
++  L2_2 = L1_2.start
++  L2_2(L3_2)
++end
++
++L1_1.teach_guide2 = L8_1
++
++function L8_1(A0_2, A1_2, A2_2, A3_2)
++  local L4_2, L5_2, L6_2, L7_2
++  L4_2 = A0_2.finished_teach_guide
++  if true == L4_2 then
++    L4_2 = create_navigator_effect
++    L5_2 = "end"
++    L6_2 = true
++    L7_2 = true
++    L4_2(L5_2, L6_2, L7_2)
++  end
++end
++
++L1_1.on_hero_showup_or_back = L8_1
++
++function L8_1(A0_2)
++  local L1_2, L2_2, L3_2
++  L1_2 = up1_0.on_frame
++  L2_2 = A0_2
++  L1_2(L2_2)
++  L2_2 = A0_2
++  L1_2 = A0_2.add_energy
++  L1_2(L2_2)
++  L1_2 = A0_2.init_guide
++  if not L1_2 then
++    L1_2 = check_npc_status
++    L2_2 = A0_2.npc
++    L3_2 = 1
++    L1_2 = L1_2(L2_2, L3_2)
++    if not L1_2 then
++      A0_2.init_guide = true
++      L2_2 = A0_2
++      L1_2 = A0_2.teach_guide1
++      L1_2(L2_2)
++    end
++  end
++end
++
++L1_1.on_frame = L8_1
++
++function L8_1(A0_2, A1_2)
++  local L2_2, L3_2, L4_2
++  L2_2 = set_all_npc_hp_visible
++  L3_2 = true
++  L4_2 = true
++  L2_2(L3_2, L4_2)
++end
++
++L1_1.on_finish_guide = L8_1
++
++function L8_1(A0_2, A1_2)
++end
++
++L1_1.on_skill_teach_tips_close = L8_1
++
++function L8_1(A0_2)
++  local L1_2
++end
++
++L1_1.search_target = L8_1
++
++function L8_1(A0_2)
++  local L1_2, L2_2, L3_2, L4_2, L5_2, L6_2
++  L1_2 = get_npc_attr
++  L2_2 = A0_2.npc
++  L3_2 = 2
++  L1_2 = L1_2(L2_2, L3_2)
++  L2_2 = 200
++  if L1_2 <= L2_2 then
++    L2_2 = cast_magic
++    L3_2 = A0_2.npc
++    L4_2 = A0_2.npc
++    L5_2 = 4032991
++    L6_2 = 1
++    L2_2(L3_2, L4_2, L5_2, L6_2)
++  end
++end
++
++L1_1.add_energy = L8_1
++
++function L8_1(A0_2, A1_2, A2_2, A3_2)
++  local L4_2, L5_2, L6_2, L7_2, L8_2, L9_2
++  L5_2 = A0_2
++  L4_2 = A0_2.call_guide_listen_func
++  L6_2 = "on_skill_begin"
++  L7_2 = A1_2
++  L8_2 = A2_2
++  L9_2 = A3_2
++  L4_2(L5_2, L6_2, L7_2, L8_2, L9_2)
++end
++
++L1_1.on_skill_begin = L8_1
++
++function L8_1(A0_2, A1_2, A2_2, A3_2, A4_2, A5_2, A6_2)
++  local L7_2, L8_2, L9_2, L10_2, L11_2, L12_2, L13_2, L14_2, L15_2
++  L8_2 = A0_2
++  L7_2 = A0_2.call_guide_listen_func
++  L9_2 = "on_skill_hit"
++  L10_2 = A1_2
++  L11_2 = A2_2
++  L12_2 = A3_2
++  L13_2 = A4_2
++  L14_2 = A5_2
++  L15_2 = A6_2
++  L7_2(L8_2, L9_2, L10_2, L11_2, L12_2, L13_2, L14_2, L15_2)
++end
++
++L1_1.on_skill_hit = L8_1
++
++function L8_1(A0_2, A1_2, A2_2, A3_2, A4_2, A5_2)
++  local L6_2, L7_2, L8_2, L9_2, L10_2, L11_2, L12_2, L13_2
++  L7_2 = A0_2
++  L6_2 = A0_2.call_guide_listen_func
++  L8_2 = "on_missile_begin_pos"
++  L9_2 = A1_2
++  L10_2 = A2_2
++  L11_2 = A3_2
++  L12_2 = A4_2
++  L13_2 = A5_2
++  L6_2(L7_2, L8_2, L9_2, L10_2, L11_2, L12_2, L13_2)
++end
++
++L1_1.on_missile_begin_pos = L8_1
++
++function L8_1(A0_2, A1_2, A2_2, A3_2, A4_2, A5_2, A6_2)
++  local L7_2, L8_2, L9_2, L10_2, L11_2, L12_2, L13_2, L14_2, L15_2
++  L8_2 = A0_2
++  L7_2 = A0_2.call_guide_listen_func
++  L9_2 = "on_missile_collide"
++  L10_2 = A1_2
++  L11_2 = A2_2
++  L12_2 = A3_2
++  L13_2 = A4_2
++  L14_2 = A5_2
++  L15_2 = A6_2
++  L7_2(L8_2, L9_2, L10_2, L11_2, L12_2, L13_2, L14_2, L15_2)
++end
++
++L1_1.on_missile_collide = L8_1
++
++function L8_1(A0_2, A1_2)
++  local L2_2, L3_2, L4_2, L5_2
++  L3_2 = A0_2
++  L2_2 = A0_2.call_guide_listen_func
++  L4_2 = "on_input"
++  L5_2 = A1_2
++  L2_2(L3_2, L4_2, L5_2)
++end
++
++L1_1.on_input = L8_1
++
++function L8_1(A0_2, A1_2, A2_2, A3_2)
++  local L4_2, L5_2, L6_2, L7_2, L8_2, L9_2
++  L5_2 = A0_2
++  L4_2 = A0_2.call_guide_listen_func
++  L6_2 = "on_touch_up"
++  L7_2 = A1_2
++  L8_2 = A2_2
++  L9_2 = A3_2
++  L4_2(L5_2, L6_2, L7_2, L8_2, L9_2)
++end
++
++L1_1.on_touch_up = L8_1
++
++function L8_1(A0_2, A1_2, A2_2, A3_2)
++  local L4_2, L5_2, L6_2, L7_2, L8_2, L9_2
++  L5_2 = A0_2
++  L4_2 = A0_2.call_guide_listen_func
++  L6_2 = "on_magic_begin"
++  L7_2 = A1_2
++  L8_2 = A2_2
++  L9_2 = A3_2
++  L4_2(L5_2, L6_2, L7_2, L8_2, L9_2)
++end
++
++L1_1.on_magic_begin = L8_1
++
++function L8_1(A0_2, A1_2, A2_2)
++  local L3_2, L4_2, L5_2, L6_2, L7_2
++  L4_2 = A0_2
++  L3_2 = A0_2.call_guide_listen_func
++  L5_2 = "check_magic"
++  L6_2 = A1_2
++  L7_2 = A2_2
++  L3_2(L4_2, L5_2, L6_2, L7_2)
++end
++
++L1_1.check_magic = L8_1
++
++function L8_1(A0_2, A1_2, A2_2)
++  local L3_2, L4_2, L5_2, L6_2, L7_2, L8_2, L9_2
++  L3_2 = A0_2.finished_teach_guide
++  if true == L3_2 then
++    L3_2 = A2_2.Key
++    if "end" == L3_2 then
++      L3_2 = joystick_end
++      L3_2()
++      L3_2 = set_ui_object_visible
++      L4_2 = "fight"
++      L5_2 = "Btn_skill5"
++      L6_2 = false
++      L3_2(L4_2, L5_2, L6_2)
++      L3_2 = set_ui_object_visible
++      L4_2 = "fight"
++      L5_2 = "JoystickContent"
++      L6_2 = false
++      L7_2 = true
++      L3_2(L4_2, L5_2, L6_2, L7_2)
++      L3_2 = set_ui_object_visible
++      L4_2 = "fight"
++      L5_2 = "Btn_skill4"
++      L6_2 = false
++      L3_2(L4_2, L5_2, L6_2)
++      L3_2 = set_ui_object_visible
++      L4_2 = "fight"
++      L5_2 = "Btn_skill1"
++      L6_2 = false
++      L3_2(L4_2, L5_2, L6_2)
++      L3_2 = set_ui_object_visible
++      L4_2 = "fight"
++      L5_2 = "Btn_skill3"
++      L6_2 = false
++      L3_2(L4_2, L5_2, L6_2)
++      L3_2 = set_ui_object_visible
++      L4_2 = "fight"
++      L5_2 = "Btn_skill7"
++      L6_2 = false
++      L3_2(L4_2, L5_2, L6_2)
++      L3_2 = UIMgr
++      L4_2 = L3_2
++      L3_2 = L3_2.get_ui
++      L5_2 = "uinotice_tips"
++      L3_2 = L3_2(L4_2, L5_2)
++      L4_2 = L3_2
++      L3_2 = L3_2.ui_show
++      L5_2 = up1_1
++      L6_2 = up1_2
++      L7_2 = up1_3
++      L8_2 = up1_4
++      L9_2 = up1_5
++      L3_2(L4_2, L5_2, L6_2, L7_2, L8_2, L9_2)
++    end
++  end
++end
++
++L1_1.on_enter_area = L8_1
++return L1_1
++

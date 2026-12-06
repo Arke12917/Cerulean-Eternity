@@ -1,0 +1,62 @@
+# Patch record #10: uimodule/player/player_new_spine_change.lua : wrong animation-object name
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Why (proven shipped global v1.2.100 bug, source + device): the code does `self.v_out_ani =
+# Util.get_child_gameobj("Animation/Ani_UISignBoard_Girl_Change_Out", self.v_object)` but the prefab's child is named
+# `Ani_UISignBoard_Girl_Change`L`_Out` (with an `L`) — device-confirmed: `get_child_gameobj` with the code's string
+# returns nil, with `ChangeL_Out` returns a valid object; live `sc.v_out_ani == nil`. That nil then blows up in
+# `ui_on_show` (`v_out_ani:SetActive(false)` → the picker opens half-initialised) and, fatally, in `do_hide(true)`
+# (`v_out_ani:SetActive(true)` → throws) — so the picker cannot be closed (the X button, picking a character, and
+# confirming a costume all call `do_hide(true)`). Downstream: the player homepage's "Edit Mode" banner stays stuck and
+# the Position/avatar buttons wedge because you can never get back to the button that clears the edit state. The
+# `luasrc` decompi
+# Change: the one string literal `"Animation/Ani_UISignBoard_Girl_Change_Out"` →
+# `"Animation/Ani_UISignBoard_Girl_ChangeL_Out"`.
+patch: 5
+title: uimodule/player/player_new_spine_change.lua : wrong animation-object name
+chunk: uimodule/player/player_new_spine_change.lua
+targets: global ios
+@@ ui:ui_finish_load
+       self.v_is_selecting_fashion = not self.v_is_selecting_fashion
+       local fashion_id = PlayerMgr:get_cloth_fashion_cache()
+       if id == self.v_buddy_spine_info.buddy_id and fashion_id == self.v_buddy_spine_info.fashion_id then
+-        Util.show_message_tip(LanguageMgr:get_code_text("1106"))
++        Util.show_message_tip("\228\184\141\232\131\189\233\135\141\229\164\141\232\174\190\231\189\174\229\144\140\228\184\128\231\171\139\231\187\152")
+         self.v_is_selecting_fashion = not self.v_is_selecting_fashion
+         return
+       else
+@@ ui:do_hide
+   self.v_cache_buddy_list = nil
+   self.v_order_type = nil
+   CharacterMgr:set_screen_condtion(1)
++  if not self.v_is_confirm then
++    MsgGame:mq_publish2(Const.MSG_ON_PLAYER_SPINE_CHOOSE_HIDE)
++  end
+   self.v_is_selecting_fashion = false
+   self:clear_exit_seq()
+   if do_tween then
+@@ ui:do_hide
+     self.v_exit_seq:AppendInterval(0.3)
+     self.v_exit_seq:OnComplete(function()
+       self:ui_hide()
+-      if not self.v_is_confirm then
+-        MsgGame:mq_publish2(Const.MSG_ON_PLAYER_SPINE_CHOOSE_HIDE)
+-      end
+     end)
+   else
+     self:ui_hide()
+-    if not self.v_is_confirm then
+-      MsgGame:mq_publish2(Const.MSG_ON_PLAYER_SPINE_CHOOSE_HIDE)
+-    end
+   end
+ end
+ 
+@@ ui:refresh_char_select_list
+     local cfg = buddy_config[info.id]
+     if 1 ~= cfg.IsShow then
+       local element_cond = not element_list or 0 == #element_list or UtilTable.contains(element_list, cfg.Element)
+-      local tag_cond = not (not UtilTable.is_empty(tag_list) and cfg.Tag) or UtilTable.contains(tag_list, cfg.Tag[1]) or UtilTable.contains(tag_list, cfg.Tag[2])
++      local tag_cond = UtilTable.is_empty(tag_list) or not cfg.Tag or UtilTable.contains(tag_list, cfg.Tag[1]) or UtilTable.contains(tag_list, cfg.Tag[2])
+       local job_cond = not job_list or 0 == #job_list or UtilTable.contains(job_list, cfg.Job)
+       if element_cond and job_cond and tag_cond then
+         table.insert(buddy_list, info)

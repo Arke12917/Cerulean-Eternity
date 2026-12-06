@@ -1,0 +1,5 @@
+// The Android installer app: the installer engine (installer/*.py) run on the phone by Chaquopy (Python for Android).
+plugins {
+    id 'com.android.application' version '8.7.3' apply false
+    id 'com.chaquo.python' version '17.2.0' apply false
+}

@@ -1,0 +1,13 @@
+# Patch record #133: fight timer icon starts from the real timer state
+patch: 108
+title: fight timer icon starts from the real timer state [timericon]
+chunk: uimodule/gecao/gecao_battle.lua
+@@ M:ui_on_show
+     on_show_callback()
+   end
+   self:refresh_layout_pos()
+-  self:refresh_icon(true)
++  self:refresh_icon(FightDataMgr.v_fight_timer == nil)
+ end
+ 
+ function M:ui_on_hide()

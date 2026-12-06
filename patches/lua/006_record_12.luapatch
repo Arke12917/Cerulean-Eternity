@@ -1,0 +1,469 @@
+# Patch record #12: uimodule/uimain/uimain.lua : second version-activity home-screen frame
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Why (feature request, not a bug): the client hard-codes exactly ONE home-screen slot for `VERSION_ACTIVITY`-typed hubs
+# — `BtnActMain` (`BTN_LIST` entry, `uimodule/uimain/uimain.lua`), driven by `TimeLimitedActMgr.v_version_activity_id`,
+# a single scalar (`gamelogic/activity/time_limited_activity_mgr.lua`). Source-confirmed no rotation/multi-slot
+# mechanism exists — `on_novice_activity_update` does `next(version_activitys)` (Lua's `next()` returns exactly one
+# arbitrary entry). The user wants a second, independent hub (id 42, "Whispers of the Stars") visible and clickable
+# alongside the first (id 25, "Forsaken Eternity", already live via patch #19 in the `luaconfig`-side index). Checked
+# for a reusable existing element first (project convention, "no invented gating heuristics" / prefer generic reuse):
+# the `ActBanner_` scrolling carousel (`activity_banner.activity_banner` config) already suppor
+patch: 6
+title: uimodule/uimain/uimain.lua : second version-activity home-screen frame
+chunk: uimodule/uimain/uimain.lua
+targets: global ios
+@@ ui:ui_finish_load
+   self:set_button("BtnTower", function()
+     UIMgr:get_ui("ui_climbing_tower_main"):ui_show()
+   end)
+-  self:set_button("BtnActivitySummer", function()
+-    UIMgr:get_ui("ui_activity_summer_main"):ui_show()
+-  end)
+   
+   local function sure_callback()
+     UIMgr:RemoveCanvasBlur()
+@@ ui:init_scene_container
+   self.v_chou_ka_canvas_group = Util.get_canvas_group(nil, self.v_uiobjects.BtnChouka)
+   self.v_vcamera_control = self.v_container:Get("VirtualCamera_Control")
+   self.v_vcamera_control:SetActive(false)
++  local ocean_pd = Util.get_child_gameobj("Drawcard_PD_Ocean", self.v_vcamera_control)
++  if ocean_pd then
++    ocean_pd:SetActive(false)
++  end
+   self.v_photo_frame_pd = Util.get_playabledirector(nil, photo_frame)
+-  self:refresh_draw_card_info()
++  self.v_drawcard_enter_pd = Util.get_playabledirector("Drawcard_PD/Enter", self.v_vcamera_control)
++  self.v_drawcard_close_to_clock_pd = Util.get_playabledirector("Drawcard_PD/CloseToClock", self.v_vcamera_control)
+   self.v_container:Get("Drawcard").transform:SetActive(false)
+   self.v_camera_track_obj = self.v_container:Get("CinemachineTrack")
+   self.v_camera_track_manager = self.v_camera_track_obj:GetComponent(typeof(CS.Game.CameraTrackManager))
+@@ ui:init_scene_container
+   if self.v_level_award_red_obj then
+     self.v_level_award_red_obj_bubble_pos = self.v_level_award_red_obj.transform.position + bird_level_need_add_vet3
+   end
+-end
+-
+-function ui:refresh_draw_card_info()
+-  local draw_card_pd_name = FashionMgr:get_curr_fashion_draw_card_pd_name()
+-  FashionMgr:show_fashion_draw_card_pd(draw_card_pd_name, self.v_vcamera_control)
+-  local draw_card_pd_go = Util.get_child_gameobj(draw_card_pd_name, self.v_vcamera_control)
+-  self.v_drawcard_enter_pd = Util.get_playabledirector("Enter", draw_card_pd_go)
+-  self.v_drawcard_close_to_clock_pd = Util.get_playabledirector("CloseToClock", draw_card_pd_go)
+ end
+ 
+ function ui:cache_ui()
+@@ ui:ui_on_show
+   end
+   self:main_scene_play_video()
+   self:main_scene_set_tex()
++  self:_setup_second_version_activity_frame()
+   self:on_mascot_red_refresh()
+   self:refresh_custom_photo_frame()
+   self:check_hide_model()
+@@ ui:refresh_climbing_tower_btn
+ end
+ 
+ function ui:refresh_climbing_tower_btn()
+-  local is_open, curr, max = ClimbingTowerMgr:get_main_btn_info()
+-  local is_show = is_open and curr < max
+-  self.v_uiobjects.BtnTower:SetActive(is_show)
++  local is_show, curr, max = ClimbingTowerMgr:get_main_btn_info()
++  self.v_uiobjects.BtnTower:SetActive(is_show and curr < max)
+   if not is_show then
+-    self:refresh_summer_btn()
+     return
+   end
+   local txt = Util.get_text("StarNum", self.v_uiobjects.BtnTower)
+   txt.text = curr .. "/" .. max
+-end
+-
+-function ui:refresh_summer_btn()
+-  local activity_cfg = TimeLimitedActMgr:get_activity_cfg_with_activity_type(TimeLimitedActMgr.Type.SummerActivity)
+-  if not activity_cfg then
+-    self.v_uiobjects.BtnActivitySummer:SetActive(false)
+-    return
+-  end
+-  local is_open = TimeLimitedActMgr:is_activity_open(activity_cfg.Id)
+-  self.v_uiobjects.BtnActivitySummer:SetActive(is_open)
+ end
+ 
+ function ui:show_res_err()
+@@ ui:register_event
+   self:bind_auto_mq(Const.MSG_ON_ITEM_UPDATE, self.refresh_remain_time_event, self)
+   self:bind_auto_mq(Const.ON_VERSION_ACTIVITY_UPDATE, self.on_version_activity_update, self)
+   self:bind_auto_mq(Const.MSG_UPDATE_PASSPORT_DATA, self.on_passport_data_update, self)
+-  self:bind_auto_mq(Const.MSG_ON_LIGHT_DATA_INDEX_UPDATE, self.on_main_scene_fashion_update, self)
++  self:bind_auto_mq(Const.ON_MAIN_SCENE_FASHION_UPDATE, self.on_main_scene_fashion_update, self)
+ end
+ 
+ function ui:ui_on_hide()
+@@ ui:_refresh_sys_btn
+       open = version_activity_id and true or false
+     elseif data.ui_name == "ui_monthtask" then
+       local id = PassPortMgr:get_passport_data().id
+-      open = open and 0 ~= id
++      open = 0 ~= id
+     end
+     self:check_ui_open_state(open, btn_name)
+   end
+@@ ui:check_ui_open_state
+   if not btn_obj then
+     Log.Error("btn is not exist, name = ", btn_name)
+     return
++  end
++  if "BtnChat" == btn_name then
++    btn_obj:SetActive(is_open)
+   end
+   local ui_fun_name = UI_SHOW_CONFIG[btn_name]
+   if ui_fun_name then
+@@ ui:change_model_view_param
+       flag = true
+     end
+     if flag then
+-      if GuideMgr:get_cur_guider() then
+-        return
+-      end
+       self.v_login_act_trigger = true
+       self.v_ani_ui_black.time = 0
+       self.v_ani_ui_black:Play()
+@@ ui:on_version_activity_update
+   self:main_scene_set_tex()
+   self:refresh_stage_info()
+   self:_refresh_sys_btn()
+-  self:refresh_climbing_tower_btn()
+ end
+ 
+ function ui:on_passport_data_update()
+@@ ui:on_main_scene_fashion_update
+   end
+ end
+ 
+-function ui:on_main_scene_fashion_update()
+-  self:refresh_draw_card_info()
++function ui:on_main_scene_fashion_update(msg)
++  if not msg or not msg.mm_x then
++    return
++  end
++  FashionMgr:refresh_main_scene_fashion()
++end
++
++function ui:_setup_second_version_activity_frame()
++  if self.v_second_act_frame_created then
++    return
++  end
++  self.v_second_act_frame_created = true
++  local ok, err = pcall(function()
++    local orig_btn = self.v_uiobjects.BtnActMain
++    if not orig_btn or orig_btn:IsNull() then
++      return
++    end
++    local orig_rect = orig_btn:GetComponent(TypeUnityRectTransform)
++    if not orig_rect then
++      return
++    end
++    local mc = self.v_photo_frame_mat_collect
++    local MR = mc and not mc:IsNull() and mc.meshRenderers
++    if not MR or 0 == MR.Length then
++      return
++    end
++    local orig_pre = MR[0].gameObject.transform.parent
++    if not orig_pre then
++      return
++    end
++    local base_pos = orig_pre.position
++    local pd = self.v_photo_frame_pd
++    if pd then
++      local okpa, asset = pcall(function()
++        return pd.playableAsset
++      end)
++      if okpa and asset then
++        local okt, tracks = pcall(function()
++          return asset:GetOutputTracks()
++        end)
++        if okt and tracks then
++          local en = tracks:GetEnumerator()
++          while en:MoveNext() do
++            local track = en.Current
++            local okb, binding = pcall(function()
++              return pd:GetGenericBinding(track)
++            end)
++            if okb and binding then
++              local okn, bname = pcall(function()
++                return binding.name
++              end)
++              if okn and "main_xiangkuang_0" == bname then
++                track.muted = true
++              end
++            end
++          end
++          pcall(function()
++            pd:RebuildGraph()
++          end)
++        end
++      end
++    end
++    orig_pre.position = UnityVector3(base_pos.x, base_pos.y + 0.673, base_pos.z)
++    local cfg25 = ShareRes.create("activity.time_limited_activity")[25]
++    if cfg25 then
++      ResMgr:load_set_mat_texture(MR[0], cfg25.TexturePath)
++      if self.v_uicompents and self.v_uicompents.ActName_txt then
++        self.v_uicompents.ActName_txt.text = cfg25.Name
++      end
++    end
++    local orig_btn_comp = Util.get_button(nil, orig_btn.gameObject)
++    if orig_btn_comp then
++      self:set_button_listener(orig_btn_comp, function()
++        TimeLimitedActMgr:open_version_activity_win(25)
++      end)
++    end
++    local summer_btn = self.v_uiobjects.BtnActivitySummer
++    if summer_btn then
++      summer_btn.gameObject:SetActive(true)
++      local summer_btn_comp = Util.get_button(nil, summer_btn.gameObject)
++      if summer_btn_comp then
++        self:set_button_listener(summer_btn_comp, function()
++          UIMgr:get_ui("ui_activity_summer_main"):ui_show(34)
++        end)
++      end
++    end
++    local tower_btn = self.v_uiobjects.BtnTower
++    if tower_btn then
++      tower_btn.gameObject:SetActive(false)
++      
++      function self.refresh_climbing_tower_btn(inner_self)
++        inner_self.v_uiobjects.BtnTower.gameObject:SetActive(false)
++      end
++    end
++    local orig_anchor_go = UnityGameObject("TrackAnchorOriginal")
++    orig_anchor_go.transform:SetParent(orig_pre, false)
++    orig_anchor_go.transform.localPosition = UnityVector3(0, 0, 0)
++    local mv = self.v_model_view
++    if mv and mv.v_ui_world_connect then
++      for i = 1, #mv.v_ui_world_connect do
++        local entry_rect = mv.v_ui_world_connect[i].ui_btn_rect_trans
++        if entry_rect and entry_rect.name == "BtnActMain_" then
++          mv.v_ui_world_connect[i].world_attach_trans = orig_anchor_go.transform
++        end
++      end
++    end
++    local frame_clone = UnityGameObject.Instantiate(orig_pre.gameObject, orig_pre.parent)
++    frame_clone.name = "SecondActBannerFrame"
++    local op = orig_pre.position
++    frame_clone.transform.position = UnityVector3(op.x + 0.3, op.y - 2.0, op.z + 0.6)
++    local target_mr
++    for i = 0, frame_clone.transform.childCount - 1 do
++      local c = frame_clone.transform:GetChild(i)
++      if c.name == "main_prp_05e_m2" then
++        target_mr = c.gameObject:GetComponent(TypeMeshRenderer)
++      end
++    end
++    if target_mr then
++      local cfg42 = ShareRes.create("activity.time_limited_activity")[42]
++      if cfg42 then
++        ResMgr:load_set_mat_texture(target_mr, cfg42.TexturePath)
++      end
++    end
++    local new_anchor_go = UnityGameObject("TrackAnchor")
++    new_anchor_go.transform:SetParent(frame_clone.transform, false)
++    new_anchor_go.transform.localPosition = UnityVector3(0, 0, 0)
++    local btn_parent = orig_rect.parent
++    local clone_btn = UnityGameObject.Instantiate(orig_btn.gameObject, btn_parent)
++    clone_btn.name = "BtnActMain2"
++    local name_txt = Util.get_text("ActInfo/ActName_", clone_btn)
++    if name_txt then
++      name_txt.text = "Whispers of the Stars"
++    end
++    local btn_comp = Util.get_button(nil, clone_btn)
++    if btn_comp then
++      self:set_button_listener(btn_comp, function()
++        TimeLimitedActMgr:open_version_activity_win(42)
++      end)
++    end
++    if mv and mv.v_ui_world_connect then
++      local clone_rect = clone_btn:GetComponent(TypeUnityRectTransform)
++      table.insert(mv.v_ui_world_connect, {
++        ui_name = "BtnActMain2",
++        world_attach_trans = new_anchor_go.transform,
++        ui_btn_rect_trans = clone_rect
++      })
++    end
++  end)
++  if not ok then
++    Log.Error("second version activity frame setup failed: " .. tostring(err))
++  end
+ end
+ 
+ return ui
+chunk: uimodule/uimain/uimain.lua
+targets: cn
+@@ ui:ui_on_show
+   end
+   self:main_scene_play_video()
+   self:main_scene_set_tex()
++  self:_setup_second_version_activity_frame()
+   self:on_mascot_red_refresh()
+   self:refresh_custom_photo_frame()
+   self:check_hide_model()
+@@ ui:check_ui_open_state
+   if not btn_obj then
+     Log.Error("btn is not exist, name = ", btn_name)
+     return
++  end
++  if "BtnChat" == btn_name then
++    btn_obj:SetActive(is_open)
+   end
+   local ui_fun_name = UI_SHOW_CONFIG[btn_name]
+   if ui_fun_name then
+@@ ui:clear_quick_btn_change_timer
+   end
+ end
+ 
++function ui:_setup_second_version_activity_frame()
++  if self.v_second_act_frame_created then
++    return
++  end
++  self.v_second_act_frame_created = true
++  local ok, err = pcall(function()
++    local orig_btn = self.v_uiobjects.BtnActMain
++    if not orig_btn or orig_btn:IsNull() then
++      return
++    end
++    local orig_rect = orig_btn:GetComponent(TypeUnityRectTransform)
++    if not orig_rect then
++      return
++    end
++    local mc = self.v_photo_frame_mat_collect
++    local MR = mc and not mc:IsNull() and mc.meshRenderers
++    if not MR or 0 == MR.Length then
++      return
++    end
++    local orig_pre = MR[0].gameObject.transform.parent
++    if not orig_pre then
++      return
++    end
++    local base_pos = orig_pre.position
++    local pd = self.v_photo_frame_pd
++    if pd then
++      local okpa, asset = pcall(function()
++        return pd.playableAsset
++      end)
++      if okpa and asset then
++        local okt, tracks = pcall(function()
++          return asset:GetOutputTracks()
++        end)
++        if okt and tracks then
++          local en = tracks:GetEnumerator()
++          while en:MoveNext() do
++            local track = en.Current
++            local okb, binding = pcall(function()
++              return pd:GetGenericBinding(track)
++            end)
++            if okb and binding then
++              local okn, bname = pcall(function()
++                return binding.name
++              end)
++              if okn and "main_xiangkuang_0" == bname then
++                track.muted = true
++              end
++            end
++          end
++          pcall(function()
++            pd:RebuildGraph()
++          end)
++        end
++      end
++    end
++    orig_pre.position = UnityVector3(base_pos.x, base_pos.y + 0.673, base_pos.z)
++    local cfg25 = ShareRes.create("activity.time_limited_activity")[25]
++    if cfg25 then
++      ResMgr:load_set_mat_texture(MR[0], cfg25.TexturePath)
++      if self.v_uicompents and self.v_uicompents.ActName_txt then
++        self.v_uicompents.ActName_txt.text = cfg25.Name
++      end
++    end
++    local orig_btn_comp = Util.get_button(nil, orig_btn.gameObject)
++    if orig_btn_comp then
++      self:set_button_listener(orig_btn_comp, function()
++        TimeLimitedActMgr:open_version_activity_win(25)
++      end)
++    end
++    local summer_btn = self.v_uiobjects.BtnActivitySummer
++    if summer_btn then
++      summer_btn.gameObject:SetActive(true)
++      local summer_btn_comp = Util.get_button(nil, summer_btn.gameObject)
++      if summer_btn_comp then
++        self:set_button_listener(summer_btn_comp, function()
++          UIMgr:get_ui("ui_activity_summer_main"):ui_show(34)
++        end)
++      end
++    end
++    local tower_btn = self.v_uiobjects.BtnTower
++    if tower_btn then
++      tower_btn.gameObject:SetActive(false)
++      
++      function self.refresh_climbing_tower_btn(inner_self)
++        inner_self.v_uiobjects.BtnTower.gameObject:SetActive(false)
++      end
++    end
++    local orig_anchor_go = UnityGameObject("TrackAnchorOriginal")
++    orig_anchor_go.transform:SetParent(orig_pre, false)
++    orig_anchor_go.transform.localPosition = UnityVector3(0, 0, 0)
++    local mv = self.v_model_view
++    if mv and mv.v_ui_world_connect then
++      for i = 1, #mv.v_ui_world_connect do
++        local entry_rect = mv.v_ui_world_connect[i].ui_btn_rect_trans
++        if entry_rect and entry_rect.name == "BtnActMain_" then
++          mv.v_ui_world_connect[i].world_attach_trans = orig_anchor_go.transform
++        end
++      end
++    end
++    local frame_clone = UnityGameObject.Instantiate(orig_pre.gameObject, orig_pre.parent)
++    frame_clone.name = "SecondActBannerFrame"
++    local op = orig_pre.position
++    frame_clone.transform.position = UnityVector3(op.x + 0.3, op.y - 2.0, op.z + 0.6)
++    local target_mr
++    for i = 0, frame_clone.transform.childCount - 1 do
++      local c = frame_clone.transform:GetChild(i)
++      if c.name == "main_prp_05e_m2" then
++        target_mr = c.gameObject:GetComponent(TypeMeshRenderer)
++      end
++    end
++    if target_mr then
++      local cfg42 = ShareRes.create("activity.time_limited_activity")[42]
++      if cfg42 then
++        ResMgr:load_set_mat_texture(target_mr, cfg42.TexturePath)
++      end
++    end
++    local new_anchor_go = UnityGameObject("TrackAnchor")
++    new_anchor_go.transform:SetParent(frame_clone.transform, false)
++    new_anchor_go.transform.localPosition = UnityVector3(0, 0, 0)
++    local btn_parent = orig_rect.parent
++    local clone_btn = UnityGameObject.Instantiate(orig_btn.gameObject, btn_parent)
++    clone_btn.name = "BtnActMain2"
++    local name_txt = Util.get_text("ActInfo/ActName_", clone_btn)
++    if name_txt then
++      name_txt.text = "Whispers of the Stars"
++    end
++    local btn_comp = Util.get_button(nil, clone_btn)
++    if btn_comp then
++      self:set_button_listener(btn_comp, function()
++        TimeLimitedActMgr:open_version_activity_win(42)
++      end)
++    end
++    if mv and mv.v_ui_world_connect then
++      local clone_rect = clone_btn:GetComponent(TypeUnityRectTransform)
++      table.insert(mv.v_ui_world_connect, {
++        ui_name = "BtnActMain2",
++        world_attach_trans = new_anchor_go.transform,
++        ui_btn_rect_trans = clone_rect
++      })
++    end
++  end)
++  if not ok then
++    Log.Error("second version activity frame setup failed: " .. tostring(err))
++  end
++end
++
+ return ui
+ 

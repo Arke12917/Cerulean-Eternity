@@ -1,0 +1,50 @@
+# Patch record #59: Echoes of the Past boss 8
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 98
+title: Echoes of the Past boss 8 [azi]
+pack: luaconfig
+chunk: XLS/chapter/chapter.lua
+targets: global ios
+@@
+     ChapterPage = 2,
+     ChapterType = 1,
+     ClientNum = LanguageMgr:get_text("2231"),
+-    Condition = {999, 0},
++    Condition = {100602, 0},
+     DifficultyChapter = 0,
+     EnglishName = "<size=36>God's Order</size>",
+     FrontChapterId = 0,
+@@
+       0
+     },
+     SerialNum = "6",
+-    ShowCondition = 999,
+-    ShowOff = 1,
++    ShowCondition = 0,
++    ShowOff = 0,
+     TaskGroupId = 0
+   },
+   [92041] = {
+chunk: XLS/chapter/chapter.lua
+targets: cn
+strip-names
+@@
+ L2_1.ChapterType = 1
+ L2_1.ClientNum = "\233\152\191\231\180\171"
+ L3_1 = {}
+-L4_1 = 999
++L4_1 = 100602
+ L5_1 = 0
+ L3_1[1] = L4_1
+ L3_1[2] = L5_1
+@@
+ L3_1[13] = L16_1
+ L2_1.Point = L3_1
+ L2_1.SerialNum = "6"
+-L2_1.ShowCondition = 999
+-L2_1.ShowOff = 1
++L2_1.ShowCondition = 0
++L2_1.ShowOff = 0
+ L2_1.TaskGroupId = 0
+ L0_1[L1_1] = L2_1
+ L1_1 = 92041

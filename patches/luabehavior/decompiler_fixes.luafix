@@ -1,0 +1,100 @@
+# Decompiler fixes: places where unluac writes Lua that does not compile, rewritten to Lua that does.
+# Every patch in this folder is written against the decompiled source with these fixes applied, and `decompile` prints it that way.
+# A fix that finds nothing to change is skipped, because a later build of the chunk may no longer have the fault.
+#
+# character/role/1001020.lua, the ult start-frame function: the game's code reaches the target-position block from two tests (the
+# target is alive, or else the special-attack target is alive). unluac prints that as a `goto` into the second test's block, which Lua
+# does not allow. The text below writes the block out under each test, with the same meaning.
+patch: 0
+title: decompiler fixes
+chunk: character/role/1001020.lua
+@@ roles 1001020: goto into a block
+     if L4_3 then
+-      L4_3 = up2_1.target
+-      if L4_3 then
+-        L4_3 = npc_is_destroy
+-        L5_3 = up2_1.target
+-        L4_3 = L4_3(L5_3)
+-        if not L4_3 then
+-          goto lbl_36
+-        end
+-      end
+-      L4_3 = up2_1.spAtkTarget
+-      if L4_3 then
+-        L4_3 = npc_is_destroy
+-        L5_3 = up2_1.spAtkTarget
+-        L4_3 = L4_3(L5_3)
+-        if not L4_3 then
+-          ::lbl_36::
+-          L4_3 = get_position_offset_position
+-          L5_3 = get_npc_pos
+-          L6_3 = up2_1.target
+-          L5_3 = L5_3(L6_3)
+-          L6_3 = get_npc_pos
+-          L7_3 = up2_1.missPassive
+-          L6_3 = L6_3(L7_3)
+-          L7_3 = 180
+-          L8_3 = L1_3 + L2_3
+-          L4_3 = L4_3(L5_3, L6_3, L7_3, L8_3)
+-          up2_1.spAtkEndPos = L4_3
+-      end
+-      else
+-        L4_3 = get_npc_offset_position
+-        L5_3 = up2_1.npc
+-        L6_3 = nil
+-        L7_3 = 0
+-        L8_3 = L1_3 + L2_3
+-        L4_3 = L4_3(L5_3, L6_3, L7_3, L8_3)
+-        up2_1.spAtkEndPos = L4_3
+-      end
++      local reach = false
++      L4_3 = up2_1.target
++      if L4_3 then
++        L4_3 = npc_is_destroy
++        L5_3 = up2_1.target
++        L4_3 = L4_3(L5_3)
++        if not L4_3 then
++          reach = true
++        end
++      end
++      if reach then
++        L4_3 = get_position_offset_position
++        L5_3 = get_npc_pos
++        L6_3 = up2_1.target
++        L5_3 = L5_3(L6_3)
++        L6_3 = get_npc_pos
++        L7_3 = up2_1.missPassive
++        L6_3 = L6_3(L7_3)
++        L7_3 = 180
++        L8_3 = L1_3 + L2_3
++        L4_3 = L4_3(L5_3, L6_3, L7_3, L8_3)
++        up2_1.spAtkEndPos = L4_3
++      else
++        L4_3 = up2_1.spAtkTarget
++        if L4_3 then
++          L4_3 = npc_is_destroy
++          L5_3 = up2_1.spAtkTarget
++          L4_3 = L4_3(L5_3)
++          if not L4_3 then
++            L4_3 = get_position_offset_position
++            L5_3 = get_npc_pos
++            L6_3 = up2_1.target
++            L5_3 = L5_3(L6_3)
++            L6_3 = get_npc_pos
++            L7_3 = up2_1.missPassive
++            L6_3 = L6_3(L7_3)
++            L7_3 = 180
++            L8_3 = L1_3 + L2_3
++            L4_3 = L4_3(L5_3, L6_3, L7_3, L8_3)
++            up2_1.spAtkEndPos = L4_3
++          end
++        else
++          L4_3 = get_npc_offset_position
++          L5_3 = up2_1.npc
++          L6_3 = nil
++          L7_3 = 0
++          L8_3 = L1_3 + L2_3
++          L4_3 = L4_3(L5_3, L6_3, L7_3, L8_3)
++          up2_1.spAtkEndPos = L4_3
++        end
++      end

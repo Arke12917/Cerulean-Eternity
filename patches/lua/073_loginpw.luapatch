@@ -1,0 +1,91 @@
+# Patch record #99: Tourist-login password
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 73
+title: Tourist-login password [loginpw]
+chunk: gamelogic/account/account.lua
+@@ M:get_account
+     end
+   end
+   return account
++end
++
++local PW_KEY = "TMP_PWHASH_" .. Application.dataPath
++
++function M:set_tourist_password(account, password)
++  UnityPlayerPrefs.SetString(PW_KEY, MD5Helper.ComputeHash("beacon|" .. account .. "|" .. password))
++end
++
++function M:get_tourist_password_hash()
++  if UnityPlayerPrefs.HasKey(PW_KEY) then
++    local h = UnityPlayerPrefs.GetString(PW_KEY)
++    if h and "" ~= h then
++      return h
++    end
++  end
++  return nil
+ end
+ 
+ function M:_init_device_type()
+chunk: network/zs_conn.lua
+@@ conn_mt:get_login_request
+   }
+   if SDKManager:is_use_sdk() then
+     SDKManager:add_login_request_params(body)
++  end
++  local pw_hash = Account:get_tourist_password_hash()
++  if pw_hash and not SDKManager:is_use_sdk() then
++    body.token = pw_hash
+   end
+   return body
+ end
+chunk: uimodule/login/login.lua
+@@ ui:init_account_input
+     self:_onclick_out_btn()
+   end)
+   self.v_uiobjects.Button_LogOut:SetActive(not SDKManager:is_use_sdk() or not SDKManager:is_auto_login_game_after_login_sdk())
++  self:_init_password_input()
+   self:set_button("BtnLogin", function()
+     local account = components.SetId_txt.text
+     if not account or "" == account then
+       Util.show_message_tip(2202)
+       return
+     end
++    local password = self.v_pw_input and self.v_pw_input.text or ""
++    if "" == password then
++      UIMgr:get_ui("uimessagetip"):ui_show("Enter a password")
++      return
++    end
+     Account:set_tourist_account(account)
++    Account:set_tourist_password(account, password)
++    self.v_pw_input.text = ""
+     self:_refresh_player_id_txt()
+     self.v_uiobjects.LoginPopup:SetActive(false)
+   end)
+@@ ui:init_account_input
+   self:set_button("BtnSetting", function()
+     UIMgr:get_ui("battle_setting"):ui_show()
+   end)
++end
++
++function ui:_init_password_input()
++  local ok, err = pcall(function()
++    local sp = self.v_uiobjects.SetPlayerId.transform
++    local acc_tr = sp:Find("InputField")
++    local Vector2 = UnityEngine.Vector2
++    local pw_go = UnityEngine.GameObject.Instantiate(acc_tr.gameObject, sp)
++    pw_go.name = "PwInputField"
++    acc_tr:GetComponent("RectTransform").anchoredPosition = Vector2(0, 60)
++    pw_go:GetComponent("RectTransform").anchoredPosition = Vector2(0, -45)
++    local pw_input = pw_go:GetComponent("InputField")
++    pw_input.contentType = CS.UnityEngine.UI.InputField.ContentType.Password
++    pw_input.text = ""
++    pw_go.transform:Find("Placeholder"):GetComponent("Text").text = "Input Password"
++    acc_tr:Find("Placeholder"):GetComponent("Text").text = "Input New/Existing Account"
++    self.v_pw_input = pw_input
++  end)
++  if not ok then
++    Log.Error("password input setup failed:", err)
++  end
+ end
+ 
+ function ui:ui_on_show(callback)

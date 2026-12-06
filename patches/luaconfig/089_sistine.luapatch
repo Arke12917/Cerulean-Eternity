@@ -1,0 +1,154 @@
+# Patch record #58: Sistine enemy-intel entry
+# What the intel ui reads: (`uimodule/archives/enemy_info_sys.lua` / `enemy_info.lua`): the tier list
+# `monster_level_archlist[tag]` (tag 3 = Boss) -> `monster_arch_list[id]` (`Name`, `Desc`, `HeadIcon`, `Level`,
+# `Position` / `Rotation` for the 3D model camera, `features`, `skill`, `designer`); the model comes from her real
+# `character` row (`ModelId M201064`), the weakness icons from its `ElementWeakList {4, 6}`; the portrait is
+# `UIArchive/<HeadIcon>` loaded as a Sprite (`load_set_icon(..., is_texture=true)` ->
+# `assets/product/ui/texture/uiarchive/<name>.png` -> `assettobundle`). A missing `skill` shows the page's own "no info"
+# state; `features = {}` just shows none.
+# Fix: The entry starts LOCKED and unlocks the first time she spawns in a fight (the existing camp-2 encounter
+# tracking), like every other entry.
+patch: 89
+title: Sistine enemy-intel entry [sistine]
+pack: luaconfig
+chunk: XLS/archives/monster_arch_list.lua
+targets: global ios
+strip-names
+@@
+ L3_1[9] = L12_1
+ L2_1.skill = L3_1
+ L0_1[L1_1] = L2_1
++L1_1 = 20106401
++L2_1 = {}
++L3_1 = {}
++L4_1 = 0
++L5_1 = 0
++L6_1 = 0
++L3_1[1] = L4_1
++L3_1[2] = L5_1
++L3_1[3] = L6_1
++L2_1.ConditionID = L3_1
++L3_1 = ""
++L2_1.Desc = L3_1
++L3_1 = "M20106401_Icon_"
++L2_1.HeadIcon = L3_1
++L3_1 = 20106401
++L2_1.Id = L3_1
++L2_1.IsHide = 0
++L2_1.Level = 3
++L3_1 = "Sistine"
++L2_1.Name = L3_1
++L3_1 = {}
++L4_1 = 0
++L5_1 = 0.9
++L6_1 = -3.2
++L3_1[1] = L4_1
++L3_1[2] = L5_1
++L3_1[3] = L6_1
++L2_1.Position = L3_1
++L3_1 = {}
++L4_1 = 0
++L5_1 = 0
++L6_1 = 0
++L3_1[1] = L4_1
++L3_1[2] = L5_1
++L3_1[3] = L6_1
++L2_1.Rotation = L3_1
++L3_1 = 939
++L2_1.ShowPriority = L3_1
++L3_1 = LanguageMgr
++L4_1 = L3_1
++L3_1 = L3_1.get_text
++L5_1 = "2428"
++L3_1 = L3_1(L4_1, L5_1)
++L2_1.designer = L3_1
++L3_1 = {}
++L2_1.features = L3_1
++L0_1[L1_1] = L2_1
+ return L0_1
+ 
+chunk: XLS/archives/monster_arch_list.lua
+targets: cn
+strip-names
+@@
+ L3_1[9] = L12_1
+ L2_1.skill = L3_1
+ L0_1[L1_1] = L2_1
++L1_1 = 20106401
++L2_1 = {}
++L3_1 = {}
++L4_1 = 0
++L5_1 = 0
++L3_1[1] = L4_1
++L3_1[2] = L5_1
++L2_1.Association = L3_1
++L3_1 = {}
++L4_1 = 0
++L5_1 = 0
++L6_1 = 0
++L3_1[1] = L4_1
++L3_1[2] = L5_1
++L3_1[3] = L6_1
++L2_1.ConditionID = L3_1
++L3_1 = ""
++L2_1.Desc = L3_1
++L3_1 = "M20106401_Icon_"
++L2_1.HeadIcon = L3_1
++L3_1 = 20106401
++L2_1.Id = L3_1
++L2_1.IsHide = 0
++L2_1.Level = 3
++L3_1 = "Sistine"
++L2_1.Name = L3_1
++L3_1 = {}
++L4_1 = 0
++L5_1 = 0.9
++L6_1 = -3.2
++L3_1[1] = L4_1
++L3_1[2] = L5_1
++L3_1[3] = L6_1
++L2_1.Position = L3_1
++L3_1 = {}
++L4_1 = 0
++L5_1 = 0
++L6_1 = 0
++L3_1[1] = L4_1
++L3_1[2] = L5_1
++L3_1[3] = L6_1
++L2_1.Rotation = L3_1
++L3_1 = 939
++L2_1.ShowPriority = L3_1
++L2_1.designer = "\229\140\191\229\144\141\233\162\132\232\167\129\232\128\133"
++L3_1 = {}
++L2_1.features = L3_1
++L0_1[L1_1] = L2_1
+ return L0_1
+ 
+chunk: XLS/archives/monster_level_archlist.lua
+strip-names
+@@
+ L15_1.ConditionID = L16_1
+ L15_1.id = 20106501
+ L15_1.priority = 940
++L16_1 = {}
++L17_1 = {}
++L18_1 = 0
++L19_1 = 0
++L20_1 = 0
++L17_1[1] = L18_1
++L17_1[2] = L19_1
++L17_1[3] = L20_1
++L16_1.ConditionID = L17_1
++L16_1.id = 20106401
++L16_1.priority = 939
+ L3_1[1] = L4_1
+ L3_1[2] = L5_1
+ L3_1[3] = L6_1
+@@
+ L3_1[10] = L13_1
+ L3_1[11] = L14_1
+ L3_1[12] = L15_1
++L3_1[13] = L16_1
+ L0_1[1] = L1_1
+ L0_1[2] = L2_1
+ L0_1[3] = L3_1

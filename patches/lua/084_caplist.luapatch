@@ -1,0 +1,49 @@
+# Patch record #111: Title screen "Log out" really logs out
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 84
+title: Title screen "Log out" really logs out [caplist]
+chunk: uimodule/quantum/ui_quantum_capture_list.lua
+@@ ui:ui_on_show
+   self.v_raw_image = Util.get_rawimage(nil, self.v_uiobjects.PhotographRawImage)
+ end
+ 
++function ui:_reload_capture_system_data()
++  local data = VisualGameManager:get_capture_system_data()
++  if not data or data == self.v_capture_system_data then
++    return
++  end
++  self.v_capture_system_data = data
++  local add_count = #data.PovID - #self.v_capture_item_list
++  for i = 1, add_count do
++    local capture_item = UnityGameObject.Instantiate(self.v_uiobjects.LocationTem, self.v_uiobjects.LocationList.transform)
++    local t = {gameobject = capture_item}
++    table.insert(self.v_capture_item_list, t)
++  end
++  for index, value in ipairs(self.v_capture_item_list) do
++    local item_obj = value.gameobject
++    local is_used = index <= #data.PovID
++    item_obj:SetActiveEx(is_used)
++    if is_used then
++      local NormalName_txt = Util.get_text("Nomal/NomalName", item_obj)
++      local SelectName_txt = Util.get_text("Select/SelectName", item_obj)
++      NormalName_txt.text = data.Desc[index]
++      SelectName_txt.text = data.Desc[index]
++    end
++    if not value.Btn then
++      value.Normal = Util.get_child_gameobj("Nomal", item_obj)
++      value.Select = Util.get_child_gameobj("Select", item_obj)
++      value.Btn = Util.get_button(nil, item_obj)
++      self:set_button_listener(value.Btn, function()
++        self:on_click_capture_btn(index)
++      end)
++    end
++  end
++  self.v_cur_select_index = 1
++end
++
+ function ui:ui_on_show()
+   SceneMgr:set_player_control_off()
++  self:_reload_capture_system_data()
+   self:refresh()
+ end
+ 

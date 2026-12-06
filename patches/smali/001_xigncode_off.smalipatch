@@ -1,0 +1,23 @@
+# XIGNCode3, the anti-cheat scanner, is switched off (D1). Both initialize(...) overloads of XigncodeClient now return 0 (success) at once, so the real
+# XigncodeClientSystem is never made and libxigncode.so never starts scanning. Without this the scanner reports the repackaged app and the debugging tools as a hack
+# (OnHackDetected, error E0191015) and ends the game. Every other XigncodeClient method already tests mXigncodeClient for null, so nothing else needs a change.
+patch: 1
+title: XIGNCode3 neutralised
+dex: classes4.dex
+targets: global
+class: Lcom/wellbia/xigncode/XigncodeClient;
+method: .method public initialize(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Lcom/wellbia/xigncode/XigncodeClientSystem$Callback;)I
+    .registers 6
+
+    const/4 v0, 0x0
+
+    return v0
+end
+class: Lcom/wellbia/xigncode/XigncodeClient;
+method: .method public initialize(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/wellbia/xigncode/XigncodeClientSystem$Callback;)I
+    .registers 6
+
+    const/4 v0, 0x0
+
+    return v0
+end

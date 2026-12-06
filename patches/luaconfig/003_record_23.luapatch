@@ -1,0 +1,391 @@
+# Patch record #23: Balalaika's alternate skin
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Change (11 chunks): 1. `XLS/character/character_model.lua`: +`H1002125` and +`H1002125_UI` (her base rows, `ModelId` /
+# `ModelPath` swapped, base `ControllerPath` / `MotionPath` kept). 2. `XLS/buddy/buddy_fashion.lua`: `[3002025].ModelId`
+# `H1001025` -> `H1002125`. 3. `XLS/buddy/buddy_fashion_list.lua`: `[1001025][2].ModelId` (her second costume entry) the
+# same. 4. `XLS/role_shadow/role_shadow.lua`, `role_light_offset.lua`, `grand_shadow.lua`: +`H1002125_UI` cloned from
+# her `H1001025_UI`. (`role_shadow_offset.lua` untouched: her base has no row there either.) 5.
+# `XLS/role_shadow/role_edge_light.lua`: +`H1002125_UI`, 13 sub-rows, Ids 677..689 (table max was 676). 6.
+# `XLS/scene_model/scene_model.lua`: +rows 153..155 (positional array, Id == index) cloned from her three
+# `ui_fashionable_dress` preview rows; `scene_model_list.lua`: +`ui_fashionable_dress.H1002125` with the same Ids. 7.
+# `BundleR
+patch: 3
+title: Balalaika's alternate skin
+pack: luaconfig
+chunk: XLS/buddy/buddy_fashion.lua
+targets: global ios
+@@
+     },
+     Id = 3002025,
+     ItemIcon = "tx_f2_25_",
+-    ModelId = "H1001025",
++    ModelId = "H1001125",
+     Name = LanguageMgr:get_text("8546"),
+     Painter = "\226\128\148\226\128\148",
+     Quality = 4,
+     ShopBgType = 1,
+     ShowPriority = 1,
++    SpriteId = "Hero/Skin/1001025_F_2",
++    Tag = 0,
++    Type = 2,
++    Year = 1
++  },
++  [3003025] = {
++    Batch = 1,
++    BuddyId = 1001025,
++    Describe = "An unreleased outfit found in the game files.",
++    DisplayRegionCfg = 1,
++    DisplayViewOffset2 = {
++      -12,
++      -91,
++      0.495
++    },
++    GetDesc = LanguageMgr:get_text("14663"),
++    Icon = {
++      [2] = "tx_l2_25",
++      [3] = "Hero/1001025_half2",
++      [5] = "Hero/1001025_Skin01"
++    },
++    Id = 3003025,
++    ItemIcon = "tx_f2_25_",
++    ModelId = "H1002125",
++    Name = "Unreleased Outfit",
++    Painter = "\226\128\148\226\128\148",
++    Quality = 4,
++    ShopBgType = 1,
++    ShowPriority = 0,
+     SpriteId = "Hero/Skin/1001025_F_2",
+     Tag = 0,
+     Type = 2,
+chunk: XLS/buddy/buddy_fashion.lua
+targets: cn
+strip-names
+@@
+ L2_1.Id = L3_1
+ L3_1 = "tx_f2_25_"
+ L2_1.ItemIcon = L3_1
+-L2_1.ModelId = "H1001025"
++L3_1 = "H1001125"
++L2_1.ModelId = L3_1
+ L2_1.Name = "\231\188\164\231\186\183\232\137\178\229\189\169"
+ L2_1.Painter = "\226\128\148\226\128\148"
+ L2_1.Quality = 4
+@@
+ L2_1[L3_1] = L4_1
+ L2_1.ShopBgType = 1
+ L2_1.ShowPriority = 1
++L3_1 = "Hero/Skin/1001025_F_2"
++L2_1.SpriteId = L3_1
++L2_1.Tag = 0
++L2_1.Type = 2
++L2_1.Year = 1
++L0_1[L1_1] = L2_1
++L1_1 = 3003025
++L2_1 = {}
++L2_1.Batch = 1
++L2_1.BuddyId = 1001025
++L3_1 = "\230\184\184\230\136\143\230\150\135\228\187\182\228\184\173\229\143\145\231\142\176\231\154\132\230\156\170\229\143\145\229\184\131\230\156\141\232\163\133\227\128\130"
++L2_1.Describe = L3_1
++L2_1.DisplayRegionCfg = 1
++L3_1 = {}
++L4_1 = -12
++L5_1 = -91
++L6_1 = 0.495
++L3_1[1] = L4_1
++L3_1[2] = L5_1
++L3_1[3] = L6_1
++L2_1.DisplayViewOffset2 = L3_1
++L2_1.GetDesc = "\232\167\146\232\137\178\229\165\189\230\132\159\229\186\166\229\165\150\229\138\177\232\142\183\229\143\150"
++L3_1 = {}
++L4_1 = "tx_l2_25"
++L3_1[2] = L4_1
++L4_1 = "Hero/1001025_half2"
++L3_1[3] = L4_1
++L4_1 = "Hero/1001025_Skin01"
++L3_1[5] = L4_1
++L2_1.Icon = L3_1
++L3_1 = 3003025
++L2_1.Id = L3_1
++L3_1 = "tx_f2_25_"
++L2_1.ItemIcon = L3_1
++L3_1 = "H1002125"
++L2_1.ModelId = L3_1
++L3_1 = "\230\156\170\229\143\145\229\184\131\230\156\141\232\163\133"
++L2_1.Name = L3_1
++L2_1.Painter = "\226\128\148\226\128\148"
++L2_1.Quality = 4
++L3_1 = "ReleaseTime"
++L4_1 = 997
++L2_1[L3_1] = L4_1
++L2_1.ShopBgType = 1
++L2_1.ShowPriority = 0
+ L3_1 = "Hero/Skin/1001025_F_2"
+ L2_1.SpriteId = L3_1
+ L2_1.Tag = 0
+chunk: XLS/buddy/buddy_fashion_list.lua
+targets: global ios
+@@
+       },
+       Id = 3002025,
+       ItemIcon = "tx_f2_25_",
+-      ModelId = "H1001025",
++      ModelId = "H1001125",
+       Name = LanguageMgr:get_text("8546"),
+       Painter = "\226\128\148\226\128\148",
+       Quality = 4,
+       ShopBgType = 1,
+       ShowPriority = 1,
++      SpriteId = "Hero/Skin/1001025_F_2",
++      Tag = 0,
++      Type = 2,
++      Year = 1
++    },
++    {
++      Batch = 1,
++      BuddyId = 1001025,
++      Describe = "An unreleased outfit found in the game files.",
++      DisplayRegionCfg = 1,
++      DisplayViewOffset2 = {
++        -12,
++        -91,
++        0.495
++      },
++      GetDesc = LanguageMgr:get_text("14663"),
++      Icon = {
++        [2] = "tx_l2_25",
++        [3] = "Hero/1001025_half2",
++        [5] = "Hero/1001025_Skin01"
++      },
++      Id = 3003025,
++      ItemIcon = "tx_f2_25_",
++      ModelId = "H1002125",
++      Name = "Unreleased Outfit",
++      Painter = "\226\128\148\226\128\148",
++      Quality = 4,
++      ShopBgType = 1,
++      ShowPriority = 0,
+       SpriteId = "Hero/Skin/1001025_F_2",
+       Tag = 0,
+       Type = 2,
+chunk: XLS/buddy/buddy_fashion_list.lua
+targets: cn
+strip-names
+@@
+ L4_1.Id = L5_1
+ L5_1 = "tx_f2_25_"
+ L4_1.ItemIcon = L5_1
+-L5_1 = "H1001025"
++L5_1 = "H1001125"
+ L4_1.ModelId = L5_1
+ L4_1.Name = "\231\188\164\231\186\183\232\137\178\229\189\169"
+ L4_1.Painter = "\226\128\148\226\128\148"
+@@
+ L4_1.Tag = 0
+ L4_1.Type = 2
+ L4_1.Year = 1
++L5_1 = {}
++L5_1.Batch = 1
++L6_1 = 1001025
++L5_1.BuddyId = L6_1
++L6_1 = "\230\184\184\230\136\143\230\150\135\228\187\182\228\184\173\229\143\145\231\142\176\231\154\132\230\156\170\229\143\145\229\184\131\230\156\141\232\163\133\227\128\130"
++L5_1.Describe = L6_1
++L5_1.DisplayRegionCfg = 1
++L6_1 = {}
++L7_1 = -12
++L8_1 = -91
++L9_1 = 0.495
++L6_1[1] = L7_1
++L6_1[2] = L8_1
++L6_1[3] = L9_1
++L5_1.DisplayViewOffset2 = L6_1
++L5_1.GetDesc = "\232\167\146\232\137\178\229\165\189\230\132\159\229\186\166\229\165\150\229\138\177\232\142\183\229\143\150"
++L6_1 = {}
++L7_1 = "tx_l2_25"
++L6_1[2] = L7_1
++L7_1 = "Hero/1001025_half2"
++L6_1[3] = L7_1
++L7_1 = "Hero/1001025_Skin01"
++L6_1[5] = L7_1
++L5_1.Icon = L6_1
++L6_1 = 3003025
++L5_1.Id = L6_1
++L6_1 = "tx_f2_25_"
++L5_1.ItemIcon = L6_1
++L6_1 = "H1002125"
++L5_1.ModelId = L6_1
++L6_1 = "\230\156\170\229\143\145\229\184\131\230\156\141\232\163\133"
++L5_1.Name = L6_1
++L5_1.Painter = "\226\128\148\226\128\148"
++L5_1.Quality = 4
++L6_1 = "ReleaseTime"
++L7_1 = 997
++L5_1[L6_1] = L7_1
++L5_1.ShopBgType = 1
++L5_1.ShowPriority = 0
++L6_1 = "Hero/Skin/1001025_F_2"
++L5_1.SpriteId = L6_1
++L5_1.Tag = 0
++L5_1.Type = 2
++L5_1.Year = 1
+ L2_1[1] = L3_1
+ L2_1[2] = L4_1
++L2_1[3] = L5_1
+ L0_1[L1_1] = L2_1
+ L1_1 = 1001026
+ L2_1 = {}
+chunk: XLS/character/character_model.lua
+targets: global ios
+@@
+     MotionPath = "H1001025_Show",
+     Scale_UI_Model = 1
+   },
++  H1001125 = {
++    ControllerPath = "H1001025.overrideController",
++    EffectScale = 1,
++    ExtraControllerPath = {
++      "",
++      "",
++      ""
++    },
++    LowModelPath = "",
++    ModelId = "H1001125",
++    ModelPath = "H1001125",
++    Scale_UI_Model = 1
++  },
++  H1001125_UI = {
++    ControllerPath = "H1001025_Show.overrideController",
++    EffectScale = 1,
++    ExtraControllerPath = {
++      "",
++      "",
++      ""
++    },
++    LowModelPath = "",
++    ModelId = "H1001125_UI",
++    ModelPath = "H1001125_UI",
++    MotionPath = "H1001025_Show",
++    Scale_UI_Model = 1
++  },
++  H1002125 = {
++    ControllerPath = "H1001025.overrideController",
++    EffectScale = 1,
++    ExtraControllerPath = {
++      "",
++      "",
++      ""
++    },
++    LowModelPath = "",
++    ModelId = "H1002125",
++    ModelPath = "H1002125",
++    Scale_UI_Model = 1
++  },
++  H1002125_UI = {
++    ControllerPath = "H1001025_Show.overrideController",
++    EffectScale = 1,
++    ExtraControllerPath = {
++      "",
++      "",
++      ""
++    },
++    LowModelPath = "",
++    ModelId = "H1002125_UI",
++    ModelPath = "H1002125_UI",
++    MotionPath = "H1001025_Show",
++    Scale_UI_Model = 1
++  },
+   H1001025_Weapon_1 = {
+     ControllerPath = "H1001025_Weapon_1.overrideController",
+     EffectScale = 1,
+chunk: XLS/character/character_model.lua
+targets: cn
+strip-names
+@@
+ L2_1.MotionPath = L3_1
+ L2_1.Scale_UI_Model = 1
+ L0_1[L1_1] = L2_1
++L1_1 = "H1001125"
++L2_1 = {}
++L3_1 = "H1001025.overrideController"
++L2_1.ControllerPath = L3_1
++L2_1.EffectScale = 1
++L3_1 = {}
++L4_1 = ""
++L5_1 = ""
++L6_1 = ""
++L3_1[1] = L4_1
++L3_1[2] = L5_1
++L3_1[3] = L6_1
++L2_1.ExtraControllerPath = L3_1
++L2_1.LowModelPath = ""
++L3_1 = "H1001125"
++L2_1.ModelId = L3_1
++L3_1 = "H1001125"
++L2_1.ModelPath = L3_1
++L2_1.Scale_UI_Model = 1
++L0_1[L1_1] = L2_1
++L1_1 = "H1001125_UI"
++L2_1 = {}
++L2_1.ControllerPath = "H1001025_Show.overrideController"
++L2_1.EffectScale = 1
++L3_1 = {}
++L4_1 = ""
++L5_1 = ""
++L6_1 = ""
++L3_1[1] = L4_1
++L3_1[2] = L5_1
++L3_1[3] = L6_1
++L2_1.ExtraControllerPath = L3_1
++L2_1.LowModelPath = ""
++L3_1 = "H1001125_UI"
++L2_1.ModelId = L3_1
++L3_1 = "H1001125_UI"
++L2_1.ModelPath = L3_1
++L3_1 = "H1001025_Show"
++L2_1.MotionPath = L3_1
++L2_1.Scale_UI_Model = 1
++L0_1[L1_1] = L2_1
++L1_1 = "H1002125"
++L2_1 = {}
++L3_1 = "H1001025.overrideController"
++L2_1.ControllerPath = L3_1
++L2_1.EffectScale = 1
++L3_1 = {}
++L4_1 = ""
++L5_1 = ""
++L6_1 = ""
++L3_1[1] = L4_1
++L3_1[2] = L5_1
++L3_1[3] = L6_1
++L2_1.ExtraControllerPath = L3_1
++L2_1.LowModelPath = ""
++L3_1 = "H1002125"
++L2_1.ModelId = L3_1
++L3_1 = "H1002125"
++L2_1.ModelPath = L3_1
++L2_1.Scale_UI_Model = 1
++L0_1[L1_1] = L2_1
++L1_1 = "H1002125_UI"
++L2_1 = {}
++L2_1.ControllerPath = "H1001025_Show.overrideController"
++L2_1.EffectScale = 1
++L3_1 = {}
++L4_1 = ""
++L5_1 = ""
++L6_1 = ""
++L3_1[1] = L4_1
++L3_1[2] = L5_1
++L3_1[3] = L6_1
++L2_1.ExtraControllerPath = L3_1
++L2_1.LowModelPath = ""
++L3_1 = "H1002125_UI"
++L2_1.ModelId = L3_1
++L3_1 = "H1002125_UI"
++L2_1.ModelPath = L3_1
++L3_1 = "H1001025_Show"
++L2_1.MotionPath = L3_1
++L2_1.Scale_UI_Model = 1
++L0_1[L1_1] = L2_1
+ L1_1 = "H1001025_Weapon_1"
+ L2_1 = {}
+ L3_1 = "H1001025_Weapon_1.overrideController"

@@ -1,0 +1,13 @@
+# Two functions of the hybrid iOS app's UnityFramework (the CN-AP 1.2.230 app, from your own IPA) return true at once. Offsets are file offsets of the arm64 binary
+# (the first segment starts at file offset 0, so the offsets are the addresses Il2CppDumper lists for this build).
+# `UnityTlsProvider.ValidateCertificate`: the game's own TLS check accepts every server certificate. Your server's certificate is made by the installer and signed by nobody.
+# `hive.ResultAPI.isSuccess`: every result of the Hive SDK counts as a success. The SDK's servers are gone, and the game treats the "service shut down" answer as a fatal error.
+# The new bytes are `mov w0, #1` followed by `ret` in both places (the same length as the old code, so nothing else in the file moves).
+# The guest-mode flag the Android build sets in native code is set in Lua on iOS instead (patches/lua, game_mode). The server address in the same file
+# (the SDK host string) is written by the installer (installer/urlfix.py ios_sdk_host), because it is your server's address and not a fixed patch.
+patch: 3
+title: UnityFramework (iOS): certificate check and Hive result always succeed
+file: Payload/ProductName.app/Frameworks/UnityFramework.framework/UnityFramework
+targets: ios
+at 0x11F5DF4  081040b96800f837 -> 20008052c0035fd6   # hive.ResultAPI.isSuccess
+at 0x17BF89C  ff0303d1fc6f06a9 -> 20008052c0035fd6   # UnityTlsProvider.ValidateCertificate

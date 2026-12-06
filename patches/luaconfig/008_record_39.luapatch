@@ -1,0 +1,563 @@
+# Patch record #39: Zhantan Character Tutorial, stage 2: guide pop-ups
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Fixes found on the device, in the spell script (`zhantan_tutorial/4032301.lua`, luabehavior #27 chunk replaced): (1)
+# the tutorial script's `self.npc` is the GOD npc (the room script casts the magic with the god npc as target), not the
+# hero: ultimate refills use `get_come_on_hero()`; (2) the ultimate gauge is attribute 108 (max 109, scale 100); magic
+# 4032992 refills it, cast every frame from the first guide on (a cast made while a guide pop-up is open only lands
+# after it closes); (3) a lesson advances on ANY of: the highlighted control tapped (`on_finish_guide`), the lesson's
+# skill starting (`on_skill_begin`), a 45 s timeout; (4) the marks lesson opens its pop-up before anything that can
+# throw (the ultimate kills the dummy, a call on it aborted the step before the pop-up opened).
+patch: 8
+title: Zhantan Character Tutorial, stage 2: guide pop-ups
+pack: luaconfig
+chunk: XLS/guide/guide.lua
+targets: global ios
+@@
+     jump_id = 0,
+     sort = 996,
+     ui_name = "fight"
++  },
++  [100102501] = {
++    condition = {},
++    guide_type = 2,
++    id = 100102501,
++    jump_id = 0,
++    sort = 996,
++    ui_name = "fight"
++  },
++  [100102502] = {
++    condition = {},
++    guide_type = 2,
++    id = 100102502,
++    jump_id = 0,
++    sort = 996,
++    ui_name = "fight"
++  },
++  [100102503] = {
++    condition = {},
++    guide_type = 2,
++    id = 100102503,
++    jump_id = 0,
++    sort = 996,
++    ui_name = "fight"
++  },
++  [100102504] = {
++    condition = {},
++    guide_type = 2,
++    id = 100102504,
++    jump_id = 0,
++    sort = 996,
++    ui_name = "fight"
++  },
++  [100102505] = {
++    condition = {},
++    guide_type = 2,
++    id = 100102505,
++    jump_id = 0,
++    sort = 996,
++    ui_name = "fight"
++  },
++  [100102506] = {
++    condition = {},
++    guide_type = 2,
++    id = 100102506,
++    jump_id = 0,
++    sort = 996,
++    ui_name = "fight"
++  },
++  [100102507] = {
++    condition = {},
++    guide_type = 2,
++    id = 100102507,
++    jump_id = 0,
++    sort = 996,
++    ui_name = "fight"
++  },
++  [100102508] = {
++    condition = {},
++    guide_type = 2,
++    id = 100102508,
++    jump_id = 0,
++    sort = 996,
++    ui_name = "fight"
++  },
++  [100102509] = {
++    condition = {},
++    guide_type = 2,
++    id = 100102509,
++    jump_id = 0,
++    sort = 996,
++    ui_name = "fight"
++  },
++  [100102510] = {
++    condition = {},
++    guide_type = 2,
++    id = 100102510,
++    jump_id = 0,
++    sort = 996,
++    ui_name = "fight"
++  },
++  [100102511] = {
++    condition = {},
++    guide_type = 2,
++    id = 100102511,
++    jump_id = 0,
++    sort = 996,
++    ui_name = "fight"
++  },
++  [100102512] = {
++    condition = {},
++    guide_type = 2,
++    id = 100102512,
++    jump_id = 0,
++    sort = 996,
++    ui_name = "fight"
++  },
++  [100102513] = {
++    condition = {},
++    guide_type = 2,
++    id = 100102513,
++    jump_id = 0,
++    sort = 996,
++    ui_name = "fight"
++  },
++  [100102514] = {
++    condition = {},
++    guide_type = 2,
++    id = 100102514,
++    jump_id = 0,
++    sort = 996,
++    ui_name = "fight"
++  },
++  [100102515] = {
++    condition = {},
++    guide_type = 2,
++    id = 100102515,
++    jump_id = 0,
++    sort = 996,
++    ui_name = "fight"
++  },
++  [100102516] = {
++    condition = {},
++    guide_type = 2,
++    id = 100102516,
++    jump_id = 0,
++    sort = 996,
++    ui_name = "fight"
++  },
++  [100102517] = {
++    condition = {},
++    guide_type = 2,
++    id = 100102517,
++    jump_id = 0,
++    sort = 996,
++    ui_name = "fight"
+   }
+ }
+ 
+chunk: XLS/guide/guide_step.lua
+targets: global ios
+@@
+       ui_name = "fight",
+       ui_scale = 1
+     }
++  },
++  [100102501] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100102501,
++      id = 751,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "2",
++        "SafeArea/Main_/Bar_/HeroBlood_/HBlood_/SpecialBar_",
++        [5] = "When the 3rd hit of Balalaika's basic attack lands on an enemy, she gains 1 stack of the <color=#476DBB>[Lance Flame]</color> effect",
++        [6] = "3",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
++  },
++  [100102502] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100102502,
++      id = 752,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "1",
++        "Btn_skill3",
++        [5] = "Dodge!",
++        [6] = "3",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
++  },
++  [100102503] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100102503,
++      id = 753,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "1",
++        "Btn_skill1",
++        [5] = "Use Dodge Counter",
++        [6] = "4",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
++  },
++  [100102504] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100102504,
++      id = 754,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "1",
++        "Btn_skill1",
++        [5] = "After Balalaika's Dodge Counter, tap the basic attack again to directly unleash the 3rd hit of her basic attack",
++        [6] = "4",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
++  },
++  [100102505] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100102505,
++      id = 755,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "2",
++        "SafeArea/Main_/Bar_/HeroBlood_/HBlood_/SpecialBar_",
++        [5] = "Landing a hit on an enemy grants 1 stack of the <color=#476DBB>[Lance Flame]</color> effect",
++        [6] = "3",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
++  },
++  [100102506] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100102506,
++      id = 756,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "2",
++        "SafeArea/Main_/Bar_/HeroBlood_/HBlood_/SpecialBar_",
++        [5] = "You've accumulated 3 stacks of the <color=#476DBB>[Lance Flame]</color> effect",
++        [6] = "3",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    },
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100102506,
++      id = 757,
++      is_3d_ui = 0,
++      num = 2,
++      param = {
++        "1",
++        "1",
++        "Btn_skill1",
++        [5] = "Consume all <color=#476DBB>[Lance Flame]</color> stacks to unleash the enhanced basic attack <color=#476DBB>[Barrier Break]</color>",
++        [6] = "4",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
++  },
++  [100102507] = {
++    {
++      click_mode = 1,
++      follow_ui = 1,
++      func_name = "long_click_ui_control",
++      guide_id = 100102507,
++      id = 758,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "1",
++        "Btn_skill1",
++        [5] = "Hold the basic attack to trigger a Heavy Strike; hold it even longer and, after the Heavy Strike, chain directly into the 3rd hit of the basic attack -- landing it grants 1 stack of the <color=#476DBB>[Lance Flame]</color> effect",
++        [6] = "4",
++        [7] = "1",
++        [8] = "0.15"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
++  },
++  [100102508] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100102508,
++      id = 759,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "1",
++        "Btn_skill4",
++        [5] = "After using <color=#D56D2E>Skill 1</color> <color=#476DBB>[Knee Strike]</color>, you gain the enhanced basic attack <color=#476DBB>[Derived Knee Strike]</color>",
++        [6] = "4",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
++  },
++  [100102509] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100102509,
++      id = 760,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "1",
++        "Btn_skill4",
++        [5] = "Landing the enhanced basic attack <color=#476DBB>[Derived Knee Strike]</color> grants 1 stack of the <color=#476DBB>[Lance Flame]</color> effect and enhances <color=#D56D2E>Skill 2</color> <color=#476DBB>[Ranged Assault]</color>, temporarily turning it into <color=#476DBB>[Derived Lance Throw]</color>",
++        [6] = "4",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
++  },
++  [100102510] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100102510,
++      id = 761,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "1",
++        "Btn_skill5",
++        [5] = "<color=#D56D2E>Skill 2</color> has been enhanced. Using <color=#476DBB>[Derived Lance Throw]</color> also grants 1 stack of the <color=#476DBB>[Lance Flame]</color> effect",
++        [6] = "4",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
++  },
++  [100102511] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100102511,
++      id = 762,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "1",
++        "SafeArea/Main_/TeamHeads_/ChangHero1_",
++        [5] = "Switch Balalaika to the back row",
++        [6] = "4",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
++  },
++  [100102512] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100102512,
++      id = 763,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "1",
++        "SafeArea/Main_/Guide_challenge_/center",
++        [5] = "After using the enhanced basic attack <color=#476DBB>[Barrier Break]</color>, switch Balalaika to the back row and summon <color=#476DBB>[Ablaze Lance]</color> 3 times",
++        [6] = "2",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
++  },
++  [100102513] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100102513,
++      id = 764,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "1",
++        "SafeArea/Main_/TeamHeads_/ChangHero1_",
++        [5] = "Switch back to Balalaika again and unleash the powerful diving attack <color=#476DBB>[Maid in Position]</color>",
++        [6] = "4",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
++  },
++  [100102514] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100102514,
++      id = 765,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "1",
++        "Btn_skill5",
++        [5] = "Using <color=#D56D2E>Skill 2</color> grants 1 stack of the <color=#476DBB>[Lance Flame]</color> effect",
++        [6] = "4",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
++  },
++  [100102515] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100102515,
++      id = 766,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "2",
++        "SafeArea/Main_/Bar_/HeroBlood_/HBlood_/SpecialBar_",
++        [5] = "Balalaika has accumulated 1 stack of the <color=#476DBB>[Lance Flame]</color> effect",
++        [6] = "3",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
++  },
++  [100102516] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100102516,
++      id = 767,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "1",
++        "SafeArea/Main_/Guide_challenge_/center",
++        [5] = "After using the enhanced basic attack, she enters the <color=#476DBB>[Lance Flame Overload]</color> state for 15s -- purple flames appear on her body",
++        [6] = "4",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    },
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100102516,
++      id = 768,
++      is_3d_ui = 0,
++      num = 2,
++      param = {
++        "1",
++        "2",
++        "SafeArea/Main_/Bar_/HeroBlood_/HBlood_/SpecialBar_",
++        [5] = "Even in the <color=#476DBB>[Lance Flame Overload]</color> state, <color=#476DBB>[Lance Flame]</color> can still accumulate",
++        [6] = "4",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
++  },
++  [100102517] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100102517,
++      id = 769,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "1",
++        "SafeArea/Main_/Guide_challenge_/center",
++        [5] = "For this tutorial, we've shortened the cooldown duration",
++        [6] = "4",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    },
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100102517,
++      id = 770,
++      is_3d_ui = 0,
++      num = 2,
++      param = {
++        "1",
++        "2",
++        "SafeArea/Main_/Bar_/HeroBlood_/HBlood_/SpecialBar_",
++        [5] = "Now <color=#476DBB>[Lance Flame]</color> can build up",
++        [6] = "4",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
+   }
+ }
+ 

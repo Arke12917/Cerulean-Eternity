@@ -1,0 +1,41 @@
+# Patch record #47: XLS/magic/magic.lua: the floating buff text of four enemy-debuff magics -> English
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Why: magics 20105501308 / 309 / 310 / 312 (Water / Fire / Thunder / Dark Anomaly Resistance Reduced, the debuff popups
+# of the ER-12 enemies) hold the Chinese literals `水异常抗性降低` ... as `FloatingIconParam[2]`; the Light sibling 20105501311
+# uses the text key 17358 ("Light Anomaly Resistance Reduced"), so the popup showed a Chinese line stacked above the
+# English one (screenshot, hybrid iOS). Found by scanning the luaconfig chunks for the key and the literal: only
+# `XLS/magic/magic.lua`.
+# Fix: each literal becomes the English text built from the established element names of keys 13143-13147 (`Water / Fire
+# / Thunder / Dark Anomaly Resistance`) + the Light row's ` Reduced`. Literals, not new text keys: DE / FR / TH have no
+# CN fallback entry for a new key. Checked by loading the old and new chunk (11,598 rows): exactly the four
+# `FloatingIconParam[2]` differ, icon / flag / type identical on both roots.
+patch: 12
+title: XLS/magic/magic.lua: the floating buff text of four enemy-debuff magics -> English
+pack: luaconfig
+chunk: XLS/magic/magic.lua
+targets: global ios
+@@
+       IsReceive = 1,
+       type = 9
+     }, nil)
++  }, nil),
++  [4032251] = setmetatable({
++    PartEffectType = 1,
++    logic = setmetatable({
++      "spell.level.4032251",
++      Duration = -1,
++      Id = 4032251,
++      type = 3
++    }, nil)
+   }, nil)
+ }
+ setmetatable(t[32011], getmetatable(t[30502]))
+@@
+ setmetatable(t[2010230101017].logic, getmetatable(t[20106701].logic))
+ setmetatable(t[2010230101018], getmetatable(t[20106701]))
+ setmetatable(t[2010230101018].logic, getmetatable(t[20106701].logic))
++setmetatable(t[4032251], getmetatable(t[100501]))
++setmetatable(t[4032251].logic, getmetatable(t[100501].logic))
+ return t
+ 

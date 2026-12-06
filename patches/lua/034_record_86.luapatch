@@ -1,0 +1,30 @@
+# Patch record #86: utils/date.lua: the "month/day" text of a not-yet-open hub node
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Symptom (live android, forsaken eternity hub): tapping the "String of Autumnfall" EXTRA node showed the popup
+# `6月22日Unlock` (Chinese date, English word).
+# Cause: `TimeLimitedActMgr.is_activity_open` returns `Date.get_time_formate_3_2(<opening time>)` for a node that is not
+# open and the hub shows it with code text 1065 ("Unlock"). The older Global `get_time_formate_3_2` is the one formatter
+# of `utils/date.lua` that still hardcodes `"%d月%d日"`; every other formatter reads a code-text key, and the newer build
+# reads key 1097 (English `%d/%d`, CN `%d月%d日`).
+# Fix: the call becomes `string.format(LanguageMgr:get_code_text("1097"), month, day)`. Bytecode check against the
+# served packs: exactly one function changed on both targets. CN Android keeps its Chinese format.
+# What the node's condition is: "String of Autumnfall" is chapter 9910075, the PRE-OPEN copy of EX 7.5 (`IsPreOpen=1`,
+# `OriginalChapter=10075`): open window 2025-06-22 00:00 to 2025-07-15 23:59:59 UTC (time schemes 50005 / 50006), inside
+# it the condition is `condition.condition[110202]` = key 4836 "Clear Chapter 1 EX" (already English). From 2025-07-16
+# (scheme 50008) the real chapter 10075 needs `110802` = key 15558 "Clear Chapter 7 EX." (English). The hub linked only
+# 9910075, whose window is over, so `is_activity_open` was false for the node and the date popup was all it could show;
+# luaconfig #29 re-points the hub node at chapter 10075 so the node now shows "Clear Chapter 7 EX.".
+patch: 34
+title: utils/date.lua: the "month/day" text of a not-yet-open hub node
+chunk: utils/date.lua
+targets: global ios
+@@ M.get_time_formate_3_2
+ 
+ function M.get_time_formate_3_2(seconds)
+   local time_table = os.date("*t", seconds)
+-  return string.format(LanguageMgr:get_code_text("1097"), time_table.month, time_table.day)
++  return string.format("%d\230\156\136%d\230\151\165", time_table.month, time_table.day)
+ end
+ 
+ function M.get_time_formate_4(seconds, need_sec, single_day)

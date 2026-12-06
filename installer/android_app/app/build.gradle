@@ -1,0 +1,95 @@
+plugins {
+    id 'com.android.application'
+    id 'com.chaquo.python'
+}
+
+android {
+    namespace 'com.beacon.installer'          // the Java package of the three source files
+    compileSdk 35
+    buildToolsVersion "35.0.0"          // the build-tools installed on the development machine
+
+    defaultConfig {
+        applicationId "com.arke12917.ceinstaller"
+        minSdk 26          // the game's own minSdk
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+        ndk {
+            abiFilters "arm64-v8a"          // the game is arm64-only
+        }
+        python {
+            version "3.13"
+            pip {
+                // UnityPy 1.25 is published only as compiled wheels (none for Android), so its pure Python source is vendored (vendor/UnityPy, MIT licence) together with tpk_ar (vendor/tpk_ar, source-only on PyPI); both copied by copyUnityPy and its
+                // pure Python dependencies are listed here (pip also pulls the native companions: libffi, openssl, libjpeg ...). Four of them (texture2ddecoder, etcpak, astc-encoder-py, fmod_toolkit) have no Android build; the installer never decodes
+                // textures or sound, so android_main.py stubs them.
+                install "fsspec"
+                install "attrs"
+                install "pillow"
+                install "numpy"
+                install "lz4"
+                install "brotli"
+                install "cryptography"
+                install "pycryptodome"
+            }
+        }
+    }
+
+    sourceSets {
+        main {
+            python.srcDir "$buildDir/engine"       // the engine modules copied by copyEngine below
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    // The release signing key is read from a properties file OUTSIDE the repository, so no key or password is ever committed.
+    // The file has storeFile, storePassword, keyAlias and keyPassword.
+    // Its place is ~/.cerulean_eternity/release.properties, or the path in the CE_RELEASE_PROPERTIES environment variable.
+    // Without it the release build is left unsigned.
+    def releaseProperties = new Properties()
+    def releaseFile = new File(System.getenv("CE_RELEASE_PROPERTIES") ?: "${System.getProperty('user.home')}/.cerulean_eternity/release.properties")
+    if (releaseFile.isFile()) {
+        releaseFile.withInputStream { releaseProperties.load(it) }
+    }
+    signingConfigs {
+        release {
+            if (releaseFile.isFile()) {
+                storeFile file(releaseProperties["storeFile"])
+                storePassword releaseProperties["storePassword"]
+                keyAlias releaseProperties["keyAlias"]
+                keyPassword releaseProperties["keyPassword"]
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false          // the app is small and the engine is Python, so shrinking gains nothing
+            if (releaseFile.isFile()) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+}
+
+// The engine is the same code the desktop installer runs: copied from installer/ at build time, so there is one copy to maintain.
+// Every module is copied except the ones that only make sense on a computer: the window, its look, the USB copy to an iPad and the exe build.
+tasks.register('copyEngine', Copy) {
+    from("$projectDir/../..") {
+        include "*.py"
+        exclude "gui.py", "theme.py", "devicecopy.py", "devicewin.py", "build_exe.py"
+    }
+    into "$buildDir/engine"
+}
+tasks.register('copyUnityPy', Copy) {
+    from("$projectDir/../vendor") {
+        include "UnityPy/**", "tpk_ar/**"
+    }
+    into "$buildDir/engine"
+}
+copyEngine.dependsOn copyUnityPy
+preBuild.dependsOn copyEngine
+// Chaquopy merges the engine folder, so it has to be filled first (Gradle does not see that dependency by itself).
+tasks.matching { it.name.endsWith("PythonSources") }.configureEach { dependsOn copyEngine }

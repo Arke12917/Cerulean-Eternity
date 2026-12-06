@@ -1,0 +1,337 @@
+# Patch record #119: unlimited time shows the infinity symbol
+patch: 91
+title: unlimited time shows the infinity symbol [unlimited]
+chunk: uimodule/activity/ui_fatebook_double_activity.lua
+targets: global ios
+@@ ui:update_time_remaining
+   local time_length = self.v_end_time - Date.server_time()
+   time_length = math.max(time_length, 0)
+   self.v_uicompents.LessTime_txt.text = Util.format_str(LanguageMgr:get_code_text("36"), math.floor(time_length / 86400), math.floor(time_length % 86400 / 3600))
++  if Date.is_unlimited(time_length) then
++    self.v_uicompents.LessTime_txt.text = "\226\136\158"
++  end
+ end
+ 
+ return ui
+chunk: uimodule/activity/ui_fatebook_double_activity.lua
+targets: cn
+@@ ui:update_time_remaining
+   local time_length = self.v_end_time - Date.server_time()
+   time_length = math.max(time_length, 0)
+   self.v_uicompents.LessTime_txt.text = Util.format_str("{1}\229\164\169{2}\230\151\182", math.floor(time_length / 86400), math.floor(time_length % 86400 / 3600))
++  if Date.is_unlimited(time_length) then
++    self.v_uicompents.LessTime_txt.text = "\226\136\158"
++  end
+ end
+ 
+ return ui
+chunk: uimodule/activity/ui_material_double_activity.lua
+targets: global ios
+@@ ui:update_time_remaining
+   local time_length = self.v_end_time - Date.server_time()
+   time_length = math.max(time_length, 0)
+   self.v_uicompents.LessTime_txt.text = Util.format_str(LanguageMgr:get_code_text("36"), math.floor(time_length / 86400), math.floor(time_length % 86400 / 3600))
++  if Date.is_unlimited(time_length) then
++    self.v_uicompents.LessTime_txt.text = "\226\136\158"
++  end
+ end
+ 
+ return ui
+chunk: uimodule/activity/ui_material_double_activity.lua
+targets: cn
+@@ ui:update_time_remaining
+   local time_length = self.v_end_time - Date.server_time()
+   time_length = math.max(time_length, 0)
+   self.v_uicompents.LessTime_txt.text = Util.format_str("{1}\229\164\169{2}\230\151\182", math.floor(time_length / 86400), math.floor(time_length % 86400 / 3600))
++  if Date.is_unlimited(time_length) then
++    self.v_uicompents.LessTime_txt.text = "\226\136\158"
++  end
+ end
+ 
+ return ui
+chunk: uimodule/buddy_tryout/ui_buddy_tryout.lua
+targets: global ios
+@@ ui:refresh_time_remaining
+ function ui:refresh_time_remaining(stop_time)
+   local time_length = stop_time - Date.server_time()
+   self.v_uicompents.LessTime_txt.text = Util.format_str(LanguageMgr:get_code_text("36"), _mfloor(time_length / 86400), _mfloor(time_length % 86400 / 3600))
++  if Date.is_unlimited(time_length) then
++    self.v_uicompents.LessTime_txt.text = "\226\136\158"
++  end
+ end
+ 
+ function ui:ui_on_destroy()
+chunk: uimodule/buddy_tryout/ui_buddy_tryout.lua
+targets: cn
+@@ ui:refresh_time_remaining
+ function ui:refresh_time_remaining(stop_time)
+   local time_length = stop_time - Date.server_time()
+   self.v_uicompents.LessTime_txt.text = Util.format_str("{1}\229\164\169{2}\230\151\182", _mfloor(time_length / 86400), _mfloor(time_length % 86400 / 3600))
++  if Date.is_unlimited(time_length) then
++    self.v_uicompents.LessTime_txt.text = "\226\136\158"
++  end
+ end
+ 
+ function ui:ui_on_destroy()
+chunk: uimodule/pop_up_widget/ui_normal_popup.lua
+targets: global ios
+@@ ui:ui_on_show
+     local time_dur = Date.get_time_stamp_by_scheme_id(self.v_widget_cfg.EndTime) - Date.server_time()
+     local days = math.ceil(time_dur / 86400)
+     self.v_uicompents.TimeLess_txt.text = string.format(LanguageMgr:get_code_text("439"), days)
++    if Date.is_unlimited(time_dur) then
++      self.v_uicompents.TimeLess_txt.text = "\226\136\158"
++    end
+   else
+     self.v_uiobjects.Time:SetActive(false)
+   end
+chunk: uimodule/pop_up_widget/ui_normal_popup.lua
+targets: cn
+@@ ui:ui_on_show
+     local time_dur = Date.get_time_stamp_by_scheme_id(self.v_widget_cfg.EndTime) - Date.server_time()
+     local days = math.ceil(time_dur / 86400)
+     self.v_uicompents.TimeLess_txt.text = string.format("\229\137\169\228\189\153%d\229\164\169", days)
++    if Date.is_unlimited(time_dur) then
++      self.v_uicompents.TimeLess_txt.text = "\226\136\158"
++    end
+   else
+     self.v_uiobjects.Time:SetActive(false)
+   end
+chunk: uimodule/pop_up_widget/ui_novice_signin_popup.lua
+targets: global ios
+@@ ui:refresh
+     local time_dur = Date.get_time_stamp_by_scheme_id(self.v_widget_cfg.EndTime) - Date.server_time()
+     local days = math.ceil(time_dur / 86400)
+     self.v_uicompents.TimeLess_txt.text = string.format(LanguageMgr:get_code_text("439"), days)
++    if Date.is_unlimited(time_dur) then
++      self.v_uicompents.TimeLess_txt.text = "\226\136\158"
++    end
+   else
+     self.v_uiobjects.Time:SetActive(false)
+   end
+chunk: uimodule/pop_up_widget/ui_novice_signin_popup.lua
+targets: cn
+@@ ui:refresh
+     local time_dur = Date.get_time_stamp_by_scheme_id(self.v_widget_cfg.EndTime) - Date.server_time()
+     local days = math.ceil(time_dur / 86400)
+     self.v_uicompents.TimeLess_txt.text = string.format("\229\137\169\228\189\153%d\229\164\169", days)
++    if Date.is_unlimited(time_dur) then
++      self.v_uicompents.TimeLess_txt.text = "\226\136\158"
++    end
+   else
+     self.v_uiobjects.Time:SetActive(false)
+   end
+chunk: uimodule/stage_activity/challenge_ring_plus/challenge_ring_plus_contribute_shop.lua
+@@ ui:time_format
+ end
+ 
+ function ui:time_format(time)
++  if Date.is_unlimited(time) then
++    return "\226\136\158"
++  end
+   local remain_time, hour_num
+   local day_num = math.floor(time / ONE_DAY_SEC)
+   if day_num >= 1 then
+chunk: uimodule/stage_activity/challenge_ring_plus/challenge_ring_plus_main.lua
+@@ ui:time_format
+ end
+ 
+ function ui:time_format(time)
++  if Date.is_unlimited(time) then
++    return "\226\136\158"
++  end
+   local remain_time, hour_num
+   local day_num = math.floor(time / ONE_DAY_SEC)
+   if day_num >= 1 then
+chunk: utils/date.lua
+targets: global ios
+@@
+ local MINUTE_SEC = 60
+ local HOUR_SEC = MINUTE_SEC * 60
+ local DAY_SEC = HOUR_SEC * DAY_HOUR
++local INFINITE_SEC = DAY_SEC * 900
++local INFINITE_TEXT = "\226\136\158"
++
++function M.is_unlimited(seconds)
++  return nil ~= seconds and seconds >= INFINITE_SEC
++end
++
+ local LOCAL_TIME_ZONE = os.difftime(os.time(), os.time(os.date("!*t"))) / HOUR_SEC
+ local today = os.date("*t", os.time())
+ today.hour = 0
+@@ M.get_time_desc
+ end
+ 
+ function M.get_time_desc(seconds, not_show_second, not_show_second_keep_hour)
++  if M.is_unlimited(seconds) then
++    return INFINITE_TEXT
++  end
+   local day = math.modf(seconds / DAY_SEC)
+   if day > 0 then
+     local hours = math.modf(math.fmod(seconds, DAY_SEC) / HOUR_SEC)
+@@ M.get_time_desc2
+ end
+ 
+ function M.get_time_desc2(seconds, not_show_min)
++  if M.is_unlimited(seconds) then
++    return INFINITE_TEXT
++  end
+   local day = math.modf(seconds / DAY_SEC)
+   if day > 31 then
+     return Util.format_str(LanguageMgr:get_code_text("43"), day)
+@@ M.get_time_formate_1
+ end
+ 
+ function M.get_time_formate_1(seconds)
++  if M.is_unlimited(seconds) then
++    return INFINITE_TEXT
++  end
+   local day = math.modf(seconds / DAY_SEC)
+   local hours = math.modf(math.fmod(seconds, DAY_SEC) / HOUR_SEC)
+   local mins = math.modf(math.fmod(seconds, HOUR_SEC) / MINUTE_SEC)
+@@ M.get_time_formate_2
+ end
+ 
+ function M.get_time_formate_2(seconds, not_show_min)
++  if M.is_unlimited(seconds) then
++    return INFINITE_TEXT
++  end
+   local day = math.modf(seconds / DAY_SEC)
+   local hours_sec = seconds - day * DAY_SEC
+   local hours = math.modf(hours_sec / HOUR_SEC)
+@@ M.get_time_formate_4
+ end
+ 
+ function M.get_time_formate_4(seconds, need_sec, single_day)
++  if M.is_unlimited(seconds) then
++    return INFINITE_TEXT
++  end
+   local hours = math.modf(seconds / HOUR_SEC)
+   if single_day then
+     hours = math.modf(hours % DAY_HOUR)
+@@ M.get_time_formate_5
+ end
+ 
+ function M.get_time_formate_5(seconds, need_sec, single_day)
++  if M.is_unlimited(seconds) then
++    return INFINITE_TEXT
++  end
+   local hours = math.modf(seconds / HOUR_SEC)
+   if single_day then
+     hours = math.modf(hours % DAY_HOUR)
+@@ M.get_time_formate_6
+ end
+ 
+ function M.get_time_formate_6(seconds, day_str, hour_str)
++  if M.is_unlimited(seconds) then
++    return INFINITE_TEXT
++  end
+   local day = math.modf(seconds / DAY_SEC)
+   local hours_sec = seconds - day * DAY_SEC
+   local hours = math.modf(hours_sec / HOUR_SEC)
+@@ M.get_time_format_7
+ end
+ 
+ function M.get_time_format_7(seconds)
++  if M.is_unlimited(seconds) then
++    return INFINITE_TEXT
++  end
+   local day = math.modf(seconds / DAY_SEC)
+   local hour_sec = seconds - day * DAY_SEC
+   local hour = math.modf(hour_sec / HOUR_SEC)
+chunk: utils/date.lua
+targets: cn
+@@
+ local MINUTE_SEC = 60
+ local HOUR_SEC = MINUTE_SEC * 60
+ local DAY_SEC = HOUR_SEC * DAY_HOUR
++local INFINITE_SEC = DAY_SEC * 900
++local INFINITE_TEXT = "\226\136\158"
++
++function M.is_unlimited(seconds)
++  return nil ~= seconds and seconds >= INFINITE_SEC
++end
++
+ local LOCAL_TIME_ZONE = os.difftime(os.time(), os.time(os.date("!*t"))) / HOUR_SEC
+ local today = os.date("*t", os.time())
+ today.hour = 0
+@@ M.get_time_desc
+ end
+ 
+ function M.get_time_desc(seconds, not_show_second, not_show_second_keep_hour)
++  if M.is_unlimited(seconds) then
++    return INFINITE_TEXT
++  end
+   local day = math.modf(seconds / DAY_SEC)
+   if day > 0 then
+     local hours = math.modf(math.fmod(seconds, DAY_SEC) / HOUR_SEC)
+@@ M.get_time_desc2
+ end
+ 
+ function M.get_time_desc2(seconds, not_show_min)
++  if M.is_unlimited(seconds) then
++    return INFINITE_TEXT
++  end
+   local day = math.modf(seconds / DAY_SEC)
+   if day > 31 then
+     return Util.format_str("31\229\164\169", day)
+@@ M.get_time_formate_1
+ end
+ 
+ function M.get_time_formate_1(seconds)
++  if M.is_unlimited(seconds) then
++    return INFINITE_TEXT
++  end
+   local day = math.modf(seconds / DAY_SEC)
+   local hours = math.modf(math.fmod(seconds, DAY_SEC) / HOUR_SEC)
+   local mins = math.modf(math.fmod(seconds, HOUR_SEC) / MINUTE_SEC)
+@@ M.get_time_formate_2
+ end
+ 
+ function M.get_time_formate_2(seconds, not_show_min)
++  if M.is_unlimited(seconds) then
++    return INFINITE_TEXT
++  end
+   local day = math.modf(seconds / DAY_SEC)
+   local hours_sec = seconds - day * DAY_SEC
+   local hours = math.modf(hours_sec / HOUR_SEC)
+@@ M.get_time_formate_4
+ end
+ 
+ function M.get_time_formate_4(seconds, need_sec, single_day)
++  if M.is_unlimited(seconds) then
++    return INFINITE_TEXT
++  end
+   local hours = math.modf(seconds / HOUR_SEC)
+   if single_day then
+     hours = math.modf(hours % DAY_HOUR)
+@@ M.get_time_formate_5
+ end
+ 
+ function M.get_time_formate_5(seconds, need_sec, single_day)
++  if M.is_unlimited(seconds) then
++    return INFINITE_TEXT
++  end
+   local hours = math.modf(seconds / HOUR_SEC)
+   if single_day then
+     hours = math.modf(hours % DAY_HOUR)
+@@ M.get_time_formate_6
+ end
+ 
+ function M.get_time_formate_6(seconds, day_str, hour_str)
++  if M.is_unlimited(seconds) then
++    return INFINITE_TEXT
++  end
+   local day = math.modf(seconds / DAY_SEC)
+   local hours_sec = seconds - day * DAY_SEC
+   local hours = math.modf(hours_sec / HOUR_SEC)
+@@ M.get_time_format_7
+ end
+ 
+ function M.get_time_format_7(seconds)
++  if M.is_unlimited(seconds) then
++    return INFINITE_TEXT
++  end
+   local day = math.modf(seconds / DAY_SEC)
+   local hour_sec = seconds - day * DAY_SEC
+   local hour = math.modf(hour_sec / HOUR_SEC)

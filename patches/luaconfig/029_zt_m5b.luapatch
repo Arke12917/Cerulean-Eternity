@@ -1,0 +1,698 @@
+# Step ZT_M5B of the build chain. The patch record has no entry for it yet.
+patch: 29
+title: zt_m5b (not described in the patch record yet)
+pack: luaconfig
+chunk: XLS/character/character.lua
+targets: global
+@@
+   [201030] = {
+     AttribId = 1002001,
+     BodyRadius = 0.3,
+     BornMagic = {
+-      [1] = "character.monster.201030"
++      "character.monster.201030"
+     },
+     CanHitBackOnStun = true,
+     CanNotHitFly = false,
+     CollisionPriority = 3,
+-    CreateBallAfterDead = {
+-      [1] = 1
+-    },
++    CreateBallAfterDead = {1},
+     DeadEffect = {
+-      [1] = "Fx_Common_Death"
++      "Fx_Common_Death"
+     },
+     DeadEffectRotation = 1,
+     DefaultSAAtkLevel = 1,
+     DefaultSADefLevel = 1,
+@@
+     OutFightRecoverToughTime = 60,
+     PlayCommonBeHit = 1,
+     PromotedId = 1,
+     Protect = 100,
+-    Rebound = {
+-      [1] = 0.7,
+-      [2] = 0.3
+-    },
+-    RobotBornMagic = {
+-      [1] = 0
+-    },
++    Rebound = {0.7, 0.3},
++    RobotBornMagic = {0},
+     ShowSmallHpType = 0,
+     Speed = {
+-      [1] = 1,
+-      [2] = 1,
+-      [3] = 1.5,
+-      [4] = 1.5
++      1,
++      1,
++      1.5,
++      1.5
+     },
+     SpeedBuffer = 0,
+     SuperArmorBreakTime = 8,
+     TimeOfStunState = 0,
+     ToughnessInfo = {
+-      [1] = {
+-        [1] = 3828,
+-        [2] = 1,
+-        [3] = 1
++      {
++        3828,
++        1,
++        1
+       }
+     },
+     TriggerBeHit = true,
++    UltWorldFreezeTime = 3,
+     name = "\230\181\129\230\175\146\232\135\170\231\136\134\230\128\170",
+     powerMax = 100
+   },
+   [201031] = {
+     AttribId = 1002001,
+     BodyRadius = 0.3,
+     BornMagic = {
+-      [1] = "character.monster.201031"
++      "character.monster.201031"
+     },
+     CanHitBackOnStun = true,
+     CanNotHitFly = false,
+     CollisionPriority = 3,
+-    CreateBallAfterDead = {
+-      [1] = 1
+-    },
++    CreateBallAfterDead = {1},
+     DeadEffect = {
+-      [1] = "Fx_Common_Death"
++      "Fx_Common_Death"
+     },
+     DeadEffectRotation = 1,
+     DefaultSAAtkLevel = 1,
+     DefaultSADefLevel = 1,
+@@
+     OutFightRecoverToughTime = 60,
+     PlayCommonBeHit = 1,
+     PromotedId = 1,
+     Protect = 100,
+-    Rebound = {
+-      [1] = 0.7,
+-      [2] = 0.3
+-    },
+-    RobotBornMagic = {
+-      [1] = 0
+-    },
++    Rebound = {0.7, 0.3},
++    RobotBornMagic = {0},
+     ShowSmallHpType = 0,
+     Speed = {
+-      [1] = 1,
+-      [2] = 1,
+-      [3] = 1.5,
+-      [4] = 1.5
++      1,
++      1,
++      1.5,
++      1.5
+     },
+     SpeedBuffer = 0,
+     SuperArmorBreakTime = 8,
+     TimeOfStunState = 0,
+     ToughnessInfo = {
+-      [1] = {
+-        [1] = 3828,
+-        [2] = 1,
+-        [3] = 1
++      {
++        3828,
++        1,
++        1
+       }
+     },
+     TriggerBeHit = true,
++    UltWorldFreezeTime = 3,
+     name = "\230\173\187\228\186\134\229\143\171\229\132\191\229\173\144\230\128\170",
+     powerMax = 100
+   },
+   [201032] = {
+     AttribId = 1002001,
+     BodyRadius = 0.3,
+     BornMagic = {
+-      [1] = "character.monster.201032"
++      "character.monster.201032"
+     },
+     CanHitBackOnStun = true,
+     CanNotHitFly = false,
+     CollisionPriority = 3,
+-    CreateBallAfterDead = {
+-      [1] = 1
+-    },
++    CreateBallAfterDead = {1},
+     DeadEffect = {
+-      [1] = "Fx_Common_Death"
++      "Fx_Common_Death"
+     },
+     DeadEffectRotation = 1,
+     DefaultSAAtkLevel = 1,
+     DefaultSADefLevel = 1,
+@@
+     OutFightRecoverToughTime = 60,
+     PlayCommonBeHit = 1,
+     PromotedId = 1,
+     Protect = 100,
+-    Rebound = {
+-      [1] = 0.7,
+-      [2] = 0.3
+-    },
+-    RobotBornMagic = {
+-      [1] = 0
+-    },
++    Rebound = {0.7, 0.3},
++    RobotBornMagic = {0},
+     ShowSmallHpType = 0,
+     Speed = {
+-      [1] = 3.5,
+-      [2] = 3.5,
+-      [3] = 1.5,
+-      [4] = 1.5
++      3.5,
++      3.5,
++      1.5,
++      1.5
+     },
+     SpeedBuffer = 0,
+     SuperArmorBreakTime = 8,
+     TimeOfStunState = 0,
+     ToughnessInfo = {
+-      [1] = {
+-        [1] = 3828,
+-        [2] = 1,
+-        [3] = 1
++      {
++        3828,
++        1,
++        1
+       }
+     },
+     TriggerBeHit = true,
++    UltWorldFreezeTime = 3,
+     name = "\229\132\191\229\173\144\230\128\170",
+     powerMax = 100
+   },
+   [201033] = {
+     AttribId = 1002001,
+     BodyRadius = 0.3,
+     BornMagic = {
+-      [1] = "character.monster.201033"
++      "character.monster.201033"
+     },
+     CanHitBackOnStun = true,
+     CanNotHitFly = false,
+     CollisionPriority = 3,
+-    CreateBallAfterDead = {
+-      [1] = 1
+-    },
++    CreateBallAfterDead = {1},
+     DeadEffect = {
+-      [1] = "Fx_Common_Death"
++      "Fx_Common_Death"
+     },
+     DeadEffectRotation = 1,
+     DefaultSAAtkLevel = 1,
+     DefaultSADefLevel = 1,
+@@
+     OutFightRecoverToughTime = 60,
+     PlayCommonBeHit = 1,
+     PromotedId = 1,
+     Protect = 100,
+-    Rebound = {
+-      [1] = 0.7,
+-      [2] = 0.3
+-    },
+-    RobotBornMagic = {
+-      [1] = 0
+-    },
++    Rebound = {0.7, 0.3},
++    RobotBornMagic = {0},
+     ShowSmallHpType = 0,
+     Speed = {
+-      [1] = 1.5,
+-      [2] = 1.5,
+-      [3] = 1.5,
+-      [4] = 1.5
++      1.5,
++      1.5,
++      1.5,
++      1.5
+     },
+     SpeedBuffer = 0,
+     SuperArmorBreakTime = 8,
+     TimeOfStunState = 0,
+     ToughnessInfo = {
+-      [1] = {
+-        [1] = 3828,
+-        [2] = 1,
+-        [3] = 1
++      {
++        3828,
++        1,
++        1
+       }
+     },
+     TriggerBeHit = true,
++    UltWorldFreezeTime = 3,
+     name = "\229\144\142\230\146\164\229\136\134\232\163\130\230\149\163\229\188\185\230\128\170",
+     powerMax = 100
+   },
+   [201034] = {
+@@
+     UltWorldFreezeTime = 6.97,
+     name = "\231\165\158.\233\147\130\233\184\162",
+     powerMax = 100
+   },
+-  [1001030] = {
+-    AttribId = 1001030,
+-    BodyRadius = 0.3,
+-    BornMagic = {
+-      [1] = "character.role.1001030"
+-    },
+-    CanHitBackOnStun = true,
+-    CanNotHitFly = false,
+-    CollisionPriority = 2,
+-    DeadEffect = {},
+-    DeadEffectRotation = 0,
+-    DefaultSAAtkLevel = 10,
+-    DefaultSADefLevel = 10,
+-    EnergyLimited = 5,
+-    ExSkillEnergyMax = 100,
+-    ForceRecoverToughTime = 99,
+-    ForceRemoveTime = 10,
+-    HitDownTime = 0.2,
+-    IsHitOnCollidePos = 0,
+-    Kind = 1,
+-    LockVelocity = 0,
+-    MissileScale = 0,
+-    ModelId = "H1001030",
+-    ModelScale = 1,
+-    NpcId = 1001030,
+-    OutFightRecoverToughSpeed = 99,
+-    OutFightRecoverToughTime = 99,
+-    PlayCommonBeHit = 1,
+-    PromotedId = 1,
+-    Protect = 100,
+-    Rebound = {
+-      [1] = 0.7,
+-      [2] = 0.3
+-    },
+-    RobotBornMagic = {
+-      [1] = 0
+-    },
+-    ShowSmallHpType = 0,
+-    Speed = {
+-      [1] = 1,
+-      [2] = 2,
+-      [3] = 5,
+-      [4] = 7
+-    },
+-    SpeedBuffer = 0,
+-    SuperArmorBreakTime = 8,
+-    TimeOfStunState = 0,
+-    TriggerBeHit = true,
+-    name = "\230\151\131\230\170\128",
+-    powerMax = 200
+-  },
++  [1001030] = {["AttribId"]=1001030,["BodyRadius"]=0.3,["BornMagic"]={[1]="character.role.1001030"},["CanHitBackOnStun"]=true,["CanNotHitFly"]=false,["CollisionPriority"]=2,["DeadEffect"]={},["DeadEffectRotation"]=0,["DefaultSAAtkLevel"]=10,["DefaultSADefLevel"]=10,["EnergyLimited"]=5,["ExSkillEnergyMax"]=100,["ForceRecoverToughTime"]=99,["ForceRemoveTime"]=10,["HitDownTime"]=0.2,["IsHitOnCollidePos"]=0,["Kind"]=1,["LockVelocity"]=0,["MissileScale"]=0,["ModelId"]="H1001030",["ModelScale"]=1,["NpcId"]=1001030,["OutFightRecoverToughSpeed"]=99,["OutFightRecoverToughTime"]=99,["PlayCommonBeHit"]=1,["PromotedId"]=1,["Protect"]=100,["Rebound"]={[1]=0.7,[2]=0.3},["RobotBornMagic"]={[1]=0},["ShowSmallHpType"]=0,["Speed"]={[1]=1,[2]=2,[3]=5,[4]=7},["SpeedBuffer"]=0,["SuperArmorBreakTime"]=8,["TimeOfStunState"]=0,["TriggerBeHit"]=true,["name"]="旃檀",["powerMax"]=200},
+   [1001099] = {
+     AttribId = 1012110,
+     BodyRadius = 0.3,
+     BornMagic = {
+@@
+     UltWorldFreezeTime = 3,
+     name = "\229\133\137\229\177\143\230\128\170",
+     powerMax = 100
+   },
+-  [3001030] = {
+-    AttribId = 1002001,
+-    BodyRadius = 0.3,
+-    BoneShakeRatio = {
+-      [1] = 0.3,
+-      [2] = 0.3,
+-      [3] = 0.3
+-    },
+-    BornMagic = {
+-      [1] = "character.trap.3001030"
+-    },
+-    CanHitBackOnStun = true,
+-    CanNotHitFly = false,
+-    CollisionPriority = 1,
+-    DeadEffect = {},
+-    DeadEffectRotation = 0,
+-    DefaultSAAtkLevel = 25,
+-    DefaultSADefLevel = 999,
+-    EnergyLimited = 5,
+-    ExSkillEnergyMax = 100,
+-    ForceRecoverToughTime = 99,
+-    ForceRemoveTime = 10,
+-    HitDownTime = 1.2,
+-    IsHitOnCollidePos = 0,
+-    Kind = 2,
+-    LockVelocity = 0,
+-    MissileScale = 0,
+-    ModelId = "M201008",
+-    ModelScale = 1,
+-    NpcId = 3001030,
+-    OutFightRecoverToughSpeed = 99,
+-    OutFightRecoverToughTime = 99,
+-    PlayCommonBeHit = 1,
+-    PromotedId = 1,
+-    Protect = 100,
+-    Rebound = {
+-      [1] = 0.7,
+-      [2] = 0.3
+-    },
+-    RobotBornMagic = {
+-      [1] = 0
+-    },
+-    ShowSmallHpType = 0,
+-    Speed = {
+-      [1] = 4,
+-      [2] = 4,
+-      [3] = 4,
+-      [4] = 4
+-    },
+-    SpeedBuffer = 0,
+-    SuperArmorBreakTime = 8,
+-    TimeOfStunState = 0,
+-    TriggerBeHit = true,
+-    name = "TPS\233\171\152\233\128\159\228\189\142\232\161\128\230\128\170",
+-    powerMax = 100
+-  },
++  [3001030] = {["AttribId"]=1002001,["BodyRadius"]=0.3,["BoneShakeRatio"]={[1]=0.3,[2]=0.3,[3]=0.3},["BornMagic"]={[1]="character.trap.3001030"},["CanHitBackOnStun"]=true,["CanNotHitFly"]=false,["CollisionPriority"]=1,["DeadEffect"]={},["DeadEffectRotation"]=0,["DefaultSAAtkLevel"]=25,["DefaultSADefLevel"]=999,["EnergyLimited"]=5,["ExSkillEnergyMax"]=100,["ForceRecoverToughTime"]=99,["ForceRemoveTime"]=10,["HitDownTime"]=1.2,["IsHitOnCollidePos"]=0,["Kind"]=2,["LockVelocity"]=0,["MissileScale"]=0,["ModelId"]="M201008",["ModelScale"]=1,["NpcId"]=3001030,["OutFightRecoverToughSpeed"]=99,["OutFightRecoverToughTime"]=99,["PlayCommonBeHit"]=1,["PromotedId"]=1,["Protect"]=100,["Rebound"]={[1]=0.7,[2]=0.3},["RobotBornMagic"]={[1]=0},["ShowSmallHpType"]=0,["Speed"]={[1]=4,[2]=4,[3]=4,[4]=4},["SpeedBuffer"]=0,["SuperArmorBreakTime"]=8,["TimeOfStunState"]=0,["TriggerBeHit"]=true,["name"]="TPS高速低血怪",["powerMax"]=100},
+   [3001031] = {
+     AttribId = 1002001,
+     BodyRadius = 0.3,
+     BoneShakeRatio = {
+@@
+     UltWorldFreezeTime = 3,
+     name = "\231\169\183\228\184\190\230\168\161\229\188\143-\230\128\170\231\137\169\232\175\141\230\157\161\228\184\147\231\148\168\229\173\144\229\188\185",
+     powerMax = 100
+   },
+-  [3002030] = {
+-    AttribId = 1002015,
+-    BodyRadius = 0.3,
+-    BoneShakeRatio = {
+-      [1] = 0.3,
+-      [2] = 0.3,
+-      [3] = 0.3
+-    },
+-    BornMagic = {
+-      [1] = "character.trap.3002030",
+-      [2] = 399930,
+-      [3] = 399933,
+-      [4] = 3001022003,
+-      [5] = 399969
+-    },
+-    CanHitBackOnStun = true,
+-    CanNotHitFly = false,
+-    CollisionPriority = 999,
+-    DeadEffect = {},
+-    DeadEffectRotation = 0,
+-    DefaultSAAtkLevel = 25,
+-    DefaultSADefLevel = 999,
+-    EnergyLimited = 5,
+-    ExSkillEnergyMax = 100,
+-    ForceRecoverToughTime = 99,
+-    ForceRemoveTime = 10,
+-    HitBackRatio = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    HitDownTime = 0.2,
+-    IsHitOnCollidePos = 0,
+-    Kind = 5,
+-    LockVelocity = 0,
+-    MissileScale = 0,
+-    ModelId = "T3001003",
+-    ModelScale = 1,
+-    NpcClass = "simple_npc1",
+-    NpcId = 3002030,
+-    OutFightRecoverToughSpeed = 99,
+-    OutFightRecoverToughTime = 99,
+-    PlayCommonBeHit = 1,
+-    PromotedId = 1,
+-    Protect = 100,
+-    Rebound = {
+-      [1] = 0.7,
+-      [2] = 0.3
+-    },
+-    RobotBornMagic = {
+-      [1] = 0
+-    },
+-    ShowSmallHpType = 0,
+-    Speed = {
+-      [1] = 1,
+-      [2] = 1,
+-      [3] = 5,
+-      [4] = 7
+-    },
+-    SpeedBuffer = 0,
+-    SuperArmorBreakTime = 8,
+-    TimeOfStunState = 0,
+-    TriggerBeHit = true,
+-    name = "\239\188\136\232\130\137\233\184\189\239\188\137\229\188\185\229\185\149\231\130\174\229\143\176-\231\186\175\232\186\178\233\129\191",
+-    powerMax = 100
+-  },
++  [3002030] = {["AttribId"]=1002015,["BodyRadius"]=0.3,["BoneShakeRatio"]={[1]=0.3,[2]=0.3,[3]=0.3},["BornMagic"]={[1]="character.trap.3002030",[2]=399930,[3]=399933,[4]=3001022003,[5]=399969},["CanHitBackOnStun"]=true,["CanNotHitFly"]=false,["CollisionPriority"]=999,["DeadEffect"]={},["DeadEffectRotation"]=0,["DefaultSAAtkLevel"]=25,["DefaultSADefLevel"]=999,["EnergyLimited"]=5,["ExSkillEnergyMax"]=100,["ForceRecoverToughTime"]=99,["ForceRemoveTime"]=10,["HitBackRatio"]={[1]=0,[2]=0,[3]=0},["HitDownTime"]=0.2,["IsHitOnCollidePos"]=0,["Kind"]=5,["LockVelocity"]=0,["MissileScale"]=0,["ModelId"]="T3001003",["ModelScale"]=1,["NpcClass"]="simple_npc1",["NpcId"]=3002030,["OutFightRecoverToughSpeed"]=99,["OutFightRecoverToughTime"]=99,["PlayCommonBeHit"]=1,["PromotedId"]=1,["Protect"]=100,["Rebound"]={[1]=0.7,[2]=0.3},["RobotBornMagic"]={[1]=0},["ShowSmallHpType"]=0,["Speed"]={[1]=1,[2]=1,[3]=5,[4]=7},["SpeedBuffer"]=0,["SuperArmorBreakTime"]=8,["TimeOfStunState"]=0,["TriggerBeHit"]=true,["name"]="（肉鸽）弹幕炮台-纯躲避",["powerMax"]=100},
+   [3002031] = {
+     AttribId = 1002015,
+     BodyRadius = 0.3,
+     BoneShakeRatio = {
+@@
+   [20103001] = {
+     AttribId = 1002001,
+     BodyRadius = 0.4,
+     BornMagic = {
+-      [1] = "character.monster.20103001"
++      "character.monster.20103001"
+     },
+     CanHitBackOnStun = true,
+     CanNotHitFly = false,
+     CollisionPriority = 2,
+-    CreateBallAfterDead = {
+-      [1] = 1,
+-      [2] = 0
+-    },
++    CreateBallAfterDead = {1, 0},
+     DeadEffect = {
+-      [1] = "Fx_Common_Death"
++      "Fx_Common_Death"
+     },
+     DeadEffectRotation = 0,
+     DefaultSAAtkLevel = 25,
+     DefaultSADefLevel = 15,
+-    ElementWeakList = {
+-      [1] = 2,
+-      [2] = 3
+-    },
++    ElementWeakList = {2, 3},
+     EnergyLimited = 5,
+     ExSkillEnergyMax = 100,
+     ForceRecoverToughTime = 3,
+     ForceRemoveTime = 10,
+     HitDownTime = 1.2,
+     HitEffect = {
+-      [1] = {
+-        [1] = "Fx_Ancient_s",
+-        [2] = -90
++      {
++        "Fx_Ancient_s",
++        -90
+       },
+-      [2] = {
+-        [1] = "Fx_Ancient_s",
+-        [2] = 90
++      {
++        "Fx_Ancient_s",
++        90
+       },
+-      [3] = {
+-        [1] = "Fx_Ancient_s",
+-        [2] = 0
++      {
++        "Fx_Ancient_s",
++        0
+       },
+-      [4] = {
+-        [1] = "Fx_Ancient_b",
+-        [2] = -90
++      {
++        "Fx_Ancient_b",
++        -90
+       },
+-      [5] = {
+-        [1] = "Fx_Ancient_b",
+-        [2] = 90
++      {
++        "Fx_Ancient_b",
++        90
+       },
+-      [6] = {
+-        [1] = "Fx_Ancient_b",
+-        [2] = 0
++      {
++        "Fx_Ancient_b",
++        0
+       }
+     },
+     HitPos = "HitPos",
+     IsHitOnCollidePos = 0,
+@@
+     OutFightRecoverToughTime = 60,
+     PlayCommonBeHit = 1,
+     PromotedId = 1,
+     Protect = 100,
+-    Rebound = {
+-      [1] = 0.7,
+-      [2] = 0.4
+-    },
+-    RobotBornMagic = {
+-      [1] = 0
+-    },
++    Rebound = {0.7, 0.4},
++    RobotBornMagic = {0},
+     ShowSmallHpType = 1,
+     Speed = {
+-      [1] = 1.5,
+-      [2] = 1.5,
+-      [3] = 4,
+-      [4] = 5
++      1.5,
++      1.5,
++      4,
++      5
+     },
+     SpeedBuffer = 0.1,
+     SuperArmorBreakTime = 8,
+     TimeOfStunState = 0,
+     TriggerBeHit = true,
+-    name = "\233\129\151\229\176\152\228\186\161\229\189\177",
++    UltWorldFreezeTime = 3,
++    name = LanguageMgr:get_text("2371"),
+     powerMax = 100
+   },
+   [20103002] = {
+     AttribId = 1002001,
+     BodyRadius = 0.4,
+     BornMagic = {
+-      [1] = "character.monster.20103001"
++      "character.monster.20103001"
+     },
+     CanHitBackOnStun = true,
+     CanNotHitFly = false,
+     CollisionPriority = 2,
+-    CreateBallAfterDead = {
+-      [1] = 1,
+-      [2] = 0
+-    },
++    CreateBallAfterDead = {1, 0},
+     DeadEffect = {
+-      [1] = "Fx_Common_Death"
++      "Fx_Common_Death"
+     },
+     DeadEffectRotation = 0,
+     DefaultSAAtkLevel = 25,
+     DefaultSADefLevel = 15,
+-    ElementWeakList = {
+-      [1] = 2,
+-      [2] = 3
+-    },
++    ElementWeakList = {2, 3},
+     EnergyLimited = 5,
+     ExSkillEnergyMax = 100,
+     ForceRecoverToughTime = 3,
+     ForceRemoveTime = 10,
+     HitDownTime = 1.2,
+     HitEffect = {
+-      [1] = {
+-        [1] = "Fx_Ancient_s",
+-        [2] = -90
++      {
++        "Fx_Ancient_s",
++        -90
+       },
+-      [2] = {
+-        [1] = "Fx_Ancient_s",
+-        [2] = 90
++      {
++        "Fx_Ancient_s",
++        90
+       },
+-      [3] = {
+-        [1] = "Fx_Ancient_s",
+-        [2] = 0
++      {
++        "Fx_Ancient_s",
++        0
+       },
+-      [4] = {
+-        [1] = "Fx_Ancient_b",
+-        [2] = -90
++      {
++        "Fx_Ancient_b",
++        -90
+       },
+-      [5] = {
+-        [1] = "Fx_Ancient_b",
+-        [2] = 90
++      {
++        "Fx_Ancient_b",
++        90
+       },
+-      [6] = {
+-        [1] = "Fx_Ancient_b",
+-        [2] = 0
++      {
++        "Fx_Ancient_b",
++        0
+       }
+     },
+     HitPos = "HitPos",
+     IsHitOnCollidePos = 0,
+@@
+     OutFightRecoverToughTime = 60,
+     PlayCommonBeHit = 1,
+     PromotedId = 1,
+     Protect = 100,
+-    Rebound = {
+-      [1] = 0.7,
+-      [2] = 0.4
+-    },
+-    RobotBornMagic = {
+-      [1] = 0
+-    },
++    Rebound = {0.7, 0.4},
++    RobotBornMagic = {0},
+     ShowSmallHpType = 0,
+     Speed = {
+-      [1] = 1.5,
+-      [2] = 1.5,
+-      [3] = 4,
+-      [4] = 5
++      1.5,
++      1.5,
++      4,
++      5
+     },
+     SpeedBuffer = 0.1,
+     SuperArmorBreakTime = 8,
+     TimeOfStunState = 0,
+     TriggerBeHit = true,
+-    name = "\233\129\151\229\176\152\228\186\161\229\189\177",
++    UltWorldFreezeTime = 3,
++    name = LanguageMgr:get_text("2371"),
+     powerMax = 100
+   },
+   [20103101] = {
+     AttribId = 1022008,

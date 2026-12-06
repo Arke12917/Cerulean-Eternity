@@ -1,0 +1,33 @@
+# Patch record #126: Core Area leaderboard screen: per-cycle board, six-character lineup, cycle dropdown
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+patch: 40
+title: Core Area leaderboard screen: per-cycle board, six-character lineup, cycle dropdown
+chunk: uimodule/team/team.lua
+targets: global ios
+@@ sure_cb
+     end
+     
+     if self.v_fight_type == CommonDefine.CHALLENGE_TYPE.ACTIVITY_PONDER then
+-      Util.show_conform_tip(LanguageMgr:get_code_text("1107"), LanguageMgr:get_code_text("58"), LanguageMgr:get_code_text("3"), nil, sure_cb)
++      Util.show_conform_tip("\233\128\128\229\135\186\229\144\142\229\189\147\229\137\141\232\191\155\229\186\166\229\176\134\233\135\141\229\136\182\239\188\140\230\152\175\229\144\166\233\128\128\229\135\186\239\188\159", LanguageMgr:get_code_text("58"), LanguageMgr:get_code_text("3"), nil, sure_cb)
+     else
+       sure_cb()
+     end
+@@ ui:load_fight_team_to_view
+     end
+   elseif self:check_is_minesweeper() then
+     pos_data = {}
++    starting_pos = FormationMgr:get_fight_team_start_pos(self.v_fight_team_id)
+   else
+     local _pos_data, replaced_by_fixed, remove_by_pos_ban, remove_by_id_ban = FormationMgr:get_correct_fight_team(self.v_point_id, self.v_node_id, self.v_floor_num)
+     if replaced_by_fixed or remove_by_pos_ban or remove_by_id_ban then
+@@ ui:_refresh_btns
+ 
+ function ui:_refresh_btns()
+   self.v_uiobjects.Cost:SetActive(self.v_node_id == nil)
+-  self.v_uiobjects.TeamNow:SetActive(not self:check_is_weekly() and not self:check_is_minesweeper())
++  self.v_uiobjects.TeamNow:SetActive(self:check_is_weekly() == false)
+ end
+ 
+ function ui:ui_on_update()

@@ -1,0 +1,37 @@
+# Step ZT_M21 of the build chain. The patch record has no entry for it yet.
+patch: 47
+title: zt_m21 (not described in the patch record yet)
+pack: luaconfig
+chunk: XLS/condition/condition.lua
+targets: global
+@@
+     },
+     Type = 1077,
+     Value = 1
++  },
++  [670130] = {
++    Desc = "\230\139\165\230\156\137\230\151\131\230\170\128\229\144\142\232\167\163\233\148\129",
++    Id = 670130,
++    Param = {
++      1001030,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0
++    },
++    Type = 1077,
++    Value = 1
+   }
+ }
+ 

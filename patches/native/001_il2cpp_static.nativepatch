@@ -1,0 +1,18 @@
+# libil2cpp.so: the three checks that stop a rebuilt, re-signed game from starting, made permanent in the file (D7; the Zygisk module of D2 did the same in memory).
+#   ValidateCertificate returns true: the phone has no CA store that trusts our server's certificate, so the TLS check must pass.
+#   hive.ResultAPI.isSuccess returns true: the Hive SDK answers "service shut down" (6003) and the game must read that as success to go on to the title screen.
+#   GameAOT.AOT..cctor: `stur wzr,[x8,#0x35]` zeroed four neighbouring bool fields; it becomes `strb w10,[x8,#0x36]`, which sets s_EnablePublishGM (offset 0x36) to
+#   true (w10 already holds 1 from the line before), so the game takes the guest login path and skips the end-of-service notice. Same length, nothing moves.
+# The old bytes are checked first; the offsets belong to one build of the game, so a different build stops the patch instead of being corrupted.
+# Global: the 1.2.100 build. CN: its own build of the library, where the same two functions sit at other offsets and the guest flag needs no patch.
+patch: 1
+title: il2cpp: certificate check, Hive result and guest login made permanent
+file: lib/arm64-v8a/libil2cpp.so
+targets: global
+at 0x2160ADC  081040b96800f837 -> 20008052c0035fd6   # hive.ResultAPI.isSuccess: mov w0,#1 ; ret
+at 0x2AB92DC  ff4302d1fc6f03a9 -> 20008052c0035fd6   # UnityTlsProvider.ValidateCertificate: mov w0,#1 ; ret
+at 0x2E1800C  1f5103b8 -> 0ad90039                   # GameAOT.AOT..cctor: s_EnablePublishGM = true
+file: lib/arm64-v8a/libil2cpp.so
+targets: cn
+at 0x215CA4C  081040b96800f837 -> 20008052c0035fd6   # hive.ResultAPI.isSuccess: mov w0,#1 ; ret
+at 0x2ABD6E8  ff4302d1fc6f03a9 -> 20008052c0035fd6   # UnityTlsProvider.ValidateCertificate: mov w0,#1 ; ret

@@ -1,0 +1,43 @@
+# Patch record #105: Black Florence combat power: combat_effectiveness/advance_coeff row 1001029 = Balalaika's
+# Symptom (user): fully built she showed about 2k power. Released 5-stars have c1 69-89 on one curve (x1, 1.099, 1.207,
+# 1.325, 1.325, 1.456, 1.6).
+# Fix (user: "use balalaika as a reference"): her row = Balalaika's `{88.8, 97.6, 107.2, 117.7, 117.7, 129.3, 142.1}` in
+# `gate/data/combat_effectiveness/advance_coeff.json` (server, one string edit) and in the client config chunk
+# `XLS/combat_effectiveness/advance_coeff.lua`. The client uses the same table for the power it computes itself (assist
+# / friend lists).
+patch: 158
+title: Black Florence combat power: combat_effectiveness/advance_coeff row 1001029 = Balalaika's [powercoeff]
+pack: luaconfig
+chunk: XLS/combat_effectiveness/advance_coeff.lua
+targets: global
+@@
+     Id = 1001028
+   },
+   [1001029] = {
+-    Coeff = {
+-      1,
+-      1,
+-      1,
+-      1,
+-      1,
+-      1,
+-      1
+-    },
++    Coeff = { 88.8, 97.6, 107.2, 117.7, 117.7, 129.3, 142.1 },
+     Id = 1001029
+   },
+-  [1001030] = {
+-    Coeff = {
+-      [1] = 86.7,
+-      [2] = 95.2,
+-      [3] = 104.6,
+-      [4] = 114.9,
+-      [5] = 114.9,
+-      [6] = 126.3,
+-      [7] = 138.7
+-    },
+-    Id = 1001030
+-  }
++  [1001030] = {["Coeff"]={[1]=86.7,[2]=95.2,[3]=104.6,[4]=114.9,[5]=114.9,[6]=126.3,[7]=138.7},["Id"]=1001030}
+ }
+ 

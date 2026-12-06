@@ -1,0 +1,48 @@
+# Patch record #121: Training Room tile in the EX tab
+patch: 93
+title: Training Room tile in the EX tab [traintile]
+chunk: uimodule/chapter/sub_panels/chapter_challenge.lua
+@@ ui:ui_finish_load
+       ChapterMgr:set_record_select_challenge_type(commonDef.CHALLENGE_TYPE.BOSS)
+     end
+   end)
++  self:_create_training_tile()
+   self.v_content_rect = self.v_uicompents.Content_rect
+   local scroll_rect = self.v_uicompents.ScrollView_rect:GetComponent(typeof(UnityEngine.UI.ScrollRect))
+   self:set_scrollrect_listener(scroll_rect, function()
+@@ ui:ui_finish_load
+     local pos = self.v_content_rect.anchoredPosition.x
+     self.v_uiobjects.ScrollTip:SetActiveEx(width + pos > 100)
+   end)
++end
++
++local TRAINING_POINT = 499001
++
++function ui:_create_training_tile()
++  local ok, err = pcall(function()
++    local src = self.v_uiobjects.BossChallenge
++    local obj = UnityGameObject.Instantiate(src, src.transform.parent)
++    obj.name = "TrainingRoom_"
++    obj:SetActive(true)
++    ResMgr:load_set_icon(Util.get_image("Content/Bg2", obj), "Icon/Challenge/ex_training")
++    Util.get_text("Content/ChapterName/Name", obj).text = "Training Room"
++    local kong = Util.get_child_gameobj("Kong", obj)
++    if kong then
++      kong:SetActive(false)
++    end
++    Util.get_child_gameobj("Content/Red", obj):SetActive(false)
++    self:set_ui_lock(obj, false)
++    self:set_button_listener(Util.get_button(nil, obj), function()
++      if TowerMgr:check_fight_progress() then
++        return
++      end
++      UIMgr:get_ui("team"):ui_show(TRAINING_POINT, TRAINING_POINT, commonDef.CHALLENGE_TYPE.BOSS)
++    end)
++    self.v_uiobjects.TrainingRoom = obj
++  end)
++  if not ok then
++    Log.Error("training tile failed: " .. tostring(err))
++  end
+ end
+ 
+ function ui:ui_on_show()

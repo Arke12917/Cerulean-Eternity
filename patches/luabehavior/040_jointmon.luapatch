@@ -1,0 +1,4501 @@
+# Patch record #31: scene/daily/infinite/91011.lua: the Joint Operations stage script's monsters mapped to
+patch: 40
+title: scene/daily/infinite/91011.lua: the Joint Operations stage script's monsters mapped to [jointmon]
+pack: luabehavior
+chunk: scene/daily/infinite/91011.lua
+@@
+ local Base = require("manager.scene.custom_scene_logic_runner")
+ local M = Util.create_child_mt(Base)
+ local _tunpack = table.unpack
+ local lMonster = {}
+ lMonster.RANDOW_VAL_101 = {
+   [1] = {
+     1,
+-    201010,
++    20101401,
+     "M1",
+     0,
+     0,
+     "M1",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [2] = {
+     1,
+-    201010,
++    20101401,
+     "M2",
+     0,
+     0,
+     "M2",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [3] = {
+     1,
+-    201010,
++    20101401,
+     "M3",
+     0,
+     0,
+     "M3",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [4] = {
+     1,
+-    201010,
++    20101401,
+     "M4",
+     0,
+     0,
+     "M4",
+     -1,
+     -1,
+     4,
+     "monster1"
+   }
+ }
+ lMonster.RANDOW_VAL_102 = {
+   [1] = {
+     1,
+-    201016,
++    20101501,
+     "M1",
+     0,
+     0,
+     "M1",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [2] = {
+     1,
+-    201009,
++    20102901,
+     "M2",
+     0,
+     0,
+     "M2",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [3] = {
+     1,
+-    201016,
++    20101501,
+     "M3",
+     0,
+     0,
+     "M3",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [4] = {
+     1,
+-    201009,
++    20102901,
+     "M4",
+     0,
+     0,
+     "M4",
+     -1,
+     -1,
+     4,
+     "monster1"
+   }
+ }
+ lMonster.RANDOW_VAL_201 = {
+   [1] = {
+     1,
+-    201016,
++    20101501,
+     "M1",
+     0,
+     0,
+     "M1",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [2] = {
+     1,
+-    201009,
++    20102901,
+     "M2",
+     0,
+     0,
+     "M2",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [3] = {
+     1,
+-    201016,
++    20101501,
+     "M3",
+     0,
+     0,
+     "M3",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [4] = {
+     1,
+-    201009,
++    20102901,
+     "M4",
+     0,
+     0,
+     "M4",
+     -1,
+     -1,
+     4,
+     "monster1"
+   }
+ }
+ lMonster.RANDOW_VAL_202 = {
+   [1] = {
+     1,
+-    201010,
++    20101401,
+     "M1",
+     0,
+     0,
+     "M1",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [2] = {
+     1,
+-    201010,
++    20101401,
+     "M2",
+     0,
+     0,
+     "M2",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [3] = {
+     1,
+-    201010,
++    20101401,
+     "M3",
+     0,
+     0,
+     "M3",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [4] = {
+     1,
+-    201010,
++    20101401,
+     "M4",
+     0,
+     0,
+     "M4",
+     -1,
+     -1,
+     4,
+     "monster1"
+   }
+ }
+ lMonster.RANDOW_VAL_401 = {
+   [1] = {
+     1,
+-    201009,
++    20102901,
+     "M1",
+     0,
+     0,
+     "M1",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [2] = {
+     1,
+-    201009,
++    20102901,
+     "M2",
+     0,
+     0,
+     "M2",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [3] = {
+     1,
+-    201014,
++    20101501,
+     "M3",
+     0,
+     0,
+     "M3",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [4] = {
+     1,
+-    201014,
++    20101501,
+     "M4",
+     0,
+     0,
+     "M4",
+     -1,
+     -1,
+     4,
+     "monster1"
+   }
+ }
+ lMonster.RANDOW_VAL_402 = {
+   [1] = {
+     1,
+-    201014,
++    20101501,
+     "M1",
+     0,
+     0,
+     "M1",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [2] = {
+     1,
+-    201014,
++    20101501,
+     "M2",
+     0,
+     0,
+     "M2",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [3] = {
+     1,
+-    201009,
++    20102901,
+     "M3",
+     0,
+     0,
+     "M3",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [4] = {
+     1,
+-    201009,
++    20102901,
+     "M4",
+     0,
+     0,
+     "M4",
+     -1,
+     -1,
+     4,
+     "monster1"
+   }
+ }
+ lMonster.RANDOW_VAL_501 = {
+   [1] = {
+@@
+     201033,
+     "M6",
+     0,
+     0,
+     "M6",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [3] = {
+     1,
+-    201009,
++    20102901,
+     "M3",
+     0,
+     0,
+     "M3",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [4] = {
+     1,
+-    201009,
++    20102901,
+     "M4",
+     0,
+     0,
+     "M4",
+     -1,
+     -1,
+     4,
+     "monster1"
+   }
+ }
+ lMonster.RANDOW_VAL_502 = {
+   [1] = {
+     1,
+-    201016,
++    20101501,
+     "M1",
+     0,
+     0,
+     "M1",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [2] = {
+     1,
+-    201016,
++    20101501,
+     "M2",
+     0,
+     0,
+     "M2",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [3] = {
+     1,
+-    201009,
++    20102901,
+     "M5",
+     0,
+     0,
+     "M5",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [4] = {
+     1,
+-    201009,
++    20102901,
+     "M6",
+     0,
+     0,
+     "M6",
+     -1,
+     -1,
+     4,
+     "monster1"
+   }
+ }
+ lMonster.RANDOW_VAL_701 = {
+   [1] = {
+     1,
+-    201027,
++    20101401,
+     "M1",
+     0,
+     0,
+     "M1",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [2] = {
+     1,
+-    201027,
++    20101401,
+     "M2",
+     0,
+     0,
+     "M2",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [3] = {
+     1,
+-    201028,
++    20101501,
+     "M3",
+     0,
+     0,
+     "M3",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [4] = {
+     1,
+-    201028,
++    20101501,
+     "M4",
+     0,
+     0,
+     "M4",
+     -1,
+     -1,
+     4,
+     "monster1"
+   }
+ }
+ lMonster.RANDOW_VAL_702 = {
+   [1] = {
+     1,
+-    201027,
++    20101401,
+     "M1",
+     0,
+     0,
+     "M1",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [2] = {
+     1,
+-    201027,
++    20101401,
+     "M2",
+     0,
+     0,
+     "M2",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [3] = {
+     1,
+-    201017,
++    20102901,
+     "M3",
+     0,
+     0,
+     "M3",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [4] = {
+     1,
+-    201017,
++    20102901,
+     "M4",
+     0,
+     0,
+     "M4",
+     -1,
+     -1,
+     4,
+     "monster1"
+   }
+ }
+ lMonster.RANDOW_VAL_801 = {
+   [1] = {
+     1,
+-    201016,
++    20101501,
+     "M1",
+     0,
+     0,
+     "M1",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [2] = {
+     1,
+-    201016,
++    20101501,
+     "M2",
+     0,
+     0,
+     "M2",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [3] = {
+     1,
+-    201027,
++    20101401,
+     "M3",
+     0,
+     0,
+     "M3",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [4] = {
+     1,
+-    201027,
++    20101401,
+     "M4",
+     0,
+     0,
+     "M4",
+     -1,
+     -1,
+     4,
+     "monster1"
+   }
+ }
+ lMonster.RANDOW_VAL_802 = {
+   [1] = {
+@@
+     201033,
+     "M1",
+     0,
+     0,
+     "M1",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [2] = {
+     1,
+-    201027,
++    20101401,
+     "M2",
+     0,
+     0,
+     "M2",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [3] = {
+     1,
+     201033,
+     "M3",
+     0,
+     0,
+     "M3",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [4] = {
+     1,
+-    201027,
++    20101401,
+     "M4",
+     0,
+     0,
+     "M4",
+     -1,
+     -1,
+     4,
+     "monster1"
+   }
+ }
+ lMonster.RANDOW_VAL_901 = {
+   [1] = {
+     1,
+-    201027,
++    20101401,
+     "M1",
+     0,
+     0,
+     "M1",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [2] = {
+     1,
+-    201027,
++    20101401,
+     "M2",
+     0,
+     0,
+     "M2",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [3] = {
+     1,
+-    201012,
++    20101401,
+     "M3",
+     0,
+     0,
+     "M3",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [4] = {
+     1,
+-    201012,
++    20101401,
+     "M4",
+     0,
+     0,
+     "M4",
+     -1,
+     -1,
+     4,
+     "monster1"
+   }
+ }
+ lMonster.RANDOW_VAL_902 = {
+   [1] = {
+     1,
+-    201027,
++    20101401,
+     "M1",
+     0,
+     0,
+     "M1",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [2] = {
+     1,
+-    201027,
++    20101401,
+     "M2",
+     0,
+     0,
+     "M2",
+     -1,
+     -1,
+     4,
+     "monster1"
+   },
+   [3] = {
+     1,
+     201029,
+@@ M:_init
+   Base._init(self, ...)
+   self.room_num, self.floor_num = self:get_tower_floor_info()
+   self.room_type = self:get_room_type()
+   self.normal_level = self:get_tower_monster_level("MonLevel1")
+   self.rare_level = self:get_tower_monster_level("MonLevel2")
+   self.boss_level = self:get_tower_monster_level("MonLevel3")
+   self.monster_lv = {
+     monster1 = self.normal_level,
+     monster2 = self.rare_level,
+     monster3 = self.boss_level
+   }
+   self.monster_list = {}
+-  self.random_id = math.random(1, 2)
++  self.random_id = self:coop_wave_pick()
+ end
+ 
+ function M:on_enter()
++  self:coop_prepare()
+   local x, y = self:get_scene_map_pos_postion("center")
+   self:lookat_position(Global.hero, x, y, true)
+   if self:is_pass_room() then
+     self:actvie_obstacle("AW1", "wall", true)
+     self:set_scene_camera(9901)
+     self:open_all_transmit()
+   else
+     self:actvie_obstacle("AW1", "wall", true)
+     self:set_scene_camera(9902)
+     self:add_monster()
+   end
+ end
+ 
+ function M:add_monster()
++  if self:coop_is_guest() then
++    return
++  end
+   local list_id = self.floor_num * 100 + self.random_id
+   for _, data in ipairs(lMonster["RANDOW_VAL_" .. list_id]) do
+     local key = data[10]
+     local lv = self.monster_lv[key]
+     local args = {
+       _tunpack(data, 1, 9)
+     }
+     args[10] = lv
+     local monster = self:add_npc_by_pos_key(_tunpack(args))
++    self:coop_ai(monster)
+     self.monster_list[#self.monster_list + 1] = monster
+   end
+ end
+ 
+ function M:on_npc_dead(npc)
+   local count = #self.monster_list
+   for i = count, 1, -1 do
+     local monster = self.monster_list[i]
+     if monster == npc then
+       table.remove(self.monster_list, i)
+       if 0 == #self.monster_list and not self:is_pass_room() then
+         self:fight_end(true)
+@@ M:on_frame
+         end, 2)
+         self:open_all_transmit()
+         if not self.is_add_npc then
+           self:add_functional_npc(1, "NPC", "tp1")
+           self.is_add_npc = true
+         end
+       end
+     end
+   end
+ end
+ 
+ function M:on_frame()
++  self:coop_frame()
++  self:coop_tick()
+ end
+ 
+ function M:on_enter_area(npc, area)
+   if not npc:is_hero() then
+     return
+   end
+   self:judge_all_tp(area)
+ end
+ 
+ function M:on_leave_area(npc, area)
+ end
+ 
+ function M:on_save()
+   local data = {
+     is_add_npc = self.is_add_npc
+   }
+   return data
+ end
+ 
+ function M:on_load(data)
+   self.is_add_npc = data.is_add_npc
++end
++
++local COOP_GHOST = true
++
++local function coop_role()
++  local role
++  pcall(function()
++    local act = ActivityMgr:get_online_battle_act()
++    role = nil ~= act and nil ~= act.v_fight_info and act.v_fight_info.fs_token
++  end)
++  if type(role) ~= "string" then
++    return nil
++  end
++  return string.match(role, "^[^:]+")
++end
++
++local function coop_difficulty()
++  local token
++  pcall(function()
++    token = ActivityMgr:get_online_battle_act().v_fight_info.fs_token
++  end)
++  if type(token) == "string" and string.match(token, ":hard$") then
++    return "hard"
++  end
++  return "easy"
++end
++
++SceneMgr.v_coop_tags = SceneMgr.v_coop_tags or {}
++SceneMgr.v_coop_logged = SceneMgr.v_coop_logged or {}
++local coop_tags = SceneMgr.v_coop_tags
++local coop_logged = SceneMgr.v_coop_logged
++
++local function coop_try(label, fn)
++  local ok, e = pcall(fn)
++  if not ok and not coop_logged[label] then
++    coop_logged[label] = true
++    Log.Info("coop step failed", label, tostring(e))
++  end
++  return ok
++end
++
++local function coop_name_tag(hero, name)
++  for i = #coop_tags, 1, -1 do
++    if coop_tags[i] == hero then
++      local old_tag = hero.v_coop_tag
++      coop_try("tag clear", function()
++        if nil ~= old_tag and nil ~= old_tag.go then
++          UnityEngine.Object.Destroy(old_tag.go)
++        end
++      end)
++      hero.v_coop_tag = nil
++      table.remove(coop_tags, i)
++    end
++  end
++  local go, text
++  if not coop_try("tag create", function()
++    go = UnityEngine.GameObject("CoopNameTag")
++    text = go:AddComponent(typeof(UnityEngine.UI.Text))
++    go.transform:SetParent(Global.ui_dynamic_canvas:get_hp_root_trans(), false)
++  end) then
++    return
++  end
++  coop_try("tag font", function()
++    local font
++    pcall(function()
++      font = UIMgr:get_ui("fight").v_uicompents.Time1_txt.font
++    end)
++    if nil == font then
++      pcall(function()
++        font = UIMgr:get_ui("fight").v_uicompents.Button_Tp_Text_txt.font
++      end)
++    end
++    if nil == font then
++      font = UnityEngine.Resources.GetBuiltinResource(typeof(UnityEngine.Font), "Arial.ttf")
++    end
++    text.font = font
++  end)
++  coop_try("tag text", function()
++    text.text = name or ""
++    text.fontSize = 36
++    text.raycastTarget = false
++  end)
++  coop_try("tag look", function()
++    text.alignment = UnityEngine.TextAnchor.MiddleCenter
++    text.horizontalOverflow = UnityEngine.HorizontalWrapMode.Overflow
++    text.color = UnityEngine.Color(0.75, 0.9, 1, 1)
++  end)
++  coop_try("tag anchor", function()
++    local tf = go.transform
++    tf.anchorMin = UnityEngine.Vector2(0, 0)
++    tf.anchorMax = UnityEngine.Vector2(0, 0)
++    tf.pivot = UnityEngine.Vector2(0.5, 0)
++  end)
++  local rect
++  coop_try("tag rect", function()
++    local w = Util.get_rect_transform(nil, go)
++    rect = nil ~= w and w.component or nil
++  end)
++  hero.v_coop_tag = {
++    go = go,
++    rect = rect or go.transform
++  }
++  coop_tags[#coop_tags + 1] = hero
++end
++
++local function coop_act_hook(npc)
++  pcall(function()
++    local sm = npc.state_manager
++    if nil == sm or sm.v_coop_acthook then
++      return
++    end
++    sm.v_coop_acthook = true
++    local orig = sm.try_action
++    local last = {}
++    
++    function sm.v_coop_forget_actions()
++      for k in pairs(last) do
++        last[k] = nil
++      end
++    end
++    
++    function sm.try_action(self_, action, layer, callback, cbdata, is_loop, ...)
++      pcall(function()
++        if npc.skill_mgr ~= nil and nil ~= npc.skill_mgr.v_cur_skill then
++          self_.v_coop_forget_actions()
++        elseif type(action) == "string" then
++          local l = layer or 0
++          local key = action .. (is_loop and "|1" or "|0")
++          if last[l] ~= key then
++            last[l] = key
++            SceneMgr:c2gs_call_scene("coop_act", npc.uuid, action, l, is_loop and 1 or 0)
++          end
++        end
++      end)
++      return orig(self_, action, layer, callback, cbdata, is_loop, ...)
++    end
++  end)
++end
++
++local COOP_ENEMY_HP_MAGICS = {22010902}
++local COOP_EASY_ELITE_HP_MAGICS = {22010903}
++local COOP_KIND_ELITE = 3
++
++local function coop_hp_magics(npc)
++  local ok, kind = pcall(function()
++    return npc.character_cfg.Kind
++  end)
++  if ok and kind == COOP_KIND_ELITE and "easy" == coop_difficulty() then
++    return COOP_EASY_ELITE_HP_MAGICS
++  end
++  return COOP_ENEMY_HP_MAGICS
++end
++
++local COOP_EASY_ATTACK_MAGICS = {22010904}
++
++local function coop_enemy_magics(npc)
++  local list = {}
++  for _, id in ipairs(coop_hp_magics(npc)) do
++    list[#list + 1] = id
++  end
++  if "easy" == coop_difficulty() then
++    for _, id in ipairs(COOP_EASY_ATTACK_MAGICS) do
++      list[#list + 1] = id
++    end
++  end
++  return list
++end
++
++local coop_hp_logged = {}
++
++local function coop_buff(npc)
++  pcall(function()
++    local function max_hp()
++      local ok, v = pcall(function()
++        return npc.attr_mgr:get_max_hp()
++      end)
++      return ok and v or nil
++    end
++    
++    local before = max_hp()
++    for _, id in ipairs(coop_enemy_magics(npc)) do
++      npc.magic_mgr:add_magic(npc, id)
++    end
++    local key = tostring(before) .. ">" .. tostring(max_hp())
++    if not coop_hp_logged[key] then
++      coop_hp_logged[key] = true
++      Log.Info("coop enemy max hp", tostring(before), "->", tostring(max_hp()))
++    end
++  end)
++end
++
++local function coop_guard(npc, is_copy)
++  pcall(function()
++    local am = npc.attr_mgr
++    if nil == am or am.v_coop_guarded then
++      return
++    end
++    am.v_coop_guarded = true
++    local orig = am.change_attr
++    
++    function am.change_attr(self_, group, atype, value, attacker, ...)
++      if atype == Config.CHAR_ATTR_TYPE.CHAR_HP and type(value) == "number" and not npc.v_coop_apply then
++        if value < 0 then
++          if nil ~= attacker and (attacker.v_coop_ghost or attacker.v_coop_ghost_made or nil ~= attacker.uuid and attacker.uuid >= 880000) then
++            return
++          end
++          if is_copy then
++            pcall(function()
++              SceneMgr:c2gs_call_scene("coop_hit", npc.uuid, -value)
++            end)
++            local cur = self_:get_hp()
++            if cur + value < 1 then
++              value = 1 - cur
++            end
++            if value >= 0 then
++              return
++            end
++          end
++        elseif is_copy then
++          return
++        end
++      end
++      local r = orig(self_, group, atype, value, attacker, ...)
++      if not is_copy then
++        pcall(function()
++          local runner = SceneMgr:get_scene_logic_runner()
++          local rec = nil ~= runner and nil ~= runner.v_coop_mine and runner.v_coop_mine[npc.uuid]
++          if rec then
++            rec.hp_dirty = true
++          end
++        end)
++      end
++      return r
++    end
++  end)
++end
++
++local COOP_JOINT_POINTS = {
++  [20030101] = true,
++  [20030102] = true,
++  [20030103] = true
++}
++
++local function coop_joint_guest()
++  return "guest" == coop_role() and COOP_JOINT_POINTS[TowerMgr.temp_point_id] == true
++end
++
++local function coop_is_pup(npc)
++  if nil == npc then
++    return false
++  end
++  if npc.v_coop_ghost then
++    return true
++  end
++  local cfg = npc.character_cfg
++  local nid = cfg and cfg.NpcId
++  return nil ~= nid and nid >= 10001001 and nid <= 10001199
++end
++
++local COOP_GHOST_SCRIPTS = true
++local COOP_LAYER_TAG = "20261128m"
++
++local function coop_ghost_context()
++  return SceneMgr.v_coop_script_ghost ~= nil
++end
++
++local COOP_GHOST_ACTS = true
++
++local function coop_nearest_enemy(ghost)
++  local best, best_d
++  pcall(function()
++    local gp = ghost:get_pos_vec3()
++    for _, n in pairs(SceneMgr.v_npc_map or {}) do
++      if n ~= ghost and n.is_monster ~= nil and n:is_monster() and not n:is_die() and not n:is_destroy() then
++        local q = n:get_pos_vec3()
++        local d = (q.x - gp.x) * (q.x - gp.x) + (q.z - gp.z) * (q.z - gp.z)
++        if d < 324 and (nil == best_d or d < best_d) then
++          best, best_d = n, d
++        end
++      end
++    end
++  end)
++  return best
++end
++
++local function coop_lists_skill(list, sk)
++  if type(list) ~= "table" then
++    return false
++  end
++  for _, v in ipairs(list) do
++    if v == sk or type(v) == "table" and v.id == nil and coop_lists_skill(v, sk) then
++      return true
++    end
++  end
++  return false
++end
++
++local function coop_follow_up(ghost, role, sk, skill_id)
++  local running = role.skAct
++  local cur = nil ~= running and running.isOver == false and running.curSk or nil
++  if type(cur) ~= "table" then
++    return false
++  end
++  local how
++  if cur == sk then
++    if coop_lists_skill(running.strSks, sk) then
++      return false
++    end
++    how = "already running"
++  elseif "table" == type(cur.derives) and (coop_lists_skill(cur.derives.auto, sk) or coop_lists_skill(cur.derives.manual, sk)) then
++    local prev = SceneMgr.v_coop_script_ghost
++    SceneMgr.v_coop_script_ghost = ghost
++    local ok, res = pcall(cur.derive, cur, sk)
++    SceneMgr.v_coop_script_ghost = prev
++    if not ok or res ~= sk then
++      Log.Info("coop ghost follow-up failed", tostring(skill_id), tostring(res))
++      return false
++    end
++    how = "handed over"
++  else
++    return false
++  end
++  SceneMgr.v_coop_followlog = SceneMgr.v_coop_followlog or {}
++  local key = tostring(ghost.uuid) .. ":" .. tostring(skill_id) .. how
++  if not SceneMgr.v_coop_followlog[key] then
++    SceneMgr.v_coop_followlog[key] = true
++    Log.Info("coop ghost follow-up", tostring(skill_id), tostring(sk.name), "under", tostring(running.name), how)
++  end
++  return true
++end
++
++local function coop_script_cast(ghost, skill_id, tx, tz)
++  local started = false
++  coop_try("ghost act", function()
++    local role = ghost:get_behavior()
++    if nil == role or nil == role.skills or nil == role.skActs then
++      return
++    end
++    local sk = role.skills[skill_id]
++    if nil == sk then
++      return
++    end
++    local act = sk.skAct
++    if nil == act then
++      for _, a in pairs(role.skActs) do
++        for _, s in ipairs(a.strSks or {}) do
++          if s == sk then
++            act = a
++          end
++        end
++        if nil ~= act then
++          break
++        end
++      end
++    end
++    local enemy = coop_nearest_enemy(ghost)
++    if nil ~= enemy then
++      role.target = enemy
++      ghost:set_target(enemy)
++      local q = enemy:get_pos_vec3()
++      tx, tz = q.x, q.z
++    end
++    ghost.v_coop_aim = {x = tx, z = tz}
++    if coop_follow_up(ghost, role, sk, skill_id) then
++      started = true
++      return
++    end
++    if nil == act then
++      return
++    end
++    if nil == role.skAct then
++      role.skAct = {
++        isOver = true,
++        onBreak = function()
++        end
++      }
++    end
++    local had_choose, had_tar = rawget(act, "chooseStrSk"), rawget(act, "tarPos")
++    
++    function act.chooseStrSk()
++      return sk
++    end
++    
++    local own_tar = act.tarPos
++    
++    function act.tarPos(...)
++      if type(own_tar) == "function" then
++        local prev = SceneMgr.v_coop_script_ghost
++        SceneMgr.v_coop_script_ghost = ghost
++        local ok_t, err_t = pcall(own_tar, ...)
++        SceneMgr.v_coop_script_ghost = prev
++        if not ok_t then
++          SceneMgr.v_coop_tarlog = SceneMgr.v_coop_tarlog or {}
++          local key = tostring(skill_id) .. tostring(err_t)
++          if not SceneMgr.v_coop_tarlog[key] then
++            SceneMgr.v_coop_tarlog[key] = true
++            Log.Info("coop ghost tarPos failed", tostring(skill_id), tostring(err_t))
++          end
++        end
++        if nil ~= enemy then
++          role.target = enemy
++          ghost:set_target(enemy)
++        end
++      end
++      return {
++        x = tx,
++        y = 0,
++        z = tz
++      }
++    end
++    
++    local ok, err = pcall(act.start, act, nil)
++    act.chooseStrSk, act.tarPos = had_choose, had_tar
++    if not ok then
++      Log.Info("coop ghost act start failed", tostring(skill_id), tostring(err))
++      return
++    end
++    started = true
++    SceneMgr.v_coop_actlog = SceneMgr.v_coop_actlog or {}
++    local key = tostring(ghost.uuid) .. ":" .. tostring(skill_id)
++    if not SceneMgr.v_coop_actlog[key] then
++      SceneMgr.v_coop_actlog[key] = true
++      Log.Info("coop ghost act ok", tostring(ghost.character_cfg.NpcId), tostring(skill_id), tostring(act.name))
++    end
++  end)
++  return started
++end
++
++local function coop_in_ghost(ghost, f, self_, ...)
++  local prev = SceneMgr.v_coop_script_ghost
++  SceneMgr.v_coop_script_ghost = ghost
++  local r = table.pack(pcall(f, self_, ...))
++  SceneMgr.v_coop_script_ghost = prev
++  if not r[1] then
++    local key = tostring(r[2])
++    SceneMgr.v_coop_errs = SceneMgr.v_coop_errs or {}
++    if not SceneMgr.v_coop_errs[key] then
++      SceneMgr.v_coop_errs[key] = true
++      Log.Info("coop ghost script error (contained)", key)
++    end
++    return nil
++  end
++  return table.unpack(r, 2, r.n)
++end
++
++local coop_filtered = setmetatable({}, {__mode = "k"})
++
++local function coop_owner_filter(cb, owner_npc)
++  local f
++  
++  function f(inst, owner, ...)
++    if SceneMgr.v_coop_active_fn ~= nil and SceneMgr.v_coop_active_fn() and type(owner) == "table" and nil ~= owner.is_hero and owner:is_hero() and owner ~= owner_npc then
++      return
++    end
++    return cb(inst, owner, ...)
++  end
++  
++  coop_filtered[f] = true
++  return f
++end
++
++local function coop_filter_registered()
++  pcall(function()
++    for _, mqs in pairs(BehaviorMgr.v_mqs) do
++      local tag_mqs = mqs.DEF_MISSILE_TAG
++      if nil ~= tag_mqs then
++        for npc, npc_mqs in pairs(tag_mqs) do
++          if type(npc) == "table" and nil ~= npc.is_hero and npc:is_hero() then
++            for _, missile_mqs in pairs(npc_mqs) do
++              for inst, cb in pairs(missile_mqs) do
++                if type(cb) == "function" and not coop_filtered[cb] then
++                  missile_mqs[inst] = coop_owner_filter(cb, npc)
++                end
++              end
++            end
++          end
++        end
++      end
++    end
++  end)
++end
++
++local function coop_own_barrier(orig, magic, shield_type, ...)
++  local owner = magic.owner
++  if not (type(owner) == "table" and owner.v_coop_ghost) or magic.cfg == nil or magic.cfg.type ~= shield_type then
++    return orig(magic, ...)
++  end
++  local had = rawget(owner, "is_hero")
++  rawset(owner, "is_hero", function()
++    return false
++  end)
++  local r = table.pack(pcall(orig, magic, ...))
++  rawset(owner, "is_hero", had)
++  if not SceneMgr.v_coop_barrierlog then
++    SceneMgr.v_coop_barrierlog = true
++    Log.Info("coop ghost barrier drawn on the ghost", tostring(owner.uuid), tostring(magic.magic_id))
++  end
++  if not r[1] then
++    error(r[2], 0)
++  end
++  return table.unpack(r, 2, r.n)
++end
++
++local function coop_pool_shield(orig, god, owner_uuid, magic_id, shield_value)
++  local unit = (SceneMgr.v_operate_chars or {})[owner_uuid]
++  if nil ~= unit and unit.v_coop_ghost then
++    SceneMgr.v_coop_shieldlog = SceneMgr.v_coop_shieldlog or {}
++    local key = tostring(owner_uuid) .. ":" .. tostring(magic_id)
++    if not SceneMgr.v_coop_shieldlog[key] then
++      SceneMgr.v_coop_shieldlog[key] = true
++      Log.Info("coop ghost shield kept out of the team pool", tostring(owner_uuid), tostring(magic_id), tostring(shield_value))
++    end
++    return
++  end
++  return orig(god, owner_uuid, magic_id, shield_value)
++end
++
++local function coop_self_instance(mgr, unit)
++  local list = mgr.v_char_to_behaviors ~= nil and mgr.v_char_to_behaviors[unit] or nil
++  if nil == list then
++    return nil
++  end
++  local born = unit:get_born_magics()
++  if nil == born or nil ~= list[born] then
++    return nil
++  end
++  local want = tostring(born):gsub("%.lua$", ""):gsub("/", ".")
++  for file, instance in pairs(list) do
++    local base = tostring(file):match("^(.-)@ghost%d+$")
++    if nil ~= base then
++      local have = base:gsub("%.lua$", ""):gsub("/", ".")
++      if have == want then
++        return instance
++      end
++    end
++  end
++  return nil
++end
++
++local function coop_self_event(mgr, name, orig, npc, target, magic_id, is_self, ...)
++  if is_self and type(npc) == "table" then
++    local owner = npc.v_coop_ghost and npc or npc.v_coop_ghost_made
++    if owner then
++      local ok, instance = pcall(coop_self_instance, mgr, npc)
++      if ok and nil ~= instance then
++        pcall(function()
++          SceneMgr.v_coop_selflog = SceneMgr.v_coop_selflog or {}
++          local key = tostring(npc.uuid) .. name .. tostring(magic_id)
++          if not SceneMgr.v_coop_selflog[key] then
++            SceneMgr.v_coop_selflog[key] = true
++            Log.Info("coop ghost self event", tostring(npc.character_cfg and npc.character_cfg.NpcId), name, tostring(magic_id))
++          end
++        end)
++        local f = instance[name]
++        if type(f) == "function" then
++          coop_in_ghost(owner, f, instance, npc, target, magic_id, ...)
++        end
++        return
++      end
++    end
++  end
++  return orig(mgr, npc, target, magic_id, is_self, ...)
++end
++
++local COOP_KIN_EVENTS = {
++  "on_magic_begin",
++  "on_magic_end",
++  "on_missile_begin_pos",
++  "on_missile_end_pos",
++  "on_npc_born",
++  "on_npc_removed"
++}
++
++local function coop_kin(unit)
++  if type(unit) ~= "table" then
++    return nil
++  end
++  local cfg = unit.character_cfg
++  local master = nil ~= cfg and cfg.MasterNpcId or nil
++  if type(master) == "number" and master > 0 then
++    return tostring(master), unit.v_coop_ghost and unit or unit.v_coop_ghost_made or "local"
++  end
++  local files = nil ~= cfg and cfg.BornMagic or nil
++  if type(files) ~= "table" then
++    return nil
++  end
++  for _, f in ipairs(files) do
++    local id = tostring(f):gsub("%.lua$", ""):gsub("%.", "/"):match("character/role/(%d+)")
++    if nil ~= id then
++      return id, unit.v_coop_ghost and unit or unit.v_coop_ghost_made or "local"
++    end
++  end
++  return nil
++end
++
++local function coop_kin_foreign(instance, name, source, a, b, c)
++  if SceneMgr.v_coop_active_fn == nil or not SceneMgr.v_coop_active_fn() then
++    return false
++  end
++  local own_id, own_side = coop_kin(instance.npc)
++  if nil == own_id then
++    return false
++  end
++  local src_id, src_side = coop_kin(source)
++  if src_id ~= own_id or src_side == own_side then
++    return false
++  end
++  pcall(function()
++    local id
++    if "on_magic_begin" == name or "on_magic_end" == name then
++      id = b
++    elseif "on_npc_born" == name or "on_npc_removed" == name then
++      id = source.character_cfg.NpcId
++    else
++      id = nil ~= c and c.Id
++    end
++    local dir = ("local" == src_side and "local" or "ghost") .. "->" .. ("local" == own_side and "local" or "ghost")
++    SceneMgr.v_coop_kinlog = SceneMgr.v_coop_kinlog or {}
++    local key = own_id .. name .. tostring(id) .. dir
++    if not SceneMgr.v_coop_kinlog[key] then
++      SceneMgr.v_coop_kinlog[key] = true
++      Log.Info("coop kin filtered", own_id, name, tostring(id), dir)
++    end
++  end)
++  return true
++end
++
++local function coop_kin_wrap(instance)
++  if type(instance) ~= "table" or rawget(instance, "v_coop_kin_wrapped") then
++    return
++  end
++  instance.v_coop_kin_wrapped = true
++  for _, name in ipairs(COOP_KIN_EVENTS) do
++    local f = instance[name]
++    if type(f) == "function" then
++      instance[name] = function(self_, source, ...)
++        local ok, foreign = pcall(coop_kin_foreign, self_, name, source, ...)
++        if ok and foreign then
++          return
++        end
++        return f(self_, source, ...)
++      end
++    end
++  end
++end
++
++local COOP_VIEW_CALLS = {}
++for _, name in ipairs({
++  "set_ui_object_visible",
++  "set_fight_ui_object_visible",
++  "set_joystick_alpha_visible",
++  "set_all_npc_hp_visible",
++  "change_fight_btn",
++  "change_char_special_ui",
++  "switch_ui_image",
++  "set_skill_btn_charging",
++  "set_skill_btn_icon",
++  "clear_skill_btn_charging",
++  "set_btn_charging_type",
++  "init_special_fight_ui",
++  "update_point_fight_ui",
++  "play_ui_fight_button_effect",
++  "stop_ui_fight_button_effect",
++  "play_front_qte_btn_effect",
++  "set_skill_link_ui_state",
++  "set_link_timer_type",
++  "add_fight_ui_to_table",
++  "remove_fight_ui_to_table",
++  "clear_fight_ui_objs",
++  "show_skill_teach_tips",
++  "show_skill_combo_tips",
++  "set_scene_tips",
++  "replace_hero_skill",
++  "update_skill_indicator",
++  "set_indicator_active",
++  "set_indicator_pos",
++  "set_attach_target_enable",
++  "char_visible",
++  "set_left_joystick_inverse",
++  "left_joystick_skill_mode",
++  "set_left_joystick_skill_mode_active",
++  "joystick_end",
++  "stop_skill_joystick_move",
++  "forced_reduce_skill_joystick_speed",
++  "set_scene_camera",
++  "set_camera",
++  "back_to_scene_camera",
++  "focus_npc",
++  "set_camera_focal",
++  "set_camera_focal_by_pos",
++  "set_camera_click_swip_state",
++  "keep_focus_pos_by_clear_target",
++  "set_camera_animed_state",
++  "change_focus_follow_speed",
++  "decrease_closeup_camera_priority",
++  "pause_cinemachine",
++  "change_follow_target",
++  "change_follow_target_new",
++  "clear_focal",
++  "set_timer_pause",
++  "switch_fight_bgm",
++  "start_play_bgm",
++  "switch_play_bgm",
++  "stop_play_bgm",
++  "set_source_volume",
++  "switch_bgm_block",
++  "trigger_fight_story",
++  "enter_guide",
++  "force_finish_cur_guide",
++  "start_texture_guide"
++}) do
++  COOP_VIEW_CALLS[name] = true
++end
++local coop_view_logged = {}
++
++local function coop_view_blocked(name)
++  return function()
++    if not coop_view_logged[name] then
++      coop_view_logged[name] = true
++      Log.Info("coop ghost view call blocked", name)
++    end
++  end
++end
++
++local COOP_LOGIC_ADD_BEHAVIOR, COOP_LOGIC_CHANGE_ATTR = 3, 14
++local COOP_RESOURCE_ATTRS = {
++  [74] = true,
++  [75] = true
++}
++
++local function coop_side(unit)
++  if type(unit) ~= "table" then
++    return nil
++  end
++  return unit.v_coop_ghost and unit or unit.v_coop_ghost_made
++end
++
++local coop_state_logged = {}
++
++local function coop_foreign_state(attacker, target, magic_id)
++  local side = coop_side(attacker)
++  if nil == side or coop_side(target) == side then
++    return false
++  end
++  if nil == SceneMgr.v_coop_active_fn or not SceneMgr.v_coop_active_fn() then
++    return false
++  end
++  local row = ShareRes.get_magic_cfg(magic_id)
++  local logic = nil ~= row and row.logic or nil
++  if nil == logic then
++    return false
++  end
++  if logic.type ~= COOP_LOGIC_ADD_BEHAVIOR and (logic.type ~= COOP_LOGIC_CHANGE_ATTR or not COOP_RESOURCE_ATTRS[logic[1]]) then
++    return false
++  end
++  if not coop_state_logged[magic_id] then
++    coop_state_logged[magic_id] = true
++    Log.Info("coop ghost state write kept off another unit", tostring(side.uuid), tostring(magic_id))
++  end
++  return true
++end
++
++local COOP_CASTS = {
++  cast_missile = true,
++  cast_missile2 = true,
++  cast_missile3 = true,
++  cast_missile_new = true,
++  cast_missile2_new = true
++}
++
++local function coop_as_owner(ghost, f, ...)
++  local prev = SceneMgr.v_coop_script_ghost
++  SceneMgr.v_coop_script_ghost = ghost
++  local r = table.pack(pcall(f, ...))
++  SceneMgr.v_coop_script_ghost = prev
++  if not r[1] then
++    error(r[2], 0)
++  end
++  return table.unpack(r, 2, r.n)
++end
++
++local function coop_as_caster(ghost, f, ...)
++  local prev = SceneMgr.v_coop_casting
++  SceneMgr.v_coop_casting = ghost
++  local r = table.pack(pcall(f, ...))
++  SceneMgr.v_coop_casting = prev
++  if not r[1] then
++    error(r[2], 0)
++  end
++  return table.unpack(r, 2, r.n)
++end
++
++local function coop_note_missile(orig, skill_mgr, ...)
++  local maker = SceneMgr.v_coop_casting
++  SceneMgr.v_coop_casting = nil
++  local uuid = orig(skill_mgr, ...)
++  SceneMgr.v_coop_casting = maker
++  if nil ~= maker and nil ~= uuid then
++    SceneMgr.v_coop_missile_maker = SceneMgr.v_coop_missile_maker or {}
++    SceneMgr.v_coop_missile_maker[uuid] = maker
++  end
++  return uuid
++end
++
++local function coop_foreign_missile(instance, missile, cfg)
++  if SceneMgr.v_coop_active_fn == nil or not SceneMgr.v_coop_active_fn() then
++    return false
++  end
++  local kit = instance.misLogics
++  if type(kit) ~= "table" or type(missile) ~= "table" or type(cfg) ~= "table" or nil == kit[cfg.Id] then
++    return false
++  end
++  local own_id, own_side = coop_kin(instance.npc)
++  if nil == own_id then
++    return false
++  end
++  local maker = nil ~= SceneMgr.v_coop_missile_maker and nil ~= missile.id and SceneMgr.v_coop_missile_maker[missile.id] or nil
++  if nil == maker then
++    local owner = missile.v_owner
++    if type(owner) == "table" then
++      maker = owner.v_coop_ghost and owner or owner.v_coop_ghost_made
++    end
++  end
++  if (maker or "local") == own_side then
++    return false
++  end
++  pcall(function()
++    SceneMgr.v_coop_mislog = SceneMgr.v_coop_mislog or {}
++    local key = tostring(instance.npc.uuid) .. ":" .. tostring(cfg.Id)
++    if not SceneMgr.v_coop_mislog[key] then
++      SceneMgr.v_coop_mislog[key] = true
++      Log.Info("coop another copy's missile ignored", own_id, tostring(instance.npc.uuid), tostring(cfg.Id))
++    end
++  end)
++  return true
++end
++
++local function coop_other_copys_missile(instance, missile)
++  if type(missile) ~= "table" then
++    return false
++  end
++  local own_id, own_side = coop_kin(instance.npc)
++  if nil == own_id then
++    return false
++  end
++  local maker = nil ~= SceneMgr.v_coop_missile_maker and nil ~= missile.id and SceneMgr.v_coop_missile_maker[missile.id] or nil
++  local id, side = coop_kin(maker or missile.v_owner)
++  return id == own_id and side ~= own_side
++end
++
++local function coop_foreign_collide(instance, m1, m2, c1, c2)
++  if coop_foreign_missile(instance, m1, c1) or coop_foreign_missile(instance, m2, c2) then
++    return true
++  end
++  if SceneMgr.v_coop_active_fn == nil or not SceneMgr.v_coop_active_fn() then
++    return false
++  end
++  local kit = instance.misLogics
++  if type(kit) ~= "table" or (type(c1) ~= "table" or nil == kit[c1.Id]) and (type(c2) ~= "table" or nil == kit[c2.Id]) then
++    return false
++  end
++  return coop_other_copys_missile(instance, m1) or coop_other_copys_missile(instance, m2)
++end
++
++local function coop_missile_wrap(instance)
++  for _, name in ipairs({
++    "on_missile_begin_pos",
++    "on_missile_end_pos"
++  }) do
++    local f = instance[name]
++    if type(f) == "function" then
++      instance[name] = function(self_, owner, pos_x, pos_z, cfg, missile, ...)
++        local ok, foreign = pcall(coop_foreign_missile, self_, missile, cfg)
++        if ok and foreign then
++          return
++        end
++        return f(self_, owner, pos_x, pos_z, cfg, missile, ...)
++      end
++    end
++  end
++  local g = instance.on_missile_collide
++  if type(g) == "function" then
++    function instance.on_missile_collide(self_, o1, o2, m1, m2, c1, c2, ...)
++      local ok, foreign = pcall(coop_foreign_collide, self_, m1, m2, c1, c2)
++      
++      if ok and foreign then
++        return
++      end
++      return g(self_, o1, o2, m1, m2, c1, c2, ...)
++    end
++  end
++end
++
++local COOP_PARTNER_FIELD_SCRIPTS = {
++  ["character.role.1001014_n"] = true
++}
++
++local function coop_partner_field_hero(ghost)
++  for _, other in pairs(SceneMgr.v_operate_chars or {}) do
++    if other.v_coop_ghost and not other.v_coop_benched and other.v_coop_owner == ghost.v_coop_owner then
++      return other
++    end
++  end
++  return ghost
++end
++
++local function coop_world_new()
++  local B = require("manager.fight.behavior")
++  local const = require("common.lua_behavior_const")
++  local world = {
++    modules = {}
++  }
++  world.scope = setmetatable({}, {
++    __index = BehaviorMgr.SCOPE_GLOBAL
++  })
++  local casts = {}
++  local spawns = {}
++  
++  local function env_index(tbl, key)
++    local f = B[key]
++    if nil ~= f then
++      if COOP_VIEW_CALLS[key] then
++        return coop_view_blocked(key)
++      end
++      if "get_come_on_hero" == key and COOP_PARTNER_FIELD_SCRIPTS[rawget(tbl, "__file__")] then
++        return function()
++          if world.ghost ~= nil then
++            return coop_partner_field_hero(world.ghost)
++          end
++          return f()
++        end
++      end
++      if world.ghost ~= nil and type(f) == "function" and type(key) == "string" and key:sub(1, 7) == "add_npc" then
++        local c = spawns[key]
++        if nil == c or c.f ~= f then
++          c = {
++            f = f,
++            as = function(...)
++              return coop_as_owner(world.ghost, f, ...)
++            end
++          }
++          spawns[key] = c
++        end
++        return c.as
++      end
++      if nil ~= world.ghost and COOP_CASTS[key] then
++        local c = casts[key]
++        if nil == c or c.f ~= f then
++          c = {
++            f = f,
++            as = function(...)
++              return coop_as_caster(world.ghost, f, ...)
++            end
++          }
++          casts[key] = c
++        end
++        return c.as
++      end
++      return f
++    end
++    local v = world.scope[key]
++    if nil ~= v then
++      return v
++    end
++    local g = _G[key]
++    if nil == g then
++      error(tostring(rawget(tbl, "__file__")) .. ": not found: " .. tostring(key), 2)
++    end
++    return g
++  end
++  
++  local function inject(meta, api_tbl, api_names)
++    if api_names then
++      for k in pairs(api_names) do
++        if "__index" ~= k and "__newindex" ~= k then
++          meta[k] = api_tbl[k]
++        end
++      end
++    else
++      for k, v in pairs(api_tbl) do
++        if "__index" ~= k and "__newindex" ~= k then
++          meta[k] = v
++        end
++      end
++    end
++  end
++  
++  function world.load(file)
++    local data = CS.Game.LuaService.loadBehavior(file)
++    if nil == data or "" == data then
++      error("behavior file not found: " .. tostring(file))
++    end
++    local env = setmetatable({
++      __file__ = file,
++      import = world.import,
++      inject = inject,
++      Const = const
++    }, {__index = env_index})
++    local chunk, err = load(data, file, "bt", env)
++    if nil == chunk then
++      error(err)
++    end
++    return chunk
++  end
++  
++  function world.import(name)
++    local m = world.modules[name]
++    if nil == m then
++      m = world.load(name)()
++      world.modules[name] = m
++    end
++    return m
++  end
++  
++  local ComnMgr = world.import("common.common_manager")
++  local mgr = ComnMgr:new("common.common_manager", world.scope)
++  mgr:on_start()
++  return world
++end
++
++local function coop_ghost_load(hero)
++  if hero.is_load_behavior then
++    return
++  end
++  if SceneMgr:get_scene_logic() == nil or nil == hero.gameobj then
++    return
++  end
++  hero:add_privilege_magic()
++  hero:add_hero_advance_magic()
++  hero:add_hero_talent_magic()
++  hero:add_weapon_skill_magic()
++  hero:add_hero_puzzle_magic()
++  local born = hero.character_cfg.BornMagic
++  if #born <= 0 then
++    return
++  end
++  hero.is_load_behavior = true
++  local file = born[1]
++  local alias = tostring(file) .. "@ghost" .. tostring(hero.uuid)
++  local world = coop_world_new()
++  world.ghost = hero
++  hero.v_coop_world = world
++  BehaviorMgr.v_modules[alias] = world.load(file)()
++  BehaviorMgr:load(alias, hero, function(char, instance)
++    pcall(function()
++      local names = {
++        "on_frame",
++        "on_frame_ground",
++        "on_frame_background"
++      }
++      for _, name in pairs(BehaviorMgr.EVENTS) do
++        names[#names + 1] = name
++      end
++      for _, name in ipairs(names) do
++        local f = instance[name]
++        if type(f) == "function" then
++          instance[name] = function(self_, ...)
++            return coop_in_ghost(hero, f, self_, ...)
++          end
++        end
++      end
++    end)
++    pcall(function()
++      hero.in_ground, hero.in_background, hero.in_control = false, false, false
++      if instance.inputor ~= nil then
++        function instance.inputor.tick()
++        end
++      end
++      if nil ~= instance.indiMgr then
++        function instance.indiMgr.tick()
++        end
++      end
++    end)
++    pcall(function()
++      instance.in_control, instance.in_stay, instance.in_back = true, false, false
++    end)
++    pcall(function()
++      local sh = BehaviorMgr.SCOPE_GLOBAL.ComnMgr
++      local n = 0
++      for _ in pairs(world.modules) do
++        n = n + 1
++      end
++      local shared = 0
++      local shared_names = ""
++      local shared_mods = BehaviorMgr.v_modules or {}
++      for k, v in pairs(world.modules) do
++        local guess = shared_mods[k] or shared_mods[k .. ".lua"] or shared_mods[tostring(k):gsub("%.", "/") .. ".lua"]
++        if nil ~= guess and guess == v then
++          shared = shared + 1
++          if shared <= 6 then
++            shared_names = shared_names .. " " .. tostring(k)
++          end
++        end
++      end
++      Log.Info("coop ghost world", tostring(hero.character_cfg.NpcId), "modules", tostring(n), "own_tool", tostring(nil ~= instance.tool and nil ~= sh and instance.tool ~= sh.RoleTool), "own_base", tostring(world.scope.ComnMgr ~= sh), "shared", tostring(shared), shared_names)
++    end)
++    pcall(function()
++      Log.Info("coop ghost levels", tostring(hero.character_cfg.NpcId), "trace", tostring(instance.traceLv), "destiny", tostring(instance.destinyLv), "weapon", tostring(instance.spWeapon and instance.spWeapon.lv))
++    end)
++    pcall(function()
++      if instance.doAfter ~= nil and not instance.v_coop_dafter_wrapped then
++        local o_after = instance.doAfter
++        instance.v_coop_dafter_wrapped = true
++        instance.v_coop_dafter_n = 0
++        
++        function instance.doAfter(self_, cb, ...)
++          if type(cb) == "function" then
++            local f0 = cb
++            instance.v_coop_dafter_n = (instance.v_coop_dafter_n or 0) + 1
++            local dcount = instance.v_coop_dafter_n
++            
++            function cb(...)
++              if dcount <= 6 then
++                pcall(function()
++                  Log.Info("coop ghost dafter run", tostring(hero.character_cfg.NpcId), tostring(dcount), "ctx", tostring(SceneMgr.v_coop_script_ghost ~= nil))
++                end)
++              end
++              return coop_in_ghost(hero, f0, ...)
++            end
++          end
++          return o_after(self_, cb, ...)
++        end
++      end
++    end)
++    pcall(function()
++      pcall(function()
++        Log.Info("coop ghost born check", tostring(hero.character_cfg.NpcId), "bornFiles", tostring(hero.character_cfg.BornMagic and #hero.character_cfg.BornMagic), "finishBorn", tostring(instance.bFinishBorn), "doAfter", tostring(instance.doAfter ~= nil), "on_born_behavior", tostring(nil ~= instance.on_born_behavior), "bornAct", tostring(nil ~= instance.skActs and nil ~= instance.skActs.born), "inControl", tostring(nil ~= instance.isInControl and instance:isInControl() or false))
++      end)
++    end)
++    local ret = hero:_on_load_file_finish(instance)
++    pcall(function()
++      Log.Info("coop ghost born dispatched", tostring(hero.character_cfg.NpcId), "dafterScheduled", tostring(instance.v_coop_dafter_n or 0), "finishBorn", tostring(instance.bFinishBorn))
++    end)
++    pcall(function()
++      local B = require("manager.fight.behavior")
++      local dm = instance.developMap
++      if nil == dm or nil == instance.traces or nil == instance.destinies then
++        return
++      end
++      local t = dm.trace and dm.trace[B.get_develop_level(hero, 5)] or 0
++      local d = dm.destiny and dm.destiny[B.get_develop_level(hero, 2)] or 0
++      local from_t, from_d = (instance.traceLv or -1) + 1, (instance.destinyLv or -1) + 1
++      Log.Info("coop ghost levels check", tostring(hero.character_cfg.NpcId), "dev5", tostring(B.get_develop_level(hero, 5)), "dev2", tostring(B.get_develop_level(hero, 2)), "dev3", tostring(B.get_develop_level(hero, 3)), "dev4", tostring(B.get_develop_level(hero, 4)), "trace", tostring(t), "destiny", tostring(d), "had", tostring(instance.traceLv), tostring(instance.destinyLv))
++      coop_in_ghost(hero, function()
++        if t > (instance.traceLv or 0) or d > (instance.destinyLv or 0) then
++          instance.traceLv, instance.destinyLv = t, d
++          for i = from_t, t do
++            instance.traces[i](instance, instance.tool, instance.skills, instance.skActs, instance.icons, instance.btns, instance.misLogics, instance.magics)
++          end
++          for i = from_d, d do
++            instance.destinies[i](instance, instance.tool, instance.skills, instance.skActs, instance.icons, instance.btns, instance.misLogics, instance.magics)
++          end
++        end
++        local wl = B.get_develop_level(hero, 3)
++        if instance.spWeapon ~= nil and 0 == (instance.spWeapon.lv or 0) and 0 ~= B.get_develop_level(hero, 4) and wl > 0 then
++          instance.spWeapon.lv = wl
++          instance.spWeapon.fun(instance, instance.tool, instance.skills, instance.skActs, instance.icons, instance.btns, instance.misLogics, instance.magics)
++        end
++      end, nil)
++    end)
++    pcall(function()
++      local bs = instance.skActs ~= nil and instance.skActs.born or nil
++      if nil ~= bs and nil ~= instance.doAfter and not instance.v_coop_born_ran and 0 == (instance.v_coop_dafter_n or 0) then
++        instance.v_coop_born_ran = true
++        instance:doAfter(function()
++          coop_try("ghost born cast time", function()
++            coop_in_ghost(hero, function()
++              if bs.onCastTime ~= nil then
++                bs:onCastTime()
++              end
++            end, nil)
++          end)
++          pcall(function()
++            Log.Info("coop ghost born cast time run", tostring(hero.character_cfg.NpcId))
++          end)
++        end, 0.4)
++      end
++    end)
++    return ret
++  end)
++end
++
++local function coop_ghost_script(hero)
++  if not COOP_GHOST_SCRIPTS then
++    return
++  end
++  
++  local function load()
++    coop_try("ghost script", function()
++      coop_filter_registered()
++      coop_ghost_load(hero)
++      hero.v_coop_script_loaded = true
++      Log.Info("coop ghost script loaded", tostring(hero.character_cfg.NpcId))
++    end)
++  end
++  
++  coop_try("ghost script start", function()
++    if hero:is_real_finish_init() then
++      load()
++    else
++      hero:set_finish_init_gameobj_cb(load)
++    end
++  end)
++end
++
++local function coop_hero_event(orig, name, mgr, npc, ...)
++  if type(npc) ~= "table" or not npc.v_coop_ghost then
++    return orig(mgr, npc, ...)
++  end
++  local family = {}
++  for instance in pairs(mgr["v_" .. name .. "s"] or {}) do
++    local unit = instance.npc
++    if unit == npc or type(unit) == "table" and unit.v_coop_ghost_made == npc then
++      family[#family + 1] = instance
++    end
++  end
++  for _, instance in ipairs(family) do
++    if not ("on_hero_enter_ground_state" == name and instance.npc:is_hero()) or instance.npc.in_ground then
++      coop_in_ghost(npc, instance[name], instance, npc, ...)
++    end
++  end
++end
++
++local function coop_cutin_queue(orig, link_mgr, owner, magic_list, ...)
++  if type(owner) ~= "table" or not owner.v_coop_ghost then
++    return orig(link_mgr, owner, magic_list, ...)
++  end
++  Log.Info("coop ghost cut-in kept off the screen", tostring(owner.uuid), tostring(magic_list and magic_list[1]))
++end
++
++local function coop_hero_state(orig, mgr, hero, new_state, keycode, ...)
++  if type(hero) ~= "table" or not hero.v_coop_ghost then
++    return orig(mgr, hero, new_state, keycode, ...)
++  end
++  if new_state == Config.HERO_STATE.IN_CONTROL then
++    return
++  end
++  if not hero.v_coop_benched or hero:get_current_state() == new_state then
++    return
++  end
++  return orig(mgr, hero, new_state, nil, ...)
++end
++
++local function coop_bench_ghost(ghost)
++  if not (nil ~= ghost and ghost.v_coop_ghost) or ghost.v_coop_benched then
++    return
++  end
++  ghost.v_coop_benched = true
++  ghost.v_coop_goal, ghost.v_coop_pending, ghost.v_coop_expect = nil, nil, nil
++  ghost.v_coop_searched = ghost.v_is_can_searched
++  coop_in_ghost(ghost, function()
++    ghost:set_current_state(Config.HERO_STATE.IN_CONTROL)
++    local role = ghost:get_behavior()
++    if nil ~= role and nil ~= role.switchBack then
++      if nil == role.skAct or nil == role.skAct.canStay then
++        role:toMelt()
++      else
++        role:switchBack()
++      end
++    end
++  end)
++  if ghost.in_control then
++    coop_in_ghost(ghost, function()
++      ghost:on_to_background_state()
++      ghost:on_exit_control_state()
++    end)
++  end
++  Log.Info("coop ghost off the field", tostring(ghost.character_cfg and ghost.character_cfg.NpcId), tostring(ghost.uuid), ghost.in_background and "gone" or "staying")
++end
++
++local function coop_hero_update(orig, hero, ...)
++  if not hero.v_coop_ghost or not hero.in_background then
++    return orig(hero, ...)
++  end
++  local lead = hero
++  for _, other in pairs(SceneMgr.v_operate_chars or {}) do
++    if other ~= hero and other.v_coop_ghost and not other.v_coop_benched and other.v_coop_owner == hero.v_coop_owner then
++      lead = other
++    end
++  end
++  local latest = FightDataMgr.latest_hero_pos
++  local x, y, z = latest.x, latest.y, latest.z
++  latest:Set(lead:get_pos())
++  local r = table.pack(pcall(orig, hero, ...))
++  latest:Set(x, y, z)
++  if not r[1] then
++    error(r[2], 0)
++  end
++  return table.unpack(r, 2, r.n)
++end
++
++local function coop_unbench_ghost(ghost, x, y, z, dir)
++  if not (nil ~= ghost and ghost.v_coop_ghost) or not ghost.v_coop_benched then
++    return
++  end
++  ghost.v_coop_benched = nil
++  coop_in_ghost(ghost, function()
++    ghost:set_pos(x, y, z)
++    ghost:set_current_state(Config.HERO_STATE.IN_GROUND)
++    ghost.in_ground, ghost.in_background, ghost.in_control = false, false, false
++    ghost:set_obj_enable(true)
++    ghost:refresh_anim_speed()
++    BehaviorMgr:call_event_fun(BehaviorMgr.EVENTS.ON_HERO_SHOWUP_OR_BACK, ghost, true, false)
++    ghost.v_is_can_searched = ghost.v_coop_searched
++    local role = ghost:get_behavior()
++    if nil ~= role then
++      role.in_control = true
++    end
++  end)
++  pcall(function()
++    ghost:face_dir(dir, true)
++  end)
++  Log.Info("coop ghost back on the field", tostring(ghost.character_cfg and ghost.character_cfg.NpcId), tostring(ghost.uuid))
++end
++
++local function coop_make_ghost(uuid, x, y, z, dir, entry)
++  local data = UtilTable.copy_table(entry.data)
++  local id = data.id
++  data.uuid = uuid
++  data.role_id = id
++  data.team_pos = entry.pos
++  data.buddy_type = entry.type
++  data.advance = data.advance_lv
++  local hero = require("obj.hero"):new()
++  hero:set_team_pos(data.team_pos)
++  hero:buddy_type(data.buddy_type)
++  SceneMgr:_create_cobj(hero, x, y, z, data)
++  hero.v_coop_ghost = true
++  SceneMgr:add_obj_to_uuid_map(uuid, hero)
++  SceneMgr.v_operate_chars[uuid] = hero
++  hero.uuid = uuid
++  hero.buddy_cfg = ShareRes.create("buddy.buddy", id)
++  if hero.v_sync_data == nil then
++    hero.v_sync_data = data
++  end
++  coop_try("ghost data", function()
++    local b = hero:get_buddy_data()
++    Log.Info("coop ghost data", tostring(id), "synced", tostring(hero.v_sync_data == data), "advance", tostring(b and b.advance), "advance_lv", tostring(data.advance_lv), "talent", tostring(b and b.talent_lv), "break", tostring(b and b.break_lv), "equip", tostring(b and b.equip_data and b.equip_data.advance_lv))
++  end)
++  hero:check_module_attrs()
++  hero:on_to_ground_state()
++  coop_try("ghost guard", function()
++    local am = hero.attr_mgr
++    local orig = am.change_attr
++    
++    function am.change_attr(self_, group, atype, value, ...)
++      if atype == Config.CHAR_ATTR_TYPE.CHAR_HP and type(value) == "number" and value < 0 then
++        return
++      end
++      return orig(self_, group, atype, value, ...)
++    end
++  end)
++  coop_ghost_script(hero)
++  pcall(function()
++    hero:face_dir(dir, true)
++  end)
++  return hero
++end
++
++local COOP_HIT_LOG_LIMIT = 20
++
++local function coop_describe_hit(missile)
++  local parts = {}
++  
++  local function add(name, read)
++    local ok, value = pcall(read)
++    parts[#parts + 1] = name .. "=" .. (ok and tostring(value) or "?")
++  end
++  
++  add("projectile", function()
++    return missile.missile_cfg.Id
++  end)
++  add("owner_uuid", function()
++    return missile.v_owner.uuid
++  end)
++  add("owner_id", function()
++    return missile.v_owner.id
++  end)
++  add("owner_kind", function()
++    return missile.v_owner.character_cfg.Id
++  end)
++  add("owner_removed", function()
++    return missile.v_owner.v_is_destroy == true
++  end)
++  add("owner_has_stats", function()
++    return missile.v_owner.attr_mgr ~= nil
++  end)
++  add("ghost", function()
++    return missile.v_owner.v_coop_ghost == true
++  end)
++  add("ghost_made", function()
++    return missile.v_owner.v_coop_ghost_made ~= nil
++  end)
++  return table.concat(parts, " ")
++end
++
++local function coop_collision_guard()
++  if SceneMgr == nil or rawget(SceneMgr, "__coop_hit_guard") then
++    return
++  end
++  local orig = SceneMgr._on_missile_collide
++  if nil == orig then
++    return
++  end
++  SceneMgr.__coop_hit_guard = true
++  local logged = 0
++  
++  function SceneMgr._on_missile_collide(mgr, missile, ...)
++    local before
++    local ok, result = xpcall(orig, function(err)
++      before = coop_describe_hit(missile)
++      return debug.traceback(tostring(err))
++    end, mgr, missile, ...)
++    if ok then
++      return result
++    end
++    if logged < COOP_HIT_LOG_LIMIT then
++      logged = logged + 1
++      Log.Info("coop projectile hit dropped", tostring(before), tostring(result))
++    end
++  end
++end
++
++local COOP_OBJECTIVE_ID = 98600001
++local COOP_OBJECTIVE_TEMPLATE = 101101
++local COOP_OBJECTIVE_TEXT = "Defeat all enemy waves"
++
++local function coop_hud_safe(what, fn)
++  local ok, err = pcall(fn)
++  if not ok then
++    Log.Info("coop hud failed", what, tostring(err))
++  end
++end
++
++local function coop_objective_show()
++  local tasks = ShareRes.create("battle.battle_task")
++  if nil == tasks[COOP_OBJECTIVE_ID] then
++    local row = {}
++    for key, value in pairs(tasks[COOP_OBJECTIVE_TEMPLATE]) do
++      row[key] = value
++    end
++    row.Id, row.Name, row.Desc = COOP_OBJECTIVE_ID, COOP_OBJECTIVE_TEXT, COOP_OBJECTIVE_TEXT
++    row.Condition, row.RoomContace, row.RefreshNavigator = {
++      0,
++      0,
++      0,
++      0,
++      0
++    }, nil, false
++    tasks[COOP_OBJECTIVE_ID] = row
++  end
++  BattleTaskMgr:sync_battle_task_list({
++    task_list = {
++      {
++        id = COOP_OBJECTIVE_ID,
++        state = 2,
++        progress = {},
++        dur_value = 0
++      }
++    },
++    mark_task = COOP_OBJECTIVE_ID
++  })
++end
++
++local function coop_clock_stop(report)
++  if not SceneMgr.v_coop_clock then
++    return
++  end
++  SceneMgr.v_coop_clock = nil
++  coop_hud_safe("clock stop", function()
++    if report then
++      SceneMgr:c2gs_call_scene("stop_fight_time", Date.server_time(), FightDataMgr:get_use_time())
++    end
++    FightDataMgr:stop_fight_timer()
++    GeCaoBattleMgr:stop_timer(true)
++  end)
++end
++
++local function coop_hud_start()
++  coop_hud_safe("clock", function()
++    FightDataMgr:stop_fight_timer()
++    FightDataMgr:start_fight_timer(0)
++    SceneMgr.v_coop_clock = true
++    GeCaoBattleMgr:reset_show_status()
++    GeCaoBattleMgr:start_timer(0, true)
++  end)
++  coop_hud_safe("objective", coop_objective_show)
++end
++
++local function coop_clock_hook()
++  if TowerMgr == nil or rawget(TowerMgr, "__coop_clock_hook") then
++    return
++  end
++  local orig = TowerMgr._clear_tower
++  if nil == orig then
++    return
++  end
++  TowerMgr.__coop_clock_hook = true
++  
++  function TowerMgr._clear_tower(mgr, ...)
++    coop_clock_stop(false)
++    return orig(mgr, ...)
++  end
++end
++
++local COOP_RESULT_TITLE = "Joint Operations"
++
++local function coop_result_title_hook(screen)
++  if rawget(screen, "__coop_title_hook") or screen.refresh_title == nil then
++    return
++  end
++  local orig = screen.refresh_title
++  screen.__coop_title_hook = true
++  
++  function screen.refresh_title(view, ...)
++    local result = orig(view, ...)
++    coop_hud_safe("result heading", function()
++      local progress = view.v_tower_progress
++      if nil ~= progress and progress.tower_id == SceneMgr.v_coop_tower then
++        view.v_uicompents.StageType_txt.text = COOP_RESULT_TITLE
++      end
++    end)
++    return result
++  end
++end
++
++local function coop_result_title_arm()
++  local progress = TowerMgr:get_tower_progress()
++  if nil ~= progress and 0 ~= (progress.tower_id or 0) then
++    SceneMgr.v_coop_tower = progress.tower_id
++    coop_result_title_hook(require("uimodule.fight.not_progress_battle_suc_settle"))
++  end
++end
++
++local COOP_HOLD_LIMIT = 70
++
++local function coop_hold_release(why)
++  local hold = SceneMgr.v_coop_hold
++  if nil == hold then
++    return
++  end
++  SceneMgr.v_coop_hold = nil
++  rawset(hold.room, "on_scene_ready", nil)
++  local waited = nil ~= hold.t0 and GlobalTimeMgr:get_unscaled_time() - hold.t0 or 0
++  Log.Info("coop synced start: fight begins", why, "after", tostring(waited), "expected", tostring(nil ~= hold.expect))
++  if hold.pending then
++    local ok, err = pcall(hold.room.on_scene_ready, hold.room)
++    if not ok then
++      Log.Info("coop synced start failed", tostring(err))
++    end
++  end
++end
++
++local function coop_hold_install()
++  SceneMgr.v_coop_hold = nil
++  SceneMgr.v_coop_foes_held = nil
++  if nil == coop_role() then
++    return
++  end
++  SceneMgr.v_coop_foes_held = true
++  local room = TowerMgr:get_cur_room()
++  if nil == room then
++    return
++  end
++  rawset(room, "on_scene_ready", nil)
++  if nil == room.on_scene_ready then
++    return
++  end
++  local hold = {room = room}
++  SceneMgr.v_coop_hold = hold
++  rawset(room, "on_scene_ready", function()
++    hold.pending = true
++  end)
++end
++
++local function coop_hold_loaded(list)
++  for _, uuid in pairs(list) do
++    local n = SceneMgr:pick_by_uuid(uuid)
++    if nil == n then
++      return false
++    end
++    if n.v_coop_ghost then
++      if COOP_GHOST_SCRIPTS and not n.v_coop_script_loaded then
++        return false
++      end
++    elseif nil ~= n.is_real_finish_init and not n:is_real_finish_init() then
++      return false
++    end
++  end
++  return true
++end
++
++local function coop_hold_step(now)
++  local hold = SceneMgr.v_coop_hold
++  if nil == hold or not hold.pending then
++    return
++  end
++  if nil == hold.t0 then
++    hold.t0 = now
++    SceneMgr:c2gs_call_scene("coop_hold")
++    Log.Info("coop synced start: waiting for the other players")
++    return
++  end
++  if nil ~= hold.expect and not hold.confirmed then
++    local ok, loaded = pcall(coop_hold_loaded, hold.expect)
++    if ok and loaded then
++      hold.confirmed = true
++      SceneMgr:c2gs_call_scene("coop_loaded")
++      Log.Info("coop synced start: ghosts loaded after", tostring(now - hold.t0))
++    end
++  end
++  if now - hold.t0 > COOP_HOLD_LIMIT then
++    coop_hold_release("no answer from the server")
++  end
++end
++
++local COOP_ENGAGE_LIMIT = 20
++local COOP_ATTACK_NODES = {"attack", "evade"}
++
++local function coop_foe_gate(behaviour)
++  if type(behaviour) ~= "table" or "table" ~= type(behaviour.states) or rawget(behaviour, "v_coop_gated") then
++    return false
++  end
++  behaviour.v_coop_gated = true
++  local gated = 0
++  for _, name in ipairs(COOP_ATTACK_NODES) do
++    local node = behaviour.states[name]
++    if type(node) == "table" and type(node.isReady) == "function" then
++      local orig = node.isReady
++      
++      function node.isReady(self_, ...)
++        if SceneMgr.v_coop_foes_held then
++          return false
++        end
++        return orig(self_, ...)
++      end
++      
++      gated = gated + 1
++    end
++  end
++  return true, gated
++end
++
++local function coop_foes_release(why)
++  if SceneMgr.v_coop_foes_held then
++    SceneMgr.v_coop_foes_held = nil
++    Log.Info("coop enemies may attack", why)
++    coop_hud_start()
++  end
++end
++
++local function coop_foes_step(runner, now)
++  if not SceneMgr.v_coop_foes_held then
++    return
++  end
++  for uuid, rec in pairs(runner.v_coop_mine or {}) do
++    if 2 == rec.camp and rec.npc ~= nil and not rec.npc:is_destroy() then
++      local new, gated = coop_foe_gate(rec.npc:get_behavior())
++      if new then
++        Log.Info("coop enemy attacks held", tostring(uuid), tostring(gated))
++      end
++    end
++  end
++  if nil == SceneMgr.v_coop_hold then
++    runner.v_coop_fight_t0 = runner.v_coop_fight_t0 or now
++    if now - runner.v_coop_fight_t0 > COOP_ENGAGE_LIMIT then
++      coop_foes_release("time limit")
++    end
++  end
++end
++
++local COOP_SKILL_TYPE_BORN = 7
++
++local function coop_acting(hero)
++  if SceneMgr.v_player_control ~= true then
++    return false
++  end
++  local mgr = hero.skill_mgr
++  local skill = mgr.v_cur_skill
++  if nil == skill or mgr:is_in_born_skill() then
++    return false
++  end
++  local row = ShareRes.create("skill.skill")[skill.skill_id]
++  return nil ~= row and row.SkillType ~= COOP_SKILL_TYPE_BORN
++end
++
++local COOP_WAVES = {
++  "basic",
++  "basic",
++  "elite",
++  "elite",
++  "boss"
++}
++local COOP_WAVE_SIZES = {
++  easy = {basic = 6, elite = 4},
++  hard = {basic = 6, elite = 6}
++}
++local COOP_WAVE_PAUSE = 2.5
++local COOP_WAVE_BOSS = {
++  [986] = 20102501,
++  [987] = 300100502
++}
++local COOP_WAVE_BOSS_DEFAULT = 20102501
++local COOP_WAVE_LEVELS = {
++  easy = {
++    500,
++    1200,
++    1500,
++    2700,
++    3600
++  },
++  hard = {
++    1000,
++    1700,
++    2300,
++    3700,
++    6000
++  }
++}
++local COOP_BOSS_LEVELS = {
++  easy = {
++    [20102501] = 1500
++  }
++}
++local COOP_WAVE_SPOTS = {
++  {
++    "M1",
++    0,
++    0
++  },
++  {
++    "M2",
++    0,
++    0
++  },
++  {
++    "M3",
++    0,
++    0
++  },
++  {
++    "M4",
++    0,
++    0
++  },
++  {
++    "M1",
++    1.5,
++    1.5
++  },
++  {
++    "M2",
++    -1.5,
++    -1.5
++  }
++}
++local COOP_WAVE_POOL = {
++  basic = {
++    201055,
++    20100801,
++    20100901,
++    20101001,
++    20101401,
++    20101501,
++    20102701,
++    20102702,
++    20102901,
++    20103001,
++    20103002,
++    20103201,
++    20103501,
++    20103502,
++    20103503,
++    20103601,
++    20103701,
++    20103705,
++    20104101,
++    20104103,
++    20104201,
++    20104602,
++    20104604,
++    20105701,
++    20105801,
++    20106001,
++    20106101,
++    20106201,
++    20204901,
++    20205001,
++    20205101,
++    20205102,
++    20205201,
++    20205501
++  },
++  elite = {
++    20100903,
++    20101101,
++    20101103,
++    20101201,
++    20101202,
++    20101203,
++    20103202,
++    20103203,
++    20103602,
++    20103603,
++    20104104,
++    20104105,
++    20104202,
++    20104203,
++    20104901,
++    20104902,
++    20105001,
++    20105002,
++    20105101,
++    20105103,
++    20105104,
++    20105201,
++    20105202,
++    20105501
++  }
++}
++local coop_rng
++
++local function coop_random(n)
++  if nil == coop_rng then
++    local seed = 0
++    pcall(function()
++      seed = tonumber(ActivityMgr:get_online_battle_act().v_fight_info.random_seed) or 0
++    end)
++    coop_rng = (seed + os.time()) % 2147483647
++    if coop_rng <= 0 then
++      coop_rng = 1
++    end
++  end
++  coop_rng = coop_rng * 48271 % 2147483647
++  return coop_rng % n + 1
++end
++
++local function coop_wave_draw(pool, count)
++  local left, picks = {}, {}
++  for i = 1, #pool do
++    left[i] = pool[i]
++  end
++  while count > #picks and #left > 0 do
++    picks[#picks + 1] = table.remove(left, coop_random(#left))
++  end
++  return picks
++end
++
++local function coop_wave_boss()
++  local id
++  pcall(function()
++    id = TowerMgr:get_tower():get_tower_id()
++  end)
++  return COOP_WAVE_BOSS[id] or COOP_WAVE_BOSS_DEFAULT
++end
++
++function M:add_monster()
++  if self:coop_is_guest() then
++    return
++  end
++  self.coop_wave = 0
++  self.coop_wave_pending = false
++  self:coop_next_wave()
++end
++
++function M:coop_next_wave()
++  self.coop_wave_pending = false
++  self.coop_wave = (self.coop_wave or 0) + 1
++  local wave = self.coop_wave
++  local kind = COOP_WAVES[wave]
++  if nil == kind then
++    return
++  end
++  local level = COOP_WAVE_LEVELS[coop_difficulty()][wave]
++  local picks
++  if "boss" == kind then
++    picks = {
++      coop_wave_boss()
++    }
++    local own = COOP_BOSS_LEVELS[coop_difficulty()]
++    if nil ~= own then
++      level = own[picks[1]] or level
++    end
++  else
++    picks = coop_wave_draw(COOP_WAVE_POOL[kind], COOP_WAVE_SIZES[coop_difficulty()][kind])
++  end
++  Log.Info("coop wave", wave, kind, level, table.concat(picks, ","))
++  pcall(function()
++    SceneMgr:c2gs_call_scene("coop_wave", wave, kind, level, table.concat(picks, ","))
++  end)
++  for i, res_id in ipairs(picks) do
++    local spot = COOP_WAVE_SPOTS[(i - 1) % #COOP_WAVE_SPOTS + 1]
++    local ok, monster = pcall(self.add_npc_by_pos_key, self, 1, res_id, spot[1], spot[2], spot[3], spot[1], -1, -1, 4, level)
++    if ok and nil ~= monster then
++      self:coop_ai(monster)
++      self.monster_list[#self.monster_list + 1] = monster
++    else
++      Log.Info("coop wave enemy failed", wave, res_id, tostring(monster))
++      pcall(function()
++        SceneMgr:c2gs_call_scene("coop_wave_failed", wave, res_id, string.sub(tostring(monster), 1, 300))
++      end)
++    end
++  end
++  if 0 == #self.monster_list then
++    self:coop_wave_done()
++  end
++end
++
++function M:coop_wave_done()
++  if self.coop_wave < #COOP_WAVES then
++    if not self.coop_wave_pending then
++      self.coop_wave_pending = true
++      self:timer_call_out(nil, function()
++        self:coop_next_wave()
++      end, COOP_WAVE_PAUSE)
++    end
++    return
++  end
++  coop_clock_stop(true)
++  self:fight_end(true)
++  self:end_perform(self.room_type)
++  self:timer_call_out(nil, function()
++    self:set_scene_camera(9901)
++  end, 2)
++  self:open_all_transmit()
++  if not self.is_add_npc then
++    self:add_functional_npc(1, "NPC", "tp1")
++    self.is_add_npc = true
++  end
++end
++
++function M:on_npc_dead(npc)
++  for i = #self.monster_list, 1, -1 do
++    if self.monster_list[i] == npc then
++      table.remove(self.monster_list, i)
++      if 0 == #self.monster_list and not self:is_pass_room() then
++        self:coop_wave_done()
++      end
++      return
++    end
++  end
++end
++
++local COOP_AREA_STAND_INS = {O0 = "center"}
++local coop_area_logged = {}
++
++local function coop_area_pos(orig)
++  return function(key, ...)
++    local stand_in = COOP_AREA_STAND_INS[key]
++    if nil == stand_in or nil == SceneMgr.v_coop_active_fn or not SceneMgr.v_coop_active_fn() then
++      return orig(key, ...)
++    end
++    local ok, x, y, z = pcall(orig, key, ...)
++    if ok and nil ~= x then
++      return x, y, z
++    end
++    if not coop_area_logged[key] then
++      coop_area_logged[key] = true
++      Log.Info("coop missing area answered by its stand-in", key, stand_in)
++    end
++    return orig(stand_in, ...)
++  end
++end
++
++local COOP_FOE_DELAY = 0.15
++local COOP_FOE_RAISE = 3
++local coop_foe_seen = {}
++local COOP_FOE_NONE = -1000000000
++local COOP_FOE_STOP_REACH = 8
++local COOP_CAST_FIELDS = {
++  "posx",
++  "posz",
++  "lookat_posx",
++  "lookat_posz",
++  "lookat_posy",
++  "posy",
++  "born_posx",
++  "born_posz",
++  "born_posy"
++}
++
++local function coop_foe_record(unit)
++  local runner = SceneMgr:get_scene_logic_runner()
++  local mine = nil ~= runner and runner.v_coop_mine
++  local rec = mine and type(unit) == "table" and nil ~= unit.uuid and mine[unit.uuid]
++  if rec and 2 == rec.camp then
++    return rec
++  end
++  return nil
++end
++
++local function coop_foe_send(op, uuid, a, b, source, data)
++  if nil ~= data then
++    SceneMgr:c2gs_call_scene("coop_foe", uuid, op, a, b, data)
++  else
++    SceneMgr:c2gs_call_scene("coop_foe", uuid, op, a, b)
++  end
++  local key = op .. ":" .. tostring(uuid) .. ":" .. tostring(a)
++  if not coop_foe_seen[key] then
++    coop_foe_seen[key] = true
++    Log.Info("coop enemy script action passed on", op, tostring(uuid), tostring(a), tostring(b), tostring(source))
++  end
++end
++
++local COOP_FOE_OPS = {
++  magic_off = function(source, npc, magic_id, num)
++    if coop_foe_record(npc) and nil ~= magic_id then
++      coop_foe_send("magic_off", npc.uuid, magic_id, num or 0, source)
++    end
++  end,
++  missile_off = function(source, missile_id, char, need_explosion)
++    if nil == missile_id then
++      return
++    end
++    if nil == char then
++      coop_foe_send("missile_off", 0, missile_id, need_explosion and 1 or 0, source)
++    elseif coop_foe_record(char) then
++      coop_foe_send("missile_off", char.uuid, missile_id, need_explosion and 1 or 0, source)
++    end
++  end,
++  missile_cast = function(source, param)
++    if type(param) ~= "table" or param.missile_id == nil or nil ~= param.target or not coop_foe_record(param.npc) then
++      return
++    end
++    local data = {}
++    for i, name in ipairs(COOP_CAST_FIELDS) do
++      data[i] = param[name] or COOP_FOE_NONE
++    end
++    coop_foe_send("missile_cast", param.npc.uuid, param.missile_id, param.missile_level or 0, source, data)
++  end,
++  phase_number = function(source, npc, phase)
++    if coop_foe_record(npc) and nil ~= phase then
++      coop_foe_send("phase_number", npc.uuid, phase, 0, source)
++    end
++  end,
++  phase_state = function(source, npc, phase, state)
++    local rec = coop_foe_record(npc)
++    if rec and nil ~= phase and type(state) == "boolean" then
++      coop_foe_send("phase_state", npc.uuid, phase, state and 1 or 0, source)
++      rec.v_coop_hp_force = GlobalTimeMgr:get_unscaled_time() + COOP_FOE_RAISE
++    end
++  end
++}
++
++local function coop_foe_stop_wrap(orig)
++  return function(missile, ...)
++    local info = debug.getinfo(2, "S")
++    local source = nil ~= info and info.source or ""
++    local note
++    if nil ~= string.find(source, "monster", 1, true) then
++      pcall(function()
++        if SceneMgr.v_coop_active_fn ~= nil and SceneMgr.v_coop_active_fn() and "host" == coop_role() and nil ~= missile and not missile:is_die() then
++          local owner = missile:get_owner()
++          if coop_foe_record(owner) then
++            local p = missile:get_pos_vec3()
++            note = {
++              uuid = owner.uuid,
++              id = missile.missile_id,
++              data = {
++                p.x,
++                p.z
++              }
++            }
++          end
++        end
++      end)
++    end
++    local result = table.pack(orig(missile, ...))
++    if nil ~= note then
++      pcall(coop_foe_send, "missile_stop", note.uuid, note.id, 0, source, note.data)
++    end
++    return table.unpack(result, 1, result.n)
++  end
++end
++
++local function coop_foe_wrap(op, orig)
++  return function(...)
++    local info = debug.getinfo(2, "S")
++    local source = nil ~= info and info.source or ""
++    local result = table.pack(orig(...))
++    if nil ~= string.find(source, "monster", 1, true) then
++      local args = table.pack(...)
++      pcall(function()
++        if SceneMgr.v_coop_active_fn ~= nil and SceneMgr.v_coop_active_fn() and "host" == coop_role() then
++          COOP_FOE_OPS[op](source, table.unpack(args, 1, args.n))
++        end
++      end)
++    end
++    return table.unpack(result, 1, result.n)
++  end
++end
++
++local function coop_foe_install(B)
++  for op, name in pairs({
++    magic_off = "abort_magic_by_id",
++    missile_off = "remove_missile_by_id",
++    phase_number = "set_npc_phase_number",
++    phase_state = "change_npc_phase_state",
++    missile_cast = "cast_missile2"
++  }) do
++    if nil ~= B[name] then
++      B[name] = coop_foe_wrap(op, B[name])
++    end
++  end
++  if nil ~= B.stop_missile then
++    B.stop_missile = coop_foe_stop_wrap(B.stop_missile)
++  end
++end
++
++local function coop_foe_hp_due(rec, now)
++  if rec.v_coop_hp_force ~= nil then
++    if now > rec.v_coop_hp_force then
++      rec.v_coop_hp_force = nil
++    elseif now >= (rec.v_coop_hp_next or 0) then
++      rec.v_coop_hp_next = now + 0.4
++      rec.hp, rec.hp_dirty = nil, true
++    end
++  end
++end
++
++local function coop_foe_receive(uuid, op, a, b, now, data)
++  SceneMgr.v_coop_foe_queue = SceneMgr.v_coop_foe_queue or {}
++  local queue = SceneMgr.v_coop_foe_queue
++  queue[#queue + 1] = {
++    uuid = uuid,
++    op = op,
++    a = a,
++    b = b,
++    data = data,
++    due = now + COOP_FOE_DELAY,
++    last = now + 5
++  }
++  if "phase_state" == op then
++    local npc = SceneMgr:pick_by_uuid(uuid)
++    if nil ~= npc then
++      npc.v_coop_raise_until = now + COOP_FOE_RAISE
++    end
++  end
++end
++
++local function coop_foe_stop_nearest(B, npc, missile_id, x, z)
++  local best, best_d = nil, COOP_FOE_STOP_REACH * COOP_FOE_STOP_REACH
++  for _, missile in pairs(SceneMgr:get_missile_by_char(npc) or {}) do
++    if missile.missile_id == missile_id and not missile:is_die() then
++      local p = missile:get_pos_vec3()
++      local d = (p.x - x) * (p.x - x) + (p.z - z) * (p.z - z)
++      if best_d >= d then
++        best, best_d = missile, d
++      end
++    end
++  end
++  if nil == best then
++    return false
++  end
++  B.stop_missile(best)
++  return true
++end
++
++local function coop_foe_apply(B, item, now)
++  local npc
++  if 0 ~= item.uuid then
++    npc = SceneMgr:pick_by_uuid(item.uuid)
++    if nil == npc then
++      return now > item.last
++    end
++  end
++  if item.op == "missile_cast" then
++    local param = {
++      npc = npc,
++      missile_id = item.a,
++      missile_level = item.b
++    }
++    for i, name in ipairs(COOP_CAST_FIELDS) do
++      local v = nil ~= item.data and item.data[i] or nil
++      if nil ~= v and v ~= COOP_FOE_NONE then
++        param[name] = v
++      end
++    end
++    B.cast_missile2(param)
++  elseif item.op == "missile_stop" then
++    if not coop_foe_stop_nearest(B, npc, item.a, item.data[1], item.data[2]) then
++      return now > item.due + 1
++    end
++  elseif item.op == "magic_off" then
++    B.abort_magic_by_id(npc, item.a, 0 ~= item.b and item.b or nil)
++  elseif item.op == "missile_off" then
++    B.remove_missile_by_id(item.a, npc, 1 == item.b)
++  elseif item.op == "phase_number" then
++    B.set_npc_phase_number(npc, item.a)
++  elseif item.op == "phase_state" then
++    npc.v_coop_raise_until = math.max(npc.v_coop_raise_until or 0, now + COOP_FOE_RAISE - COOP_FOE_DELAY)
++    B.change_npc_phase_state(npc, item.a, 1 == item.b)
++  end
++  return true
++end
++
++local function coop_foe_step(B, now)
++  local queue = SceneMgr.v_coop_foe_queue
++  if nil == queue then
++    return
++  end
++  local i = 1
++  while i <= #queue do
++    local item = queue[i]
++    local done = false
++    if now >= item.due then
++      local ok, r = pcall(coop_foe_apply, B, item, now)
++      done = not ok or r
++      if not ok then
++        Log.Info("coop enemy action failed", tostring(item.op), tostring(r))
++      end
++    end
++    if done then
++      table.remove(queue, i)
++    else
++      i = i + 1
++    end
++  end
++end
++
++local function coop_apply_hp(npc, hp, now)
++  local cur = npc.attr_mgr:get_hp()
++  local target = math.max(1, hp)
++  local rising = target > cur + 0.5 and npc.v_coop_raise_until ~= nil and now <= npc.v_coop_raise_until
++  if target < cur - 0.5 or rising then
++    npc.v_coop_apply = true
++    npc.attr_mgr:change_attr(Config.ATTR_GROUP_TYPE.BASE, Config.CHAR_ATTR_TYPE.CHAR_HP, target - cur)
++    npc.v_coop_apply = false
++  end
++end
++
++function M:coop_prepare()
++  coop_hud_safe("clock reset", function()
++    coop_clock_stop(false)
++    coop_clock_hook()
++  end)
++  coop_hud_safe("result heading setup", coop_result_title_arm)
++  coop_hud_safe("collision guard", coop_collision_guard)
++  pcall(function()
++    for i = #coop_tags, 1, -1 do
++      local tg = coop_tags[i].v_coop_tag
++      if nil ~= tg and nil ~= tg.go then
++        UnityEngine.Object.Destroy(tg.go)
++      end
++      coop_tags[i].v_coop_tag = nil
++      table.remove(coop_tags, i)
++    end
++    local root = Global.ui_dynamic_canvas:get_hp_root_trans()
++    for i = root.childCount - 1, 0, -1 do
++      local c = root:GetChild(i)
++      if c.name == "CoopNameTag" then
++        UnityEngine.Object.Destroy(c.gameObject)
++      end
++    end
++    SceneMgr.v_coop_ult_until = nil
++    SceneMgr.v_coop_ult_caster = nil
++    SceneMgr.v_coop_missile_maker, SceneMgr.v_coop_mislog = nil, nil
++    SceneMgr.v_coop_kinlog, SceneMgr.v_coop_selflog = nil, nil
++    SceneMgr.v_coop_bypass = false
++    SceneMgr.v_coop_foe_queue = nil
++    for k in pairs(coop_foe_seen) do
++      coop_foe_seen[k] = nil
++    end
++    for k in pairs(coop_logged) do
++      coop_logged[k] = nil
++    end
++  end)
++  coop_try("synced start hold", coop_hold_install)
++  pcall(function()
++    local rpc = SceneMgr:get_scene_rpc()
++    if nil ~= rpc and nil == rpc.coop_abort then
++      function rpc.coop_expect(_, uuids)
++        if SceneMgr.v_coop_hold ~= nil then
++          SceneMgr.v_coop_hold.expect = uuids
++        end
++      end
++      
++      function rpc.coop_go(_)
++        coop_try("synced start go", function()
++          coop_hold_release("every player is ready")
++        end)
++      end
++      
++      function rpc.coop_engage(_)
++        coop_foes_release("every player's intro is over")
++      end
++      
++      function rpc.coop_died(_, npc_uuid)
++        local g = SceneMgr:pick_by_uuid(npc_uuid)
++        if nil == g or nil == g.state_manager then
++          return
++        end
++        g.v_coop_dead = true
++        g.v_coop_goal = nil
++        g.v_is_die = true
++        g.v_is_can_searched = false
++        g.v_battle_status = false
++        pcall(function()
++          g.skill_mgr:abort(Config.SKILL_ABORT_TYPE.FOECE | Config.SKILL_ABORT_TYPE.BREAK_ABORT)
++        end)
++        coop_try("ghost death", function()
++          local ac = g.state_manager:_get_act_ctrl()
++          local cfg = nil ~= ac and ac.v_motion_cfg or nil
++          local name = nil ~= cfg and (nil ~= cfg.die1 and "die1" or nil ~= cfg[Config.ACT_DEFINE.Die] and Config.ACT_DEFINE.Die) or nil
++          Log.Info("coop ghost death clip", tostring(name))
++          if name then
++            ac:try_action(name, 0, nil, nil, false)
++            ac:set_keep_end(0, true)
++          end
++        end)
++        coop_try("ghost freeze", function()
++          local sm = g.state_manager
++          if not sm.v_coop_frozen then
++            sm.v_coop_frozen = true
++            for _, fn in ipairs({
++              "on_beattack",
++              "to_fly_state",
++              "to_idle_state",
++              "to_move_state",
++              "to_run_state",
++              "to_attack_state",
++              "enter_state",
++              "try_action"
++            }) do
++              if type(sm[fn]) == "function" then
++                sm[fn] = function()
++                end
++              end
++            end
++            local ac2 = sm:_get_act_ctrl()
++            if nil ~= ac2 and type(ac2.try_action) == "function" then
++              function ac2.try_action()
++              end
++            end
++          end
++        end)
++      end
++      
++      function rpc.coop_exit(_)
++        NextFrameMgr:add_next_update(function()
++          pcall(function()
++            SceneMgr:set_player_control_off()
++            Global.joystick = false
++            Global.joystick_x = 0
++            Global.joystick_y = 0
++            Global.joystick_time = 0
++            Global.camera_joystick_x = 0
++            Global.camera_joystick_y = 0
++          end)
++          
++          local function cb()
++            Global.scene_mgr:on_enter_main_scene()
++            UIMgr:revert_cache_ui()
++          end
++          
++          pcall(function()
++            if TowerMgr:get_tower() ~= nil then
++              TowerMgr:on_exit_tower(cb)
++            else
++              cb()
++            end
++          end)
++        end)
++      end
++      
++      function rpc.coop_retry(_)
++        NextFrameMgr:add_next_update(function()
++          pcall(function()
++            SceneMgr:set_player_control_off()
++            Global.joystick = false
++            Global.joystick_x = 0
++            Global.joystick_y = 0
++            Global.joystick_time = 0
++            Global.camera_joystick_x = 0
++            Global.camera_joystick_y = 0
++          end)
++          SceneMgr.v_coop_retry_ok = true
++          
++          local function go()
++            pcall(function()
++              TowerMgr:restart_tower(nil, nil, nil, nil, true)
++            end)
++            SceneMgr.v_coop_retry_ok = false
++          end
++          
++          pcall(function()
++            if TowerMgr:get_tower() == nil then
++              go()
++            else
++              TowerMgr:get_fight_reward(go, true)
++            end
++          end)
++        end)
++      end
++      
++      function rpc.coop_abort(_, npc_uuid)
++        local npc = SceneMgr:pick_by_uuid(npc_uuid)
++        if nil ~= npc and nil ~= npc.skill_mgr then
++          npc.skill_mgr:abort(Config.SKILL_ABORT_TYPE.FOECE | Config.SKILL_ABORT_TYPE.BREAK_ABORT)
++        end
++      end
++      
++      function rpc.coop_teleport(_, npc_uuid, x, y, z, dir)
++        local npc = SceneMgr:pick_by_uuid(npc_uuid)
++        if nil ~= npc then
++          if nil ~= npc.skill_mgr and nil ~= npc.skill_mgr.v_cur_skill then
++            npc.v_coop_pending = {
++              x = x,
++              y = y,
++              z = z
++            }
++            return
++          end
++          npc:set_pos(x, y, z)
++          npc.v_coop_expect = nil
++          npc:face_dir(dir, true)
++        end
++      end
++      
++      function rpc.coop_bench(_, uuid)
++        coop_try("bench", function()
++          coop_bench_ghost(SceneMgr:pick_by_uuid(uuid))
++        end)
++      end
++      
++      function rpc.coop_unbench(_, uuid, x, y, z, dir)
++        coop_try("unbench", function()
++          coop_unbench_ghost(SceneMgr:pick_by_uuid(uuid), x, y, z, dir)
++        end)
++      end
++      
++      function rpc.coop_create_hero(self_, uuid, x, y, z, dir, entry, hero_id, weapon, level, name)
++        local ok, err = pcall(function()
++          local g = coop_make_ghost(uuid, x, y, z, dir, entry)
++          g.v_coop_owner = name
++          coop_name_tag(g, name)
++        end)
++        if not ok then
++          Log.Info("coop ghost hero failed, using the NPC puppet", tostring(err))
++          pcall(function()
++            rpc.create_npc_new(rpc, uuid, 9000000 + hero_id, x, y, z, dir, 1, level, nil, 0, "", tostring(weapon))
++          end)
++        end
++      end
++      
++      local orig_create_rpc = rpc.create_npc_new
++      
++      function rpc.create_npc_new(self_, npc_uuid, res_id, x, y, z, dir, abs_camp, ...)
++        local r = orig_create_rpc(self_, npc_uuid, res_id, x, y, z, dir, abs_camp, ...)
++        pcall(function()
++          if nil ~= npc_uuid and npc_uuid >= 890000 then
++            local n = SceneMgr:pick_by_uuid(npc_uuid)
++            if nil ~= n then
++              n.is_load_behavior = true
++              if 2 == abs_camp then
++                n.v_coop_enemy_copy = true
++                coop_guard(n, true)
++                coop_buff(n)
++              end
++            end
++          end
++        end)
++        return r
++      end
++      
++      function rpc.coop_cutin(_, npc_uuid, flag, scale)
++        local g = SceneMgr:pick_by_uuid(npc_uuid)
++        if nil == g or nil == g.time_mgr then
++          return
++        end
++        if 1 == flag then
++          SceneMgr.v_coop_bypass = true
++          pcall(function()
++            g.time_mgr:add_time_scale(scale, 3600, {magic_id = 2998000})
++          end)
++          SceneMgr.v_coop_bypass = false
++        else
++          pcall(function()
++            g.time_mgr:remove_time_scale(2998000)
++          end)
++        end
++      end
++      
++      function rpc.coop_set_hp(_, npc_uuid, hp)
++        local npc = SceneMgr:pick_by_uuid(npc_uuid)
++        if nil ~= npc and nil ~= npc.attr_mgr then
++          pcall(coop_apply_hp, npc, hp, GlobalTimeMgr:get_unscaled_time())
++        end
++      end
++      
++      function rpc.coop_foe(_, npc_uuid, op, a, b, data)
++        coop_try("enemy action in", function()
++          coop_foe_receive(npc_uuid, op, a, b, GlobalTimeMgr:get_unscaled_time(), data)
++        end)
++      end
++      
++      function rpc.coop_set_pos(_, npc_uuid, x, y, z, dir)
++        local npc = SceneMgr:pick_by_uuid(npc_uuid)
++        if nil ~= npc then
++          npc.v_coop_goal = {
++            x = x,
++            y = y,
++            z = z,
++            dir = dir
++          }
++        end
++      end
++      
++      function rpc.coop_act(_, npc_uuid, action, layer, loop)
++        local npc = SceneMgr:pick_by_uuid(npc_uuid)
++        if nil == npc or nil == npc.state_manager or type(action) ~= "string" then
++          return
++        end
++        if nil ~= npc.skill_mgr and nil ~= npc.skill_mgr.v_cur_skill then
++          return
++        end
++        pcall(function()
++          local ac = npc.state_manager:_get_act_ctrl()
++          if nil ~= ac and nil ~= ac.v_motion_cfg and nil ~= ac.v_motion_cfg[action] then
++            ac:try_action(action, layer or 0, nil, nil, 1 == loop)
++          end
++        end)
++      end
++      
++      function rpc.coop_hit(_, npc_uuid, dmg)
++        local npc = SceneMgr:pick_by_uuid(npc_uuid)
++        if nil == npc or nil == npc.attr_mgr or nil == dmg or dmg <= 0 then
++          return
++        end
++        pcall(function()
++          local ghost
++          for _, h in pairs(SceneMgr.v_operate_chars or {}) do
++            if h.v_coop_ghost then
++              ghost = h
++            end
++          end
++          npc.v_coop_apply = true
++          npc.attr_mgr:change_attr(Config.ATTR_GROUP_TYPE.BASE, Config.CHAR_ATTR_TYPE.CHAR_HP, -dmg, ghost)
++          npc.v_coop_apply = false
++        end)
++      end
++      
++      function rpc.coop_set_anim(_, npc_uuid, idx)
++        local npc = SceneMgr:pick_by_uuid(npc_uuid)
++        if nil ~= npc then
++          SceneMgr:set_model_animator(npc, idx)
++        end
++      end
++      
++      local orig_cast = rpc.cast_skill
++      
++      function rpc.cast_skill(self_, npc_uuid, target_uuid, skill_id, tx, tz)
++        local npc = SceneMgr:pick_by_uuid(npc_uuid)
++        if nil ~= npc and npc.v_coop_dead then
++          return
++        end
++        if coop_is_pup(npc) then
++          local ok, row = pcall(function()
++            return ShareRes.create("skill.skill")[skill_id]
++          end)
++          if ok and nil ~= row and 7 == row.SkillType then
++            return
++          end
++          if nil ~= npc.skill_mgr and nil ~= npc.skill_mgr.v_cur_skill and npc.skill_mgr.v_cur_skill.skill_id ~= skill_id then
++            pcall(function()
++              npc.skill_mgr:abort(Config.SKILL_ABORT_TYPE.FOECE | Config.SKILL_ABORT_TYPE.BREAK_ABORT)
++            end)
++          end
++          if COOP_GHOST_ACTS and npc.v_coop_script_loaded and coop_script_cast(npc, skill_id, tx, tz) then
++            return
++          end
++        end
++        return orig_cast(self_, npc_uuid, target_uuid, skill_id, tx, tz)
++      end
++      
++      local orig_move = rpc.move_to_pos
++      rpc.v_coop_orig_move = orig_move
++      
++      function rpc.move_to_pos(self_, npc_uuid, pos)
++        local npc = SceneMgr:pick_by_uuid(npc_uuid)
++        if coop_is_pup(npc) then
++          local now = GlobalTimeMgr:get_unscaled_time()
++          local prev = npc.v_coop_goal
++          local vx, vz = 0, 0
++          if nil ~= prev and nil ~= prev.t and now - prev.t > 0.01 and now - prev.t < 0.4 then
++            vx, vz = (pos.x - prev.x) / (now - prev.t), (pos.z - prev.z) / (now - prev.t)
++            local sp = math.sqrt(vx * vx + vz * vz)
++            if sp < 0.4 then
++              vx, vz = 0, 0
++            elseif sp > 12 then
++              vx, vz = vx / sp * 12, vz / sp * 12
++            else
++              vx, vz = 0.5 * vx + 0.5 * (prev.vx or 0), 0.5 * vz + 0.5 * (prev.vz or 0)
++            end
++          end
++          npc.v_coop_goal = {
++            x = pos.x,
++            y = pos.y,
++            z = pos.z,
++            dir = prev and prev.dir,
++            t = now,
++            vx = vx,
++            vz = vz
++          }
++          return
++        end
++        if nil ~= npc and nil ~= npc.skill_mgr and nil ~= npc.skill_mgr.v_cur_skill then
++          npc.v_coop_pending = {
++            x = pos.x,
++            y = pos.y,
++            z = pos.z
++          }
++          return
++        end
++        return orig_move(self_, npc_uuid, pos)
++      end
++    end
++  end)
++  pcall(function()
++    if SceneMgr.v_coop_wrapped == nil then
++      SceneMgr.v_coop_wrapped = true
++      local orig_create = SceneMgr.create_npc_new
++      
++      function SceneMgr.create_npc_new(mgr, res_id, x, y, z, dir, abs_camp, level, ext_args)
++        SceneMgr.v_coop_creating_for = 1 == abs_camp and SceneMgr.v_coop_script_ghost or nil
++        local ok_c, npc = pcall(orig_create, mgr, res_id, x, y, z, dir, abs_camp, level, ext_args)
++        SceneMgr.v_coop_creating_for = nil
++        if not ok_c then
++          error(npc, 0)
++        end
++        pcall(function()
++          if 1 == abs_camp and nil ~= npc and coop_ghost_context() then
++            npc.v_coop_ghost_made = SceneMgr.v_coop_script_ghost
++          end
++          if (1 == abs_camp or 2 == abs_camp and "host" == coop_role()) and nil ~= npc and nil ~= npc.uuid and npc.uuid < 880000 and not npc.v_coop_ghost_made and (not (res_id >= 10001001) or not (res_id <= 10001199)) then
++            local runner = SceneMgr:get_scene_logic_runner()
++            if nil ~= runner and nil ~= runner.coop_mine then
++              if 2 == abs_camp then
++                coop_guard(npc, false)
++                coop_act_hook(npc)
++                coop_buff(npc)
++              end
++              runner:coop_mine(npc, res_id, x, y, z, dir, level, abs_camp)
++            end
++          end
++        end)
++        return npc
++      end
++      
++      local function coop_active()
++        local runner = SceneMgr:get_scene_logic_runner()
++        return nil ~= runner and nil ~= runner.coop_mine
++      end
++      
++      local orig_pause = SceneMgr.set_game_pause
++      
++      function SceneMgr.set_game_pause(mgr, pause, no_click_feedback)
++        if coop_active() then
++          pause = false
++        end
++        return orig_pause(mgr, pause, no_click_feedback)
++      end
++      
++      local orig_gscale = GlobalTimeMgr.set_time_scale
++      
++      function GlobalTimeMgr.set_time_scale(tm, new_scale)
++        if coop_active() then
++          new_scale = 1
++        end
++        return orig_gscale(tm, new_scale)
++      end
++      
++      SceneMgr.v_coop_active_fn = coop_active
++      coop_try("behavior wrappers", function()
++        local B = require("manager.fight.behavior")
++        local o_ind, o_aim = B.get_indicator_pos, B.get_aim_pos
++        
++        function B.get_indicator_pos(key, ...)
++          local g = SceneMgr.v_coop_script_ghost
++          if nil ~= g and nil ~= g.v_coop_aim then
++            return g.v_coop_aim.x, g.v_coop_aim.z
++          end
++          return o_ind(key, ...)
++        end
++        
++        if nil ~= o_aim then
++          function B.get_aim_pos(...)
++            local g = SceneMgr.v_coop_script_ghost
++            
++            if nil ~= g and nil ~= g.v_coop_aim then
++              return g.v_coop_aim.x, g.v_coop_aim.z
++            end
++            return o_aim(...)
++          end
++        end
++        if B.get_area_pos ~= nil then
++          B.get_area_pos = coop_area_pos(B.get_area_pos)
++        end
++        coop_foe_install(B)
++        local o_listen = BehaviorMgr.listen_missile_mq
++        
++        function BehaviorMgr.listen_missile_mq(mgr, npc, mtype, missile_id, callback, instance)
++          if type(callback) == "function" and type(npc) == "table" and npc.is_hero ~= nil and npc:is_hero() then
++            callback = coop_owner_filter(callback, npc)
++          end
++          return o_listen(mgr, npc, mtype, missile_id, callback, instance)
++        end
++        
++        local o_load = BehaviorMgr.load
++        
++        local function coop_mod_key(f)
++          return tostring(f):gsub("/", "."):gsub("%.lua$", "")
++        end
++        
++        function BehaviorMgr.load(mgr, file, char, cb)
++          local g = nil ~= char and (char.v_coop_ghost_made or SceneMgr.v_coop_creating_for) or nil
++          if type(g) == "table" and g ~= char and not char.v_coop_ghost_made then
++            char.v_coop_ghost_made = g
++          end
++          if type(g) == "table" and nil ~= g.v_coop_world then
++            local world = g.v_coop_world
++            local key = coop_mod_key(file)
++            local priv = world.modules[key]
++            local made = false
++            if nil == priv then
++              made = coop_try("ghost npc module", function()
++                priv = world.import(key)
++              end)
++            end
++            pcall(function()
++              Log.Info("coop ghost npc load", tostring(char.character_cfg and char.character_cfg.NpcId), tostring(file), "key", key, "private", tostring(nil ~= priv), "new", tostring(made))
++            end)
++            if nil ~= priv then
++              local alias = tostring(file) .. "@ghost" .. tostring(g.uuid)
++              mgr.v_modules[alias] = priv
++              file = alias
++            end
++          end
++          return o_load(mgr, file, char, cb)
++        end
++        
++        local o_ing = B.is_hero_in_ground
++        if nil ~= o_ing then
++          function B.is_hero_in_ground(npc, ...)
++            if nil ~= npc and npc.v_coop_ghost then
++              return true
++            end
++            return o_ing(npc, ...)
++          end
++        end
++        local ui_words = {
++          "btn",
++          "button",
++          "icon",
++          "indicator",
++          "hud",
++          "cursor",
++          "camera",
++          "cam_",
++          "follow",
++          "focus",
++          "joystick",
++          "aim",
++          "charge",
++          "fight_ui",
++          "special_ui",
++          "point_fight_ui",
++          "switch_ui",
++          "ui_object",
++          "ui_obj",
++          "char_visible",
++          "pinch"
++        }
++        local ui_getters = {
++          get_joystick_target_pos = true,
++          get_aim_tar = true,
++          get_indicator_lock_tar = true,
++          get_button_cur_state = true,
++          get_aimed_camera_angle = true,
++          get_camera_view_type = true,
++          get_cur_camera_id = true,
++          get_battle_setting_camera_type = true,
++          get_focus_follow_speed = true,
++          get_camera_follow_target = true,
++          get_ui_object_self_active = true,
++          get_ui_obj_list = true,
++          get_unit_physical_button_cfg = true,
++          get_unit_logic_button_cfg = true
++        }
++        local ui_keep = {
++          get_aim_pos = true,
++          get_indicator_pos = true,
++          became_follower = true,
++          get_npc_cd_charge = true
++        }
++        local global_data_apis = {add_sub_magic = true, remove_sub_magic = true}
++        local silenced = 0
++        for name, fn in pairs(B) do
++          if type(name) == "string" and type(fn) == "function" and not ui_keep[name] and not name:find("became", 1, true) then
++            local hit = false
++            if ui_getters[name] or global_data_apis[name] then
++              hit = true
++            elseif name:sub(1, 4) ~= "get_" then
++              for _, w in ipairs(ui_words) do
++                if name:find(w, 1, true) then
++                  hit = true
++                  break
++                end
++              end
++            end
++            if hit then
++              silenced = silenced + 1
++              B[name] = function(...)
++                if SceneMgr.v_coop_script_ghost ~= nil then
++                  if global_data_apis[name] then
++                    local a1, a2 = ...
++                    pcall(function()
++                      SceneMgr.v_coop_data_blocked = SceneMgr.v_coop_data_blocked or {}
++                      local k = name .. " " .. tostring(a1)
++                      if not SceneMgr.v_coop_data_blocked[k] then
++                        SceneMgr.v_coop_data_blocked[k] = true
++                        Log.Info("coop ghost global fight data blocked", k, tostring(a2))
++                      end
++                    end)
++                  end
++                  return nil
++                end
++                return fn(...)
++              end
++            end
++          end
++        end
++        Log.Info("coop ghost ui apis silenced", tostring(silenced), "tag", COOP_LAYER_TAG)
++        coop_try("missile makers", function()
++          local SkillMgrClass = require("manager.fight.skillmgr")
++          local orig_task = SkillMgrClass.add_missile_task
++          
++          function SkillMgrClass.add_missile_task(skill_mgr, ...)
++            return coop_note_missile(orig_task, skill_mgr, ...)
++          end
++          
++          Log.Info("coop missile makers noted", "tag", COOP_LAYER_TAG)
++        end)
++        coop_try("event counters", function()
++          local orig_clear = BehaviorMgr.clear_all
++          
++          function BehaviorMgr.clear_all(mgr, ...)
++            pcall(function()
++              local stuck = {}
++              for name, count in pairs(mgr.v_fun_call_count or {}) do
++                if count > 0 then
++                  stuck[#stuck + 1] = tostring(name) .. "=" .. tostring(count)
++                end
++              end
++              if #stuck > 0 then
++                Log.Info("coop event counters left stuck, reset", table.concat(stuck, " "))
++                mgr.v_fun_call_count = {}
++              end
++            end)
++            return orig_clear(mgr, ...)
++          end
++        end)
++        coop_try("off-field ghosts", function()
++          for _, name in ipairs({
++            "on_hero_showup_or_back",
++            "on_hero_enter_ground_state"
++          }) do
++            local orig_ev = BehaviorMgr[name]
++            BehaviorMgr[name] = function(mgr, ...)
++              return coop_hero_event(orig_ev, name, mgr, ...)
++            end
++          end
++          local HeroClass = require("obj.hero")
++          local orig_hupdate = HeroClass.update
++          
++          function HeroClass.update(hero, ...)
++            return coop_hero_update(orig_hupdate, hero, ...)
++          end
++          
++          local orig_state = SceneMgr.change_hero_state
++          
++          function SceneMgr.change_hero_state(mgr, ...)
++            return coop_hero_state(orig_state, mgr, ...)
++          end
++          
++          Log.Info("coop off-field ghosts kept", "tag", COOP_LAYER_TAG)
++        end)
++        coop_try("ghost cut-ins", function()
++          local LinkMgrClass = require("gamelogic.fight.skill_link_mgr")
++          local orig_queue = LinkMgrClass.add_skill_effect
++          
++          function LinkMgrClass.add_skill_effect(link_mgr, ...)
++            return coop_cutin_queue(orig_queue, link_mgr, ...)
++          end
++          
++          Log.Info("coop ghost cut-ins isolated", "tag", COOP_LAYER_TAG)
++        end)
++        coop_try("ghost barrier", function()
++          local MagicBaseClass = require("manager.magic.magic_imp.magic_base")
++          local shield_type = require("cs_share.magic_def").MAGIC_TYPE.HpShield
++          local orig_fx = MagicBaseClass.owner_add_effect
++          
++          function MagicBaseClass.owner_add_effect(magic, ...)
++            return coop_own_barrier(orig_fx, magic, shield_type, ...)
++          end
++        end)
++        coop_try("pool tags", function()
++          local Pool = require("manager.scene.scene_npc_pool_mgr")
++          local orig_release = Pool.release_npc
++          
++          function Pool.release_npc(pool, npc, ...)
++            local r = table.pack(orig_release(pool, npc, ...))
++            if "table" == type(npc) then
++              npc.v_coop_ghost_made = nil
++            end
++            return table.unpack(r, 1, r.n)
++          end
++        end)
++        coop_try("ghost shields", function()
++          local God = require("obj.god")
++          local orig_add = God.add_overall_shield
++          
++          function God.add_overall_shield(god, ...)
++            return coop_pool_shield(orig_add, god, ...)
++          end
++          
++          Log.Info("coop ghost shields isolated", "tag", COOP_LAYER_TAG)
++        end)
++        coop_try("ghost self events", function()
++          for _, name in ipairs({
++            "on_magic_begin",
++            "on_magic_end"
++          }) do
++            local orig_ev = BehaviorMgr[name]
++            BehaviorMgr[name] = function(mgr, ...)
++              return coop_self_event(mgr, name, orig_ev, ...)
++            end
++          end
++          Log.Info("coop ghost self events routed", "tag", COOP_LAYER_TAG)
++        end)
++        coop_try("kin filter", function()
++          local o_add = BehaviorMgr._add_event_listener
++          
++          function BehaviorMgr._add_event_listener(mgr, instance)
++            coop_try("kin wrap", function()
++              if not rawget(instance, "v_coop_kin_wrapped") then
++                coop_kin_wrap(instance)
++                coop_missile_wrap(instance)
++              end
++            end)
++            return o_add(mgr, instance)
++          end
++          
++          local sets, existing = 0, 0
++          for _, name in ipairs({
++            "on_magic_begin",
++            "on_magic_end",
++            "on_missile_begin_pos",
++            "on_missile_end_pos",
++            "on_missile_collide",
++            "on_npc_born",
++            "on_npc_removed"
++          }) do
++            for _, key in ipairs({
++              "v_" .. name .. "s",
++              "v_" .. name .. "s2"
++            }) do
++              local set = BehaviorMgr[key]
++              if type(set) == "table" then
++                sets = sets + 1
++                for instance in pairs(set) do
++                  if not rawget(instance, "v_coop_kin_wrapped") then
++                    coop_kin_wrap(instance)
++                    coop_missile_wrap(instance)
++                    existing = existing + 1
++                  end
++                end
++              end
++            end
++          end
++          Log.Info("coop kin filter installed", "sets", tostring(sets), "existing", tostring(existing), "tag", COOP_LAYER_TAG)
++        end)
++        local o_lbm = BehaviorMgr.listen_button_mq
++        if nil ~= o_lbm then
++          function BehaviorMgr.listen_button_mq(mgr, btype, npc, callback, instance)
++            if type(npc) == "table" and npc.v_coop_ghost then
++              return
++            end
++            return o_lbm(mgr, btype, npc, callback, instance)
++          end
++        end
++        local o_cbf = BehaviorMgr.call_behavior_fun
++        
++        function BehaviorMgr.call_behavior_fun(mgr, role, fun_name, ...)
++          if nil ~= role and role.v_coop_ghost then
++            return coop_in_ghost(role, o_cbf, mgr, role, fun_name, ...)
++          end
++          return o_cbf(mgr, role, fun_name, ...)
++        end
++      end)
++      local orig_show_retry = TowerMgr.is_need_show_re_fight_btn
++      
++      function TowerMgr.is_need_show_re_fight_btn(tm, ...)
++        if coop_joint_guest() then
++          return false
++        end
++        return orig_show_retry(tm, ...)
++      end
++      
++      local orig_reward = TowerMgr.get_fight_reward
++      
++      function TowerMgr.get_fight_reward(tm, callback, is_again_challenge, ...)
++        if is_again_challenge and coop_joint_guest() and not SceneMgr.v_coop_retry_ok then
++          return
++        end
++        return orig_reward(tm, callback, is_again_challenge, ...)
++      end
++      
++      local orig_restart = TowerMgr.restart_tower
++      
++      function TowerMgr.restart_tower(tm, ...)
++        if coop_joint_guest() and not SceneMgr.v_coop_retry_ok then
++          return
++        end
++        return orig_restart(tm, ...)
++      end
++      
++      local caster_slow = {}
++      local orig_gadd = GlobalTimeMgr.add_global_time_scale
++      
++      function GlobalTimeMgr.add_global_time_scale(tm, new_scale)
++        local index = orig_gadd(tm, new_scale)
++        pcall(function()
++          local caster = SceneMgr.v_coop_ult_caster
++          if coop_active() and nil ~= new_scale and new_scale < 1 and nil ~= caster and (SceneMgr.v_coop_ult_until or 0) > GlobalTimeMgr:get_unscaled_time() then
++            local magic = 2999000 + index
++            SceneMgr.v_coop_bypass = true
++            caster.time_mgr:add_time_scale(new_scale, 3600, {magic_id = magic})
++            SceneMgr.v_coop_bypass = false
++            local mine = not caster.v_coop_ghost
++            caster_slow[index] = {
++              char = caster,
++              magic = magic,
++              mine = mine
++            }
++            if mine then
++              pcall(function()
++                caster.magic_mgr:add_magic(caster, 1999332)
++                caster.magic_mgr:add_magic(caster, 1999333)
++              end)
++              SceneMgr:c2gs_call_scene("coop_cutin", 1, caster:get_npc_id(), new_scale)
++            end
++          end
++        end)
++        SceneMgr.v_coop_bypass = false
++        return index
++      end
++      
++      local orig_grem = GlobalTimeMgr.remove_globale_time_scale
++      
++      function GlobalTimeMgr.remove_globale_time_scale(tm, index)
++        local rec = caster_slow[index]
++        if nil ~= rec then
++          caster_slow[index] = nil
++          pcall(function()
++            rec.char.time_mgr:remove_time_scale(rec.magic)
++          end)
++          if rec.mine then
++            pcall(function()
++              rec.char.magic_mgr:remove_magic_by_id(1999332)
++              rec.char.magic_mgr:remove_magic_by_id(1999333)
++            end)
++            SceneMgr:c2gs_call_scene("coop_cutin", 0, rec.char:get_npc_id(), 1)
++          end
++        end
++        return orig_grem(tm, index)
++      end
++      
++      local orig_anim = SceneMgr.set_model_animator
++      
++      function SceneMgr.set_model_animator(mgr, npc, idx)
++        orig_anim(mgr, npc, idx)
++        pcall(function()
++          if nil ~= npc and not npc.v_coop_ghost and nil ~= npc.is_hero and npc:is_hero() then
++            local runner = SceneMgr:get_scene_logic_runner()
++            if nil ~= runner and nil ~= runner.coop_mine then
++              SceneMgr:c2gs_call_scene("coop_anim", npc:get_npc_id(), idx or 0)
++            end
++          end
++        end)
++      end
++    end
++  end)
++  pcall(function()
++    local chars = ShareRes.create("character.character")
++    local lists = ShareRes.create("character.skill_list")
++    for id = 1001001, 1001199 do
++      local row = chars[id]
++      if nil ~= row and nil == chars[9000000 + id] then
++        local c = {}
++        for k, v in pairs(row) do
++          c[k] = v
++        end
++        c.NpcId = 9000000 + id
++        c.AttribId = 1002001
++        c.BornMagic = {}
++        c.UltWorldFreezeTime = 0
++        c.UltCloseUp = 0
++        chars[9000000 + id] = c
++        local src = lists[id]
++        if nil ~= src then
++          local l = {}
++          for k, v in pairs(src) do
++            l[k] = v
++          end
++          lists[9000000 + id] = l
++        end
++      end
++    end
++  end)
++end
++
++function M:coop_ai(monster)
++  pcall(function()
++    local ai_id
++    local t = TowerMgr ~= nil and TowerMgr:get_tower() or nil
++    if nil ~= t then
++      ai_id = t:get_behavior_ai_param()
++    end
++    ai_id = ai_id or ShareRes.get_comm_value("BaheviorAiId")
++    if nil ~= monster and nil ~= ai_id then
++      monster:set_ai_group_id(ai_id)
++      monster:set_ai_group(0)
++    end
++  end)
++end
++
++function M:coop_is_guest()
++  return "guest" == coop_role()
++end
++
++function M:coop_wave_pick()
++  local seed
++  pcall(function()
++    local act = ActivityMgr:get_online_battle_act()
++    seed = nil ~= act and nil ~= act.v_fight_info and act.v_fight_info.random_seed
++  end)
++  if type(seed) ~= "number" then
++    return math.random(1, 2)
++  end
++  return seed % 2 + 1
++end
++
++function M:coop_mine(npc, res_id, x, y, z, dir, level, camp)
++  pcall(function()
++    local q = npc:get_pos_vec3()
++    x, y, z = q.x, q.y, q.z
++    dir = npc:get_dir() or dir
++  end)
++  x, y, z, dir = x or 0, y or 0, z or 0, dir or 0
++  self.v_coop_mine = self.v_coop_mine or {}
++  local hp
++  pcall(function()
++    hp = npc.attr_mgr:get_hp()
++  end)
++  if 2 == camp then
++    hp = nil
++  end
++  self.v_coop_mine[npc.uuid] = {
++    npc = npc,
++    x = x,
++    z = z,
++    dir = dir,
++    camp = camp or 1,
++    hp = hp,
++    t0 = GlobalTimeMgr:get_unscaled_time()
++  }
++  SceneMgr:c2gs_call_scene("coop_npc_new", npc.uuid, res_id, x, y, z, dir, level or 1, camp or 1, hp or 0)
++end
++
++function M:coop_notime(hero)
++  pcall(function()
++    local cls = hero
++    while nil ~= cls and nil == rawget(cls, "on_dead") do
++      local mt = getmetatable(cls)
++      cls = mt and mt.__index
++      if type(cls) ~= "table" then
++        cls = nil
++      end
++    end
++    if nil ~= cls and not rawget(cls, "__coop_dead_hook") then
++      local orig_dead = cls.on_dead
++      
++      function cls.on_dead(self_, ...)
++        pcall(function()
++          if not self_.v_coop_ghost and SceneMgr.v_coop_active_fn ~= nil and SceneMgr.v_coop_active_fn() then
++            Log.Info("coop hero died, reported to the partner")
++            SceneMgr:c2gs_call_scene("coop_died")
++          end
++        end)
++        return orig_dead(self_, ...)
++      end
++      
++      cls.__coop_dead_hook = true
++    end
++  end)
++  pcall(function()
++    local cls = hero.time_mgr
++    while nil ~= cls and nil == rawget(cls, "add_time_scale") do
++      local mt = getmetatable(cls)
++      cls = mt and mt.__index
++      if type(cls) ~= "table" then
++        cls = nil
++      end
++    end
++    if nil ~= cls and nil == rawget(cls, "__coop_notime") then
++      cls.__coop_notime = true
++      local orig_add = cls.add_time_scale
++      
++      function cls.add_time_scale(tmgr, scale, duration, scale_data)
++        if SceneMgr.v_coop_active_fn ~= nil and SceneMgr.v_coop_active_fn() then
++          local keep = SceneMgr.v_coop_bypass == true
++          pcall(function()
++            local owner = tmgr.v_char
++            local is_hero = nil ~= owner and nil ~= owner.is_hero and owner:is_hero()
++            if nil ~= owner and not is_hero and (not scale_data or not scale_data.is_global) and (SceneMgr.v_coop_ult_until or 0) > GlobalTimeMgr:get_unscaled_time() then
++              keep = true
++            end
++          end)
++          if not keep then
++            scale = 1
++          end
++        end
++        return orig_add(tmgr, scale, duration, scale_data)
++      end
++      
++      local scls = hero.skill_mgr
++      while nil ~= scls and nil == rawget(scls, "cast_skill") do
++        local mt = getmetatable(scls)
++        scls = mt and mt.__index
++        if type(scls) ~= "table" then
++          scls = nil
++        end
++      end
++      if nil ~= scls and nil == rawget(scls, "__coop_ult") then
++        scls.__coop_ult = true
++        local orig_cast_skill = scls.cast_skill
++        
++        function scls.cast_skill(smgr, skill_id, ...)
++          pcall(function()
++            local c = smgr.v_char
++            if nil ~= c and nil ~= c.is_hero and c:is_hero() and nil ~= SceneMgr.v_coop_active_fn and SceneMgr.v_coop_active_fn() then
++              local row = ShareRes.create("skill.skill")[skill_id]
++              if nil ~= row and 5 == row.SkillType then
++                SceneMgr.v_coop_ult_until = GlobalTimeMgr:get_unscaled_time() + (row.BeforeTime or 0) + (row.CastTime or 0) + (row.AfterTime or 0)
++                SceneMgr.v_coop_ult_caster = c
++              end
++            end
++          end)
++          return orig_cast_skill(smgr, skill_id, ...)
++        end
++      end
++      local mcls = hero.magic_mgr
++      while nil ~= mcls and nil == rawget(mcls, "add_magic") do
++        local mt = getmetatable(mcls)
++        mcls = mt and mt.__index
++        if type(mcls) ~= "table" then
++          mcls = nil
++        end
++      end
++      if nil ~= mcls and nil == rawget(mcls, "__coop_nocutin") then
++        mcls.__coop_nocutin = true
++        local orig_add_magic = mcls.add_magic
++        
++        function mcls.add_magic(mmgr, attacker, magic_id, ...)
++          local c = mmgr.v_char
++          if nil ~= c and c.v_coop_ghost and nil ~= c.character_cfg and magic_id == c.character_cfg.UltCloseUp then
++            return
++          end
++          local ok, kept_off = pcall(coop_foreign_state, attacker, c, magic_id)
++          if ok and kept_off then
++            return
++          end
++          return orig_add_magic(mmgr, attacker, magic_id, ...)
++        end
++      end
++      local orig_pause_time = cls.pause_time
++      
++      function cls.pause_time(tmgr, pause)
++        if SceneMgr.v_coop_active_fn ~= nil and SceneMgr.v_coop_active_fn() then
++          pause = false
++        end
++        return orig_pause_time(tmgr, pause)
++      end
++    end
++  end)
++end
++
++local function coop_ghost_targetable(ghost)
++  return not ghost.v_coop_benched and not ghost.v_coop_dead
++end
++
++function M:coop_frame()
++  if SceneMgr.v_coop_clock then
++    coop_try("stage clock", function()
++      if TowerMgr:is_fight_end() then
++        coop_clock_stop(false)
++      end
++    end)
++  end
++  coop_try("enemy actions", function()
++    coop_foe_step(require("manager.fight.behavior"), GlobalTimeMgr:get_unscaled_time())
++  end)
++  for _, h in pairs(SceneMgr.v_operate_chars or {}) do
++    if h.v_coop_ghost then
++      h.v_is_can_searched = coop_ghost_targetable(h)
++    end
++  end
++  for _, h in pairs(SceneMgr.v_operate_chars or {}) do
++    if h.v_coop_ghost and not h.v_coop_benched then
++      coop_try("frame anchor", function()
++        local e = h.v_coop_expect
++        local busy = h.skill_mgr ~= nil and nil ~= h.skill_mgr.v_cur_skill
++        if nil ~= e and not busy then
++          local q = h:get_pos_vec3()
++          if math.abs(q.x - e.x) > 0.002 or math.abs(q.z - e.z) > 0.002 then
++            h:set_pos(e.x, q.y, e.z)
++          end
++        end
++      end)
++    end
++  end
++  for _, tbl in ipairs({
++    SceneMgr.v_npc_map or {},
++    SceneMgr.v_operate_chars or {}
++  }) do
++    for _, n in pairs(tbl) do
++      local g = n.v_coop_goal
++      if nil ~= g then
++        coop_try("frame move", function()
++          if n.v_coop_dead then
++            return
++          end
++          if n:is_destroy() then
++            n.v_coop_goal = nil
++            return
++          end
++          local q = n:get_pos_vec3()
++          local dx, dz = g.x - q.x, g.z - q.z
++          local dist = math.sqrt(dx * dx + dz * dz)
++          local busy = nil ~= n.skill_mgr and nil ~= n.skill_mgr.v_cur_skill
++          local mc = n.role_move_ctrl
++          local dt = Global.delta_time or 0.016
++          if dt > 0.1 then
++            dt = 0.1
++          end
++          if n.v_coop_ghost then
++            if nil ~= g.t then
++              local age = GlobalTimeMgr:get_unscaled_time() - g.t
++              local ext = age <= 0.06 and age or age < 0.15 and 0.06 or 0
++              dx, dz = g.x + (g.vx or 0) * ext - q.x, g.z + (g.vz or 0) * ext - q.z
++              dist = math.sqrt(dx * dx + dz * dz)
++            end
++            if dist > 3 then
++              n:set_pos(g.x, g.y or q.y, g.z)
++              n.v_coop_moving = false
++            elseif busy then
++              n.v_coop_moving = false
++            elseif dist > (n.v_coop_moving and 0.1 or 0.25) then
++              local step = math.min(dist, math.max(dist / 0.12, 2.5) * dt)
++              n:set_pos(q.x + dx / dist * step, g.y or q.y, q.z + dz / dist * step)
++              local travel = n.v_coop_travel
++              if (g.vx or 0) * (g.vx or 0) + (g.vz or 0) * (g.vz or 0) > 1 then
++                travel = math.atan(g.vx, g.vz) * 57.29578
++              elseif dist > 0.8 or nil == travel then
++                travel = math.atan(dx, dz) * 57.29578
++              end
++              n.v_coop_travel = travel
++              if not n.v_coop_turn_logged then
++                n.v_coop_turn_logged = true
++                Log.Info("coop ghost turn", tostring(g.dir), tostring(travel))
++              end
++              n:set_target_dir(travel)
++              if not n.state_manager:is_moving_state() then
++                n.state_manager:to_move_state()
++              end
++              n.v_coop_moving = true
++            elseif n.v_coop_moving then
++              n.v_coop_moving = false
++              if n.state_manager:is_moving_state() then
++                n.state_manager:to_idle_state()
++              end
++              if nil ~= g.dir then
++                n:face_dir(g.dir, true)
++              end
++            end
++            return
++          end
++          if dist > 3 then
++            n:set_pos(g.x, g.y or q.y, g.z)
++            if nil ~= mc then
++              mc:stop_move()
++            end
++            n.v_coop_moving = false
++          elseif busy then
++            n.v_coop_moving = false
++          elseif nil ~= mc and dist > (n.v_coop_moving and 0.12 or 0.3) then
++            local sp = nil ~= n.character_cfg and n.character_cfg.Speed
++            if nil ~= sp and (sp[1] or 0) > 0 and n:get_move_type() ~= Config.ROLE_MOVE_TYPE.forward then
++              n:update_move_type(Config.ROLE_MOVE_TYPE.forward)
++            end
++            mc:move_by_dir(dx / dist, dz / dist)
++            n.v_coop_moving = true
++            if nil ~= g.dir then
++              n:face_dir(g.dir, true)
++            end
++            if dist > 1.2 then
++              local extra = math.min(dist - 1.0, (dist - 1.0) * 4 * dt)
++              n:set_pos(q.x + dx / dist * extra, q.y, q.z + dz / dist * extra)
++            end
++          elseif n.v_coop_moving then
++            n.v_coop_moving = false
++            if nil ~= mc then
++              mc:stop_move()
++            end
++            if n.state_manager:is_moving_state() then
++              n.state_manager:to_idle_state()
++            end
++            if nil ~= g.dir then
++              n:face_dir(g.dir, true)
++            end
++          end
++        end)
++      end
++    end
++  end
++  for _, h in pairs(SceneMgr.v_operate_chars or {}) do
++    if h.v_coop_ghost and not h.v_coop_benched then
++      coop_try("frame anchor save", function()
++        local q = h:get_pos_vec3()
++        h.v_coop_expect = {
++          x = q.x,
++          z = q.z
++        }
++      end)
++    end
++  end
++  for i = #coop_tags, 1, -1 do
++    local h = coop_tags[i]
++    local tg = h.v_coop_tag
++    coop_try("frame tag", function()
++      if h:is_destroy() then
++        if nil ~= tg and nil ~= tg.go then
++          UnityEngine.Object.Destroy(tg.go)
++        end
++        table.remove(coop_tags, i)
++      elseif nil ~= tg and h.v_coop_benched then
++        tg.go:SetActive(false)
++      elseif nil ~= tg then
++        local ap = h.transform
++        if nil == ap and nil ~= h.gameobj then
++          ap = h.gameobj.transform
++        end
++        if nil == ap then
++          tg.miss = (tg.miss or 0) + 1
++          tg.go:SetActive(false)
++          if tg.miss > 90 then
++            UnityEngine.Object.Destroy(tg.go)
++            h.v_coop_tag = nil
++            table.remove(coop_tags, i)
++          end
++          return
++        end
++        tg.miss = 0
++        if not tg.go.activeSelf then
++          tg.go:SetActive(true)
++        end
++        local off = 2.1
++        local cam = Global.camera:get_camera()
++        local cv = Global.ui_dynamic_canvas
++        if not tg.dbg then
++          tg.dbg = true
++          Log.Info("coop tag follow", nil ~= ap, nil ~= tg.rect, nil ~= cam, nil ~= cv)
++        end
++        local check_z = Global.camera:get_camera_mode() == Config.CAMERA_VIEW_TYPE.SHOULDER
++        CSHelper.SetUIToBindTransPos(cam, ap, tg.rect, off, cv:get_rect_size_delta_x(), cv:get_rect_size_delta_y(), check_z)
++        if not tg.ok then
++          tg.ok = true
++          local ap2 = tg.rect.anchoredPosition
++          Log.Info("coop tag placed", tostring(ap2.x), tostring(ap2.y), tostring(cv:get_rect_size_delta_x()), tostring(cv:get_rect_size_delta_y()), tostring(tg.go.activeInHierarchy))
++        end
++      end
++    end)
++  end
++  pcall(function()
++    for uuid, rec in pairs(self.v_coop_mine or {}) do
++      if 2 == rec.camp and rec.npc ~= nil and not rec.npc:is_destroy() then
++        local sm = rec.npc.state_manager
++        if nil ~= sm and nil ~= sm.v_coop_forget_actions and nil ~= rec.npc.skill_mgr and nil ~= rec.npc.skill_mgr.v_cur_skill then
++          sm.v_coop_forget_actions()
++        end
++      end
++      coop_foe_hp_due(rec, GlobalTimeMgr:get_unscaled_time())
++      if rec.hp_dirty and 2 == rec.camp and rec.npc ~= nil and not rec.npc:is_destroy() and GlobalTimeMgr:get_unscaled_time() - (rec.t0 or 0) > 0.6 then
++        rec.hp_dirty = false
++        local hp = rec.npc.attr_mgr:get_hp()
++        if nil == rec.hp or math.abs(hp - rec.hp) > 0.5 then
++          rec.hp = hp
++          SceneMgr:c2gs_call_scene("coop_npc_hp", uuid, hp)
++        end
++      end
++    end
++  end)
++end
++
++function M:coop_tick()
++  local now = GlobalTimeMgr:get_unscaled_time()
++  if self.v_coop_next and now < self.v_coop_next then
++    return
++  end
++  self.v_coop_next = now + 0.05
++  coop_try("synced start step", function()
++    coop_hold_step(now)
++  end)
++  coop_try("enemy attack hold", function()
++    coop_foes_step(self, now)
++  end)
++  local held = SceneMgr.v_coop_hold ~= nil
++  if held and type(self.v_coop_intro_inv) == "number" then
++    self.v_coop_intro_inv = now
++  end
++  local hero = Global.hero
++  if nil ~= hero and not self.v_coop_notime_done then
++    self.v_coop_notime_done = true
++    self:coop_notime(hero)
++  end
++  if nil ~= hero and nil == self.v_coop_intro_inv then
++    self.v_coop_intro_inv = now
++    pcall(function()
++      hero.magic_mgr:add_magic(hero, 1999332)
++      hero.magic_mgr:add_magic(hero, 1999333)
++    end)
++  elseif nil ~= hero and self.v_coop_intro_inv ~= true and (self.v_coop_ready_sent or now - self.v_coop_intro_inv > 12) then
++    self.v_coop_intro_inv = true
++    pcall(function()
++      hero.magic_mgr:remove_magic_by_id(1999332)
++      hero.magic_mgr:remove_magic_by_id(1999333)
++    end)
++  end
++  if nil ~= hero and not held and not self.v_coop_lv_logged then
++    self.v_coop_lv_n = (self.v_coop_lv_n or 0) + 1
++    pcall(function()
++      local done = true
++      for _, h in pairs(SceneMgr:get_hero_list() or {}) do
++        local b = h:get_behavior()
++        if nil == b then
++          done = false
++        elseif not h.v_coop_lv_done then
++          h.v_coop_lv_done = true
++          Log.Info("coop local levels", tostring(h.character_cfg.NpcId), "trace", tostring(b.traceLv), "destiny", tostring(b.destinyLv), "weapon", tostring(b.spWeapon and b.spWeapon.lv))
++        end
++      end
++      if done or self.v_coop_lv_n > 400 then
++        self.v_coop_lv_logged = true
++      end
++    end)
++  end
++  if nil ~= hero and not held and not self.v_coop_ready_sent then
++    local free = false
++    pcall(function()
++      free = SceneMgr.v_player_control == true and hero.skill_mgr.v_cur_skill == nil and (hero.state_manager:is_idle_state() or hero.state_manager:is_moving_state())
++    end)
++    local ok_acting, acting = pcall(coop_acting, hero)
++    if ok_acting and acting then
++      self.v_coop_ready_sent = true
++      SceneMgr:c2gs_call_scene("coop_ready")
++    elseif free then
++      self.v_coop_free_since = self.v_coop_free_since or now
++      if now - self.v_coop_free_since >= 0.5 then
++        self.v_coop_ready_sent = true
++        SceneMgr:c2gs_call_scene("coop_ready")
++      end
++    else
++      self.v_coop_free_since = nil
++    end
++  end
++  if nil ~= hero then
++    pcall(function()
++      local p = hero:get_pos_vec3()
++      local d = hero:get_dir()
++      local hid = hero:get_npc_id()
++      local last = self.v_coop_last
++      local moved = nil == last or last[5] ~= hid or math.abs(p.x - last[1]) > 0.05 or math.abs(p.z - last[3]) > 0.05 or math.abs(d - last[4]) > 1
++      if moved or now - (self.v_coop_sent or 0) > 1 then
++        self.v_coop_last = {
++          p.x,
++          p.y,
++          p.z,
++          d,
++          hid
++        }
++        self.v_coop_sent = now
++        local wid = 0
++        pcall(function()
++          wid = hero:get_weapon_id() or 0
++        end)
++        SceneMgr:c2gs_call_scene("coop_pos", p.x, p.y, p.z, d, hero.uuid, hid, wid)
++      end
++    end)
++  end
++  pcall(function()
++    for uuid, rec in pairs(self.v_coop_mine or {}) do
++      local npc = rec.npc
++      if nil == npc or npc:is_destroy() then
++        self.v_coop_mine[uuid] = nil
++      else
++        local p = npc:get_pos_vec3()
++        local d = npc:get_dir()
++        if math.abs(p.x - rec.x) > 0.05 or math.abs(p.z - rec.z) > 0.05 or math.abs(d - rec.dir) > 1 then
++          rec.x, rec.z, rec.dir = p.x, p.z, d
++          SceneMgr:c2gs_call_scene("coop_npc_pos", uuid, p.x, p.y, p.z, d)
++        end
++        if 2 == rec.camp and now - (rec.t0 or 0) > 0.6 then
++          pcall(function()
++            local hp = npc.attr_mgr:get_hp()
++            if rec.hp == nil or math.abs(hp - rec.hp) > 0.5 then
++              rec.hp = hp
++              SceneMgr:c2gs_call_scene("coop_npc_hp", uuid, hp)
++            end
++          end)
++        end
++      end
++    end
++  end)
++  pcall(function()
++    for _, tbl in ipairs({
++      SceneMgr.v_npc_map or {},
++      SceneMgr.v_operate_chars or {}
++    }) do
++      for _, npc in pairs(tbl) do
++        if coop_is_pup(npc) then
++          if npc.v_coop_pending ~= nil and nil ~= npc.skill_mgr and nil == npc.skill_mgr.v_cur_skill then
++            local pd = npc.v_coop_pending
++            npc.v_coop_pending = nil
++            local q = npc:get_pos_vec3()
++            local rpc = SceneMgr:get_scene_rpc()
++            if (pd.x - q.x) * (pd.x - q.x) + (pd.z - q.z) * (pd.z - q.z) > 16 then
++              npc:set_pos(pd.x, pd.y, pd.z)
++              npc.v_coop_expect = nil
++            elseif nil ~= rpc and nil ~= rpc.v_coop_orig_move then
++              rpc.v_coop_orig_move(rpc, npc.uuid, {
++                x = pd.x,
++                y = pd.y,
++                z = pd.z
++              })
++            end
++          end
++          if not npc.v_coop_ghost and not npc.v_coop_idle_done and nil ~= npc.gameobj and nil ~= npc.state_manager then
++            npc.v_coop_idle_done = true
++            npc.state_manager:to_idle_state(true)
++          end
++          if not npc.v_coop_ghost and not npc.v_coop_weapon_done and nil ~= npc.gameobj and nil ~= npc.weapon_mgr then
++            npc.v_coop_seen = npc.v_coop_seen or now
++            if now - npc.v_coop_seen > 1 then
++              npc.v_coop_weapon_done = true
++              local params = npc:get_params()
++              local wid = params and params[1]
++              Log.Info("coop puppet weapon", npc.character_cfg.NpcId, wid)
++              if wid and wid > 0 then
++                npc.weapon_mgr:change_weapon(wid)
++              end
++            end
++          end
++        end
++      end
++    end
++  end)
+ end
+ 
+ return M
+ 

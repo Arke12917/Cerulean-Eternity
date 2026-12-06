@@ -1,0 +1,50 @@
+# Patch record #27: XLS/activity/ponder_maze_node_option.lua: the four platform battle options' Chinese
+# Why: Time and Thoughts battle options 19-22 (chapter points 610011-610014, the `minigame/8001xx-8002xx` platform
+# stages) hold `Param[3] = "在限定时间内通过平台"` (a literal Chinese string, "Pass the platform within the time limit") where
+# every other battle option holds a text key (17605 / 17476, both translated in Global). The battle intro screen
+# (`ui_maze_game_battle_tips`) puts `Param[3]` into "Completion requirements" verbatim, so it was Chinese on Global and
+# the hybrid iOS client (user screenshot, 2026-10-30).
+# Fix: the string constant of the compiled chunk becomes the English literal `Pass the platforms within the time limit`
+# (40 characters: still a short string, only the constant's size byte changes). No key for that sentence exists in the
+# English tables. CN Android keeps the Chinese (its own luaconfig): not applicable.
+patch: 20
+title: XLS/activity/ponder_maze_node_option.lua: the four platform battle options' Chinese [mazetext]
+pack: luaconfig
+chunk: XLS/activity/ponder_maze_node_option.lua
+targets: global ios
+@@
+     OptionType = 3,
+     Param = {
+       610011,
+-      [3] = "\229\156\168\233\153\144\229\174\154\230\151\182\233\151\180\229\134\133\233\128\154\232\191\135\229\185\179\229\143\176"
++      [3] = "Pass the platforms within the time limit"
+     }
+   },
+   {
+@@
+     OptionType = 3,
+     Param = {
+       610012,
+-      [3] = "\229\156\168\233\153\144\229\174\154\230\151\182\233\151\180\229\134\133\233\128\154\232\191\135\229\185\179\229\143\176"
++      [3] = "Pass the platforms within the time limit"
+     }
+   },
+   {
+@@
+     OptionType = 3,
+     Param = {
+       610013,
+-      [3] = "\229\156\168\233\153\144\229\174\154\230\151\182\233\151\180\229\134\133\233\128\154\232\191\135\229\185\179\229\143\176"
++      [3] = "Pass the platforms within the time limit"
+     }
+   },
+   {
+@@
+     OptionType = 3,
+     Param = {
+       610014,
+-      [3] = "\229\156\168\233\153\144\229\174\154\230\151\182\233\151\180\229\134\133\233\128\154\232\191\135\229\185\179\229\143\176"
++      [3] = "Pass the platforms within the time limit"
+     }
+   },
+   {

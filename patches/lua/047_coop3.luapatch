@@ -1,0 +1,56 @@
+# Patch record #83: Profile "Today's Co-op Attempts" shows today_assist_cnt
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 47
+title: Profile "Today's Co-op Attempts" shows today_assist_cnt [coop3]
+chunk: gamelogic/assist/assist_mgr.lua
+@@ M:get_today_assist_cnt
+ 
+ function M:get_today_assist_cnt()
+   return self.v_push_data.today_assist_cnt or 0
++end
++
++function M:get_profile_assist_cnt()
++  pcall(function()
++    local ui = UIMgr:try_get_visible_ui("uiplayer_new") or UIMgr:try_get_visible_ui("uiplayer")
++    local comps = ui and ui.v_uicompents
++    if not comps then
++      return
++    end
++    local now, max = comps.AssistNow_txt, comps.AssistMax_txt
++    now.horizontalOverflow = UnityEngine.HorizontalWrapMode.Overflow
++    now.verticalOverflow = UnityEngine.VerticalWrapMode.Overflow
++    local row = max.transform.parent
++    for i = 0, row.childCount - 1 do
++      if row:GetChild(i) ~= now.transform then
++        row:GetChild(i).gameObject:SetActive(false)
++      end
++    end
++  end)
++  return self:get_today_assist_cnt()
+ end
+ 
+ function M:get_in_fight_buddy()
+chunk: uimodule/player/player.lua
+@@ ui:refresh_aid
+ end
+ 
+ function ui:refresh_aid()
+-  self.v_uicompents.AssistNow_txt.text = AssistMgr:get_today_assist_cnt()
+-  self.v_uicompents.AssistMax_txt.text = AssistMgr:get_today_assist_cnt()
++  self.v_uicompents.AssistNow_txt.text = AssistMgr:get_profile_assist_cnt()
++  self.v_uicompents.AssistMax_txt.text = AssistMgr:get_profile_assist_cnt()
+   local aid_list = CharacterMgr:get_aid_hero()
+   for pos, buddy_id in ipairs(aid_list) do
+     local aid_item = self.v_uiobjects["Assist" .. pos]
+chunk: uimodule/player/player_new.lua
+@@ ui:refresh_aid
+ end
+ 
+ function ui:refresh_aid()
+-  self.v_uicompents.AssistNow_txt.text = AssistMgr:get_today_assist_cnt()
+-  self.v_uicompents.AssistMax_txt.text = AssistMgr:get_today_assist_cnt()
++  self.v_uicompents.AssistNow_txt.text = AssistMgr:get_profile_assist_cnt()
++  self.v_uicompents.AssistMax_txt.text = AssistMgr:get_profile_assist_cnt()
+   local aid_list = CharacterMgr:get_aid_hero()
+   for pos, buddy_id in ipairs(aid_list) do
+     local aid_item = self.v_uiobjects["Assist" .. pos]

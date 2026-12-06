@@ -1,0 +1,15 @@
+# Step ZT_M21C of the build chain. The patch record has no entry for it yet.
+patch: 48
+title: zt_m21c (not described in the patch record yet)
+pack: luaconfig
+chunk: XLS/condition/condition.lua
+targets: global
+@@
+     Value = 1
+   },
+   [670130] = {
+-    Desc = "\230\139\165\230\156\137\230\151\131\230\170\128\229\144\142\232\167\163\233\148\129",
++    Desc = "Unlock after obtaining Zhantan",
+     Id = 670130,
+     Param = {
+       1001030,

@@ -1,0 +1,89 @@
+# Patch record #131: Joint Operations screens made usable: room screen, English, readable buttons
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 104
+title: Joint Operations screens made usable: room screen, English, readable buttons [jodiff]
+chunk: gamelogic/activity/online_battle_act.lua
+@@ M:on_change_room
+ end
+ 
+ function M:on_change_room(data)
++  if 90 == data.change_key then
++    if self.v_match_room_info then
++      self.v_match_room_info.jo_difficulty = data.change_val
++      MsgGame:mq_publish2(Const.MSG_ON_MATCH_ROOM_UPDATE)
++    end
++    return
++  end
+   if data.change_key == ROOM_CHANGE_TYPE.PLAYER_STATE then
+     for _, v in ipairs(self.v_match_room_info.playerlist) do
+       if v.uuid == data.uuid then
+chunk: uimodule/stage_activity/online_battle/online_team.lua
+@@
+ local STATE = ROOM_ABOUT_MAP.STATE_MAP
+ local CAPTAIN_POS = ROOM_ABOUT_MAP.POS_MAP.CAPATIN_POS
+ local MAX_ROWS = 4
++local CHG_DIFFICULTY = 90
++local DIFF_EASY, DIFF_HARD = 1, 2
++local DIFF_TEXT = {
++  [DIFF_EASY] = "Easy   (suggested for Seer Lv. 1-40)",
++  [DIFF_HARD] = "Hard   (suggested for Seer Lv. 40+)"
++}
+ local COL_TITLE = UnityEngine.Color(0.96, 0.86, 0.6, 1)
+ local COL_TEXT = UnityEngine.Color(1, 1, 1, 1)
+ local COL_DIM = UnityEngine.Color(0.72, 0.72, 0.72, 1)
+@@ ui:_build
+   self.v_jt_btn_start = self:_clone_button(top, "JtStart", function()
+     self:_start()
+   end)
++  self.v_jt_btn_diff = self:_clone_button(top, "JtDifficulty", function()
++    self:_toggle_difficulty()
++  end)
+   for i = 0, root.childCount - 1 do
+     local c = root:GetChild(i)
+     if c.name ~= "JtRoot" then
+@@ ui:_layout
+     place(b.label, 0, 0, bw, 100)
+   end
+   place(self.v_jt_hint, 0, by + 110, w - 160, 50)
++  place(self.v_jt_btn_diff.obj, 0, by + 215, 900, 90)
++  place(self.v_jt_btn_diff.label, 0, 0, 900, 90)
+ end
+ 
+ function ui:_set_btn(b, text, enabled)
+@@ ui:_refresh
+   self:_set_btn(self.v_jt_btn_invite, "Invite Friends", true)
+   local can_start = is_leader and all_ready and #players >= 1
+   self:_set_btn(self.v_jt_btn_start, is_leader and "Start Battle" or "Leader starts", can_start)
++  local diff = info.jo_difficulty or DIFF_EASY
++  self:_set_btn(self.v_jt_btn_diff, "Difficulty: " .. (DIFF_TEXT[diff] or DIFF_TEXT[DIFF_EASY]) .. (is_leader and "   (tap to change)" or ""), is_leader)
+   local hint = "Press Ready, then the leader presses Start Battle."
+   if is_leader and all_ready and #players < 2 then
+     hint = "Everyone is ready. You can start alone, or tap Invite Friends to wait for another player."
+@@ ui:_toggle_ready
+   end
+   act:request_change_roomstate(ROOM_CHANGE_TYPE.PLAYER_STATE, want_ready and STATE.READY or STATE.NOT_READY, function()
+     self:_refresh()
++  end)
++end
++
++function ui:_toggle_difficulty()
++  local info = self:_players()
++  local me = info and self:_me(info)
++  if not me or me.pos ~= CAPTAIN_POS then
++    UIMgr:get_ui("uimessagetip"):ui_show("Only the room leader can change the difficulty.")
++    return
++  end
++  local want = (info.jo_difficulty or DIFF_EASY) == DIFF_EASY and DIFF_HARD or DIFF_EASY
++  Network:call("c2gs_change_roomstate", {change_key = CHG_DIFFICULTY, change_val = want}, function()
+   end)
+ end
+ 
+@@ ui:_start
+   if OnlineHelper.require_roster(self:_epi()) then
+     return
+   end
+-  UIMgr:get_ui("uimessagetip"):ui_show("Starting: everyone now picks a team (separate fights for now).")
++  UIMgr:get_ui("uimessagetip"):ui_show("Starting the battle.")
+   act:request_joinwar_room()
+ end
+ 

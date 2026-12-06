@@ -1,0 +1,17 @@
+# Pop-up windows used to wait only while a guide was running. A guide that has been broken off (paused) now holds them
+# back as well, so a pop-up does not open on top of a guide that will continue.
+patch: 111
+title: pop-up windows wait for a paused guide too
+chunk: gamelogic/pop_up_window/popupwindow_mgr.lua
+@@ M:check_avoid_guide
+   if COVER_GUIDE_UI[ui_name] then
+     return false
+   end
+-  return GuideMgr:get_cur_guider() ~= nil
++  if GuideMgr.v_break_guide ~= nil and not GuideMgr.v_disable_guide then
++    return true
++  end
++  return nil ~= GuideMgr:get_cur_guider()
+ end
+ 
+ function M:pop_up(delay)

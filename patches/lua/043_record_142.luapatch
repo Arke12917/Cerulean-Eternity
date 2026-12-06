@@ -1,0 +1,35 @@
+# Patch record #142: stage retry / exit left Black Florence's Stele statues in the scene
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Symptom (user, bug #12): statues made with Black Florence stay after a retry or an exit to the hub and are still there
+# when the stage is entered again (4 to 6 after repeated retries); no Stele NPC exists in the scene.
+# Cause (source): `SceneMgr:clear_scene_data` (run by `clear_scene` and `before_enter_next_room`: retry, exit, every
+# room change) destroys only what it finds in `v_cid_map`, then replaces `v_npc_map` with `{}`. A role is registered in
+# `v_cid_map` under the instance ids of its attached colliders (`role.lua`, `init_attached_colliders`, returns early
+# when the model has none); the Stele model (NPC 2010571, `add_npc2`) has none, so it was never in that map and its
+# model and effects were never released.
+# Change: after the `v_cid_map` loop, `clear_scene_data` also destroys the NPCs still in `v_npc_map` (not destroyed
+# already, not the god NPC, not functional NPCs, heroes only on a full clear) with the same `_destroy_luaobj`. Generic,
+# no per-id rule.
+patch: 43
+title: stage retry / exit left Black Florence's Stele statues in the scene
+chunk: manager/scene/scenemanager.lua
+targets: global ios
+@@ M:_update_collider
+     table.sort(temp_info_list, collide_sort_func)
+     for i = 1, info_count do
+       local info = temp_info_list[i]
+-      if nil ~= info then
+-        if info.part_cid and not self:_part_collide_valid(info, 1 == i) then
+-        else
+-          self:_on_missile_collide(info.missile, info.cid, info.part_cid, info.fixed_frame)
+-        end
+-        self.v_collide_info_pool:destroy_obj(info)
++      if info.part_cid and not self:_part_collide_valid(info, 1 == i) then
++      else
++        self:_on_missile_collide(info.missile, info.cid, info.part_cid, info.fixed_frame)
+       end
++      self.v_collide_info_pool:destroy_obj(info)
+       temp_info_list[i] = nil
+     end
+   end

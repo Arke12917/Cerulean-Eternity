@@ -1,0 +1,232 @@
+# Patch record #80: Core Area cycles: previous / next buttons
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+patch: 28
+title: Core Area cycles: previous / next buttons
+chunk: gamelogic/weekly/weekly_mgr.lua
+@@ M:refresh_stage_epi_data
+   if not self.v_weekly_pvp_player_data then
+     return
+   end
+-  self.epi_list = self.v_weekly_pvp_player_data.epi_list
++  self.v_all_epi_list = self.v_weekly_pvp_player_data.epi_list
++  local shown_cycle = self:get_cycle()
++  self.epi_list = {}
++  for _, stage_data in pairs(self.v_all_epi_list) do
++    if math.floor(stage_data.epi_stage / 10) == shown_cycle then
++      table.insert(self.epi_list, stage_data)
++    end
++  end
++  table.sort(self.epi_list, function(a, b)
++    return a.epi_stage < b.epi_stage
++  end)
+   self.v_pvp_stage_hurdle_list = {}
+   self.v_pvp_hurdle_data = {}
+   self.v_pvp_team_data = {}
+@@ M:get_stage_data
+   if stage then
+     return self.v_pvp_stage_data[stage]
+   end
+-  return self.v_pvp_stage_data
++  return self.epi_list
+ end
+ 
+ function M:get_pvp_hurdle_team_data(hurdle_id, is_temp)
+@@ M:get_pvp_curr_star
+ end
+ 
+ function M:get_pvp_curr_star(epi_stage)
++  epi_stage = self:_pvp_stage_code(epi_stage)
+   if not epi_stage then
+-    return self.v_weekly_pvp_player_data.all_star or 0
++    local shown_star = 0
++    for _, stage_info in pairs(self.v_pvp_stage_data or {}) do
++      for _, epi_data in pairs(stage_info.epi_data) do
++        for _, condition_index in pairs(epi_data.epi_star or {}) do
++          if condition_index > 0 then
++            shown_star = shown_star + 1
++          end
++        end
++      end
++    end
++    return shown_star
+   end
+   if not self.v_pvp_stage_data then
+     return 0
+@@ M:get_pvp_total_star
+ end
+ 
+ function M:get_pvp_total_star(epi_stage)
++  epi_stage = self:_pvp_stage_code(epi_stage)
+   local star = 0
+   if not self.v_pvp_stage_data then
+     return 0
+@@ M:start_pvp_fight
+   return is_can_receive
+ end
+ 
++function M:_pvp_stage_code(epi_stage)
++  if epi_stage and epi_stage < 10 then
++    return self:get_cycle() * 10 + epi_stage
++  end
++  return epi_stage
++end
++
++function M:get_cycle_count()
++  local n = 0
++  local list = self.v_all_epi_list or self.v_weekly_pvp_player_data and self.v_weekly_pvp_player_data.epi_list or {}
++  for _, stage_data in pairs(list) do
++    local c = math.floor(stage_data.epi_stage / 10)
++    if n < c then
++      n = c
++    end
++  end
++  return n > 0 and n or 1
++end
++
++function M:get_default_cycle()
++  return 1
++end
++
++function M:get_cycle()
++  local cycle = self.v_cycle or self:get_default_cycle()
++  if cycle > self:get_cycle_count() then
++    cycle = 1
++  end
++  return cycle
++end
++
++function M:change_cycle(delta)
++  local count = self:get_cycle_count()
++  local cycle = self:get_cycle() + delta
++  if cycle < 1 then
++    cycle = count
++  elseif count < cycle then
++    cycle = 1
++  end
++  self.v_cycle = cycle
++  self.v_select_stage = nil
++  self:refresh_stage_epi_data()
++end
++
+ function M:start_pvp_fight(point_id)
+   local fight_type = CommonDef.CHALLENGE_TYPE.WEEK_ACTY_PVP_EPI
+   local fight_team = self:get_weekly_fight_team(fight_type, point_id, false)
+   
+   local function cb()
+-    TowerMgr:on_new_enter_tower(fight_type, point_id, 0, nil, fight_team)
++    TowerMgr:on_new_enter_tower(fight_type, point_id, self:get_weekly_stage() or 0, nil, fight_team)
+   end
+   
+   FormationMgr:change_fight_team(fight_team.id, fight_team.buddys, fight_team.main_pos)
+chunk: uimodule/weekly/weekly_pvp_detail_stage1.lua
+@@ ui:ui_on_show
+ end
+ 
+ function ui:ui_on_show()
++  self:init_cycle_buttons()
+   WeeklyMgr:set_battle_type(2)
+   self:bind_auto_mq(Const.MSG_ON_WEEKLY_PVP_SCORE_RESET, self.on_pvp_score_reset, self)
+   self:bind_auto_mq(Const.MSG_ON_WEEKLY_UPDATE_PVP_SEGMENT, self.update_player_data, self)
+@@ ui:update_stage_end_time
+   self.v_uicompents.StarMax_txt.text = total_star
+ end
+ 
++local UnityText = CS.UnityEngine.UI.Text
++local UnityButton = CS.UnityEngine.UI.Button
++local CYCLE_BOX_DX = 430
++local CYCLE_ARROW_SCALE = 0.55
++local CYCLE_ARROW_INSET = 34
++local CYCLE_ARROW_Y = 31
++
++local function cycle_log_tree(tf, depth)
++  local comps = {}
++  if tf:GetComponent(typeof(UnityText)) then
++    table.insert(comps, "Text")
++  end
++  if tf:GetComponent(typeof(UnityButton)) then
++    table.insert(comps, "Button")
++  end
++  Log.Info("[cycle] " .. string.rep("  ", depth) .. tf.name .. " (" .. table.concat(comps, ",") .. ")")
++  for i = 0, tf.childCount - 1 do
++    cycle_log_tree(tf:GetChild(i), depth + 1)
++  end
++end
++
++function ui:init_cycle_buttons()
++  if self.v_cycle_box then
++    return
++  end
++  self.v_cycle_box = false
++  local ok, err = pcall(function()
++    local time_txt = self.v_uicompents.Time_txt
++    local frame_tf = time_txt.transform.parent
++    local value_name = time_txt.gameObject.name
++    cycle_log_tree(frame_tf, 0)
++    local box = UnityGameObject.Instantiate(frame_tf.gameObject)
++    local box_tf = box.transform
++    box_tf:SetParent(frame_tf.parent, false)
++    local fx, fy = frame_tf:GetLocalPositionA3()
++    box_tf:SetLocalPositionA(fx + CYCLE_BOX_DX, fy, 0)
++    local value_tf = box_tf:Find(value_name)
++    local value_txt = value_tf and value_tf.gameObject:GetComponent(typeof(UnityText))
++    for i = 0, box_tf.childCount - 1 do
++      local child = box_tf:GetChild(i)
++      if child ~= value_tf and (child:GetComponent(typeof(UnityText)) or child:GetComponent(typeof(UnityButton))) then
++        child.gameObject:SetActive(false)
++      end
++    end
++    if value_txt then
++      pcall(function()
++        value_txt.alignment = CS.UnityEngine.TextAnchor.MiddleCenter
++      end)
++      local _, vy = value_tf:GetLocalPositionA3()
++      value_tf:SetLocalPositionA(0, vy, 0)
++      self.v_cycle_value_txt = value_txt
++    end
++    local half = 180
++    pcall(function()
++      half = frame_tf:GetComponent(typeof(CS.UnityEngine.RectTransform)).rect.width / 2
++    end)
++    local src = self.v_uiobjects.BtnRet1
++    for _, delta in ipairs({-1, 1}) do
++      local arrow = UnityGameObject.Instantiate(src)
++      arrow.transform:SetParent(box_tf, false)
++      arrow.transform:SetLocalPositionA(delta * (half - CYCLE_ARROW_INSET), CYCLE_ARROW_Y, 0)
++      arrow.transform:SetLocalScaleA(-delta * CYCLE_ARROW_SCALE, CYCLE_ARROW_SCALE, 1)
++      arrow:SetActive(true)
++      local btn = Util.get_button(nil, arrow)
++      self:set_button_listener(btn, function()
++        self:on_click_cycle(delta)
++      end)
++    end
++    self.v_cycle_box = box
++  end)
++  if not ok then
++    Log.Error("weekly cycle box failed: ", err)
++  end
++end
++
++function ui:refresh_cycle_text()
++  if self.v_cycle_value_txt then
++    self.v_cycle_value_txt.text = string.format("%d/%d", WeeklyMgr:get_cycle(), WeeklyMgr:get_cycle_count())
++  end
++end
++
++function ui:on_click_cycle(delta)
++  WeeklyMgr:change_cycle(delta)
++  self:update_player_data()
++  self:refresh_cycle_text()
++end
++
+ function ui:update_stage_end_time()
+   local stage_end_time = WeeklyMgr:get_pvp_remaining_time()
+   local str
+@@ ui:update_stage_end_time
+     str = Date.get_time_desc(stage_end_time)
+   end
+   self.v_uicompents.Time_txt.text = str
++  self:refresh_cycle_text()
+ end
+ 
+ function ui:update_hurdle_view()

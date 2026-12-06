@@ -1,0 +1,19 @@
+# Patch record #142: stage retry / exit left Black Florence's Stele statues in the scene
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 118
+title: stage retry / exit left Black Florence's Stele statues in the scene [sceneclearnpc]
+chunk: manager/scene/scenemanager.lua
+@@ M:clear_scene_data
+         self.v_cid_map[cid] = nil
+       elseif is_clear_all or not luaobj:is_hero() then
+         self:_destroy_luaobj(luaobj)
++      end
++    end
++  end
++  if self.v_npc_map then
++    for _, npc in pairs(self.v_npc_map) do
++      if npc ~= self.v_god_npc and not npc:is_destroy() and not npc:is_functional_npc() and (is_clear_all or not npc:is_hero()) then
++        self:_destroy_luaobj(npc)
+       end
+     end
+   end

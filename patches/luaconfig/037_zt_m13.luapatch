@@ -1,0 +1,88 @@
+# Step ZT_M13 of the build chain. The patch record has no entry for it yet.
+patch: 37
+title: zt_m13 (not described in the patch record yet)
+pack: luaconfig
+chunk: XLS/equip/equip_res.lua
+targets: global
+@@
+       0
+     }
+   },
+-  [20103001] = {
+-    AttachPoint = "Bip001 Prop1",
+-    Id = 20103001,
+-    ModelPath = "H1001030_Weapon_1",
+-    Name = "Zhantan Lv. 0",
+-    PlayAnim = 1,
+-    RootPosition = {
+-      [1] = 0,
+-      [2] = -0.2,
+-      [3] = 1.89
+-    },
+-    SimpleViewOffset = {
+-      [1] = -0.79,
+-      [2] = -211
+-    },
+-    UIPosition = {
+-      [1] = 0.06,
+-      [2] = 1.1,
+-      [3] = -0.5
+-    },
+-    UIRotation = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0
+-    }
+-  },
+-  [20103011] = {
+-    AttachPoint = "Bip001 Prop1",
+-    Id = 20103011,
+-    ModelPath = "H1001030_Weapon_1_2",
+-    Name = "\230\151\131\230\170\1281\231\186\167",
+-    PlayAnim = 1,
+-    RootPosition = {
+-      0,
+-      -0.2,
+-      1.89
+-    },
+-    SimpleViewOffset = {-0.79, -211},
+-    UIPosition = {
+-      -0.33,
+-      1.13,
+-      1.4
+-    },
+-    UIRotation = {
+-      0,
+-      0,
+-      0
+-    }
+-  },
+-  [20103021] = {
+-    AttachPoint = "Bip001 Prop1",
+-    Id = 20103021,
+-    ModelPath = "H1001030_Weapon_1_2",
+-    Name = "\230\151\131\230\170\1282\231\186\167",
+-    PlayAnim = 1,
+-    RootPosition = {
+-      0,
+-      -0.2,
+-      1.89
+-    },
+-    SimpleViewOffset = {-0.79, -211},
+-    UIPosition = {
+-      -0.33,
+-      1.13,
+-      1.4
+-    },
+-    UIRotation = {
+-      0,
+-      0,
+-      0
+-    }
+-  },
++  [20103001] = {["AttachPoint"]="Bip001 Prop1",["Id"]=20103001,["ModelPath"]="H1001030_Weapon_1",["Name"]="Zhantan Lv. 0",["PlayAnim"]=1,["RootPosition"]={[1]=0,[2]=-0.2,[3]=1.89},["SimpleViewOffset"]={[1]=-0.79,[2]=-211},["UIPosition"]={[1]=0.06,[2]=1.1,[3]=-0.5},["UIRotation"]={[1]=0,[2]=0,[3]=0}},
++  [20103011] = {["AttachPoint"]="Bip001 Prop1",["Id"]=20103011,["ModelPath"]="H1001030_Weapon_1",["Name"]="旃檀1级",["PlayAnim"]=1,["RootPosition"]={[1]=0,[2]=-0.2,[3]=1.89},["SimpleViewOffset"]={[1]=-0.79,[2]=-211},["UIPosition"]={[1]=0.06,[2]=1.1,[3]=-0.5},["UIRotation"]={[1]=0,[2]=0,[3]=0}},
++  [20103021] = {["AttachPoint"]="Bip001 Prop1",["Id"]=20103021,["ModelPath"]="H1001030_Weapon_1_2",["Name"]="旃檀2级",["PlayAnim"]=1,["RootPosition"]={[1]=0,[2]=-0.2,[3]=1.89},["SimpleViewOffset"]={[1]=-0.79,[2]=-211},["UIPosition"]={[1]=0.06,[2]=1.1,[3]=-0.5},["UIRotation"]={[1]=0,[2]=0,[3]=0}},
+   [20221621] = {
+     AttachPoint = "Bip001 Prop1",
+     Id = 20221621,

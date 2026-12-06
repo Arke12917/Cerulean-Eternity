@@ -1,0 +1,95 @@
+# Patch record #88: Black Florence talent nodes with real stats
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+patch: 14
+title: Black Florence talent nodes with real stats
+pack: luaconfig
+chunk: XLS/buddy/buddy_talent.lua
+targets: global ios
+@@
+   [1001025] = {
+     {
+       ConsumeList = {},
+-      Desc = LanguageMgr:get_text("11330"),
++      Desc = "As <color=#476DBB>[Lance Flame]</color> stacks accumulate, the trigger interval of the bonus damage shortens and its damage increases.",
+       GoldConsume = 0,
+       Icon = "Char_icon_jn_jzbh",
+       Id = 1001025,
+       ItemCount = {},
+       ItemId = {},
+-      Keywords = {401},
++      Keywords = {2501},
+       Lv = 1,
+       Magic = 1004170,
+       NeedBreak = 2,
+-      Type = LanguageMgr:get_text("15019")
++      Type = "Talent 1"
+     },
+     {
+       ConsumeList = {},
+-      Desc = LanguageMgr:get_text("11331"),
++      Desc = "Each stack of <color=#476DBB>[Lance Flame]</color> increases Balalaika's Fire DMG amplification by <color=#D56D2E>5%</color>/<color=#D56D2E>10%</color>/<color=#D56D2E>15%</color>; while in <color=#476DBB>[Lance Overload]</color>, the amplification is greatly raised to <color=#D56D2E>30%</color>. Both last <color=#D56D2E>15</color>s.",
+       GoldConsume = 0,
+       Icon = "Char_icon_jn_jzbh",
+       Id = 1001025,
+       ItemCount = {},
+       ItemId = {},
+-      Keywords = {403},
++      Keywords = {2501, 2506},
+       Lv = 2,
+       Magic = 1004171,
+       NeedBreak = 3,
+-      Type = LanguageMgr:get_text("15020")
++      Type = "Talent 2"
+     },
+     {
+       ConsumeList = {},
+@@
+       Lv = 3,
+       Magic = 0,
+       NeedBreak = 4,
+-      Type = LanguageMgr:get_text("15021")
++      Type = "Talent 3"
+     },
+     {
+       ConsumeList = {},
+-      Desc = LanguageMgr:get_text("11332"),
++      Desc = "After <color=#476DBB>[Lance Flame]</color> stacks increase, Balalaika gains <color=#D56D2E>30%</color> damage reduction for <color=#D56D2E>3</color>s.",
+       GoldConsume = 0,
+       Icon = "Char_icon_jn_jzbh",
+       Id = 1001025,
+       ItemCount = {},
+       ItemId = {},
+-      Keywords = {401, 402},
++      Keywords = {2501},
+       Lv = 4,
+       Magic = 1004173,
+       NeedBreak = 5,
+-      Type = LanguageMgr:get_text("15022")
++      Type = "Talent 4"
+     },
+     {
+       ConsumeList = {},
+@@
+       Lv = 5,
+       Magic = 0,
+       NeedBreak = 6,
+-      Type = LanguageMgr:get_text("15023")
++      Type = "Talent 5"
+     }
+   },
+   [1001026] = {
+chunk: XLS/buddy/buddy_talent_new_attr.lua
+targets: global ios
+@@
+       Lv = 3
+     },
+     [5] = {
+-      AttrId = 76,
++      AttrId = 21,
+       AttrType = 0,
+-      AttrValue = 600,
++      AttrValue = 750,
+       Id = 1001025,
+       Lv = 5
+     }

@@ -1,0 +1,336 @@
+# Patch record #5: insert-needle minigame : ui_finish_load
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Root cause: prefab/lua name drift in this archived client. `UIBattleGame2.prefab`'s child objects are all `_`-suffixed
+# (`Ani_UIBattleGame2_Out_`, `GreenBg_`, `Fx_U_UIBattleGame2_Click_Green_`, …), but both `ui_finish_load`s wired their
+# effect fields with `get_child_gameobj("<non-`_`-suffixed exact path>")` → every lookup returned nil → cascading
+# `attempt to index a nil value` crashes that killed the minigame before its nodes were built.
+# Change: replace every `get_child_gameobj("path", parent)` / `Util.get_child_gameobj(...)` with
+# `self.v_uiobjects.<key>` — the UI objlist collector already resolves each `_`-suffixed GameObject under the name
+# without the `_`. One name has no exact node: `"Fx_UI_UIBattleGame2_LineLoop"` → use the `_Com` variant
+# (`self.v_uiobjects.Fx_UI_UIBattleGame2_LineLoop_Com`), the only one not disabled in the prefab. `get_canvas_group("",
+# self.v_uiobjects.NodeIconBg)` is left as-is (not a name-mismatch).
+patch: 2
+title: insert-needle minigame : ui_finish_load
+chunk: uimodule/mini_game/insert_needle/insert_needle_node_item.lua
+targets: global ios
+@@
+ local ICON_PREFIX = "UIBattleGame3/"
+ local Base = require("ui.uiobject")
+ local ui = Util.create_child_mt(Base)
+-local UI_TYPE = {
+-  GREEN = 1,
+-  BLUE = 2,
+-  YELLOW = 3,
+-  PURPLE = 4
+-}
+-local CLICK_EFFECT = {
+-  [UI_TYPE.GREEN] = "Fx_U_UIBattleGame2_Click_Green",
+-  [UI_TYPE.BLUE] = "Fx_U_UIBattleGame2_Click_Blue",
+-  [UI_TYPE.YELLOW] = "Fx_U_UIBattleGame2_Click_Com"
+-}
+-local LOOP_EFFECT = {
+-  [UI_TYPE.GREEN] = "Fx_UI_UIBattleGame2_LineLoop_Green",
+-  [UI_TYPE.BLUE] = "Fx_UI_UIBattleGame2_LineLoop_Blue",
+-  [UI_TYPE.YELLOW] = "Fx_UI_UIBattleGame2_LineLoop_Com",
+-  [UI_TYPE.PURPLE] = "Fx_UI_UIBattleGame2_Type4_LineLoop"
+-}
+ 
+ function ui:ui_finish_load()
++  self.v_effect_root = self.v_uiobjects.EffectRoot
++  self.v_icon_effect_root = self.v_uiobjects.IconClickEffectRoot
++  self.v_click_effect1 = self.v_uiobjects.Fx_U_UIBattleGame2_Click_Green
++  self.v_click_effect2 = self.v_uiobjects.Fx_U_UIBattleGame2_Click_Blue
++  self.v_click_effect3 = self.v_uiobjects.Fx_U_UIBattleGame2_Click_Com
++  self.v_line_effect_loop_com = self.v_uiobjects.Fx_UI_UIBattleGame2_LineLoop_Com
++  self.v_line_effect_loop4 = self.v_uiobjects.Fx_UI_UIBattleGame2_Type4_LineLoop
++  self.v_line_effect_on_click_com = self.v_uiobjects.Fx_U_UIBattleGame2_LineClick
++  self.v_active1 = self.v_uiobjects.Active1
++  self.v_active2 = self.v_uiobjects.Active2
++  self.v_un_active = self.v_uiobjects.UnActive
+   self.v_node_icon_cg = self:get_canvas_group("", self.v_uiobjects.NodeIconBg)
++  self.v_icon_fade_out_ani = self.v_uiobjects.Ani_GameType4_Out
+ end
+ 
+ function ui:hide_all_icon_line_click_effect()
+-  local transform = self.v_uiobjects.IconClickEffectRoot.transform
++  local transform = self.v_icon_effect_root.transform
+   local child_count = transform.childCount
+   for i = 1, child_count do
+     local child = transform:GetChild(i - 1)
+@@ ui:get_line_click_effect
+ end
+ 
+ function ui:get_line_click_effect(icon_name)
+-  local obj = self:get_child_gameobj(icon_name, self.v_uiobjects.IconClickEffectRoot)
++  local has_icon = icon_name and "" ~= icon_name and icon_name ~= {}
++  if not has_icon then
++    return self.v_line_effect_on_click_com
++  end
++  local obj = self:get_child_gameobj(icon_name, self.v_icon_effect_root)
+   if not obj then
+-    Log.Error("\230\143\146\233\146\136\229\176\143\230\184\184\230\136\143 IconClickEffectRoot_\232\138\130\231\130\185\228\184\139\230\156\170\232\131\189\232\142\183\229\143\150\229\136\176\228\184\142\233\133\141\231\189\174\229\155\190\230\160\135\229\144\140\229\144\141\231\154\132\229\138\168\230\149\136", icon_name)
+-    return
++    Log.Error("IconClickEffectRoot_\232\138\130\231\130\185\228\184\139\230\156\170\232\131\189\232\142\183\229\143\150\229\136\176\228\184\142\229\155\190\230\160\135\229\144\140\229\144\141\231\154\132\229\138\168\230\149\136", icon_name)
+   end
+-  return obj
++  return obj or self.v_line_effect_on_click_com
+ end
+ 
+ function ui:ui_on_show()
+-  local objs = self.v_uiobjects
+-  for _, v in pairs(CLICK_EFFECT) do
+-    objs[v]:SetActiveEx(false)
+-  end
+-  for _, v in pairs(LOOP_EFFECT) do
+-    objs[v]:SetActiveEx(false)
+-  end
++  self.v_click_effect1:SetActiveEx(false)
++  self.v_click_effect2:SetActiveEx(false)
++  self.v_click_effect3:SetActiveEx(false)
+   self.v_uiobjects.Click_Handle1:SetActiveEx(false)
+   self.v_uiobjects.Click_Handle2:SetActiveEx(false)
+-  self.v_uiobjects.Active1:SetActiveEx(false)
+-  self.v_uiobjects.Active2:SetActiveEx(false)
++  self.v_line_effect_loop_com:SetActiveEx(false)
++  self.v_line_effect_loop4:SetActiveEx(false)
++  self.v_line_effect_on_click_com:SetActiveEx(false)
++  self.v_active1:SetActiveEx(false)
++  self.v_active2:SetActiveEx(false)
+   self.v_uiobjects.Line:SetActiveEx(false)
+   self:hide_all_icon_line_click_effect()
+   self.v_node_icon_cg.alpha = 1
+-  self.v_uiobjects.Ani_GameType4_Out:SetActiveEx(false)
++  self.v_icon_fade_out_ani:SetActiveEx(false)
+ end
+ 
+ function ui:ui_on_hide()
+@@ ui:set_data
+ end
+ 
+ function ui:set_data(node_data)
+-  self.v_data = node_data
+-  local ui_type = node_data.ui_type
+-  local effect_type = node_data.effect_type
+   local icon_name = node_data.icon
+   local has_icon = icon_name and "" ~= icon_name and icon_name ~= {}
++  self.v_data = node_data
++  local temp_bg_type = 4 == self.v_ui_type and 4 or 3
++  self.v_click_effect = self["v_click_effect" .. temp_bg_type]
++  self.v_handle_effect = 4 == node_data.ui_type and self.v_uiobjects.Click_Handle2 or self.v_uiobjects.Click_Handle1
++  self.v_line_effect_loop = 4 == node_data.ui_type and has_icon and self.v_line_effect_loop4 or self.v_line_effect_loop_com
++  self.v_line_effect_on_click = 4 == node_data.ui_type and self:get_line_click_effect(icon_name) or self.v_line_effect_on_click_com
+   local is_dead_node = node_data.is_dead_node
+-  self.v_has_icon = has_icon
+-  local click_effect_name = CLICK_EFFECT[effect_type]
+-  self.v_click_effect = click_effect_name and self.v_uiobjects[click_effect_name]
+-  if has_icon then
+-    self.v_click_effect = self:get_line_click_effect(icon_name)
+-  end
+-  self.v_line_effect_loop = self.v_uiobjects[LOOP_EFFECT[effect_type]]
+   self.v_line_effect_loop:SetActiveEx(not is_dead_node)
+-  self.v_handle_effect = 4 == ui_type and self.v_uiobjects.Click_Handle2 or self.v_uiobjects.Click_Handle1
+   self.v_uiobjects.Line:SetActive(is_dead_node or has_icon)
+   if self.v_tween then
+     self.v_tween:Kill()
+@@ ui:do_judge_success
+   if self.v_handle_effect then
+     self.v_handle_effect:SetActiveEx(true)
+   end
+-  if self.v_has_icon then
+-    self.v_uiobjects.Ani_GameType4_Out:SetActiveEx(true)
+-  end
++  self.v_line_effect_on_click:SetActiveEx(true)
++  self.v_icon_fade_out_ani:SetActiveEx(true)
+   if self.v_timer then
+     Timer:remove_timer(self.v_timer)
+   end
+chunk: uimodule/mini_game/insert_needle/mini_game_insert_needle.lua
+targets: global ios
+@@
+ local CT_Timer = Global.ct_timer
+ local Base = require("ui.uibase")
+ local ui = Util.create_child_mt(Base)
+-local UI_TYPE = {
+-  GREEN = 1,
+-  BLUE = 2,
+-  YELLOW = 3,
+-  PURPLE = 4
+-}
+-local BG_EFFECT = {
+-  [UI_TYPE.GREEN] = "GreenBg",
+-  [UI_TYPE.BLUE] = "BlueBg",
+-  [UI_TYPE.YELLOW] = "CommonBg",
+-  [UI_TYPE.PURPLE] = "purpleBg"
+-}
+-local LINE_EFFECT = {
+-  [UI_TYPE.GREEN] = "Fx_UIBattleGame2_Wenli_Green",
+-  [UI_TYPE.BLUE] = "Fx_UIBattleGame2_Wenli_Blue",
+-  [UI_TYPE.YELLOW] = "Fx_UIBattleGame2_Wenli_Com",
+-  [UI_TYPE.PURPLE] = "Fx_UIBattleGame2_Wenli_Pur"
+-}
+-local END_EFFECT = {
+-  [UI_TYPE.GREEN] = "Fx_UIBattleGame2_End_Green",
+-  [UI_TYPE.BLUE] = "Fx_UIBattleGame2_End_Blue",
+-  [UI_TYPE.YELLOW] = "Fx_UIBattleGame2_End_Com",
+-  [UI_TYPE.PURPLE] = "Fx_UIBattleGame2_End_Pur"
+-}
+-local MISS_EFFECT = {
+-  [UI_TYPE.GREEN] = "Fx_UI_UIBattleGame2_Miss_Green",
+-  [UI_TYPE.BLUE] = "Fx_UI_UIBattleGame2_Miss_Blue",
+-  [UI_TYPE.YELLOW] = "Fx_UI_UIBattleGame2_Miss_Comm"
+-}
+-local COOL_EFFECT = {
+-  [UI_TYPE.GREEN] = "Ani_UIBattleGame2_Handle_Miss",
+-  [UI_TYPE.BLUE] = "Ani_UIBattleGame2_Handle_Miss",
+-  [UI_TYPE.YELLOW] = "Ani_UIBattleGame2_Handle_Miss",
+-  [UI_TYPE.PURPLE] = "Ani_UIBattleGame2_Handle_UnClick"
+-}
+-local OUT_EFFECT = {
+-  [UI_TYPE.GREEN] = "Ani_UIBattleGame2_Out",
+-  [UI_TYPE.BLUE] = "Ani_UIBattleGame2_Out",
+-  [UI_TYPE.YELLOW] = "Ani_GameType3_Out",
+-  [UI_TYPE.PURPLE] = "Ani_UIBattleGame2_Out"
+-}
+ 
+ function ui:ui_finish_load()
+   self:set_button("BtnRet1", function()
+@@ ui:ui_finish_load
+     self:do_judge(self.v_nodes_B)
+   end)
+   self:register_exist_auto_template(INSERT_NEEDLE_NODE_ITEM_TEMP_KEY, self.v_uiobjects.DecisionPoint, self.v_uiobjects.Content)
++  self.v_timeline_out2 = self.v_uiobjects.Ani_UIBattleGame2_Out
++  self.v_timeline_out1 = self.v_timeline_out2
++  self.v_timeline_out4 = self.v_timeline_out2
++  self.v_timeline_out3 = self.v_uiobjects.Ani_GameType3_Out
++  self.v_bg_effect1 = self.v_uiobjects.GreenBg
++  self.v_bg_effect2 = self.v_uiobjects.BlueBg
++  self.v_bg_effect3 = self.v_uiobjects.CommonBg
++  self.v_bg_effect4 = self.v_uiobjects.purpleBg
++  self.v_wl_effect1 = self.v_uiobjects.Fx_UIBattleGame2_Wenli_Green
++  self.v_wl_effect2 = self.v_uiobjects.Fx_UIBattleGame2_Wenli_Blue
++  self.v_wl_effect3 = self.v_uiobjects.Fx_UIBattleGame2_Wenli_Com
++  self.v_wl_effect4 = self.v_uiobjects.Fx_UIBattleGame2_Wenli_Pur
++  self.v_end_effect1 = self.v_uiobjects.Fx_UIBattleGame2_End_Green
++  self.v_end_effect2 = self.v_uiobjects.Fx_UIBattleGame2_End_Blue
++  self.v_end_effect3 = self.v_uiobjects.Fx_UIBattleGame2_End_Com
++  self.v_end_effect4 = self.v_uiobjects.Fx_UIBattleGame2_End_Pur
++  self.v_miss_effect1 = self.v_uiobjects.Fx_UI_UIBattleGame2_Miss_Green
++  self.v_miss_effect2 = self.v_uiobjects.Fx_UI_UIBattleGame2_Miss_Blue
++  self.v_miss_effect3 = self.v_uiobjects.Fx_UI_UIBattleGame2_Miss_Comm
++  self.v_cool_effect1 = self.v_uiobjects.Ani_UIBattleGame2_Handle_Miss
++  self.v_cool_effect4 = self.v_uiobjects.Ani_UIBattleGame2_Handle_UnClick
+   self.v_click_effect = self.v_uiobjects.Ani_UIBattleGame2_Handle_Click
+ end
+ 
+@@ ui:play_next
+   self.v_end_point = self.v_game_cfg.isLeftStart and right_point or left_point
+   self.v_speed = self.v_unit_length * self.v_game_cfg.speed
+   self.v_ui_type = self.v_game_cfg.uiType
+-  self.v_effect_type = self.v_game_cfg.uiTypeEffect or self.v_ui_type
+   if 3 == self.v_ui_type then
+     local icon_path = self.v_game_cfg.uiTypeIcon
+     if type(icon_path) ~= "string" or "" == icon_path then
+@@ ui:play_next
+     ResMgr:load_set_icon(img, icon_path)
+     img:SetNativeSize()
+   end
+-  local objs = self.v_uiobjects
+-  objs.GameType1:SetActiveEx(false)
+-  objs.GameType2:SetActiveEx(false)
+-  objs.GameType3:SetActiveEx(false)
+-  objs.GameType4:SetActiveEx(false)
+-  objs["GameType" .. self.v_ui_type]:SetActiveEx(true)
+-  for _, v in pairs(BG_EFFECT) do
+-    objs[v]:SetActiveEx(false)
+-  end
+-  for _, v in pairs(LINE_EFFECT) do
+-    objs[v]:SetActiveEx(false)
+-  end
+-  for _, v in pairs(END_EFFECT) do
+-    objs[v]:SetActiveEx(false)
+-  end
+-  for _, v in pairs(MISS_EFFECT) do
+-    objs[v]:SetActiveEx(false)
+-  end
+-  for _, v in pairs(COOL_EFFECT) do
+-    objs[v]:SetActiveEx(false)
+-  end
+-  for _, v in pairs(OUT_EFFECT) do
+-    objs[v]:SetActiveEx(false)
+-  end
+-  self.v_bg_effect = objs[BG_EFFECT[self.v_effect_type]]
++  self.v_uiobjects.GameType1:SetActive(false)
++  self.v_uiobjects.GameType2:SetActive(false)
++  self.v_uiobjects.GameType3:SetActive(false)
++  self.v_uiobjects.GameType4:SetActive(false)
++  self.v_uiobjects["GameType" .. self.v_ui_type]:SetActive(true)
++  local temp_bg_type = 4 == self.v_ui_type and 4 or 3
++  self.v_timeline_out2:SetActiveEx(false)
++  self.v_timeline_out3:SetActiveEx(false)
++  self.v_timeline_out = self["v_timeline_out" .. self.v_ui_type]
++  self.v_bg_effect1:SetActiveEx(false)
++  self.v_bg_effect2:SetActiveEx(false)
++  self.v_bg_effect3:SetActiveEx(false)
++  self.v_bg_effect4:SetActiveEx(false)
++  self.v_bg_effect = self["v_bg_effect" .. temp_bg_type]
+   self.v_bg_effect:SetActiveEx(true)
+-  self.v_wl_effect = objs[LINE_EFFECT[self.v_effect_type]]
+-  self.v_end_effect = objs[END_EFFECT[self.v_effect_type]]
+-  self.v_miss_effect = objs[MISS_EFFECT[self.v_effect_type]]
+-  self.v_cool_effect = objs[COOL_EFFECT[self.v_effect_type]]
+-  self.v_timeline_out = objs[OUT_EFFECT[self.v_effect_type]]
+-  objs.Handle:SetActiveEx(false)
+-  objs.Handle1:SetActiveEx(4 ~= self.v_ui_type)
+-  objs.Handle2:SetActiveEx(4 == self.v_ui_type)
+-  self.v_handle_obj = 4 == self.v_ui_type and objs.Handle2 or objs.Handle1
++  self.v_wl_effect1:SetActiveEx(false)
++  self.v_wl_effect2:SetActiveEx(false)
++  self.v_wl_effect3:SetActiveEx(false)
++  self.v_wl_effect4:SetActiveEx(false)
++  self.v_wl_effect = self["v_wl_effect" .. temp_bg_type]
++  self.v_end_effect1:SetActiveEx(false)
++  self.v_end_effect2:SetActiveEx(false)
++  self.v_end_effect3:SetActiveEx(false)
++  self.v_end_effect4:SetActiveEx(false)
++  self.v_end_effect = self["v_end_effect" .. temp_bg_type]
++  self.v_miss_effect1:SetActiveEx(false)
++  self.v_miss_effect2:SetActiveEx(false)
++  self.v_miss_effect3:SetActiveEx(false)
++  self.v_miss_effect = self["v_miss_effect" .. temp_bg_type]
++  self.v_uiobjects.Handle:SetActiveEx(false)
++  self.v_uiobjects.Handle1:SetActiveEx(4 ~= self.v_ui_type)
++  self.v_uiobjects.Handle2:SetActiveEx(4 == self.v_ui_type)
++  self.v_handle_obj = 4 == self.v_ui_type and self.v_uiobjects.Handle2 or self.v_uiobjects.Handle1
+   Util.set_color(self.v_uicompents.Handle1_img, "FFFFFF")
+   Util.set_color(self.v_uicompents.Handle2_img, "FFFFFF")
++  self.v_cool_effect1:SetActiveEx(false)
++  self.v_cool_effect4:SetActiveEx(false)
++  self.v_cool_effect = 4 == self.v_ui_type and self.v_cool_effect4 or self.v_cool_effect1
+   self.v_click_effect:SetActiveEx(false)
+-  objs.BtnB:SetActive(self.v_game_cfg.isDubbleBtn == true)
+-  objs.TipText:SetActive(4 ~= self.v_ui_type)
+-  objs.TipText4:SetActive(4 == self.v_ui_type)
++  self.v_uiobjects.BtnB:SetActive(self.v_game_cfg.isDubbleBtn == true)
++  self.v_uiobjects.TipText:SetActive(4 ~= self.v_ui_type)
++  self.v_uiobjects.TipText4:SetActive(4 == self.v_ui_type)
+   self.v_end_point_cache = self.v_end_point
+   self.v_is_cooling = false
+   self.v_wait_order = 1
+@@ ui:build_node
+     order = order,
+     icon = icon,
+     ui_type = self.v_ui_type,
+-    effect_type = self.v_effect_type,
+     is_dead_node = 1 == node_type,
+     is_dead_node_highlight = false
+   }
+@@ ui:do_judge
+     end
+     self.v_cool_effect:SetActiveEx(false)
+     self.v_click_effect:SetActiveEx(false)
+-    self.v_click_effect:SetActive(true)
++    self.v_click_effect:SetActiveEx(true)
+     for _, node_data in ipairs(self.v_nodes) do
+       if node_data.begin_pos == hit_node.begin_pos then
+         node_data.node_item:do_judge_success()

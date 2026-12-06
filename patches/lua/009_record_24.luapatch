@@ -1,0 +1,23 @@
+# Patch record #24: utils/localstorage.lua : is_use_sdk_login() default
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Why: The module used to set `PlayerPrefs["_MINGZHOU_IS_USE_SDK_"] = 0` at every boot because `is_use_sdk_login()`'s
+# real default, for this build's specific `GAME_RELEASE=true, PUBLISH_GM=true, GAME_DEBUG=false` combination, is `1`
+# (true) — a fresh install with no stored value would attempt a real Google Play Games sign-in instead of going guest,
+# which fails on a re-signed APK.
+# Fix: the one `self:load_int("_MINGZHOU_IS_USE_SDK_", 1)` (the non-`GAME_DEBUG` branch) →
+# `self:load_int("_MINGZHOU_IS_USE_SDK_", 0)`, matching the `GAME_DEBUG` branch's own default. Single immediate-operand
+# flip (`LOADI 4 1` → `LOADI 4 0`), same instruction, same length.
+patch: 9
+title: utils/localstorage.lua : is_use_sdk_login() default
+chunk: utils/localstorage.lua
+targets: global ios
+@@ M:is_use_sdk_login
+     local v = self:load_int("_MINGZHOU_IS_USE_SDK_", 0)
+     return Util.is_true(v)
+   else
+-    local v = self:load_int("_MINGZHOU_IS_USE_SDK_", 1)
++    local v = self:load_int("_MINGZHOU_IS_USE_SDK_", 0)
+     return Util.is_true(v)
+   end
+ end

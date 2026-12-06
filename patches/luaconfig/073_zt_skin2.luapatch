@@ -1,0 +1,193 @@
+# Patch record #45: Zhantan's second costume 3002030 "Colorful" wired to its real model H1001130
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 73
+title: Zhantan's second costume 3002030 "Colorful" wired to its real model H1001130 [zt_skin2]
+pack: luaconfig
+chunk: XLS/buddy/buddy_fashion.lua
+targets: global ios
+@@
+     Type = 1,
+     Year = 1
+   },
+-  [3001030] = {
+-    Batch = 1,
+-    BuddyId = 1001030,
+-    Describe = [[
+-The Secret Alliances have no mandatory uniform.
+-Members freely choose outfits that suit their own taste.]],
+-    DisplayRegionCfg = 1,
+-    GetDesc = LanguageMgr:get_text("214"),
+-    Icon = {},
+-    Id = 3001030,
+-    IsBase = 1,
+-    ModelId = "H1001030",
+-    Name = LanguageMgr:get_text("8545"),
+-    Painter = "\226\128\148\226\128\148",
+-    Quality = 3,
+-    ShopBgType = 1,
+-    ShowPriority = 2,
+-    SpriteId = "Hero/Skin/1001030_F_1",
+-    Tag = 0,
+-    Type = 1,
+-    Year = 1
+-  },
++  [3001030] = {["Batch"]=1,["BuddyId"]=1001030,["Describe"]="The Secret Alliances have no mandatory uniform.\nMembers freely choose outfits that suit their own taste.",["DisplayRegionCfg"]=1,["GetDesc"]=LanguageMgr:get_text("214"),["Icon"]={},["Id"]=3001030,["IsBase"]=1,["ModelId"]="H1001030",["Name"]=LanguageMgr:get_text("8545"),["Painter"]="——",["Quality"]=3,["ShopBgType"]=1,["ShowPriority"]=2,["SpriteId"]="Hero/Skin/1001030_F_1",["Tag"]=0,["Type"]=1,["Year"]=1},
+   [3002001] = {
+     Batch = 1,
+     BuddyId = 1001001,
+@@
+     Type = 2,
+     Year = 1
+   },
+-  [3002030] = {
+-    Batch = 1,
+-    BuddyId = 1001030,
+-    Describe = [[
+-The Secret Alliances have no mandatory uniform.
+-Members freely choose outfits that suit their own taste.
+-Everyone has a different idea of "color".]],
+-    DisplayRegionCfg = 1,
+-    DisplayViewOffset2 = {
+-      [1] = 4,
+-      [2] = -44,
+-      [3] = 0.482
+-    },
+-    GetDesc = LanguageMgr:get_text("14663"),
+-    Icon = {
+-      [2] = "tx_l2_30",
+-      [3] = "Hero/1001030_half2",
+-      [5] = "Hero/1001030_Skin01"
+-    },
+-    Id = 3002030,
+-    ItemIcon = "tx_f2_30_",
+-    ModelId = "H1001030",
+-    Name = LanguageMgr:get_text("8546"),
+-    Painter = "\226\128\148\226\128\148",
+-    Quality = 4,
+-    ReleaseTime = 997,
+-    ShopBgType = 1,
+-    ShowPriority = 1,
+-    SpriteId = "Hero/Skin/1001030_F_2",
+-    Tag = 0,
+-    Type = 2,
+-    Year = 1
+-  },
++  [3002030] = {["Batch"]=1,["BuddyId"]=1001030,["Describe"]="The Secret Alliances have no mandatory uniform.\nMembers freely choose outfits that suit their own taste.\nEveryone has a different idea of \"color\".",["DisplayRegionCfg"]=1,["DisplayViewOffset2"]={[1]=4,[2]=-44,[3]=0.482},["GetDesc"]=LanguageMgr:get_text("14663"),["Icon"]={[2]="tx_l2_30",[3]="Hero/1001030_half2",[5]="Hero/1001030_Skin01"},["Id"]=3002030,["ItemIcon"]="tx_f2_30_",["ModelId"]="H1001030",["Name"]=LanguageMgr:get_text("8546"),["Painter"]="——",["Quality"]=4,["ReleaseTime"]=997,["ShopBgType"]=1,["ShowPriority"]=1,["SpriteId"]="Hero/Skin/1001030_F_2",["Tag"]=0,["Type"]=2,["Year"]=1},
+   [3003001] = {
+     Batch = 1,
+     BuddyId = 1001001,
+@@
+   local r = __T[3002030]
+   assert(r and (r.ModelId == "H1001030" or r.ModelId == "H1001130"))
+   r.ModelId = "H1001130"
++end
++do
++  local r = __T[3002030]
++  assert(r and r.ModelId == "H1001130")
++  r.ReleaseTime = nil
+ end
+ return __T
+ 
+chunk: XLS/buddy/buddy_fashion.lua
+targets: cn
+@@
+   assert(r and (r.ModelId == "H1001030" or r.ModelId == "H1001130"))
+   r.ModelId = "H1001130"
+ end
++do
++  local r = L0_1[3002030]
++  assert(r and r.ModelId == "H1001130")
++  r.ReleaseTime = nil
++end
+ return L0_1
+ 
+chunk: XLS/buddy/buddy_fashion_list.lua
+targets: global ios
+@@
+       Year = 1
+     }
+   },
+-  [1001030] = {
+-    [1] = {
+-      Batch = 1,
+-      BuddyId = 1001030,
+-      Describe = [[
+-The Secret Alliances have no mandatory uniform.
+-Members freely choose outfits that suit their own taste.]],
+-      DisplayRegionCfg = 1,
+-      GetDesc = LanguageMgr:get_text("214"),
+-      Icon = {},
+-      Id = 3001030,
+-      IsBase = 1,
+-      ModelId = "H1001030",
+-      Name = LanguageMgr:get_text("8545"),
+-      Painter = "\226\128\148\226\128\148",
+-      Quality = 3,
+-      ShopBgType = 1,
+-      ShowPriority = 2,
+-      SpriteId = "Hero/Skin/1001030_F_1",
+-      Tag = 0,
+-      Type = 1,
+-      Year = 1
+-    },
+-    [2] = {
+-      Batch = 1,
+-      BuddyId = 1001030,
+-      Describe = [[
+-The Secret Alliances have no mandatory uniform.
+-Members freely choose outfits that suit their own taste.
+-Everyone has a different idea of "color".]],
+-      DisplayRegionCfg = 1,
+-      DisplayViewOffset2 = {
+-        [1] = 4,
+-        [2] = -44,
+-        [3] = 0.482
+-      },
+-      GetDesc = LanguageMgr:get_text("14663"),
+-      Icon = {
+-        [2] = "tx_l2_30",
+-        [3] = "Hero/1001030_half2",
+-        [5] = "Hero/1001030_Skin01"
+-      },
+-      Id = 3002030,
+-      ItemIcon = "tx_f2_30_",
+-      ModelId = "H1001030",
+-      Name = LanguageMgr:get_text("8546"),
+-      Painter = "\226\128\148\226\128\148",
+-      Quality = 4,
+-      ReleaseTime = 997,
+-      ShopBgType = 1,
+-      ShowPriority = 1,
+-      SpriteId = "Hero/Skin/1001030_F_2",
+-      Tag = 0,
+-      Type = 2,
+-      Year = 1
+-    }
+-  }
++  [1001030] = {[1]={["Batch"]=1,["BuddyId"]=1001030,["Describe"]="The Secret Alliances have no mandatory uniform.\nMembers freely choose outfits that suit their own taste.",["DisplayRegionCfg"]=1,["GetDesc"]=LanguageMgr:get_text("214"),["Icon"]={},["Id"]=3001030,["IsBase"]=1,["ModelId"]="H1001030",["Name"]=LanguageMgr:get_text("8545"),["Painter"]="——",["Quality"]=3,["ShopBgType"]=1,["ShowPriority"]=2,["SpriteId"]="Hero/Skin/1001030_F_1",["Tag"]=0,["Type"]=1,["Year"]=1},[2]={["Batch"]=1,["BuddyId"]=1001030,["Describe"]="The Secret Alliances have no mandatory uniform.\nMembers freely choose outfits that suit their own taste.\nEveryone has a different idea of \"color\".",["DisplayRegionCfg"]=1,["DisplayViewOffset2"]={[1]=4,[2]=-44,[3]=0.482},["GetDesc"]=LanguageMgr:get_text("14663"),["Icon"]={[2]="tx_l2_30",[3]="Hero/1001030_half2",[5]="Hero/1001030_Skin01"},["Id"]=3002030,["ItemIcon"]="tx_f2_30_",["ModelId"]="H1001030",["Name"]=LanguageMgr:get_text("8546"),["Painter"]="——",["Quality"]=4,["ReleaseTime"]=997,["ShopBgType"]=1,["ShowPriority"]=1,["SpriteId"]="Hero/Skin/1001030_F_2",["Tag"]=0,["Type"]=2,["Year"]=1}}
+ }
+ do
+   local r = __T[1001030][2]
+   assert(r and r.Id == 3002030 and (r.ModelId == "H1001030" or r.ModelId == "H1001130"))
+   r.ModelId = "H1001130"
++end
++do
++  local r = __T[1001030][2]
++  assert(r and r.Id == 3002030 and r.ModelId == "H1001130")
++  r.ReleaseTime = nil
+ end
+ return __T
+ 
+chunk: XLS/buddy/buddy_fashion_list.lua
+targets: cn
+@@
+   assert(r and r.Id == 3002030 and (r.ModelId == "H1001030" or r.ModelId == "H1001130"))
+   r.ModelId = "H1001130"
+ end
++do
++  local r = L0_1[1001030][2]
++  assert(r and r.Id == 3002030 and r.ModelId == "H1001130")
++  r.ReleaseTime = nil
++end
+ return L0_1
+ 

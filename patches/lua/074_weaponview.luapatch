@@ -1,0 +1,150 @@
+# Patch record #100: Weapon-only fullscreen view + zoom on the fashion screen
+# Fix: (1) the BtnChange weapon branch keeps `BtnHide` visible; (2) `show_or_hide` with a weapon view up rebuilds it
+# CENTRED when the UI hides and with the side-by-side x offset (`set_x_offset`, room for the right-hand panel) when it
+# shows again (`_rebuild_weapon_view`); (3) `click_scale_btn` with a weapon view toggles FAR/NEAR and calls the new
+# `WeaponModelRtView:set_zoom(near)` = dolly the weapon camera 45 % toward the weapon and back (`v_zoom_base`); (4)
+# `refresh_scale_btn` keeps the character's vertical-position slider hidden for a weapon. No drag-rotate: the weapon
+# already auto-rotates.
+patch: 74
+title: Weapon-only fullscreen view + zoom on the fashion screen [weaponview]
+chunk: ui/model_rt_view/model_rt_weapon_view.lua
+@@ M:set_rotate_weapon
+   end
+ end
+ 
++function M:set_zoom(near)
++  local cam = self.v_camera_transform
++  if not self.v_zoom_base then
++    local p = cam.position
++    self.v_zoom_base = {
++      p.x,
++      p.y,
++      p.z
++    }
++  end
++  local b = self.v_zoom_base
++  if near then
++    local target = self.cur_weapon and self.cur_weapon.transform or self.v_content_root.transform
++    local c = target.position
++    local f = 0.45
++    cam:SetPositionA(b[1] + (c.x - b[1]) * f, b[2] + (c.y - b[2]) * f, b[3] + (c.z - b[3]) * f)
++  else
++    cam:SetPositionA(b[1], b[2], b[3])
++  end
++end
++
+ function M:set_rotate_weapon()
+   self.v_is_rotate = true
+ end
+chunk: uimodule/ui_fashionable_dress/ui_fashionable_dress.lua
+targets: global ios
+@@ ui:ui_finish_load
+       self.v_uicompents.BtnChangeText_txt.text = LanguageMgr:get_code_text("580")
+       self.v_uiobjects.BtnLastChar:SetActive(false)
+       self.v_uiobjects.BtnNextChar:SetActive(false)
+-      self.v_uiobjects.BtnHide:SetActive(false)
++      self.v_uiobjects.BtnHide:SetActive(true)
+     end
+     self.v_uicompents.Ani_UIFashion_Refresh_pd:Play()
+   end)
+@@ ui:click_scale_btn
+   self.v_uicompents.CharPos_sld.value = 0
+ end
+ 
++function ui:_rebuild_weapon_view(centered)
++  local weapon_res = self:get_cur_select_weapon_res()
++  self.v_weapon_model_rt:on_destroy()
++  self.v_weapon_model_rt = WeaponModelRtView:new(nil, false, nil, nil, true, "UIModelRtViewWeapon")
++  if not centered then
++    self.v_weapon_model_rt:set_x_offset()
++  end
++  self.v_weapon_model_rt:init_weapon_info_by_res_id(weapon_res)
++  self.v_weapon_model_rt:set_visible(true)
++end
++
+ function ui:click_scale_btn()
++  if self.v_weapon_model_rt then
++    self.v_camera_state = self.v_camera_state == CAMERA_STATE.NEAR and CAMERA_STATE.FAR or CAMERA_STATE.NEAR
++    self.v_weapon_model_rt:set_zoom(self.v_camera_state == CAMERA_STATE.NEAR)
++    self:refresh_scale_btn()
++    return
++  end
+   if not self.v_current_model_view then
+     return
+   end
+@@ ui:refresh_scale_btn
+   local scale_txt = self.v_camera_state == CAMERA_STATE.NEAR and Util.format_str(LanguageMgr:get_code_text("292")) or Util.format_str(LanguageMgr:get_code_text("293"))
+   ucom.ScaleText_txt.text = scale_txt
+   slider.value = 0
++  if self.v_weapon_model_rt then
++    slider.gameObject:SetActive(false)
++  end
+ end
+ 
+ function ui:ui_on_hide()
+@@ ui:show_or_hide
+     uiobj.PagBtnList:SetActive(not visible)
+   end
+   self.v_camera_state = visible and CAMERA_STATE.FAR or CAMERA_STATE.NORMAL
++  if self.v_weapon_model_rt then
++    self:_rebuild_weapon_view(visible)
++  end
+   self:update_scene_model(false)
+   for key, obj_name in pairs(obj_name_list) do
+     if 5 ~= key and 6 ~= key then
+chunk: uimodule/ui_fashionable_dress/ui_fashionable_dress.lua
+targets: cn
+@@ ui:ui_finish_load
+       self.v_uicompents.BtnChangeText_txt.text = "\232\167\146\232\137\178"
+       self.v_uiobjects.BtnLastChar:SetActive(false)
+       self.v_uiobjects.BtnNextChar:SetActive(false)
+-      self.v_uiobjects.BtnHide:SetActive(false)
++      self.v_uiobjects.BtnHide:SetActive(true)
+     end
+     self.v_uicompents.Ani_UIFashion_Refresh_pd:Play()
+   end)
+@@ ui:click_scale_btn
+   self.v_uicompents.CharPos_sld.value = 0
+ end
+ 
++function ui:_rebuild_weapon_view(centered)
++  local weapon_res = self:get_cur_select_weapon_res()
++  self.v_weapon_model_rt:on_destroy()
++  self.v_weapon_model_rt = WeaponModelRtView:new(nil, false, nil, nil, true, "UIModelRtViewWeapon")
++  if not centered then
++    self.v_weapon_model_rt:set_x_offset()
++  end
++  self.v_weapon_model_rt:init_weapon_info_by_res_id(weapon_res)
++  self.v_weapon_model_rt:set_visible(true)
++end
++
+ function ui:click_scale_btn()
++  if self.v_weapon_model_rt then
++    self.v_camera_state = self.v_camera_state == CAMERA_STATE.NEAR and CAMERA_STATE.FAR or CAMERA_STATE.NEAR
++    self.v_weapon_model_rt:set_zoom(self.v_camera_state == CAMERA_STATE.NEAR)
++    self:refresh_scale_btn()
++    return
++  end
+   if not self.v_current_model_view then
+     return
+   end
+@@ ui:refresh_scale_btn
+   local scale_txt = self.v_camera_state == CAMERA_STATE.NEAR and Util.format_str("\232\191\156\230\153\175") or Util.format_str("\232\191\145\230\153\175")
+   ucom.ScaleText_txt.text = scale_txt
+   slider.value = 0
++  if self.v_weapon_model_rt then
++    slider.gameObject:SetActive(false)
++  end
+ end
+ 
+ function ui:ui_on_hide()
+@@ ui:show_or_hide
+     uiobj.PagBtnList:SetActive(not visible)
+   end
+   self.v_camera_state = visible and CAMERA_STATE.FAR or CAMERA_STATE.NORMAL
++  if self.v_weapon_model_rt then
++    self:_rebuild_weapon_view(visible)
++  end
+   self:update_scene_model(false)
+   for key, obj_name in pairs(obj_name_list) do
+     if 5 ~= key and 6 ~= key then

@@ -1,0 +1,49 @@
+# Patch record #84: Time and Thoughts
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 51
+title: Time and Thoughts [maze3]
+chunk: gamelogic/novice/ponder_maze_mgr.lua
+targets: global ios
+@@ M:get_ponder_result
+ 
+ function M:get_ponder_result()
+   local map_cfg = ShareRes.get_ponder_maze_map_cfg(self.v_map_id)
+-  return (not self.v_is_victory or not map_cfg.TargetPonder) and self.v_is_defeated and map_cfg.DefPonder
++  if self.v_is_victory and map_cfg.TargetPonder then
++    return map_cfg.TargetPonder
++  end
++  return self.v_is_defeated and map_cfg.DefPonder
+ end
+ 
+ function M:is_game_victory()
+chunk: uimodule/activity/maze_game/ui_maze_game_main_item.lua
+targets: global ios
+@@ ui:refresh_data
+       self.v_unlock_str = Date.get_time_desc2(remain_lock_time)
+     elseif is_lock then
+       local pre_point_cfg = ShareRes.get_ponder_maze_point_cfg(point_cfg.PrePoint)
+-      self.v_unlock_str = "\233\128\154\229\133\179" .. pre_point_cfg.Name
++      self.v_unlock_str = LanguageMgr:get_code_text("1105") .. pre_point_cfg.Name
+     end
+     self.v_uicompents.Time_txt.text = self.v_unlock_str
+     local content_root = point_cfg.UsePosUp and self.v_uicompents.PosUp_rect or self.v_uicompents.PosDown_rect
+chunk: uimodule/activity/maze_game/ui_maze_game_view.lua
+targets: global ios
+@@ sure_cb
+     UIMgr:try_show_ui("ui_maze_game_main", nil, self.v_activity_id)
+   end
+   
+-  Util.show_conform_tip("\233\128\128\229\135\186\229\144\142\229\189\147\229\137\141\232\191\155\229\186\166\229\176\134\233\135\141\229\136\182\239\188\140\230\152\175\229\144\166\233\128\128\229\135\186\239\188\159", LanguageMgr:get_code_text("58"), LanguageMgr:get_code_text("3"), nil, sure_cb)
++  Util.show_conform_tip(LanguageMgr:get_code_text("1107"), LanguageMgr:get_code_text("58"), LanguageMgr:get_code_text("3"), nil, sure_cb)
+ end
+ 
+ function ui:on_click_BtnMain()
+@@ sure_cb
+     NoviceMgr:stop_ponder_maze_game()
+   end
+   
+-  Util.show_conform_tip("\233\128\128\229\135\186\229\144\142\229\189\147\229\137\141\232\191\155\229\186\166\229\176\134\233\135\141\229\136\182\239\188\140\230\152\175\229\144\166\233\128\128\229\135\186\239\188\159", LanguageMgr:get_code_text("58"), LanguageMgr:get_code_text("3"), nil, sure_cb)
++  Util.show_conform_tip(LanguageMgr:get_code_text("1107"), LanguageMgr:get_code_text("58"), LanguageMgr:get_code_text("3"), nil, sure_cb)
+ end
+ 
+ function ui:on_ponder_maze_game_node_update()

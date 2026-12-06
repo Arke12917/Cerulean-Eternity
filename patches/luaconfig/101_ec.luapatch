@@ -1,0 +1,156 @@
+# Patch record #59: Echoes of the Past boss 8
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 101
+title: Echoes of the Past boss 8 [ec]
+pack: luaconfig
+chunk: XLS/award/award.lua
+targets: global ios
+@@
+     Name = LanguageMgr:get_text("3005"),
+     Num = 500
+   },
++  [100005] = {
++    Arg = {
++      0,
++      0,
++      0
++    },
++    Id = 100005,
++    ItemId = 991003,
++    Limit = 1,
++    Name = LanguageMgr:get_text("2855"),
++    Num = 1
++  },
+   [100010] = {
+     Arg = {
+       0,
+@@
+     Name = LanguageMgr:get_text("3092"),
+     Num = 12
+   },
+-  [3001030] = {
+-    Arg = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Id = 3001030,
+-    ItemId = 3,
+-    Limit = 30,
+-    Name = LanguageMgr:get_text("959"),
+-    Num = 30
+-  },
++  [3001030] = {["Arg"]={[1]=0,[2]=0,[3]=0},["Id"]=3001030,["ItemId"]=3,["Limit"]=30,["Name"]=LanguageMgr:get_text("959"),["Num"]=30},
+   [3001031] = {
+     Arg = {
+       0,
+@@
+     Name = LanguageMgr:get_text("3092"),
+     Num = 12
+   },
+-  [3002030] = {
+-    Arg = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Id = 3002030,
+-    ItemId = 3,
+-    Limit = 30,
+-    Name = LanguageMgr:get_text("959"),
+-    Num = 30
+-  },
++  [3002030] = {["Arg"]={[1]=0,[2]=0,[3]=0},["Id"]=3002030,["ItemId"]=3,["Limit"]=30,["Name"]=LanguageMgr:get_text("959"),["Num"]=30},
+   [3002031] = {
+     Arg = {
+       0,
+@@
+     Name = LanguageMgr:get_text("2058"),
+     Num = 3
+   },
+-  [1582] = {
+-    Arg = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Id = 1582,
+-    ItemId = 2010302,
+-    Limit = 1,
+-    Name = "Zhantan's Exclusive Weapon",
+-    Num = 1
+-  },
++  [1582] = {["Arg"]={[1]=0,[2]=0,[3]=0},["Id"]=1582,["ItemId"]=2010302,["Limit"]=1,["Name"]="Zhantan's Exclusive Weapon",["Num"]=1},
+   [341240] = {
+     Arg = {
+       0,
+chunk: XLS/award/award.lua
+targets: cn
+@@
+     Name = "\232\167\134\231\149\140",
+     Num = 500
+   },
++  [100005] = {
++    Arg = {
++      0,
++      0,
++      0
++    },
++    Id = 100005,
++    ItemId = 991003,
++    Limit = 1,
++    Name = "\229\143\140\230\152\159",
++    Num = 1
++  },
+   [100010] = {
+     Arg = {
+       0,
+chunk: XLS/award/award_group.lua
+@@
+     0,
+     0
+   },
++  [10005] = {
++    100000,
++    100005,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0,
++    0
++  },
+   [10010] = {
+     100100,
+     0,
+chunk: XLS/chapter/chapter_node.lua
+targets: global ios
+@@
+     UnlockText = LanguageMgr:get_text("6701")
+   },
+   [910008] = {
+-    AwardId = 10000,
++    AwardId = 10005,
+     BehindNodeId = 910009,
+     Column = 3,
+     Cost = 0,
+chunk: XLS/chapter/chapter_node.lua
+targets: cn
+strip-names
+@@
+ L1_1 = 910008
+ L5_1 = {}
+ L2_1 = L5_1
+-L2_1.AwardId = 10000
++L5_1 = 10005
++L2_1.AwardId = L5_1
+ L3_1 = 910009
+ L2_1.BehindNodeId = L3_1
+ L2_1.Column = 3

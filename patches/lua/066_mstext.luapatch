@@ -1,0 +1,70 @@
+# Patch record #92: Petteia's Deduction
+# Symptom (ipad): the in-fight HUD read `通关后体力-0`, the result screen `战斗成功` and `额外战功：300`; the back button's "save
+# progress?" popup and the strategy "delete?" popup were Chinese too.
+# Cause: the older Global 1.2.100 minesweeper chunks hardcode Chinese where the CN source reads a code-text key (already
+# translated in the English table), and two labels of the result screen are static prefab text with no key in any
+# language table.
+# Fix: : `ui_minesweeper_battle` (popup message + button -> keys 1101 / 1102), `ui_minesweeper_buff` (-> 1120),
+# `ui_act_minesweeper_battle` (`Stamina -` -> 1119); `ui_minesweeper_battle_suc` gets `ui:localize_labels()` (called
+# from `ui_on_show`), which replaces the two prefab labels by exact-text match on the screen's Text components with
+# `Battle Success` / `Bonus Merit: ` (the game's English calls the score "Battle Merit"). Bytecode check: only the
+# intended closures / functions changed in each of the four chunks on both roots.
+patch: 66
+title: Petteia's Deduction [mstext]
+chunk: uimodule/activity/minesweeper/ui_act_minesweeper_battle.lua
+targets: global ios
+@@ ui:ui_on_update
+     end
+     local hp_cost = time_cost_tuple[index][2]
+     self.v_uicompents.TimeNum_txt.text = -hp_cost
+-    self.v_uicompents.HpNumText_txt.text = "\233\128\154\229\133\179\229\144\142\228\189\147\229\138\155-" .. hp_cost
++    self.v_uicompents.HpNumText_txt.text = LanguageMgr:get_code_text("1119") .. hp_cost
+     self.v_pre_fight_time = fight_time
+     local count_down_text = self.v_uicompents.TimeNum1_txt
+     local remain_hour = math.floor(fight_time / 3600)
+chunk: uimodule/activity/minesweeper/ui_minesweeper_battle.lua
+targets: global ios
+@@ ui:ui_finish_load
+   self:set_button("BtnRet1", function()
+     Util.show_notify_popup_message(function()
+       self:save_exit()
+-    end, "\230\152\175\229\144\166\228\191\157\229\173\152\229\189\147\229\137\141\232\191\155\229\186\166", nil, "\228\191\157\229\173\152\232\191\155\229\186\166", LanguageMgr:get_code_text("147"), function()
++    end, LanguageMgr:get_code_text("1101"), nil, LanguageMgr:get_code_text("1102"), LanguageMgr:get_code_text("147"), function()
+       self:fail_exit()
+     end, nil, nil, true)
+   end)
+chunk: uimodule/activity/minesweeper/ui_minesweeper_battle_suc.lua
+targets: global ios
+@@ ui:ui_on_show
+ 
+ function ui:ui_on_show()
+   self:refresh()
++  self:localize_labels()
+   Global.sound_mgr:play_ui_sound(Config.UI_SOUND_CFG.ui_minesweeper_battle_suc_UI_SOUND)
++end
++
++function ui:localize_labels()
++  local texts = self.v_object:GetComponentsInChildren(typeof(CS.UnityEngine.UI.Text), true)
++  for i = 0, texts.Length - 1 do
++    local text = texts[i]
++    local current = text.text
++    if current and string.find(current, "\230\136\152\230\150\151\230\136\144\229\138\159", 1, true) then
++      text.text = "Battle Success"
++    elseif current and string.find(current, "\233\162\157\229\164\150\230\136\152\229\138\159", 1, true) then
++      text.text = "Bonus Merit: "
++    end
++  end
+ end
+ 
+ function ui:ui_on_hide()
+chunk: uimodule/activity/minesweeper/ui_minesweeper_buff.lua
+targets: global ios
+@@ BuffTemClass:ui_finish_load
+           end)
+         end
+       end
+-    end, "\230\152\175\229\144\166\229\136\160\233\153\164\232\175\165\232\176\139\231\149\165", nil, LanguageMgr:get_code_text("194"), LanguageMgr:get_code_text("193"), nil, nil, nil, true)
++    end, LanguageMgr:get_code_text("1120"), nil, LanguageMgr:get_code_text("194"), LanguageMgr:get_code_text("193"), nil, nil, nil, true)
+   end)
+ end
+ 

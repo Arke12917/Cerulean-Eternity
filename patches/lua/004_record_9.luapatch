@@ -1,0 +1,52 @@
+# Patch record #9: manager/res/bundle_loader.lua : generic _half2 hero-texture fallback
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Why: GLOBAL v1.2.100 UI requests hero-art variants — `hero/<id>_half.png`, `hero/<id>_withbg.png`, plain
+# `hero/<id>.png` — that a CN-only character may not ship (CN consolidated some hero art to a `_half2` file). On a miss,
+# `assert(icon_bundle_path, icon_path)` (~line 362) throws and aborts the card-build coroutine -> blank card.
+# Change: `_hero_tex_fallback` — if the requested path is not in `AssetToBundle` and matches `hero/<digits>` +
+# `_half.png` / `_withbg.png` / `.png`, retry with the `_half2` sibling when the map has it; otherwise return the path
+# unchanged. No effect on shipped characters (they carry their real `_half` / `.png` / `_withbg` rows). Now largely a
+# no-op for Balalaika too, after luaconfig §08j/§08k added her real `hero/1001025.png` / `_half.png` /
+# `skin/1001025_f_1.png` rows — kept as a generic safety net.
+patch: 4
+title: manager/res/bundle_loader.lua : generic _half2 hero-texture fallback
+chunk: manager/res/bundle_loader.lua
+targets: global ios
+@@ asset_to_bundle
+ 
+ local function asset_to_bundle(asset)
+   return AssetToBundle[asset]
++end
++
++local function _hero_tex_fallback(p)
++  if AssetToBundle[p] then
++    return p
++  end
++  local base = string.match(p, "^(assets/product/ui/texture/hero/%d+)_half%.png$") or string.match(p, "^(assets/product/ui/texture/hero/%d+)_withbg%.png$") or string.match(p, "^(assets/product/ui/texture/hero/%d+)%.png$")
++  if base then
++    local alt = base .. "_half2.png"
++    if AssetToBundle[alt] then
++      return alt
++    end
++  end
++  return p
+ end
+ 
+ function M.get_deps_info(res)
+@@ M:load_set_icon
+     icon_path = _slower(icon_path)
+     icon_path = Path.get_texture_path(icon_path)
+   end
++  icon_path = _hero_tex_fallback(icon_path)
+   local icon_bundle_path = asset_to_bundle(icon_path)
+   assert(icon_bundle_path, icon_path)
+   AssetBundleMgr:load_bundle_async(icon_bundle_path, function()
+@@ M:load_set_icon_sync
+     icon_path = _slower(icon_path)
+     icon_path = Path.get_texture_path(icon_path)
+   end
++  icon_path = _hero_tex_fallback(icon_path)
+   local icon_bundle_path = asset_to_bundle(icon_path)
+   assert(icon_bundle_path, icon_path)
+   AssetBundleMgr:load_bundle(icon_bundle_path)

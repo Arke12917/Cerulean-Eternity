@@ -1,0 +1,24 @@
+# Patch record #83: Profile "Today's Co-op Attempts" shows today_assist_cnt
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 45
+title: Profile "Today's Co-op Attempts" shows today_assist_cnt [coop]
+chunk: uimodule/player/player.lua
+@@ ui:refresh_aid
+ end
+ 
+ function ui:refresh_aid()
+-  self.v_uicompents.AssistNow_txt.text = AssistMgr:get_stranger_help_cnt()
++  self.v_uicompents.AssistNow_txt.text = AssistMgr:get_today_assist_cnt()
+   self.v_uicompents.AssistMax_txt.text = AssistMgr:get_max_assist_cnt()
+   local aid_list = CharacterMgr:get_aid_hero()
+   for pos, buddy_id in ipairs(aid_list) do
+chunk: uimodule/player/player_new.lua
+@@ ui:refresh_aid
+ end
+ 
+ function ui:refresh_aid()
+-  self.v_uicompents.AssistNow_txt.text = AssistMgr:get_stranger_help_cnt()
++  self.v_uicompents.AssistNow_txt.text = AssistMgr:get_today_assist_cnt()
+   self.v_uicompents.AssistMax_txt.text = AssistMgr:get_max_assist_cnt()
+   local aid_list = CharacterMgr:get_aid_hero()
+   for pos, buddy_id in ipairs(aid_list) do

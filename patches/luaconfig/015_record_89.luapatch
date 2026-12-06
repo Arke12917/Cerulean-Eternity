@@ -1,0 +1,79 @@
+# Patch record #89: Black Florence weapon effects: Fire + Dark bonus per rarity / sync level, gold "Sin
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+patch: 15
+title: Black Florence weapon effects: Fire + Dark bonus per rarity / sync level, gold "Sin
+pack: luaconfig
+chunk: XLS/equip/equip_skill_level.lua
+targets: global ios
+@@
+     AttrType = 0,
+     AttrValue = 720,
+     BattleId = 0,
+-    Desc = LanguageMgr:get_text("5384"),
++    Desc = "<color=#476DBB>[Ablaze Lance]</color> and <color=#476DBB>[Lance Flame]</color> damage increased by <color=#D56D2E>28%</color>.",
+     EffectId = 1004125,
+     Icon_path = "UIChar/new/Char_weapon/Char_icon_potential_01",
+     Id = 201025201,
+     Lv = 1,
+-    Name = LanguageMgr:get_text("5367")
++    Name = "Blazing Sweeper"
+   },
+   [201025202] = {
+     AttrId = 31,
+     AttrType = 0,
+     AttrValue = 900,
+     BattleId = 0,
+-    Desc = LanguageMgr:get_text("5385"),
++    Desc = "<color=#476DBB>[Ablaze Lance]</color> and <color=#476DBB>[Lance Flame]</color> damage increased by <color=#D56D2E>35%</color>.",
+     EffectId = 1004125,
+     Icon_path = "UIChar/new/Char_weapon/Char_icon_potential_02",
+     Id = 201025202,
+     Lv = 2,
+-    Name = LanguageMgr:get_text("5368")
++    Name = "Blazing Sweeper"
+   },
+   [201025203] = {
+     AttrId = 31,
+     AttrType = 0,
+     AttrValue = 1080,
+     BattleId = 0,
+-    Desc = LanguageMgr:get_text("5386"),
++    Desc = "<color=#476DBB>[Ablaze Lance]</color> and <color=#476DBB>[Lance Flame]</color> damage increased by <color=#D56D2E>42%</color>.",
+     EffectId = 1004125,
+     Icon_path = "UIChar/new/Char_weapon/Char_icon_potential_03",
+     Id = 201025203,
+     Lv = 3,
+-    Name = LanguageMgr:get_text("5369")
++    Name = "Blazing Sweeper"
+   },
+   [201025204] = {
+     AttrId = 31,
+     AttrType = 0,
+     AttrValue = 1260,
+     BattleId = 0,
+-    Desc = LanguageMgr:get_text("5387"),
++    Desc = "<color=#476DBB>[Ablaze Lance]</color> and <color=#476DBB>[Lance Flame]</color> damage increased by <color=#D56D2E>49%</color>.",
+     EffectId = 1004125,
+     Icon_path = "UIChar/new/Char_weapon/Char_icon_potential_04",
+     Id = 201025204,
+     Lv = 4,
+-    Name = LanguageMgr:get_text("5370")
++    Name = "Blazing Sweeper"
+   },
+   [201025205] = {
+     AttrId = 31,
+     AttrType = 0,
+     AttrValue = 1440,
+     BattleId = 0,
+-    Desc = LanguageMgr:get_text("5388"),
++    Desc = "<color=#476DBB>[Ablaze Lance]</color> and <color=#476DBB>[Lance Flame]</color> damage increased by <color=#D56D2E>56%</color>.",
+     EffectId = 1004125,
+     Icon_path = "UIChar/new/Char_weapon/Char_icon_potential_05",
+     Id = 201025205,
+     Lv = 5,
+-    Name = LanguageMgr:get_text("5371")
++    Name = "Blazing Sweeper"
+   },
+   [201026001] = {
+     AttrId = 76,

@@ -1,0 +1,266 @@
+# Patch record #95: Black Florence costume follow-ups: settlement placement, story page
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 147
+title: Black Florence costume follow-ups: settlement placement, story page [costume2]
+pack: luaconfig
+chunk: XLS/buddy/buddy.lua
+targets: global
+@@
+       -283,
+       1.4
+     },
+-    SettleViewOffset1 = {
+-      -226,
+-      -283,
+-      1.4
+-    },
++    SettleViewOffset1 = {-226, -283, 1.4},
+     SettleViewSpine1 = 1001025,
+     ShowFightResType = 2,
+     SpineId = 1001025,
+@@
+       LanguageMgr:get_text("796")
+     },
+     RuneType = {1, 3},
+-    SettleViewOffset2 = {
+-      -226,
+-      -283,
+-      1.4
+-    },
+     ShowFightResType = 2,
+     Tag = {4, 12},
+     WeaponInitId = 2010290,
+@@
+       "Rune_red_com1_",
+       "Rune_blue_com1_"
+     },
+-    RuneName = {
+-      LanguageMgr:get_text("1295"),
+-      LanguageMgr:get_text("796")
+-    },
++    RuneName = {LanguageMgr:get_text("1295"), LanguageMgr:get_text("796")},
+     RuneType = {1, 3},
+     SettleViewOffset1 = {
+       -226,
+chunk: XLS/buddy/buddy_archives.lua
+targets: global
+@@
+     TitleName = LanguageMgr:get_text("8219")
+   },
+   [100102501] = {
+     BuddyID = 1001025,
+-    Desc = "Balalaika was born in Cyril, and appears to have some connection to the Kessler Zero Bureau \226\128\148 though the Bureau's own records claim any information about her was destroyed long ago.\nAs a maid personally hired by Cosimo, Balalaika carries herself with poise and elegance, yet is unexpectedly clumsy \226\128\148 she can somehow botch even the simplest cleaning task while maintaining an air of graceful composure. She doesn't seem especially suited to a maid's actual duties; if anything, her behavior suggests she's far more skilled at... other things.\nAs for what happened to her before she came to the Florentine household, neither Cosimo nor the previous head maid will speak of it, and staff are asked not to keep any visual records related to Balalaika \226\128\148 so much so that even the current head maid, Asti, knows little about this \"clumsy\" maid. Young Duchess Florence seems to sense something is off, but has no intention of pressing the matter.\nThe only certainty is that Balalaika once fled Cyril while being hunted by the Kessler Zero Bureau. Passing through Japh, she struck some kind of agreement with Cosimo, who promised her sanctuary from her pursuers.\nEver since, she has remained with the Florentine household \226\128\148 and, purely out of personal preference, become a maid in good standing.",
++    Desc = "Balalaika was born in Cyril, and appears to have some connection to the Kessler Zero Bureau — though the Bureau's own records claim any information about her was destroyed long ago.\nAs a maid personally hired by Cosimo, Balalaika carries herself with poise and elegance, yet is unexpectedly clumsy — she can somehow botch even the simplest cleaning task while maintaining an air of graceful composure. She doesn't seem especially suited to a maid's actual duties; if anything, her behavior suggests she's far more skilled at... other things.\nAs for what happened to her before she came to the Florentine household, neither Cosimo nor the previous head maid will speak of it, and staff are asked not to keep any visual records related to Balalaika — so much so that even the current head maid, Asti, knows little about this \"clumsy\" maid. Young Duchess Florence seems to sense something is off, but has no intention of pressing the matter.\nThe only certainty is that Balalaika once fled Cyril while being hunted by the Kessler Zero Bureau. Passing through Japh, she struck some kind of agreement with Cosimo, who promised her sanctuary from her pursuers.\nEver since, she has remained with the Florentine household — and, purely out of personal preference, become a maid in good standing.",
+     Event = "ADD",
+     ID = 100102501,
+     Name = "\230\151\160\231\148\168",
+     Priority = 1,
+@@
+   },
+   [100102502] = {
+     Arg = 2,
+     BuddyID = 1001025,
+-    Desc = "\"First, ensure a stable power supply \226\128\148 proper interior lighting is essential, since good visibility greatly aids any operation.\"\n\"...What is she talking about?\"\n\"I think... she means turn on the lights?\"\n\"Before reaching the target area, maintain distance between the broom and the door \226\128\148 avoid revealing your position too early, and try not to get caught in an unfavorable position right at the doorway.\"\n\"Caught in an... unfavorable position? At the doorway?\"\n\"...Once you've entered the room through the doorway, sweep the entire area to gather sufficient information before beginning methodical cleaning. Reserve the heavy-duty brush for the final blind spots.\"\n\"...Throughout the process of clearing blind spots, never expose your back to a vulnerability, and continuously monitor your surroundings to ensure a clear retreat route at all times.\"\n\"...When leaving the area for the next one, unnecessary lighting may be switched off.\"\n\"Oh \226\128\148 oh, I understood that one! She means turn off the lights!\"\n\"...That concludes my thoughts on the subject of cleaning a room.\"\n\"...\"\n\"...\"\nAt the Florentine estate, during a warm and sunny afternoon tea break, the maids gathered in a circle and gave their newest colleague a round of awed applause.",
++    Desc = "\"First, ensure a stable power supply — proper interior lighting is essential, since good visibility greatly aids any operation.\"\n\"...What is she talking about?\"\n\"I think... she means turn on the lights?\"\n\"Before reaching the target area, maintain distance between the broom and the door — avoid revealing your position too early, and try not to get caught in an unfavorable position right at the doorway.\"\n\"Caught in an... unfavorable position? At the doorway?\"\n\"...Once you've entered the room through the doorway, sweep the entire area to gather sufficient information before beginning methodical cleaning. Reserve the heavy-duty brush for the final blind spots.\"\n\"...Throughout the process of clearing blind spots, never expose your back to a vulnerability, and continuously monitor your surroundings to ensure a clear retreat route at all times.\"\n\"...When leaving the area for the next one, unnecessary lighting may be switched off.\"\n\"Oh — oh, I understood that one! She means turn off the lights!\"\n\"...That concludes my thoughts on the subject of cleaning a room.\"\n\"...\"\n\"...\"\nAt the Florentine estate, during a warm and sunny afternoon tea break, the maids gathered in a circle and gave their newest colleague a round of awed applause.",
+     Event = "FAVOR",
+     ID = 100102502,
+     Name = "",
+     Priority = 2,
+@@
+   },
+   [100102503] = {
+     Arg = 3,
+     BuddyID = 1001025,
+-    Desc = "\"Good afternoon, esteemed guest. We're the tailoring service Lord Cosimo arranged for you. We'll need to collect some basic information first so we can make something to your exact measurements.\"\n\"Acknowledged. First, confirm this channel is secure.\"\n\"A signal concern? Rest assured, for quality control purposes we keep a written record of every consultation\226\128\148\"\n\"How confidential is that information kept?\"\n\"Ah \226\128\148 ah, please rest assured, all personal information will be kept strictly confidential.\"\n\"Confirmed. I will now transmit the requirements.\"\n\"Wonderful, go ahead.\"\n\"One: the outer layer must be a waterproof, cut-resistant fabric able to withstand standard bladed weapons and prevent liquid penetration, while retaining a silk-like texture suitable for passing close-range security screening. Two: the inner lining requires ultra-high-molecular-weight polyethylene fiber for protection against low-velocity impacts, reducing blunt trauma to the body. Three: the interior of the skirt must incorporate multiple concealed mounting points for standard-issue tactical equipment. Four: the headpiece must reserve space to simultaneously house a micro-communicator and a personal combat radar unit\226\128\148\"\n\"Wait \226\128\148 wait wait wait! Ma'am! This is a custom MAID OUTFIT!\"\n\"Is there a technical limitation?\"\n\"None of what you just described falls within our services at all! We just wanted to ask whether you'd prefer cotton-satin or chiffon, a classic or modern silhouette, whether you'll need a hoop skirt, and your personal measurements!\"\n\"...Oh.\"",
++    Desc = "\"Good afternoon, esteemed guest. We're the tailoring service Lord Cosimo arranged for you. We'll need to collect some basic information first so we can make something to your exact measurements.\"\n\"Acknowledged. First, confirm this channel is secure.\"\n\"A signal concern? Rest assured, for quality control purposes we keep a written record of every consultation—\"\n\"How confidential is that information kept?\"\n\"Ah — ah, please rest assured, all personal information will be kept strictly confidential.\"\n\"Confirmed. I will now transmit the requirements.\"\n\"Wonderful, go ahead.\"\n\"One: the outer layer must be a waterproof, cut-resistant fabric able to withstand standard bladed weapons and prevent liquid penetration, while retaining a silk-like texture suitable for passing close-range security screening. Two: the inner lining requires ultra-high-molecular-weight polyethylene fiber for protection against low-velocity impacts, reducing blunt trauma to the body. Three: the interior of the skirt must incorporate multiple concealed mounting points for standard-issue tactical equipment. Four: the headpiece must reserve space to simultaneously house a micro-communicator and a personal combat radar unit—\"\n\"Wait — wait wait wait! Ma'am! This is a custom MAID OUTFIT!\"\n\"Is there a technical limitation?\"\n\"None of what you just described falls within our services at all! We just wanted to ask whether you'd prefer cotton-satin or chiffon, a classic or modern silhouette, whether you'll need a hoop skirt, and your personal measurements!\"\n\"...Oh.\"",
+     Event = "FAVOR",
+     ID = 100102503,
+     Name = "",
+     Priority = 3,
+@@
+   },
+   [100102504] = {
+     Arg = 5,
+     BuddyID = 1001025,
+-    Desc = "Not every one of Balalaika's cleaning assignments ends in immeasurable destruction.\nOne day, Balalaika was assigned to clean the study, and Cosimo happened to be playing a record with an unsettling reputation \226\128\148 supposedly, the record always brings misfortune to whoever hears it. Perhaps because of that rumor, he made sure everyone else stayed well away from the study while he listened... except Balalaika.\nWhile the record played, Balalaika quietly listened from one side of the room. Once it finished, she offered no comment on its contents \226\128\148 but Cosimo asked her, unprompted, what should be done with it.\nBalalaika didn't offer any specific solution. She only told him the record could be sent to Delphi, Obed, or Qian \226\128\148 but wherever it ended up, it must never be allowed to return to Cyril.\n\"Return to Cyril, hm...\" Cosimo, ever considerate, didn't press her further on why she'd connected the record to Cyril, but he took her advice all the same.\nSo the record was sent to Delphi, and from there redirected to Obed...\nA few days later, Cosimo told Balalaika that a musician residing with the Cuneiform Society had accepted the record. Balalaika nodded and said nothing more.\nThat day, Balalaika's cleaning work caused no damage at all.",
++    Desc = "Not every one of Balalaika's cleaning assignments ends in immeasurable destruction.\nOne day, Balalaika was assigned to clean the study, and Cosimo happened to be playing a record with an unsettling reputation — supposedly, the record always brings misfortune to whoever hears it. Perhaps because of that rumor, he made sure everyone else stayed well away from the study while he listened... except Balalaika.\nWhile the record played, Balalaika quietly listened from one side of the room. Once it finished, she offered no comment on its contents — but Cosimo asked her, unprompted, what should be done with it.\nBalalaika didn't offer any specific solution. She only told him the record could be sent to Delphi, Obed, or Qian — but wherever it ended up, it must never be allowed to return to Cyril.\n\"Return to Cyril, hm...\" Cosimo, ever considerate, didn't press her further on why she'd connected the record to Cyril, but he took her advice all the same.\nSo the record was sent to Delphi, and from there redirected to Obed...\nA few days later, Cosimo told Balalaika that a musician residing with the Cuneiform Society had accepted the record. Balalaika nodded and said nothing more.\nThat day, Balalaika's cleaning work caused no damage at all.",
+     Event = "FAVOR",
+     ID = 100102504,
+     Name = "",
+     Priority = 4,
+@@
+     Name = "\230\151\160\231\148\168",
+     Priority = 1,
+     SecondRightDay = 0,
+     SecondRightMonth = 0,
+-    SpineGroupID = 409,
+     Style = 1,
+     TitleName = LanguageMgr:get_text("8172")
+   },
+   [100102902] = {
+@@
+     TitleName = LanguageMgr:get_text("8178")
+   },
+   [100103001] = {
+     BuddyID = 1001030,
+-    Desc = [[
+-Zhantan is WeiShi's envoy to the Eme-an, and also WeiShi's liaison for maintaining relations among the Secret Alliances. Her family ties are extremely complicated: her parents and relatives are scattered across every trade and corner of the world. It's fair to say that from childhood Zhantan saw a far wider world than her peers, and began life from a higher starting point. Yet, for reasons unknown, she did not step into worldly affairs and the family business like the rest of her family, but accepted WeiShi's olive branch and entered the other side of the world.
+-After joining WeiShi, Zhantan drew on her own experience and her family's connections to take charge of foreign affairs concerning the Secret Alliances, and soon won the unanimous recognition of the Eme-an's members. In recognition of her results she was given still more responsibility: after the Tower of Babel fell, Zhantan pulled the unconscious Seer and Zero out of the ruins and sent them to Qian, and while carrying out her mission she has kept watch over the Seer's party ever since.]],
++    Desc = "Zhantan is WeiShi's envoy to the Eme-an, and also WeiShi's liaison for maintaining relations among the Secret Alliances. Her family ties are extremely complicated: her parents and relatives are scattered across every trade and corner of the world. It's fair to say that from childhood Zhantan saw a far wider world than her peers, and began life from a higher starting point. Yet, for reasons unknown, she did not step into worldly affairs and the family business like the rest of her family, but accepted WeiShi's olive branch and entered the other side of the world.\nAfter joining WeiShi, Zhantan drew on her own experience and her family's connections to take charge of foreign affairs concerning the Secret Alliances, and soon won the unanimous recognition of the Eme-an's members. In recognition of her results she was given still more responsibility: after the Tower of Babel fell, Zhantan pulled the unconscious Seer and Zero out of the ruins and sent them to Qian, and while carrying out her mission she has kept watch over the Seer's party ever since.",
+     Event = "ADD",
+     ID = 100103001,
+     Name = "Useless",
+     Priority = 1,
+@@
+   },
+   [100103002] = {
+     Arg = 2,
+     BuddyID = 1001030,
+-    Desc = "WeiShi has always had a tradition. Whenever a new member passes the trials and is about to formally join the society, that elder always sits down with them and asks one question: \"How should we deal with anomalies, these otherworldly things that defy all reason?\"\n\"Isn't it obvious? Keep the good ones, punch the bad ones away! Hm? How do I tell good from bad? Aw, that kind of troublesome thing, Qing will figure it out.\"\n\226\128\148 so said the red-haired member.\n\"It depends on the effect it has. Like people treat a dormant volcano: if the anomaly keeps to itself and does not trouble the living beings around it, we need not interfere much.\"\n\226\128\148 so judged the member holding a lantern.\n\"Rather than deal with the anomaly, I would prefer to deal first with the people tied to it.\"\n\226\128\148 so answered the member with a hand resting on a fan.\n\"People?\"\n\"Yes. A magnet is just a stone in ordinary hands, but in a thief's pouch it can help pick a hidden lock. An anomaly itself has no good or bad, better or worse; it all depends on the heart and the manner in which people use it.\"\n\"This old man understands. In your view, an anomaly is more like a tool.\"\n\"Yes. However strange and bizarre an anomaly may be, however much it defies the world's order, it still takes effect only through human will as its medium. Rather than mending the fold after the sheep are lost, passively dealing with the consequences an anomaly brings, it is better to act beforehand: set rules, apply pressure, mediate, and make those who hope to stir up trouble with anomalies stop of their own accord. Subduing others without a fight is, in the end, the more efficient way.\"\n\"Heh, that is a bold view. Then in my view... there is a job in the society you should find very interesting.\"\nBy coincidence, it was right after that interview that Zhantan was formally appointed WeiShi's special envoy to the Eme-an. From then on she has been active all over the world, building a road between WeiShi and the Secret Alliances.",
++    Desc = "WeiShi has always had a tradition. Whenever a new member passes the trials and is about to formally join the society, that elder always sits down with them and asks one question: \"How should we deal with anomalies, these otherworldly things that defy all reason?\"\n\"Isn't it obvious? Keep the good ones, punch the bad ones away! Hm? How do I tell good from bad? Aw, that kind of troublesome thing, Qing will figure it out.\"\n— so said the red-haired member.\n\"It depends on the effect it has. Like people treat a dormant volcano: if the anomaly keeps to itself and does not trouble the living beings around it, we need not interfere much.\"\n— so judged the member holding a lantern.\n\"Rather than deal with the anomaly, I would prefer to deal first with the people tied to it.\"\n— so answered the member with a hand resting on a fan.\n\"People?\"\n\"Yes. A magnet is just a stone in ordinary hands, but in a thief's pouch it can help pick a hidden lock. An anomaly itself has no good or bad, better or worse; it all depends on the heart and the manner in which people use it.\"\n\"This old man understands. In your view, an anomaly is more like a tool.\"\n\"Yes. However strange and bizarre an anomaly may be, however much it defies the world's order, it still takes effect only through human will as its medium. Rather than mending the fold after the sheep are lost, passively dealing with the consequences an anomaly brings, it is better to act beforehand: set rules, apply pressure, mediate, and make those who hope to stir up trouble with anomalies stop of their own accord. Subduing others without a fight is, in the end, the more efficient way.\"\n\"Heh, that is a bold view. Then in my view... there is a job in the society you should find very interesting.\"\nBy coincidence, it was right after that interview that Zhantan was formally appointed WeiShi's special envoy to the Eme-an. From then on she has been active all over the world, building a road between WeiShi and the Secret Alliances.",
+     Event = "FAVOR",
+     ID = 100103002,
+     Name = "",
+     Priority = 2,
+@@
+   },
+   [100103003] = {
+     Arg = 3,
+     BuddyID = 1001030,
+-    Desc = "Like most foreign-affairs personnel, Zhantan's name is on WeiShi's roster, but the times she shows her face inside the society can be counted on one hand. Most of the time she is either away on a business trip or on her way to one.\nMonday 09:00 AM | Qian, Fengbei, WeiShi Branch\n\"That is the specific progress of the repairs to the main structure of the Tower of Babel. Judging from the construction team's feedback, progress is not optimistic... I will go to the site and look into the details myself.\"\nTuesday 11:00 AM | Obed, Site of the Library of Babel\n\"So you added an observation room and a testing ground on top of the original restoration work?! No wonder the workers flew into such a rage... Everyone, restoring the Tower of Babel is not stacking blocks, it requires strict\226\128\148 Oh? You found a new sponsor? Fine, I'll make the extra trip for you.\"\nWednesday 03:20 PM | Delphi, Economia District, Reception Room\n\"Naturally, this funding will go straight into rebuilding the Tower of Babel, and Delphi's scholars will get the related research access. It's a win-win, so... wait, you say the Academy of Mechanics made this decision on its own, without the Finance Academy's audit?!\"\nThursday 08:20 AM | Polestar, Lead Credit, VIP Room\n\"Of course, I don't agree with your philosophy in the slightest, but since you've decided to cash out, naturally we pick the richest party to deal with. You, who treat anomalies as speculative chips and abnormalities as business opportunities, are undoubtedly the best buyers. I believe... you will name a decent figure.\"\nFriday 05:50 PM | Cyril, Bogoliya, Heavy Industry Department Office\n\"No, I believe you will consider it, because if you don't take part, Polestar's consortiums will become the largest shareholders of this restoration project, and they will then enjoy independent rights to be informed of everything related to the Tower of Babel. Obviously that is unacceptable to you, isn't it?\"\n...\n\"Very good. With that, we have reached a consensus.\"\nMediating, reconciling, weighing, bargaining, seeking a balance every side can accept: this is both Zhantan's daily life and the responsibility she carries.",
++    Desc = "Like most foreign-affairs personnel, Zhantan's name is on WeiShi's roster, but the times she shows her face inside the society can be counted on one hand. Most of the time she is either away on a business trip or on her way to one.\nMonday 09:00 AM | Qian, Fengbei, WeiShi Branch\n\"That is the specific progress of the repairs to the main structure of the Tower of Babel. Judging from the construction team's feedback, progress is not optimistic... I will go to the site and look into the details myself.\"\nTuesday 11:00 AM | Obed, Site of the Library of Babel\n\"So you added an observation room and a testing ground on top of the original restoration work?! No wonder the workers flew into such a rage... Everyone, restoring the Tower of Babel is not stacking blocks, it requires strict— Oh? You found a new sponsor? Fine, I'll make the extra trip for you.\"\nWednesday 03:20 PM | Delphi, Economia District, Reception Room\n\"Naturally, this funding will go straight into rebuilding the Tower of Babel, and Delphi's scholars will get the related research access. It's a win-win, so... wait, you say the Academy of Mechanics made this decision on its own, without the Finance Academy's audit?!\"\nThursday 08:20 AM | Polestar, Lead Credit, VIP Room\n\"Of course, I don't agree with your philosophy in the slightest, but since you've decided to cash out, naturally we pick the richest party to deal with. You, who treat anomalies as speculative chips and abnormalities as business opportunities, are undoubtedly the best buyers. I believe... you will name a decent figure.\"\nFriday 05:50 PM | Cyril, Bogoliya, Heavy Industry Department Office\n\"No, I believe you will consider it, because if you don't take part, Polestar's consortiums will become the largest shareholders of this restoration project, and they will then enjoy independent rights to be informed of everything related to the Tower of Babel. Obviously that is unacceptable to you, isn't it?\"\n...\n\"Very good. With that, we have reached a consensus.\"\nMediating, reconciling, weighing, bargaining, seeking a balance every side can accept: this is both Zhantan's daily life and the responsibility she carries.",
+     Event = "FAVOR",
+     ID = 100103003,
+     Name = "",
+     Priority = 3,
+@@
+   },
+   [100103004] = {
+     Arg = 5,
+     BuddyID = 1001030,
+-    Desc = [[
+-Zhantan has always been tight-lipped about the path her life took before joining WeiShi and seldom speaks of her past; even her file holds only a few offhand lines. Some curious people in the society once tried to trace her family history: a lineage that stretches far but is quiet in fame, a solid fortune with not a trace of nobility. Every trait seems to have been carefully weighed, hung at some delicate balance point neither more nor less, as if deliberately cultivated to be this ordinary.
+-As a child Zhantan keenly noticed this, yet never managed to ask about it, until the day she happened to find that ebony fan frame.
+-"Oh, so what Zhan'er means is that our ancestors did some great deed?"
+-"Yes, Grandpa. I read in a book that in ancient times there were eloquent men who persuaded the states and forged alliances, gathering the strength of the realm to resist the tyrant Xia. When they succeeded, the kings gave him an ebony fan as a token and called him the 'Chief of the Pact'."
+-"Haha, Zhan'er really is bright. But this fan was actually sent by a friend of Grandpa's, maybe picked up from some antique shop; don't take it seriously!"
+-"But if it were a fake... why would it be kept so solemnly in the rosewood box in the ancestral hall? Such treatment seems far too solemn."
+-Grandpa only smiled, rose, and took a sip of tea.
+-"So Zhan'er thinks the family guarding this little corner of the world has tarnished our ancestors' name?"
+-"I wouldn't dare. I just think... if we have such ability, we could do something more worthwhile."
+-"Yang moves and goes forth; yin stills and hides. Heh, in this peaceful age, what is more worthwhile than living a steady life?"
+-"..."
+-"Since your mind is made up, let me ask you one question."
+-After a short silence, Grandpa rose again and gently unfolded the fan.
+-"Zhan'er, look at these two fish. Which one will win?"
+-On the fan, two golden-scaled fish circled through dark ink ripples; one swung its tail and raised its fins, with the courage to break through the waves; the other tucked in its spine and sank its belly, holding an unyielding tenacity. Plainly, one attacked and one defended.
+-"No, neither will win. They seem to be contending, but it all rests on the will of the one holding the fan."
+-"What do you mean?"
+-"When the fish move, waves rise; when the two chase each other, an undercurrent surges. The one holding the fan only needs a light turn to stir the tide using that contest, either letting the bold fish show its edge or letting the tenacious fish drag out the variables, bending the whole tide to their own use."
+-"Heh, very good. Then I know... where to send you."]],
++    Desc = "Zhantan has always been tight-lipped about the path her life took before joining WeiShi and seldom speaks of her past; even her file holds only a few offhand lines. Some curious people in the society once tried to trace her family history: a lineage that stretches far but is quiet in fame, a solid fortune with not a trace of nobility. Every trait seems to have been carefully weighed, hung at some delicate balance point neither more nor less, as if deliberately cultivated to be this ordinary.\nAs a child Zhantan keenly noticed this, yet never managed to ask about it, until the day she happened to find that ebony fan frame.\n\"Oh, so what Zhan'er means is that our ancestors did some great deed?\"\n\"Yes, Grandpa. I read in a book that in ancient times there were eloquent men who persuaded the states and forged alliances, gathering the strength of the realm to resist the tyrant Xia. When they succeeded, the kings gave him an ebony fan as a token and called him the 'Chief of the Pact'.\"\n\"Haha, Zhan'er really is bright. But this fan was actually sent by a friend of Grandpa's, maybe picked up from some antique shop; don't take it seriously!\"\n\"But if it were a fake... why would it be kept so solemnly in the rosewood box in the ancestral hall? Such treatment seems far too solemn.\"\nGrandpa only smiled, rose, and took a sip of tea.\n\"So Zhan'er thinks the family guarding this little corner of the world has tarnished our ancestors' name?\"\n\"I wouldn't dare. I just think... if we have such ability, we could do something more worthwhile.\"\n\"Yang moves and goes forth; yin stills and hides. Heh, in this peaceful age, what is more worthwhile than living a steady life?\"\n\"...\"\n\"Since your mind is made up, let me ask you one question.\"\nAfter a short silence, Grandpa rose again and gently unfolded the fan.\n\"Zhan'er, look at these two fish. Which one will win?\"\nOn the fan, two golden-scaled fish circled through dark ink ripples; one swung its tail and raised its fins, with the courage to break through the waves; the other tucked in its spine and sank its belly, holding an unyielding tenacity. Plainly, one attacked and one defended.\n\"No, neither will win. They seem to be contending, but it all rests on the will of the one holding the fan.\"\n\"What do you mean?\"\n\"When the fish move, waves rise; when the two chase each other, an undercurrent surges. The one holding the fan only needs a light turn to stir the tide using that contest, either letting the bold fish show its edge or letting the tenacious fish drag out the variables, bending the whole tide to their own use.\"\n\"Heh, very good. Then I know... where to send you.\"",
+     Event = "FAVOR",
+     ID = 100103004,
+     Name = "",
+     Priority = 4,
+chunk: XLS/buddy/buddy_archives_client.lua
+targets: global
+@@
+       ID = 100102901,
+       Name = "\230\151\160\231\148\168",
+       Priority = 1,
+       SecondRightDay = 0,
+       SecondRightMonth = 0,
+-      SpineGroupID = 409,
+       Style = 1,
+       TitleName = LanguageMgr:get_text("8172")
+     },
+     {
+       Arg = 2,
+@@
+       SecondRightMonth = 0,
+       Style = 3,
+       TitleName = LanguageMgr:get_text("8178")
+     }
+   },
+-  [1001030] = {
+-    [1] = {
+-      BuddyID = 1001030,
+-      Desc = [[
+-Zhantan is WeiShi's envoy to the Eme-an, and also WeiShi's liaison for maintaining relations among the Secret Alliances. Her family ties are extremely complicated: her parents and relatives are scattered across every trade and corner of the world. It's fair to say that from childhood Zhantan saw a far wider world than her peers, and began life from a higher starting point. Yet, for reasons unknown, she did not step into worldly affairs and the family business like the rest of her family, but accepted WeiShi's olive branch and entered the other side of the world.
+-After joining WeiShi, Zhantan drew on her own experience and her family's connections to take charge of foreign affairs concerning the Secret Alliances, and soon won the unanimous recognition of the Eme-an's members. In recognition of her results she was given still more responsibility: after the Tower of Babel fell, Zhantan pulled the unconscious Seer and Zero out of the ruins and sent them to Qian, and while carrying out her mission she has kept watch over the Seer's party ever since.]],
+-      Event = "ADD",
+-      ID = 100103001,
+-      Name = "Useless",
+-      Priority = 1,
+-      SecondRightDay = 0,
+-      SecondRightMonth = 0,
+-      SpineGroupID = 530,
+-      Style = 1,
+-      TitleName = LanguageMgr:get_text("8172")
+-    },
+-    [2] = {
+-      Arg = 2,
+-      BuddyID = 1001030,
+-      Desc = "WeiShi has always had a tradition. Whenever a new member passes the trials and is about to formally join the society, that elder always sits down with them and asks one question: \"How should we deal with anomalies, these otherworldly things that defy all reason?\"\n\"Isn't it obvious? Keep the good ones, punch the bad ones away! Hm? How do I tell good from bad? Aw, that kind of troublesome thing, Qing will figure it out.\"\n\226\128\148 so said the red-haired member.\n\"It depends on the effect it has. Like people treat a dormant volcano: if the anomaly keeps to itself and does not trouble the living beings around it, we need not interfere much.\"\n\226\128\148 so judged the member holding a lantern.\n\"Rather than deal with the anomaly, I would prefer to deal first with the people tied to it.\"\n\226\128\148 so answered the member with a hand resting on a fan.\n\"People?\"\n\"Yes. A magnet is just a stone in ordinary hands, but in a thief's pouch it can help pick a hidden lock. An anomaly itself has no good or bad, better or worse; it all depends on the heart and the manner in which people use it.\"\n\"This old man understands. In your view, an anomaly is more like a tool.\"\n\"Yes. However strange and bizarre an anomaly may be, however much it defies the world's order, it still takes effect only through human will as its medium. Rather than mending the fold after the sheep are lost, passively dealing with the consequences an anomaly brings, it is better to act beforehand: set rules, apply pressure, mediate, and make those who hope to stir up trouble with anomalies stop of their own accord. Subduing others without a fight is, in the end, the more efficient way.\"\n\"Heh, that is a bold view. Then in my view... there is a job in the society you should find very interesting.\"\nBy coincidence, it was right after that interview that Zhantan was formally appointed WeiShi's special envoy to the Eme-an. From then on she has been active all over the world, building a road between WeiShi and the Secret Alliances.",
+-      Event = "FAVOR",
+-      ID = 100103002,
+-      Name = "",
+-      Priority = 2,
+-      SecondRightDay = 0,
+-      SecondRightMonth = 0,
+-      SpineGroupID = 530,
+-      Style = 1,
+-      TitleName = "Winning Without a Fight"
+-    },
+-    [3] = {
+-      Arg = 3,
+-      BuddyID = 1001030,
+-      Desc = "Like most foreign-affairs personnel, Zhantan's name is on WeiShi's roster, but the times she shows her face inside the society can be counted on one hand. Most of the time she is either away on a business trip or on her way to one.\nMonday 09:00 AM | Qian, Fengbei, WeiShi Branch\n\"That is the specific progress of the repairs to the main structure of the Tower of Babel. Judging from the construction team's feedback, progress is not optimistic... I will go to the site and look into the details myself.\"\nTuesday 11:00 AM | Obed, Site of the Library of Babel\n\"So you added an observation room and a testing ground on top of the original restoration work?! No wonder the workers flew into such a rage... Everyone, restoring the Tower of Babel is not stacking blocks, it requires strict\226\128\148 Oh? You found a new sponsor? Fine, I'll make the extra trip for you.\"\nWednesday 03:20 PM | Delphi, Economia District, Reception Room\n\"Naturally, this funding will go straight into rebuilding the Tower of Babel, and Delphi's scholars will get the related research access. It's a win-win, so... wait, you say the Academy of Mechanics made this decision on its own, without the Finance Academy's audit?!\"\nThursday 08:20 AM | Polestar, Lead Credit, VIP Room\n\"Of course, I don't agree with your philosophy in the slightest, but since you've decided to cash out, naturally we pick the richest party to deal with. You, who treat anomalies as speculative chips and abnormalities as business opportunities, are undoubtedly the best buyers. I believe... you will name a decent figure.\"\nFriday 05:50 PM | Cyril, Bogoliya, Heavy Industry Department Office\n\"No, I believe you will consider it, because if you don't take part, Polestar's consortiums will become the largest shareholders of this restoration project, and they will then enjoy independent rights to be informed of everything related to the Tower of Babel. Obviously that is unacceptable to you, isn't it?\"\n...\n\"Very good. With that, we have reached a consensus.\"\nMediating, reconciling, weighing, bargaining, seeking a balance every side can accept: this is both Zhantan's daily life and the responsibility she carries.",
+-      Event = "FAVOR",
+-      ID = 100103003,
+-      Name = "",
+-      Priority = 3,
+-      SecondRightDay = 0,
+-      SecondRightMonth = 0,
+-      SpineGroupID = 530,
+-      Style = 1,
+-      TitleName = "The Long Business Trips"
+-    },
+-    [4] = {
+-      Arg = 5,
+-      BuddyID = 1001030,
+-      Desc = [[
+-Zhantan has always been tight-lipped about the path her life took before joining WeiShi and seldom speaks of her past; even her file holds only a few offhand lines. Some curious people in the society once tried to trace her family history: a lineage that stretches far but is quiet in fame, a solid fortune with not a trace of nobility. Every trait seems to have been carefully weighed, hung at some delicate balance point neither more nor less, as if deliberately cultivated to be this ordinary.
+-As a child Zhantan keenly noticed this, yet never managed to ask about it, until the day she happened to find that ebony fan frame.
+-"Oh, so what Zhan'er means is that our ancestors did some great deed?"
+-"Yes, Grandpa. I read in a book that in ancient times there were eloquent men who persuaded the states and forged alliances, gathering the strength of the realm to resist the tyrant Xia. When they succeeded, the kings gave him an ebony fan as a token and called him the 'Chief of the Pact'."
+-"Haha, Zhan'er really is bright. But this fan was actually sent by a friend of Grandpa's, maybe picked up from some antique shop; don't take it seriously!"
+-"But if it were a fake... why would it be kept so solemnly in the rosewood box in the ancestral hall? Such treatment seems far too solemn."
+-Grandpa only smiled, rose, and took a sip of tea.
+-"So Zhan'er thinks the family guarding this little corner of the world has tarnished our ancestors' name?"
+-"I wouldn't dare. I just think... if we have such ability, we could do something more worthwhile."
+-"Yang moves and goes forth; yin stills and hides. Heh, in this peaceful age, what is more worthwhile than living a steady life?"
+-"..."
+-"Since your mind is made up, let me ask you one question."
+-After a short silence, Grandpa rose again and gently unfolded the fan.
+-"Zhan'er, look at these two fish. Which one will win?"
+-On the fan, two golden-scaled fish circled through dark ink ripples; one swung its tail and raised its fins, with the courage to break through the waves; the other tucked in its spine and sank its belly, holding an unyielding tenacity. Plainly, one attacked and one defended.
+-"No, neither will win. They seem to be contending, but it all rests on the will of the one holding the fan."
+-"What do you mean?"
+-"When the fish move, waves rise; when the two chase each other, an undercurrent surges. The one holding the fan only needs a light turn to stir the tide using that contest, either letting the bold fish show its edge or letting the tenacious fish drag out the variables, bending the whole tide to their own use."
+-"Heh, very good. Then I know... where to send you."]],
+-      Event = "FAVOR",
+-      ID = 100103004,
+-      Name = "",
+-      Priority = 4,
+-      SecondRightDay = 0,
+-      SecondRightMonth = 0,
+-      SpineGroupID = 530,
+-      Style = 1,
+-      TitleName = "Maneuvering Between Powers"
+-    }
+-  }
++  [1001030] = {[1]={["BuddyID"]=1001030,["Desc"]="Zhantan is WeiShi's envoy to the Eme-an, and also WeiShi's liaison for maintaining relations among the Secret Alliances. Her family ties are extremely complicated: her parents and relatives are scattered across every trade and corner of the world. It's fair to say that from childhood Zhantan saw a far wider world than her peers, and began life from a higher starting point. Yet, for reasons unknown, she did not step into worldly affairs and the family business like the rest of her family, but accepted WeiShi's olive branch and entered the other side of the world.\nAfter joining WeiShi, Zhantan drew on her own experience and her family's connections to take charge of foreign affairs concerning the Secret Alliances, and soon won the unanimous recognition of the Eme-an's members. In recognition of her results she was given still more responsibility: after the Tower of Babel fell, Zhantan pulled the unconscious Seer and Zero out of the ruins and sent them to Qian, and while carrying out her mission she has kept watch over the Seer's party ever since.",["Event"]="ADD",["ID"]=100103001,["Name"]="Useless",["Priority"]=1,["SecondRightDay"]=0,["SecondRightMonth"]=0,["SpineGroupID"]=530,["Style"]=1,["TitleName"]=LanguageMgr:get_text("8172")},[2]={["Arg"]=2,["BuddyID"]=1001030,["Desc"]="WeiShi has always had a tradition. Whenever a new member passes the trials and is about to formally join the society, that elder always sits down with them and asks one question: \"How should we deal with anomalies, these otherworldly things that defy all reason?\"\n\"Isn't it obvious? Keep the good ones, punch the bad ones away! Hm? How do I tell good from bad? Aw, that kind of troublesome thing, Qing will figure it out.\"\n— so said the red-haired member.\n\"It depends on the effect it has. Like people treat a dormant volcano: if the anomaly keeps to itself and does not trouble the living beings around it, we need not interfere much.\"\n— so judged the member holding a lantern.\n\"Rather than deal with the anomaly, I would prefer to deal first with the people tied to it.\"\n— so answered the member with a hand resting on a fan.\n\"People?\"\n\"Yes. A magnet is just a stone in ordinary hands, but in a thief's pouch it can help pick a hidden lock. An anomaly itself has no good or bad, better or worse; it all depends on the heart and the manner in which people use it.\"\n\"This old man understands. In your view, an anomaly is more like a tool.\"\n\"Yes. However strange and bizarre an anomaly may be, however much it defies the world's order, it still takes effect only through human will as its medium. Rather than mending the fold after the sheep are lost, passively dealing with the consequences an anomaly brings, it is better to act beforehand: set rules, apply pressure, mediate, and make those who hope to stir up trouble with anomalies stop of their own accord. Subduing others without a fight is, in the end, the more efficient way.\"\n\"Heh, that is a bold view. Then in my view... there is a job in the society you should find very interesting.\"\nBy coincidence, it was right after that interview that Zhantan was formally appointed WeiShi's special envoy to the Eme-an. From then on she has been active all over the world, building a road between WeiShi and the Secret Alliances.",["Event"]="FAVOR",["ID"]=100103002,["Name"]="",["Priority"]=2,["SecondRightDay"]=0,["SecondRightMonth"]=0,["SpineGroupID"]=530,["Style"]=1,["TitleName"]="Winning Without a Fight"},[3]={["Arg"]=3,["BuddyID"]=1001030,["Desc"]="Like most foreign-affairs personnel, Zhantan's name is on WeiShi's roster, but the times she shows her face inside the society can be counted on one hand. Most of the time she is either away on a business trip or on her way to one.\nMonday 09:00 AM | Qian, Fengbei, WeiShi Branch\n\"That is the specific progress of the repairs to the main structure of the Tower of Babel. Judging from the construction team's feedback, progress is not optimistic... I will go to the site and look into the details myself.\"\nTuesday 11:00 AM | Obed, Site of the Library of Babel\n\"So you added an observation room and a testing ground on top of the original restoration work?! No wonder the workers flew into such a rage... Everyone, restoring the Tower of Babel is not stacking blocks, it requires strict— Oh? You found a new sponsor? Fine, I'll make the extra trip for you.\"\nWednesday 03:20 PM | Delphi, Economia District, Reception Room\n\"Naturally, this funding will go straight into rebuilding the Tower of Babel, and Delphi's scholars will get the related research access. It's a win-win, so... wait, you say the Academy of Mechanics made this decision on its own, without the Finance Academy's audit?!\"\nThursday 08:20 AM | Polestar, Lead Credit, VIP Room\n\"Of course, I don't agree with your philosophy in the slightest, but since you've decided to cash out, naturally we pick the richest party to deal with. You, who treat anomalies as speculative chips and abnormalities as business opportunities, are undoubtedly the best buyers. I believe... you will name a decent figure.\"\nFriday 05:50 PM | Cyril, Bogoliya, Heavy Industry Department Office\n\"No, I believe you will consider it, because if you don't take part, Polestar's consortiums will become the largest shareholders of this restoration project, and they will then enjoy independent rights to be informed of everything related to the Tower of Babel. Obviously that is unacceptable to you, isn't it?\"\n...\n\"Very good. With that, we have reached a consensus.\"\nMediating, reconciling, weighing, bargaining, seeking a balance every side can accept: this is both Zhantan's daily life and the responsibility she carries.",["Event"]="FAVOR",["ID"]=100103003,["Name"]="",["Priority"]=3,["SecondRightDay"]=0,["SecondRightMonth"]=0,["SpineGroupID"]=530,["Style"]=1,["TitleName"]="The Long Business Trips"},[4]={["Arg"]=5,["BuddyID"]=1001030,["Desc"]="Zhantan has always been tight-lipped about the path her life took before joining WeiShi and seldom speaks of her past; even her file holds only a few offhand lines. Some curious people in the society once tried to trace her family history: a lineage that stretches far but is quiet in fame, a solid fortune with not a trace of nobility. Every trait seems to have been carefully weighed, hung at some delicate balance point neither more nor less, as if deliberately cultivated to be this ordinary.\nAs a child Zhantan keenly noticed this, yet never managed to ask about it, until the day she happened to find that ebony fan frame.\n\"Oh, so what Zhan'er means is that our ancestors did some great deed?\"\n\"Yes, Grandpa. I read in a book that in ancient times there were eloquent men who persuaded the states and forged alliances, gathering the strength of the realm to resist the tyrant Xia. When they succeeded, the kings gave him an ebony fan as a token and called him the 'Chief of the Pact'.\"\n\"Haha, Zhan'er really is bright. But this fan was actually sent by a friend of Grandpa's, maybe picked up from some antique shop; don't take it seriously!\"\n\"But if it were a fake... why would it be kept so solemnly in the rosewood box in the ancestral hall? Such treatment seems far too solemn.\"\nGrandpa only smiled, rose, and took a sip of tea.\n\"So Zhan'er thinks the family guarding this little corner of the world has tarnished our ancestors' name?\"\n\"I wouldn't dare. I just think... if we have such ability, we could do something more worthwhile.\"\n\"Yang moves and goes forth; yin stills and hides. Heh, in this peaceful age, what is more worthwhile than living a steady life?\"\n\"...\"\n\"Since your mind is made up, let me ask you one question.\"\nAfter a short silence, Grandpa rose again and gently unfolded the fan.\n\"Zhan'er, look at these two fish. Which one will win?\"\nOn the fan, two golden-scaled fish circled through dark ink ripples; one swung its tail and raised its fins, with the courage to break through the waves; the other tucked in its spine and sank its belly, holding an unyielding tenacity. Plainly, one attacked and one defended.\n\"No, neither will win. They seem to be contending, but it all rests on the will of the one holding the fan.\"\n\"What do you mean?\"\n\"When the fish move, waves rise; when the two chase each other, an undercurrent surges. The one holding the fan only needs a light turn to stir the tide using that contest, either letting the bold fish show its edge or letting the tenacious fish drag out the variables, bending the whole tide to their own use.\"\n\"Heh, very good. Then I know... where to send you.\"",["Event"]="FAVOR",["ID"]=100103004,["Name"]="",["Priority"]=4,["SecondRightDay"]=0,["SecondRightMonth"]=0,["SpineGroupID"]=530,["Style"]=1,["TitleName"]="Maneuvering Between Powers"}}
+ }
+ 

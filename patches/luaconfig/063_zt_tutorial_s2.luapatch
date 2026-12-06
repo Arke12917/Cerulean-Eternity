@@ -1,0 +1,369 @@
+# Patch record #39: Zhantan Character Tutorial, stage 2: guide pop-ups
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 63
+title: Zhantan Character Tutorial, stage 2: guide pop-ups [zt_tutorial_s2]
+pack: luaconfig
+chunk: XLS/guide/guide.lua
+@@
+     jump_id = 0,
+     sort = 996,
+     ui_name = "fight"
++  },
++  [100103001] = {
++    condition = {},
++    guide_type = 2,
++    id = 100103001,
++    jump_id = 0,
++    sort = 991,
++    ui_name = "fight"
++  },
++  [100103002] = {
++    condition = {},
++    guide_type = 2,
++    id = 100103002,
++    jump_id = 0,
++    sort = 992,
++    ui_name = "fight"
++  },
++  [100103003] = {
++    condition = {},
++    guide_type = 2,
++    id = 100103003,
++    jump_id = 0,
++    sort = 993,
++    ui_name = "fight"
++  },
++  [100103004] = {
++    condition = {},
++    guide_type = 2,
++    id = 100103004,
++    jump_id = 0,
++    sort = 994,
++    ui_name = "fight"
++  },
++  [100103005] = {
++    condition = {},
++    guide_type = 2,
++    id = 100103005,
++    jump_id = 0,
++    sort = 995,
++    ui_name = "fight"
++  },
++  [100103006] = {
++    condition = {},
++    guide_type = 2,
++    id = 100103006,
++    jump_id = 0,
++    sort = 996,
++    ui_name = "fight"
++  },
++  [100103007] = {
++    condition = {},
++    guide_type = 2,
++    id = 100103007,
++    jump_id = 0,
++    sort = 997,
++    ui_name = "fight"
+   }
+ }
+ 
+chunk: XLS/guide/guide_step.lua
+targets: global ios
+@@
+       ui_name = "fight",
+       ui_scale = 1
+     }
++  },
++  [100103001] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100103001,
++      id = 770,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "1",
++        "Btn_skill1",
++        [5] = "Tap Basic Attack to chain four hits. The 4th hit applies 1 stack of <color=#476DBB>[Plume]</color> to the enemy.",
++        [6] = "4",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
++  },
++  [100103002] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100103002,
++      id = 771,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "1",
++        "Btn_skill1",
++        [5] = "Hold Basic Attack to throw the fan. When it returns, Zhantan jabs the enemy and launches them.",
++        [6] = "4",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
++  },
++  [100103003] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100103003,
++      id = 772,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "1",
++        "Btn_skill4",
++        [5] = "Skill 1 throws the fan to mark an enemy, then dashes in with a knee strike that applies <color=#476DBB>[Flame Lure]</color>.",
++        [6] = "4",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
++  },
++  [100103004] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100103004,
++      id = 773,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "1",
++        "Btn_skill5",
++        [5] = "Skill 2 sweeps the fan in a circle. When it hits, tap again for a backflip leap. A sweep that hits a <color=#476DBB>[Flame Lure]</color> enemy gains an extra hit.",
++        [6] = "4",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
++  },
++  [100103005] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100103005,
++      id = 774,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "1",
++        "Btn_skill3",
++        [5] = "Dodge! A well-timed dodge opens a counter.",
++        [6] = "3",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
++  },
++  [100103006] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100103006,
++      id = 775,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "1",
++        "Btn_skill7",
++        [5] = "Tap the Ultimate to summon a koi and fan three times in a wide arc.",
++        [6] = "4",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
++  },
++  [100103007] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100103007,
++      id = 776,
++      is_3d_ui = 0,
++      num = 1,
++      txt_side = 1,
++      param = {
++        "1",
++        "2",
++        "SafeArea/Main_/Guide_challenge_/center",
++        [5] = "When an enemy carries both <color=#476DBB>[Flame Lure]</color> and <color=#476DBB>[Plume]</color>, <color=#476DBB>[Golden Scales in Flame]</color> triggers: Zhantan gains a shield and her Basic Attack calls the koi.",
++        [6] = "4",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
+   }
+ }
+ 
+chunk: XLS/guide/guide_step.lua
+targets: cn
+@@
+       ui_name = "fight",
+       ui_scale = 1
+     }
++  },
++  [100103001] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100103001,
++      id = 770,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "1",
++        "Btn_skill1",
++        [5] = "点按普攻可连续攻击四次，第四击会为敌人添加1层<color=#476DBB>【添绒】</color>。",
++        [6] = "4",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
++  },
++  [100103002] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100103002,
++      id = 771,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "1",
++        "Btn_skill1",
++        [5] = "长按普攻发动重击：旃檀向敌人甩出扇子，扇子回手时戳击敌人并将其击飞。",
++        [6] = "4",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
++  },
++  [100103003] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100103003,
++      id = 772,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "1",
++        "Btn_skill4",
++        [5] = "技能1甩出扇子标记敌人，随后突进顶膝攻击，为敌人添加<color=#476DBB>【引焰】</color>。",
++        [6] = "4",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
++  },
++  [100103004] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100103004,
++      id = 773,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "1",
++        "Btn_skill5",
++        [5] = "技能2挥扇横扫一圈，命中后再次点按可后空翻跃起。横扫命中带有<color=#476DBB>【引焰】</color>的敌人时会额外增加一段伤害。",
++        [6] = "4",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
++  },
++  [100103005] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100103005,
++      id = 774,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "1",
++        "Btn_skill3",
++        [5] = "闪避！在合适的时机闪避可发动反击。",
++        [6] = "3",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
++  },
++  [100103006] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100103006,
++      id = 775,
++      is_3d_ui = 0,
++      num = 1,
++      param = {
++        "1",
++        "1",
++        "Btn_skill7",
++        [5] = "点按终结技，召唤锦鲤游动并向面前扇击三下，造成大范围扇形伤害。",
++        [6] = "4",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
++  },
++  [100103007] = {
++    {
++      follow_ui = 1,
++      func_name = "onclick_ui_control",
++      guide_id = 100103007,
++      id = 776,
++      is_3d_ui = 0,
++      num = 1,
++      txt_side = 1,
++      param = {
++        "1",
++        "2",
++        "SafeArea/Main_/Guide_challenge_/center",
++        [5] = "敌人同时带有<color=#476DBB>【引焰】</color>与<color=#476DBB>【添绒】</color>时触发<color=#476DBB>【金鳞浴火】</color>：旃檀获得护盾，普攻可召唤锦鲤。",
++        [6] = "4",
++        [7] = "1"
++      },
++      ui_name = "fight",
++      ui_scale = 1
++    }
+   }
+ }
+ 

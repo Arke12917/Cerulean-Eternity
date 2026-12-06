@@ -1,0 +1,750 @@
+# Patch record #107: Title screen buttons: GitHub feedback button on every target, Repair shown on Global, no
+# Why the title screens differed: the Lua is the same on all three targets; the `uilogin` prefab is too. Global = Hive
+# SDK -> `BtnRepair` hidden (`ui_on_show`) and `BtnfeedBack` shown (`base_sdk_mgr.is_enable_feedback_in_login` true); CN
+# Android + hybrid iOS = TSI SDK -> Repair shown, feedback hidden (`tsi_sdk_mgr` returns false). The left column
+# (`SafeArea/Left/Layout`) is Notice `dl_btn_01`, Repair `dl_btn_02`, Settings `dl_btn_03`, Logoff `dl_btn_04`, Feedback
+# `dl_btn_05` - so with everything shown the feedback button is the 5th. (CN's Chinese-language prefab variant also
+# activates `BtnRightAge`, the age-rating button; untouched.)
+# Symptom (user): the title-screen GitHub button opened the link on CN and hybrid iOS but not on Global.
+# Cause (static trace, source-confirmed): Global has `PUBLISH_GM` set, so `login.lua:_download_server_list` (`if not
+# UNITY_EDITOR and GAME_RELEASE and not PUBLISH_GM`) never runs and `ServerList` is built from the local
+# `common.server_list` (`server_list.lua:_init`). The `feedback_url` entry only ever arrived through that download, so
+# `ui.v_feedback_url` stayed empty and the tap (stage 1) did nothing. The opener itself is fine:
+# `Game.SDKManager.OpenURL` exists in Global's `Assembly-CSharp.dll` and calls `Application.OpenURL`.
+# Fix: when `ui.v_feedback_url` is empty the tap fetches `SDKManager:get_server_list_json_url()` itself (Global's
+# resolves to `https://<server>/live_list/server_list.json`, address-patched by the installer), takes the `feedback_url`
+# entry, remembers it and opens it; a `ui.v_feedback_fetching` flag ignores taps while the request is in flight. Same
+# code on all three targets (a no-op where the URL is already set; CN/iOS `get_server_list_json_url` is the
+# `/sliebiao/swt/` path). Server side:
+# Change: one call site in the title-screen label from #106: `Util.get_version_str()` ->
+# `(string.gsub(Util.get_version_str(), "CNiOS", "HY-iOS"))` (parenthesised so the 2nd return value of gsub is dropped).
+# `Util.get_version_str()` itself is deliberately NOT changed: The settings screen (`battle_setting_main.lua:1138`)
+# still shows the raw string.
+# Change: a wrapper of `M.late_update` appended to `obj/camera.lua`. Only when `Global.hero:get_buddy_id() == 1001029`:
+# INTRO (between the born start/end messages) = static camera, 8.5 -> 3.8 m over 5 s (ease-out), 1.3 m high, aimed at
+# the head bone with the head 0.33 -> 0.40 of the frame height from the top, safety stop after 7 s; OUTRO = the authored
+# path untouched, dollied back along its forward axis by up to 0.6 m (smoothstep, full at <= 0.8 m from the head, none
+# at >= 1.6 m).
+# Cause (source-confirmed): the page sums only data rows (`get_buddy_base_attr`, the equipped weapon's rows, the sync-
+# level stat, talent attribute rows, puzzle marks); it is display-only (no network, nothing written back). The fight
+# unit builds its stats separately and then the magics run on top.
+# Fix, generic (no per-id branch): a magic of type ChangeAttribAdditive with Duration -1 and fixed values (`logic[3] ==
+# 1`) cast by the equipped weapon's EffectId (`ShareRes.get_weapon_magic`) or an unlocked talent node's `Magic` adds
+# `logic[2][1]` to each attribute in `logic[1]`, into the same `fixed_val` the weapon's own stat row goes into (helper
+# `ui:collect_attr_magic_adds`, pcall-guarded: falls back to the old numbers). In luaconfig only Florence's weapon /
+# talent magics are such magics (surveyed), so no other page changes. +41 lines, one line replaced.
+patch: 82
+title: Title screen buttons: GitHub feedback button on every target, Repair shown on Global, no [tbtn]
+chunk: gamemode/repair_game.lua
+targets: global
+@@
+ local URL_TIME_OUT = 10
+ local UnityLoad = UnityEngine.Resources.Load
+ local MD5_KEY = "update_version_md5_key"
+-local RES_URL = "http://fxcdn.mingzhougame.com/%s"
++local RES_URL = "https://192.168.0.115/%s"
+ local VERSION_URL = {
+   [1] = RES_URL,
+   [2] = RES_URL,
+@@ get_patch_url
+   return request, success
+ end
+ 
++local function wc_download(url, path, timeout)
++  local keep = {}
++  local ok, err = pcall(function()
++    CS.System.IO.Directory.CreateDirectory(CS.System.IO.Path.GetDirectoryName(path))
++    keep.wc = CS.System.Net.WebClient()
++    keep.task = keep.wc:DownloadFileTaskAsync(url, path)
++  end)
++  if not ok then
++    print("WebClient start failed:", err)
++    return false, tostring(err)
++  end
++  local waited = 0
++  local limit = timeout or 600
++  while not keep.task.IsCompleted and waited < limit do
++    coroutine.yield(UnityEngine.WaitForSeconds(0.1))
++    waited = waited + 0.1
++  end
++  if not keep.task.IsCompleted then
++    pcall(function()
++      keep.wc:CancelAsync()
++    end)
++    return false, "timeout"
++  end
++  if keep.task.IsFaulted or keep.task.IsCanceled then
++    return false, "download task failed"
++  end
++  return true
++end
++
++local function wc_download(url, path, timeout)
++  local keep = {}
++  local ok, err = pcall(function()
++    CS.System.IO.Directory.CreateDirectory(CS.System.IO.Path.GetDirectoryName(path))
++    keep.wc = CS.System.Net.WebClient()
++    keep.task = keep.wc:DownloadFileTaskAsync(url, path)
++  end)
++  if not ok then
++    print("WebClient start failed:", err)
++    return false, tostring(err)
++  end
++  local waited = 0
++  local limit = timeout or 600
++  while not keep.task.IsCompleted and waited < limit do
++    coroutine.yield(UnityEngine.WaitForSeconds(0.1))
++    waited = waited + 0.1
++  end
++  if not keep.task.IsCompleted then
++    pcall(function()
++      keep.wc:CancelAsync()
++    end)
++    return false, "timeout"
++  end
++  if keep.task.IsFaulted or keep.task.IsCanceled then
++    return false, "download task failed"
++  end
++  return true
++end
++
+ local function get_patch_url(self, filepath, md5, url)
+   local dir = get_platform_dir() .. "assetbundles/"
+   local res = self.v_remote_relative_dir .. dir .. string.format("%s.%s", filepath, md5)
+@@ M:check_update
+   self.v_repair_state = REAPIR_STATE.CHECK
+   self:update_tip(LanguageMgr:get_code_text("18"))
+   Coroutine.start(function()
+-    local md5_tbl
+-    local request, success = do_request_version(PathDefine.update_version_md5, 0)
++    local md5_tbl, text, success
++    if UNITY_ANDROID then
++      local tmp = PathDefine.download_dir .. "repair_manifest.json"
++      local ok_ = wc_download(get_version_url(PathDefine.update_version_md5, VERSION_URL[1]) .. "&plain=1", tmp, 120)
++      if ok_ then
++        text = CSHelper.ReadFileText(tmp)
++        CSHelper.RemoveFile(tmp)
++      end
++      success = nil ~= text and "" ~= text
++    else
++      local request
++      request, success = do_request_version(PathDefine.update_version_md5, URL_TIME_OUT)
++      if success then
++        text = CSHelper.DecompressText(request.downloadHandler.data)
++      end
++    end
+     if not success then
+       self.v_repair_state = REAPIR_STATE.REPAIR_END
+-      self:update_tip(LanguageMgr:get_code_text("19"))
++      self:update_tip(LanguageMgr:get_code_text("23"))
+       return
+     end
+-    local bytes = request.downloadHandler.data
+-    local text = CSHelper.DecompressText(bytes)
+     md5_tbl = Json.decode(text)
+     self.v_remote_relative_dir = md5_tbl.relativeDir or ""
+     self.v_remote_md5_tbl = md5_tbl
+@@ M:check_update
+         local bundle_version = self.v_bundle_version_tbl.Versions[version_key]
+         local remote_md5 = version.Md5
+         local is_repair = false
+-        if version.Language == Global.curr_text_language or version.Language == Global.default_language then
++        local lang_ = version.Language
++        if nil == lang_ or lang_ == Json.null or "" == lang_ or lang_ == Global.curr_text_language or lang_ == Global.default_language then
+           if local_version then
+             if local_version.Md5 ~= remote_md5 then
+               if not bundle_version or bundle_version.Md5 ~= remote_md5 then
+@@ M:_check_download_patch
+     local remote_path
+     for i = 1, #PATCH_RES_URL do
+       remote_path = get_patch_url(self, filepath, md5, PATCH_RES_URL[i])
+-      self.v_download_request = UnityWebRequest.Get(remote_path)
+-      coroutine.yield(self.v_download_request:SendWebRequest())
+       local continue = false
+-      if Util.is_net_work_error(self.v_download_request) then
+-        err_msg = self.v_download_request.error
+-        continue = true
+-      end
+-      if not continue then
+-        local bytes = self.v_download_request.downloadHandler.data
+-        if nil == bytes then
+-          err_msg = "empty bytes"
++      local download_md5
++      if UNITY_ANDROID then
++        local ok_, e_ = wc_download(remote_path, download_path)
++        if ok_ and CSHelper.IsFileExist(download_path) then
++          download_md5 = MD5Helper.ComputeFileHash(download_path)
++        else
++          err_msg = e_ or "download failed"
+           continue = true
++        end
++      else
++        self.v_download_request = UnityWebRequest.Get(remote_path)
++        coroutine.yield(self.v_download_request:SendWebRequest())
++        if Util.is_net_work_error(self.v_download_request) then
++          err_msg = self.v_download_request.error
++          continue = true
++        else
++          local bytes = self.v_download_request.downloadHandler.data
++          if nil == bytes then
++            err_msg = "empty bytes"
++            continue = true
++          else
++            download_md5 = CSHelper.WriteWebRequestAndComputeMd5(download_path, self.v_download_request)
++          end
+         end
+       end
+       if not continue then
+-        local download_md5 = CSHelper.WriteWebRequestAndComputeMd5(download_path, self.v_download_request)
+         if md5 == download_md5 then
+           CSHelper.MoveFile(download_path, update_path)
+           download_success = true
+chunk: gamemode/repair_game.lua
+targets: cn
+@@
+ local URL_TIME_OUT = 10
+ local UnityLoad = UnityEngine.Resources.Load
+ local MD5_KEY = "update_version_md5_key"
+-local RES_URL = "http://fxcdn.mingzhougame.com/%s"
++local RES_URL = "https://192.168.0.115:8444/%s"
+ local VERSION_URL = {
+   [1] = RES_URL,
+   [2] = RES_URL,
+@@ get_patch_url
+   return request, success
+ end
+ 
++local function wc_download(url, path, timeout)
++  local keep = {}
++  local ok, err = pcall(function()
++    CS.System.IO.Directory.CreateDirectory(CS.System.IO.Path.GetDirectoryName(path))
++    keep.wc = CS.System.Net.WebClient()
++    keep.task = keep.wc:DownloadFileTaskAsync(url, path)
++  end)
++  if not ok then
++    print("WebClient start failed:", err)
++    return false, tostring(err)
++  end
++  local waited = 0
++  local limit = timeout or 600
++  while not keep.task.IsCompleted and waited < limit do
++    coroutine.yield(UnityEngine.WaitForSeconds(0.1))
++    waited = waited + 0.1
++  end
++  if not keep.task.IsCompleted then
++    pcall(function()
++      keep.wc:CancelAsync()
++    end)
++    return false, "timeout"
++  end
++  if keep.task.IsFaulted or keep.task.IsCanceled then
++    return false, "download task failed"
++  end
++  return true
++end
++
++local function wc_download(url, path, timeout)
++  local keep = {}
++  local ok, err = pcall(function()
++    CS.System.IO.Directory.CreateDirectory(CS.System.IO.Path.GetDirectoryName(path))
++    keep.wc = CS.System.Net.WebClient()
++    keep.task = keep.wc:DownloadFileTaskAsync(url, path)
++  end)
++  if not ok then
++    print("WebClient start failed:", err)
++    return false, tostring(err)
++  end
++  local waited = 0
++  local limit = timeout or 600
++  while not keep.task.IsCompleted and waited < limit do
++    coroutine.yield(UnityEngine.WaitForSeconds(0.1))
++    waited = waited + 0.1
++  end
++  if not keep.task.IsCompleted then
++    pcall(function()
++      keep.wc:CancelAsync()
++    end)
++    return false, "timeout"
++  end
++  if keep.task.IsFaulted or keep.task.IsCanceled then
++    return false, "download task failed"
++  end
++  return true
++end
++
+ local function get_patch_url(self, filepath, md5, url)
+   local dir = get_platform_dir() .. "assetbundles/"
+   local res = self.v_remote_relative_dir .. dir .. string.format("%s.%s", filepath, md5)
+@@ M:check_update
+   self.v_repair_state = REAPIR_STATE.CHECK
+   self:update_tip("\230\163\128\230\159\165\232\181\132\230\186\144\228\184\173")
+   Coroutine.start(function()
+-    local md5_tbl
+-    local request, success = do_request_version(PathDefine.update_version_md5, 0)
++    local md5_tbl, text, success
++    if UNITY_ANDROID then
++      local tmp = PathDefine.download_dir .. "repair_manifest.json"
++      local ok_ = wc_download(get_version_url(PathDefine.update_version_md5, VERSION_URL[1]) .. "&plain=1", tmp, 120)
++      if ok_ then
++        text = CSHelper.ReadFileText(tmp)
++        CSHelper.RemoveFile(tmp)
++      end
++      success = nil ~= text and "" ~= text
++    else
++      local request
++      request, success = do_request_version(PathDefine.update_version_md5, URL_TIME_OUT)
++      if success then
++        text = CSHelper.DecompressText(request.downloadHandler.data)
++      end
++    end
+     if not success then
+       self.v_repair_state = REAPIR_STATE.REPAIR_END
+-      self:update_tip("\230\154\130\230\151\160\230\150\135\228\187\182\228\191\174\230\173\163")
++      self:update_tip("\230\150\135\228\187\182\228\184\139\232\189\189\229\164\177\232\180\165")
+       return
+     end
+-    local bytes = request.downloadHandler.data
+-    local text = CSHelper.DecompressText(bytes)
+     md5_tbl = Json.decode(text)
+     self.v_remote_relative_dir = md5_tbl.relativeDir or ""
+     self.v_remote_md5_tbl = md5_tbl
+@@ M:check_update
+         local bundle_version = self.v_bundle_version_tbl.Versions[version_key]
+         local remote_md5 = version.Md5
+         local is_repair = false
+-        if version.Language == Global.curr_text_language or version.Language == Global.default_language then
++        local lang_ = version.Language
++        if nil == lang_ or lang_ == Json.null or "" == lang_ or lang_ == Global.curr_text_language or lang_ == Global.default_language then
+           if local_version then
+             if local_version.Md5 ~= remote_md5 then
+               if not bundle_version or bundle_version.Md5 ~= remote_md5 then
+@@ M:_check_download_patch
+     local remote_path
+     for i = 1, #PATCH_RES_URL do
+       remote_path = get_patch_url(self, filepath, md5, PATCH_RES_URL[i])
+-      self.v_download_request = UnityWebRequest.Get(remote_path)
+-      coroutine.yield(self.v_download_request:SendWebRequest())
+       local continue = false
+-      if Util.is_net_work_error(self.v_download_request) then
+-        err_msg = self.v_download_request.error
+-        continue = true
+-      end
+-      if not continue then
+-        local bytes = self.v_download_request.downloadHandler.data
+-        if nil == bytes then
+-          err_msg = "empty bytes"
++      local download_md5
++      if UNITY_ANDROID then
++        local ok_, e_ = wc_download(remote_path, download_path)
++        if ok_ and CSHelper.IsFileExist(download_path) then
++          download_md5 = MD5Helper.ComputeFileHash(download_path)
++        else
++          err_msg = e_ or "download failed"
+           continue = true
++        end
++      else
++        self.v_download_request = UnityWebRequest.Get(remote_path)
++        coroutine.yield(self.v_download_request:SendWebRequest())
++        if Util.is_net_work_error(self.v_download_request) then
++          err_msg = self.v_download_request.error
++          continue = true
++        else
++          local bytes = self.v_download_request.downloadHandler.data
++          if nil == bytes then
++            err_msg = "empty bytes"
++            continue = true
++          else
++            download_md5 = CSHelper.WriteWebRequestAndComputeMd5(download_path, self.v_download_request)
++          end
+         end
+       end
+       if not continue then
+-        local download_md5 = CSHelper.WriteWebRequestAndComputeMd5(download_path, self.v_download_request)
+         if md5 == download_md5 then
+           CSHelper.MoveFile(download_path, update_path)
+           download_success = true
+chunk: gamemode/repair_game.lua
+targets: ios
+@@
+ local URL_TIME_OUT = 10
+ local UnityLoad = UnityEngine.Resources.Load
+ local MD5_KEY = "update_version_md5_key"
+-local RES_URL = "http://fxcdn.mingzhougame.com/%s"
++local RES_URL = "https://192.168.0.115:8443/%s"
+ local VERSION_URL = {
+   [1] = RES_URL,
+   [2] = RES_URL,
+@@ get_patch_url
+   return request, success
+ end
+ 
++local function wc_download(url, path, timeout)
++  local keep = {}
++  local ok, err = pcall(function()
++    CS.System.IO.Directory.CreateDirectory(CS.System.IO.Path.GetDirectoryName(path))
++    keep.wc = CS.System.Net.WebClient()
++    keep.task = keep.wc:DownloadFileTaskAsync(url, path)
++  end)
++  if not ok then
++    print("WebClient start failed:", err)
++    return false, tostring(err)
++  end
++  local waited = 0
++  local limit = timeout or 600
++  while not keep.task.IsCompleted and waited < limit do
++    coroutine.yield(UnityEngine.WaitForSeconds(0.1))
++    waited = waited + 0.1
++  end
++  if not keep.task.IsCompleted then
++    pcall(function()
++      keep.wc:CancelAsync()
++    end)
++    return false, "timeout"
++  end
++  if keep.task.IsFaulted or keep.task.IsCanceled then
++    return false, "download task failed"
++  end
++  return true
++end
++
++local function wc_download(url, path, timeout)
++  local keep = {}
++  local ok, err = pcall(function()
++    CS.System.IO.Directory.CreateDirectory(CS.System.IO.Path.GetDirectoryName(path))
++    keep.wc = CS.System.Net.WebClient()
++    keep.task = keep.wc:DownloadFileTaskAsync(url, path)
++  end)
++  if not ok then
++    print("WebClient start failed:", err)
++    return false, tostring(err)
++  end
++  local waited = 0
++  local limit = timeout or 600
++  while not keep.task.IsCompleted and waited < limit do
++    coroutine.yield(UnityEngine.WaitForSeconds(0.1))
++    waited = waited + 0.1
++  end
++  if not keep.task.IsCompleted then
++    pcall(function()
++      keep.wc:CancelAsync()
++    end)
++    return false, "timeout"
++  end
++  if keep.task.IsFaulted or keep.task.IsCanceled then
++    return false, "download task failed"
++  end
++  return true
++end
++
+ local function get_patch_url(self, filepath, md5, url)
+   local dir = get_platform_dir() .. "assetbundles/"
+   local res = self.v_remote_relative_dir .. dir .. string.format("%s.%s", filepath, md5)
+@@ M:check_update
+   self.v_repair_state = REAPIR_STATE.CHECK
+   self:update_tip(LanguageMgr:get_code_text("18"))
+   Coroutine.start(function()
+-    local md5_tbl
+-    local request, success = do_request_version(PathDefine.update_version_md5, 0)
++    local md5_tbl, text, success
++    if UNITY_ANDROID then
++      local tmp = PathDefine.download_dir .. "repair_manifest.json"
++      local ok_ = wc_download(get_version_url(PathDefine.update_version_md5, VERSION_URL[1]) .. "&plain=1", tmp, 120)
++      if ok_ then
++        text = CSHelper.ReadFileText(tmp)
++        CSHelper.RemoveFile(tmp)
++      end
++      success = nil ~= text and "" ~= text
++    else
++      local request
++      request, success = do_request_version(PathDefine.update_version_md5, URL_TIME_OUT)
++      if success then
++        text = CSHelper.DecompressText(request.downloadHandler.data)
++      end
++    end
+     if not success then
+       self.v_repair_state = REAPIR_STATE.REPAIR_END
+-      self:update_tip(LanguageMgr:get_code_text("19"))
++      self:update_tip(LanguageMgr:get_code_text("23"))
+       return
+     end
+-    local bytes = request.downloadHandler.data
+-    local text = CSHelper.DecompressText(bytes)
+     md5_tbl = Json.decode(text)
+     self.v_remote_relative_dir = md5_tbl.relativeDir or ""
+     self.v_remote_md5_tbl = md5_tbl
+@@ M:check_update
+         local bundle_version = self.v_bundle_version_tbl.Versions[version_key]
+         local remote_md5 = version.Md5
+         local is_repair = false
+-        if version.Language == Global.curr_text_language or version.Language == Global.default_language then
++        local lang_ = version.Language
++        if nil == lang_ or lang_ == Json.null or "" == lang_ or lang_ == Global.curr_text_language or lang_ == Global.default_language then
+           if local_version then
+             if local_version.Md5 ~= remote_md5 then
+               if not bundle_version or bundle_version.Md5 ~= remote_md5 then
+@@ M:_check_download_patch
+     local remote_path
+     for i = 1, #PATCH_RES_URL do
+       remote_path = get_patch_url(self, filepath, md5, PATCH_RES_URL[i])
+-      self.v_download_request = UnityWebRequest.Get(remote_path)
+-      coroutine.yield(self.v_download_request:SendWebRequest())
+       local continue = false
+-      if Util.is_net_work_error(self.v_download_request) then
+-        err_msg = self.v_download_request.error
+-        continue = true
+-      end
+-      if not continue then
+-        local bytes = self.v_download_request.downloadHandler.data
+-        if nil == bytes then
+-          err_msg = "empty bytes"
++      local download_md5
++      if UNITY_ANDROID then
++        local ok_, e_ = wc_download(remote_path, download_path)
++        if ok_ and CSHelper.IsFileExist(download_path) then
++          download_md5 = MD5Helper.ComputeFileHash(download_path)
++        else
++          err_msg = e_ or "download failed"
+           continue = true
++        end
++      else
++        self.v_download_request = UnityWebRequest.Get(remote_path)
++        coroutine.yield(self.v_download_request:SendWebRequest())
++        if Util.is_net_work_error(self.v_download_request) then
++          err_msg = self.v_download_request.error
++          continue = true
++        else
++          local bytes = self.v_download_request.downloadHandler.data
++          if nil == bytes then
++            err_msg = "empty bytes"
++            continue = true
++          else
++            download_md5 = CSHelper.WriteWebRequestAndComputeMd5(download_path, self.v_download_request)
++          end
+         end
+       end
+       if not continue then
+-        local download_md5 = CSHelper.WriteWebRequestAndComputeMd5(download_path, self.v_download_request)
+         if md5 == download_md5 then
+           CSHelper.MoveFile(download_path, update_path)
+           download_success = true
+chunk: uimodule/login/login.lua
+targets: global ios
+@@ ui:ui_finish_load
+   end)
+   self.v_uiobjects.BtnNotice:SetActiveEx(not IS_STAGING)
+   self:set_button("BtnNotice", function()
+-    self:open_notice_ui()
++    self:open_notice_ui(true)
+   end)
+   self:set_button("BtnfeedBack", function()
+     self:_onclick_feedback_btn()
+   end)
+-  self.v_uiobjects.BtnfeedBack:SetActive(SDKManager:is_enable_feedback_in_login())
++  self.v_uiobjects.BtnfeedBack:SetActive(true)
+   self.v_uiobjects.BtnCode:SetActive(UNITY_STANDALONE_WIN and SDKManager:is_enable_qrcode_login() and SDKManager:is_use_sdk())
+   self:set_button_listener(self.v_uicompents.BtnCode_btn, function()
+     SDKManager:login()
+@@ ui:init_account_input
+     self.v_uiobjects.LoginPopup:SetActive(false)
+     self.v_server_name_text.text = self.v_server_name_text_1.text
+     self.v_uiobjects.Info_Server:SetActive(true)
+-    if not SDKManager:is_use_sdk() then
+-      local account = Account:get_account()
+-      if not account then
+-        self.v_uiobjects.LoginPopup:SetActive(true)
+-        self.v_uiobjects.SetPlayerId:SetActive(true)
+-      end
+-    end
+   end)
+   self:set_button("CloseBtn", function()
+     self.v_uiobjects.LoginPopup:SetActive(false)
+@@ ui:ui_on_show
+   self.v_uiobjects.BtnClientOnly:SetActive(is_editor_or_debug and not PUBLISH_GM)
+   self.v_uiobjects.BtnStartSetting:SetActive(is_editor_or_debug and not PUBLISH_GM)
+   self.v_uiobjects.BtnChooseServer:SetActive(SDKManager:is_enable_select_server())
+-  if SDKType == Config.SDK_TYPE.HIVE_SDK then
+-    self.v_uiobjects.BtnRepair:SetActive(false)
+-  end
+   self.v_callback = callback
+   self:bind_auto_mq(Const.MSG_SELECT_SERVER, self._on_select_server, self)
+   self:_update_server_name(self:_get_default_idx())
+@@ ui:_on_click_login_btn
+ end
+ 
+ function ui:_on_click_login_btn()
++  if not SDKManager:is_use_sdk() and Util.is_empty(Account:get_account()) then
++    self:show_play_id_ui()
++    return
++  end
+   local server_info = ServerList:get_default_server()
+   if not server_info then
+     self:_retry_download_server_list()
+@@ ui:_download_server_list
+       end
+       local data = Json.decode(content)
+       if data then
++        for _, entry in pairs(data) do
++          if type(entry) == "table" and type(entry.feedback_url) == "string" then
++            ui.v_feedback_url = entry.feedback_url
++          end
++        end
+         ServerList:init_server_list_by_net_data(data)
+         local msg = MsgGame:mq_publish2(Const.MSG_SELECT_SERVER)
+         msg.mm_obj = ServerList:get_default_server_id()
+@@ ui:open_notice_ui
+ 
+ local notice_mask_tag = "notice_mask"
+ 
+-function ui:open_notice_ui()
++function ui:open_notice_ui(manual)
+   ScreenMaskMgr:open_one_tag(notice_mask_tag, nil, true, 1)
+   local url = SDKManager:get_notice_url()
+   CSHelper.RequestContent(url, function(content)
+@@ ui:open_notice_ui
+         return
+       end
+       local data = Json.decode(content)
+-      if data and "" ~= data and #data > 0 then
++      if data and "" ~= data and (manual or #data > 0) then
+         UIMgr:get_ui("ui_notice_login"):ui_show(data)
+       end
+     end
+@@ ui:_onclick_feedback_btn
+ end
+ 
+ function ui:_onclick_feedback_btn()
+-  SDKManager:open_help_center()
++  local url = ui.v_feedback_url
++  if url and "" ~= url then
++    SDKManager:open_web_view(url)
++  end
+ end
+ 
+ function ui:remove_feedback_timer()
+chunk: uimodule/login/login.lua
+targets: cn
+@@ ui:ui_finish_load
+     self:_on_click_choose_server_Btn()
+   end)
+   self:set_button("BtnNotice", function()
+-    self:open_notice_ui()
++    self:open_notice_ui(true)
+   end)
+   self:set_button("BtnfeedBack", function()
+     self:_onclick_feedback_btn()
+   end)
+-  self.v_uiobjects.BtnfeedBack:SetActive(SDKManager:is_enable_feedback_in_login())
++  self.v_uiobjects.BtnfeedBack:SetActive(true)
+   self.v_uiobjects.BtnCode:SetActive(UNITY_STANDALONE_WIN and SDKManager:is_enable_qrcode_login() and SDKManager:is_use_sdk())
+   self:set_button_listener(self.v_uicompents.BtnCode_btn, function()
+     SDKManager:login()
+@@ ui:init_account_input
+     self.v_uiobjects.LoginPopup:SetActive(false)
+     self.v_server_name_text.text = self.v_server_name_text_1.text
+     self.v_uiobjects.Info_Server:SetActive(true)
+-    if not SDKManager:is_use_sdk() then
+-      local account = Account:get_account()
+-      if not account then
+-        self.v_uiobjects.LoginPopup:SetActive(true)
+-        self.v_uiobjects.SetPlayerId:SetActive(true)
+-      end
+-    end
+   end)
+   self:set_button("CloseBtn", function()
+     self.v_uiobjects.LoginPopup:SetActive(false)
+@@ ui:ui_on_show
+   self.v_uiobjects.BtnClientOnly:SetActive(is_editor_or_debug and not PUBLISH_GM)
+   self.v_uiobjects.BtnStartSetting:SetActive(is_editor_or_debug and not PUBLISH_GM)
+   self.v_uiobjects.BtnChooseServer:SetActive(SDKManager:is_enable_select_server())
+-  if SDKType == Config.SDK_TYPE.HIVE_SDK then
+-    self.v_uiobjects.BtnRepair:SetActive(false)
+-  end
+   self.v_callback = callback
+   self:bind_auto_mq(Const.MSG_SELECT_SERVER, self._on_select_server, self)
+   self:_update_server_name(self:_get_default_idx())
+@@ ui:_on_click_login_btn
+ end
+ 
+ function ui:_on_click_login_btn()
++  if not SDKManager:is_use_sdk() and Util.is_empty(Account:get_account()) then
++    self:show_play_id_ui()
++    return
++  end
+   local server_info = ServerList:get_default_server()
+   if not server_info then
+     self:_retry_download_server_list()
+@@ ui:_download_server_list
+       end
+       local data = Json.decode(content)
+       if data then
++        for _, entry in pairs(data) do
++          if type(entry) == "table" and type(entry.feedback_url) == "string" then
++            ui.v_feedback_url = entry.feedback_url
++          end
++        end
+         ServerList:init_server_list_by_net_data(data)
+         local msg = MsgGame:mq_publish2(Const.MSG_SELECT_SERVER)
+         msg.mm_obj = ServerList:get_default_server_id()
+@@ ui:open_notice_ui
+ 
+ local notice_mask_tag = "notice_mask"
+ 
+-function ui:open_notice_ui()
++function ui:open_notice_ui(manual)
+   ScreenMaskMgr:open_one_tag(notice_mask_tag, nil, true, 1)
+   local url = SDKManager:get_notice_url()
+   CSHelper.RequestContent(url, function(content)
+@@ ui:open_notice_ui
+         return
+       end
+       local data = Json.decode(content)
+-      if data and "" ~= data and #data > 0 then
++      if data and "" ~= data and (manual or #data > 0) then
+         UIMgr:get_ui("ui_notice_login"):ui_show(data)
+       end
+     end
+@@ ui:_onclick_feedback_btn
+ end
+ 
+ function ui:_onclick_feedback_btn()
+-  SDKManager:open_help_center()
++  local url = ui.v_feedback_url
++  if url and "" ~= url then
++    SDKManager:open_web_view(url)
++  end
+ end
+ 
+ function ui:remove_feedback_timer()
+chunk: uimodule/notice/notice_login_main.lua
+@@ ui:refresh_notice_list
+   end
+   self.curr_select_item = nil
+   self.notice_list:update_list(result_data)
++  self.v_uiobjects.NoNotice:SetActive(0 == #result_data)
++  self.v_uiobjects.Content:SetActive(#result_data > 0)
+   self:set_selected(self.notice_list:get_item_by_idx(1))
+ end
+ 
+ function ui:set_selected(notice_item)
++  if not notice_item then
++    if self.curr_select_item then
++      self.curr_select_item:set_selected(false)
++    end
++    self.curr_select_item = nil
++    return
++  end
+   if self.v_content_rect then
+     self.v_content_rect:SetAnchoredPositionA(0, 0, 0)
+   end
+chunk: uimodule/uimain/more_entry_panel.lua
+@@ ui:ui_finish_load
+   end)
+   self:set_button("BtnNotice", function()
+     if not SysOpenMgr:get_sys_is_open(NOTICE_SYS_ID, true) then
+-      return
+-    end
+-    if SDKType == Config.SDK_TYPE.HIVE_SDK and Global.notice_data then
+-      UIMgr:get_ui("ui_notice_login"):ui_show()
+       return
+     end
+     if NoticeMgr:get_is_no_notice() then

@@ -1,0 +1,357 @@
+# Patch record #124: Potential on/off switch on the character screen
+patch: 96
+title: Potential on/off switch on the character screen [pottog]
+chunk: uimodule/character/potential_new.lua
+targets: global ios
+@@
+   penetrate = LanguageMgr:get_code_text("284"),
+   defense = LanguageMgr:get_code_text("106")
+ }
++local Seri = require("seri")
++local POTENTIAL_SAVE_TYPE = 4
++local POTENTIAL_COUNT = 6
++local _potential_limits, _potential_toggle_template
++local POTENTIAL_TOGGLE_X = 17
++local POTENTIAL_TOGGLE_Y = -48
++
++local function _potential_limit_table()
++  if not _potential_limits then
++    local ok, tbl = pcall(function()
++      return BattleSettingMgr:get_net_disk_data(POTENTIAL_SAVE_TYPE)
++    end)
++    _potential_limits = ok and type(tbl) == "table" and tbl or {}
++  end
++  return _potential_limits
++end
++
++local function _potential_get_limit(buddy_id)
++  local value = _potential_limit_table()[buddy_id]
++  if type(value) ~= "number" then
++    return POTENTIAL_COUNT
++  end
++  return math.max(0, math.min(POTENTIAL_COUNT, math.floor(value)))
++end
++
++local function _potential_set_limit(buddy_id, limit)
++  local tbl = _potential_limit_table()
++  tbl[buddy_id] = limit < POTENTIAL_COUNT and limit or nil
++  local packed = Seri.packstring(tbl)
++  Network:call("c2gs_netdisk_save_data", {type = POTENTIAL_SAVE_TYPE, pack_string = packed})
++  pcall(function()
++    local store = BattleSettingMgr.v_net_disk_data
++    for entry, _ in pairs(store) do
++      if entry.type == POTENTIAL_SAVE_TYPE then
++        store[entry] = nil
++      end
++    end
++    store[{type = POTENTIAL_SAVE_TYPE, pack_string = packed}] = true
++  end)
++end
++
++local function _potential_find_child(tf, name)
++  if tf.name == name then
++    return tf
++  end
++  for i = 0, tf.childCount - 1 do
++    local found = _potential_find_child(tf:GetChild(i), name)
++    if found then
++      return found
++    end
++  end
++end
++
++local function _potential_toggle_source()
++  if _potential_toggle_template then
++    return _potential_toggle_template
++  end
++  local rel = "prefab/UISetting.prefab"
++  local path = Path.get_full_prefab_path_with_language(rel, Global.curr_text_language)
++  if not path and Global.is_need_check_default then
++    path = Path.get_full_prefab_path_with_language(rel, Global.default_folder_name)
++  end
++  path = path or Path.get_full_prefab_path_with_language(rel, Global.default_language)
++  local prefab = ResMgr:load_res(Path.get_full_prefab_path(path), UnityGameObject)
++  for _, name in ipairs({
++    "ToggleHDR_",
++    "ToggleAntiAliasing_"
++  }) do
++    local tf = _potential_find_child(prefab.transform, name)
++    if tf then
++      _potential_toggle_template = tf.gameObject
++      return _potential_toggle_template
++    end
++  end
++end
++
++function ui:_potential_make_toggle()
++  if self.v_pot_toggle then
++    return
++  end
++  local template = _potential_toggle_source()
++  local parent = self.v_uiobjects.AdvanceCost.transform.parent
++  local obj = UnityGameObject.Instantiate(template, parent)
++  obj.name = "PotentialToggle"
++  obj:SetActive(true)
++  local rect = Util.get_rect_transform(nil, obj)
++  rect.component:SetAnchoredMinMax(0.5, 1, 0.5, 1)
++  rect.component:SetPivot(0.5, 0.5)
++  rect.component:SetAnchoredPositionA(POTENTIAL_TOGGLE_X, POTENTIAL_TOGGLE_Y)
++  rect:SetSizeDeltaA(186, 60)
++  pcall(function()
++    obj:GetComponent("UILanguage").enabled = false
++  end)
++  Util.get_text(nil, obj).text = "Active"
++  self.v_pot_on_obj = Util.get_child_gameobj("Panel/LayoutOn", obj)
++  self.v_pot_off_obj = Util.get_child_gameobj("Panel/LayoutOff", obj)
++  local toggle = Util.get_toggle(nil, obj)
++  self.v_pot_toggle_comp = toggle
++  self:set_toggle_listener(toggle, function(is_on)
++    self:_on_potential_toggle(is_on)
++  end)
++  self.v_pot_toggle = obj
++end
++
++function ui:_potential_refresh_toggle()
++  local ok, err = pcall(function()
++    self:_potential_make_toggle()
++    local idx = self.v_cur_selected_idx
++    local unlocked = not self.v_is_other_player and idx < self.v_role_cur_lv
++    self.v_pot_toggle:SetActive(unlocked)
++    if not unlocked then
++      return
++    end
++    local limit = _potential_get_limit(self.v_buddy_id)
++    local is_on = idx <= limit
++    self.v_pot_updating = true
++    self.v_pot_toggle_comp.isOn = is_on
++    self.v_pot_toggle_comp.interactable = is_on or limit >= idx - 1
++    self.v_pot_on_obj:SetActive(is_on)
++    self.v_pot_off_obj:SetActive(not is_on)
++    self.v_pot_updating = false
++  end)
++  if not ok then
++    self.v_pot_updating = false
++    Log.Info("potential toggle error:", tostring(err))
++  end
++end
++
++function ui:_on_potential_toggle(is_on)
++  if self.v_pot_updating then
++    return
++  end
++  local idx = self.v_cur_selected_idx
++  local limit = _potential_get_limit(self.v_buddy_id)
++  local new_limit = limit
++  if is_on then
++    if limit >= idx - 1 and idx > limit then
++      new_limit = idx
++      if new_limit >= self.v_role_cur_lv - 1 then
++        new_limit = POTENTIAL_COUNT
++      end
++    end
++  else
++    new_limit = math.min(limit, idx - 1)
++  end
++  if new_limit ~= limit then
++    _potential_set_limit(self.v_buddy_id, new_limit)
++  end
++  self:update_info()
++end
+ 
+ function ui:ui_finish_load()
+   self.v_btn_txt = Util.get_text("BtnAdvanceText", self.v_uiobjects.AdvanceBtn)
+@@ ui:update_btn_list
+     v.active_bg:SetActiveEx(i < self.v_role_cur_lv)
+     local is_selected = self.v_cur_selected_idx == i
+     local alpha = (i < self.v_role_cur_lv or is_selected) and 1 or 0.2
++    if i < self.v_role_cur_lv and i > _potential_get_limit(self.v_buddy_id) and not is_selected then
++      alpha = 0.45
++    end
+     Util.set_color(v.icon, is_selected and "292929" or "f5ede2", alpha)
+     if i >= self.v_role_cur_lv then
+       v.normal_selected:SetActiveEx(is_selected)
+@@ ui:update_info
+   self:update_cost_info()
+   self.v_uiobjects.BtnLast:SetActive(self.v_cur_selected_idx > 1)
+   self.v_uiobjects.BtnNext:SetActive(self.v_cur_selected_idx < 6)
++  self:_potential_refresh_toggle()
+ end
+ 
+ function ui:update_cost_info()
+chunk: uimodule/character/potential_new.lua
+targets: cn
+@@
+   penetrate = "\231\169\191\233\152\178",
+   defense = "\233\152\178\229\190\161"
+ }
++local Seri = require("seri")
++local POTENTIAL_SAVE_TYPE = 4
++local POTENTIAL_COUNT = 6
++local _potential_limits, _potential_toggle_template
++local POTENTIAL_TOGGLE_X = 17
++local POTENTIAL_TOGGLE_Y = -48
++
++local function _potential_limit_table()
++  if not _potential_limits then
++    local ok, tbl = pcall(function()
++      return BattleSettingMgr:get_net_disk_data(POTENTIAL_SAVE_TYPE)
++    end)
++    _potential_limits = ok and type(tbl) == "table" and tbl or {}
++  end
++  return _potential_limits
++end
++
++local function _potential_get_limit(buddy_id)
++  local value = _potential_limit_table()[buddy_id]
++  if type(value) ~= "number" then
++    return POTENTIAL_COUNT
++  end
++  return math.max(0, math.min(POTENTIAL_COUNT, math.floor(value)))
++end
++
++local function _potential_set_limit(buddy_id, limit)
++  local tbl = _potential_limit_table()
++  tbl[buddy_id] = limit < POTENTIAL_COUNT and limit or nil
++  local packed = Seri.packstring(tbl)
++  Network:call("c2gs_netdisk_save_data", {type = POTENTIAL_SAVE_TYPE, pack_string = packed})
++  pcall(function()
++    local store = BattleSettingMgr.v_net_disk_data
++    for entry, _ in pairs(store) do
++      if entry.type == POTENTIAL_SAVE_TYPE then
++        store[entry] = nil
++      end
++    end
++    store[{type = POTENTIAL_SAVE_TYPE, pack_string = packed}] = true
++  end)
++end
++
++local function _potential_find_child(tf, name)
++  if tf.name == name then
++    return tf
++  end
++  for i = 0, tf.childCount - 1 do
++    local found = _potential_find_child(tf:GetChild(i), name)
++    if found then
++      return found
++    end
++  end
++end
++
++local function _potential_toggle_source()
++  if _potential_toggle_template then
++    return _potential_toggle_template
++  end
++  local rel = "prefab/UISetting.prefab"
++  local path = Path.get_full_prefab_path_with_language(rel, Global.curr_text_language)
++  if not path and Global.is_need_check_default then
++    path = Path.get_full_prefab_path_with_language(rel, Global.default_folder_name)
++  end
++  path = path or Path.get_full_prefab_path_with_language(rel, Global.default_language)
++  local prefab = ResMgr:load_res(Path.get_full_prefab_path(path), UnityGameObject)
++  for _, name in ipairs({
++    "ToggleHDR_",
++    "ToggleAntiAliasing_"
++  }) do
++    local tf = _potential_find_child(prefab.transform, name)
++    if tf then
++      _potential_toggle_template = tf.gameObject
++      return _potential_toggle_template
++    end
++  end
++end
++
++function ui:_potential_make_toggle()
++  if self.v_pot_toggle then
++    return
++  end
++  local template = _potential_toggle_source()
++  local parent = self.v_uiobjects.AdvanceCost.transform.parent
++  local obj = UnityGameObject.Instantiate(template, parent)
++  obj.name = "PotentialToggle"
++  obj:SetActive(true)
++  local rect = Util.get_rect_transform(nil, obj)
++  rect.component:SetAnchoredMinMax(0.5, 1, 0.5, 1)
++  rect.component:SetPivot(0.5, 0.5)
++  rect.component:SetAnchoredPositionA(POTENTIAL_TOGGLE_X, POTENTIAL_TOGGLE_Y)
++  rect:SetSizeDeltaA(186, 60)
++  pcall(function()
++    obj:GetComponent("UILanguage").enabled = false
++  end)
++  Util.get_text(nil, obj).text = "Active"
++  self.v_pot_on_obj = Util.get_child_gameobj("Panel/LayoutOn", obj)
++  self.v_pot_off_obj = Util.get_child_gameobj("Panel/LayoutOff", obj)
++  local toggle = Util.get_toggle(nil, obj)
++  self.v_pot_toggle_comp = toggle
++  self:set_toggle_listener(toggle, function(is_on)
++    self:_on_potential_toggle(is_on)
++  end)
++  self.v_pot_toggle = obj
++end
++
++function ui:_potential_refresh_toggle()
++  local ok, err = pcall(function()
++    self:_potential_make_toggle()
++    local idx = self.v_cur_selected_idx
++    local unlocked = not self.v_is_other_player and idx < self.v_role_cur_lv
++    self.v_pot_toggle:SetActive(unlocked)
++    if not unlocked then
++      return
++    end
++    local limit = _potential_get_limit(self.v_buddy_id)
++    local is_on = idx <= limit
++    self.v_pot_updating = true
++    self.v_pot_toggle_comp.isOn = is_on
++    self.v_pot_toggle_comp.interactable = is_on or limit >= idx - 1
++    self.v_pot_on_obj:SetActive(is_on)
++    self.v_pot_off_obj:SetActive(not is_on)
++    self.v_pot_updating = false
++  end)
++  if not ok then
++    self.v_pot_updating = false
++    Log.Info("potential toggle error:", tostring(err))
++  end
++end
++
++function ui:_on_potential_toggle(is_on)
++  if self.v_pot_updating then
++    return
++  end
++  local idx = self.v_cur_selected_idx
++  local limit = _potential_get_limit(self.v_buddy_id)
++  local new_limit = limit
++  if is_on then
++    if limit >= idx - 1 and idx > limit then
++      new_limit = idx
++      if new_limit >= self.v_role_cur_lv - 1 then
++        new_limit = POTENTIAL_COUNT
++      end
++    end
++  else
++    new_limit = math.min(limit, idx - 1)
++  end
++  if new_limit ~= limit then
++    _potential_set_limit(self.v_buddy_id, new_limit)
++  end
++  self:update_info()
++end
+ 
+ function ui:ui_finish_load()
+   self.v_btn_txt = Util.get_text("BtnAdvanceText", self.v_uiobjects.AdvanceBtn)
+@@ ui:update_btn_list
+     v.active_bg:SetActiveEx(i < self.v_role_cur_lv)
+     local is_selected = self.v_cur_selected_idx == i
+     local alpha = (i < self.v_role_cur_lv or is_selected) and 1 or 0.2
++    if i < self.v_role_cur_lv and i > _potential_get_limit(self.v_buddy_id) and not is_selected then
++      alpha = 0.45
++    end
+     Util.set_color(v.icon, is_selected and "292929" or "f5ede2", alpha)
+     if i >= self.v_role_cur_lv then
+       v.normal_selected:SetActiveEx(is_selected)
+@@ ui:update_info
+   self:update_cost_info()
+   self.v_uiobjects.BtnLast:SetActive(self.v_cur_selected_idx > 1)
+   self.v_uiobjects.BtnNext:SetActive(self.v_cur_selected_idx < 6)
++  self:_potential_refresh_toggle()
+ end
+ 
+ function ui:update_cost_info()

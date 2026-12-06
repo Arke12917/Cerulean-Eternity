@@ -1,0 +1,188 @@
+# Patch record #83: Profile "Today's Co-op Attempts" shows today_assist_cnt
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Why: the profile counter (`refresh_aid`) took its numbers from `AssistMgr:get_stranger_help_cnt()` (`AssistNow_txt`)
+# and `get_max_assist_cnt()` (`AssistMax_txt`), the same counter the support-selection screen shows. The profile means
+# "times other players used my support units today" = `gs2c_assist_fight_data.today_assist_cnt`
+# (`AssistMgr:get_today_assist_cnt()`, read by no screen).
+# Fix: both method-name string constants of `refresh_aid` in both chunks become `get_today_assist_cnt` (bytecode edit;
+# unluac cannot decompile these chunks): the drawn field shows the count, the hidden one holds the same value. One
+# character is drawn, so a count of 10 or more shows its first digit only.
+patch: 31
+title: Profile "Today's Co-op Attempts" shows today_assist_cnt
+chunk: uimodule/player/player_new.lua
+targets: global ios
+@@ ui:ui_finish_load
+ }
+ 
+ function ui:ui_finish_load()
+-  self.v_uiobjects.EditTitle:SetActive(false)
+-  self.v_uiobjects.PlayerFunctionList:SetActive(false)
+-  self.v_uiobjects.InfoFunctionList:SetActive(false)
+   self.v_slider_control_area = self.v_uicompents.Slider_rect
+   self.v_slider_control_area:SetActive(true)
+   self.v_is_slider_interacting = false
+@@ ui:ui_finish_load
+   self.v_is_moving_spine = false
+   self:set_button("BtnPos", function()
+     self:set_part_ui_visible(false)
+-    self:set_button_interactable(false)
+     self.v_is_moving_spine = true
+   end)
+   self:set_button("BtnClose", function()
+@@ confirm_cb
+       Util.show_notify_popup_message(confirm_cb, LanguageMgr:get_code_text("553"), nil, LanguageMgr:get_code_text("435"), LanguageMgr:get_code_text("436"), cancel_cb, nil, nil, true)
+     end
+     self:set_part_ui_visible(true)
+-    self:set_button_interactable(true)
+     self.v_is_moving_spine = false
+   end)
+   self:set_button("BtnPosReset", function()
+@@ confirm_cb
+   end)
+   self:set_button("BtnSavePos", function()
+     self:set_part_ui_visible(true)
+-    self:set_button_interactable(true)
+     self:save_position_data()
+     self.v_is_moving_spine = false
+   end)
+@@ ui:refresh_bosschal_view
+ function ui:refresh_bosschal_view(boss_id)
+   self.v_uiobjects.BossChalOn:SetActive(boss_id)
+   self.v_uiobjects.BossChalOff:SetActive(not boss_id)
+-  self.v_select_boss_difficulty = 4
++  local rank_name = Config.CommonDefine.RANK_NAME.BOSS_FIGHT
+   local boss_cfg_list = ShareRes.create("chapter.boss_fight")
+   local boss_ep_cfg_list = ShareRes.create("chapter.boss_fight_episode")
+-  assert(boss_cfg_list, "\232\175\187\229\143\150boss\229\137\175\230\156\172\232\161\168\229\164\177\232\180\165")
+-  assert(boss_ep_cfg_list, "\232\175\187\229\143\150boss\229\133\179\229\141\161\232\161\168\229\164\177\232\180\165")
+   if not self.v_boss_data_list then
+     local boss_data_list = {}
+     for i, v in pairs(boss_cfg_list) do
+@@ ui:refresh_bosschal_view
+         boss_data_list[i].Name = v.Name
+         boss_data_list[i].is_unlock = true
+         boss_data_list[i].boss_fight_id = v.Id
+-        boss_data_list[i].all_episode_list = boss_ep_cfg_list[i]
+       end
+     end
+-    local select_difficulty = self.v_select_boss_difficulty
+-    for idx, vtime in ipairs(boss_data_list) do
+-      for _, value in ipairs(boss_data_list[idx].all_episode_list) do
+-        if value.Difficulty == select_difficulty then
+-          local chapId = value.Id
+-          boss_data_list[idx].chapId = value.Id
+-          local pass_time = BossChallengeMgr:get_challenge_episode_pass_time(boss_data_list[idx].boss_fight_id, chapId)
+-          if pass_time and pass_time > 0 then
+-            boss_data_list[idx].Score = Util.format_str(Date.get_time_desc(pass_time))
++    local episode_id_list = {}
++    local rank_cfg_list = {}
++    for i, data in ipairs(boss_ep_cfg_list) do
++      if nil ~= boss_data_list[i] and boss_data_list[i].is_unlock then
++        for idx, detail in ipairs(data) do
++          if detail.IsOpenRank and 4 == detail.Difficulty then
++            local info = RankMgr:get_new_rank_title(detail.EpisodeId, detail.DifficultyDesc, detail.ShowRankPlayer, detail.RankPlayer, detail.RankRefreshType, boss_data_list[i].Name)
++            _tinsert(episode_id_list, detail.EpisodeId)
++            _tinsert(rank_cfg_list, info)
++            boss_data_list[i].Id = detail.Id
++            boss_data_list[i].EpisodeId = detail.EpisodeId
+           end
+         end
+       end
+     end
+-    self.v_boss_data_list = boss_data_list
++    self.v_total_count = 0
++    
++    local function fun()
++      local rank_info_list = {}
++      for idx, episode_id in ipairs(episode_id_list) do
++        local temp
++        if nil ~= episode_id and "" ~= episode_id then
++          local full_rank_name = RankMgr:get_full_rank_name(rank_name, episode_id)
++          if full_rank_name then
++            temp = RankMgr:get_rank_info(full_rank_name)
++          end
++        end
++        _tinsert(rank_info_list, temp or {})
++      end
++      for x, rank_info in ipairs(rank_info_list) do
++        local tem
++        tem = RankMgr:get_score(rank_name, rank_info.my_rank.value)
++        boss_data_list[x].Score = tem or ""
++        if x == boss_id then
++          local score = tem
++          if "--" == tem then
++            self.v_uiobjects.BossChalOff:SetActive(true)
++            self.v_uiobjects.BossChalOn:SetActive(false)
++          else
++            self.v_uiobjects.BossChalOff:SetActive(false)
++            self.v_uiobjects.BossChalOn:SetActive(true)
++            self.v_uicompents.BossName_txt.text = boss_data_list[x].Name
++            self.v_uicompents.BossChalTopTime_txt.text = score
++          end
++        end
++        local rank_area = self.v_total_count
++        if rank_area < rank_info.my_rank.rank or -1 == rank_info.my_rank.rank then
++          boss_data_list[x].Rank = -1
++        else
++          boss_data_list[x].Rank = rank_info.my_rank.rank
++        end
++      end
++      self.v_boss_data_list = boss_data_list
++    end
++    
++    for i, cfg in ipairs(rank_cfg_list) do
++      if 0 == self.v_total_count and cfg.total_count > 0 then
++        self.v_total_count = cfg.total_count
++      end
++      RankMgr:request_rank_list(rank_name, cfg.flag, 1, cfg.show_count, cfg.total_count, true, fun)
++    end
+   else
+     for idx, v in ipairs(self.v_boss_data_list) do
+-      if v.chapId == boss_id then
++      if v.Id == boss_id then
+         local score = v.Score
+         local name = v.Name
+-        if not score then
++        if "--" == score or not score then
+           self.v_uiobjects.BossChalOff:SetActive(true)
+           self.v_uiobjects.BossChalOn:SetActive(false)
+-          goto lbl_146
++          goto lbl_180
+         end
+         self.v_uiobjects.BossChalOff:SetActive(false)
+         self.v_uiobjects.BossChalOn:SetActive(true)
+         self.v_uicompents.BossName_txt.text = name
+         self.v_uicompents.BossChalTopTime_txt.text = score
+-        goto lbl_146
++        goto lbl_180
+       end
+     end
+-    ::lbl_146::
++    ::lbl_180::
+   end
+ end
+ 
+@@ ui:set_part_ui_visible
+   self.v_uiobjects.BtnSavePos:SetActive(not is_visible)
+   self.v_uiobjects.BtnPosReset:SetActive(not is_visible)
+   self.v_uiobjects.Slider:SetActive(not is_visible)
+-  self.v_uiobjects.EditTitle:SetActive(not is_visible)
+-end
+-
+-function ui:set_button_interactable(is_interactable)
+-  self.v_uicompents.BtnFunction_btn.interactable = is_interactable
+-  self.v_uicompents.BtnEndlessDetail_btn.interactable = is_interactable
+-  self.v_uicompents.BtnBossChalDetail_btn.interactable = is_interactable
+ end
+ 
+ function ui:on_click_tog(tog_type, isOn)
+@@ ui:refresh_spine_view
+   self.v_fashion_id = fashion_id
+   if fashion_id then
+     local fashion_cfg = ShareRes.get_fashion_cfg(fashion_id)
+-    self.v_is_base_fashion = 1 == fashion_cfg.IsBase
++    self.v_is_base_fashion = 1 == fashion_cfg.IsBase or not fashion_cfg.IsBase
+   else
+     self.v_is_base_fashion = true
+   end

@@ -1,0 +1,17 @@
+# Patch record #43: Global title-screen server name "GH_TEST" -> "Beacon"
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+patch: 11
+title: Global title-screen server name "GH_TEST" -> "Beacon"
+pack: luaconfig
+chunk: XLS/common/server_list.lua
+targets: global ios
+@@
+   {
+     DebugTag = 1,
+     IP = "",
+-    WWW = "https://bbglobal-gbt-test-realm.glohow.com",
++    WWW = "https://192.168.0.115",
+     id = 39,
+     name = "GH_TEST",
+     port = 443,

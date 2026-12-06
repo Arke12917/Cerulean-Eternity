@@ -1,0 +1,177 @@
+# Patch record #4: spell/equip/6170601.lua : register segment 11's hooks
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Symptom: Tome of Fate Fusion Fragment 11 ("Sands of Time x Eternal Summer", `MagicId 6170601`) never spawned its Black
+# Hole, and none of its 1101/1102 branch hooks ever ran. The school Stage Skill bubble (kind-10 magic `6170691001`)
+# fired fine; the segment's own `on_magic_begin` never saw it.
+# Why: `BehaviorMgr:load` calls `instance:on_start()` and THEN `_add_event_listener(instance)`, which registers the
+# instance for an event only `if instance[event_name]` exists at that moment. `6170601.lua` has no `on_start`; it
+# assigns `on_magic_begin`, `on_element_aborn_start` and `on_missile_end_pos` only inside `update_fangcheng_jindu`,
+# which only runs on `on_room_change` / `on_fate_book_battle_start` / `on_npc_born` - after registration. So those hooks
+# were never listed. Device-confirmed 2026-10-07: the live instance sat in `v_on_room_changes` but not
+# `v_on_magic_begins`, `default_init_time`/`default_cd` untouched; calling `BehaviorMgr:_add_event_listener(inst)` by
+# hand made the Black Hole appear. The other five fragment spells (6170701/901/801/1022/1101) all have an `on_start`.
+# Change: one added method, `M:on_start()` -> `pcall(self.update_fangcheng_jindu, self)` (the segment-13 pattern;
+# `pcall` so a missing hero at load can never abort behaviour creation, since the room-change hooks re-run it anyway).
+# Diff: `04_spell_equip_6170601.on_start.diff`.
+# Why: Global v1.2.100 shipped an OLDER design of her kit; the backport ported CN's skill text and tables, so the client
+# described CN's mechanics while running the old script. Reported: in the combo / rampage state the enhanced basic
+# thrust never stops and no [Lance Flame] stacks are granted. Pair: luaconfig #50 (Lance Overload buff icon + her CN
+# magic rows).
+# What differs (global's script -> cn's, decompiled side by side): `onRampageEnd` also casts the stack magic `1025006`
+# three times (the rampage ends with the special attack ready and the swapped button icon replaced);
+# `shiftGears_magic.onBegin` no longer returns while Lance Overload (`10250051`) is up and the stage is no longer a fake
+# "4" (`shiftGears_reset` sets 0, the overload is tracked with `check_magic(10250051)`: `ult.onBegin`,
+# `on_hero_enter_ground_state`, `on_hero_showup_or_back` follow); `skActs.smashDown.start` resets the stack gauge and
+# stage (`spBarStatus(false, 3)`); `qteLance` counts lances with `qte_lance_num_now` / `_max` (Destiny 5: 6 lances), the
+# combo-state lance uses its own timer and `check_npc_die`, `exQte.onBegin` clears the QTE fx;
+# `spiralPrick_TransEnable.onBegin` always restores the ex-skill icon; the 5-star weapon passive hook (`spWeapon.fun` ->
+# magic `102508061`
+# Why: the Echoes difficulty texts promise "attack speed". Traced: no buff magic does it (all BornMagicList magics are
+# max-HP / attack ratios); the behaviour scripts do it: bosses 1-5 branch on hard-coded tower ids via `get_tower_id()`
+# (boss 1: `attack.interval` 3 -> 2, +2 laser keyframes; boss 3: post-attack downtime 8 / 4 / 3 -> 2; boss 5: four skill
+# cooldowns -3 s; boss 2 / 4 only change the attack pool), boss 6 on the AI difficulty tag
+# (`common/lua_behavior_define.lua` `DIFFICULTY_TAG = {MAIN = 1, HARD = 2}`), bosses 7 and 8 have no difficulty code
+# (scripts identical on Global / iOS / CN / CN capture).
+patch: 2
+title: spell/equip/6170601.lua : register segment 11's hooks
+pack: luabehavior
+chunk: spell/equip/6170601.lua
+@@ M:on_magic_begin_default
+   self.A2_cd = 1.5
+ end
+ 
++function M:on_start()
++  pcall(self.update_fangcheng_jindu, self)
++end
++
+ function M:on_magic_begin_default(npc, target, magic_id, magic_level, magic_kind, magic_type)
+   if magic_kind and magic_kind[10] and get_npc_time(self.npc) > self.default_init_time + self.default_cd then
+     local hero = get_come_on_hero()
+@@ M:on_magic_begin_default
+       self.default_init_time = get_npc_time(self.npc)
+       self.default_cd = 25
+     end
++  end
++end
++
++function M:try_black_hole(target)
++  if get_npc_time(self.npc) > self.default_init_time + self.default_cd then
++    local hero = get_come_on_hero()
++    local element = get_active_char_element(hero)
++    local black_hole_id = black_hole[element]
++    if black_hole_id then
++      cast_missile3(hero, target, nil, nil, black_hole_id)
++      self.default_init_time = get_npc_time(self.npc)
++      self.default_cd = 25
++    end
++  end
++end
++
++function M:on_element_aborn_start_base(npc, element, skill_id, attacker)
++  if 2 == element then
++    self:try_black_hole(npc)
+   end
+ end
+ 
+@@ M:power_up
+   self.after_damage_A1(self, npc, target, magic_id, damage_sign, damage_type, is_crit, damage_val, base_dmg)
+ end
+ 
++function M:on_skill_hit_A2(npc, skill_id, hit_target, hit_type, missile_cfg, missile, part_npc)
++  local hero = get_come_on_hero()
++  if npc ~= hero then
++    return
++  end
++  local role = hero:get_behavior()
++  if not role then
++    return
++  end
++  local ok, ramp = pcall(role.isRampage, role)
++  if not ok or not ramp then
++    return
++  end
++  local kind = get_role_kind(hit_target)
++  if 2 ~= kind and 3 ~= kind and 4 ~= kind then
++    return
++  end
++  local info = missile and get_missile_skill_action_info(missile)
++  local skAct = info and info.skAct
++  if not skAct or not skAct:isSkill() and not skAct:isUlt() then
++    return
++  end
++  if get_npc_time(self.npc) > self.A2_init_time + self.A2_cd then
++    local black_hole_id = A2_black_hole[get_active_char_element(hero)]
++    if black_hole_id then
++      cast_missile3(hero, hit_target, nil, nil, black_hole_id)
++      self.A2_init_time = get_npc_time(self.npc)
++    end
++  end
++end
++
+ function M:power_up(npc, target, magic_id, magic_level, magic_kind, magic_type)
+   if magic_id == rogueMgr.weilai and get_magic_num(npc, rogueMgr.weilai) > 5 then
+     abort_magic_by_id(npc, rogueMgr.weilai, 99)
+@@ M:on_element_aborn_start_A2
+ end
+ 
+ function M:on_element_aborn_start_A2(npc, element, skill_id, attacker)
++  self:on_element_aborn_start_base(npc, element, skill_id, attacker)
+   self.tool:castMagicToTeam(61706013)
+ end
+ 
+@@ M:on_missile_end_pos_B1
+   local hero = get_come_on_hero()
+   for _, black_hole_id in pairs(black_hole) do
+     if missile_cfg.Id == black_hole_id then
+-      cast_missile3(hero, hero, pos_x, pos_z, B1_black_hole[count])
++      cast_missile3(hero, nil, pos_x, pos_z, B1_black_hole[count])
+       return
+     end
+     count = count + 1
+@@ M:on_element_aborn_start_B1
+ end
+ 
+ function M:on_element_aborn_start_B1(npc, element, skill_id, attacker)
++  self:on_element_aborn_start_base(npc, element, skill_id, attacker)
+   if 617069108 == skill_id then
+     cast_missile3(attacker, npc, nil, nil, 61709910101)
+   end
+ end
+ 
+ function M:on_element_aborn_start_B2(npc, element, skill_id, attacker)
+-  self.on_element_aborn_start_B1(npc, element, skill_id, attacker)
++  self:on_element_aborn_start_B1(npc, element, skill_id, attacker)
+   if 1 == element then
+     self.default_cd = 0
+   end
+@@ M:update_fangcheng_jindu
+ 
+ function M:update_fangcheng_jindu()
+   self.on_magic_begin = self.on_magic_begin_default
++  self.on_element_aborn_start = self.on_element_aborn_start_base
+   local branch_id, branch_level = get_equation_branch_info(11)
+   if branch_id and branch_level then
+     if 1101 == branch_id and 1 == branch_level then
+@@ M:update_fangcheng_jindu
+       local hero3 = get_scene_hero_by_poskey(22)
+       self.after_damage = self.after_damage_A2
+       self.on_element_aborn_start = self.on_element_aborn_start_A2
++      self.on_skill_hit = self.on_skill_hit_A2
++      BehaviorMgr:_add_event_listener(self)
+       local role1 = hero1:get_behavior()
+       if role1 then
+         tool.insert(role1, "onRampageStart", self.power_up)
+@@ M:update_fangcheng_jindu
+     elseif 1102 == branch_id and 1 == branch_level then
+       self.on_missile_end_pos = self.on_missile_end_pos_B1
+       self.on_element_aborn_start = self.on_element_aborn_start_B1
++      BehaviorMgr:_add_event_listener(self)
+     elseif 1102 == branch_id and 2 == branch_level then
+       self.on_missile_end_pos = self.on_missile_end_pos_B1
+       self.on_element_aborn_start = self.on_element_aborn_start_B2
+       self.on_magic_begin = self.on_magic_begin_B2
++      BehaviorMgr:_add_event_listener(self)
+       black_hole = {
+         [2] = 61706910901,
+         [3] = 61706910902,

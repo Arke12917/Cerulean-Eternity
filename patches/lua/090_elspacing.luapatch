@@ -1,0 +1,301 @@
+# Patch record #118: dual-element icon spacing per screen
+patch: 90
+title: dual-element icon spacing per screen [elspacing]
+chunk: uimodule/archives/char_map_item.lua
+@@ ui:set_data
+   ResMgr:load_set_icon(self.v_uicompents.Char_icon_img, icon_path, nil, true, self)
+   icon_path = Char_Helper.get_char_element_icon(buddy_id)
+   ResMgr:load_set_icon(self.v_uicompents.EleIcon_img, icon_path)
+-  require("uimodule.character.char_helper").refresh_second_element_icon(self.v_uicompents.EleIcon_img, buddy_id)
++  require("uimodule.character.char_helper").refresh_second_element_icon(self.v_uicompents.EleIcon_img, buddy_id, self.v_uicompents.EleIcon_img.transform.sizeDelta.x * 0.45)
+   icon_path = Char_Helper.get_char_job_icon(buddy_id)
+   ResMgr:load_set_icon(self.v_uicompents.JobIcon_img, icon_path)
+   icon_path = Char_Helper.get_char_line_quality_icon(data.quality)
+   ResMgr:load_set_icon(self.v_uicompents.QualityLine_img, icon_path)
+   Char_Helper.set_buddy_quality_star(self.v_uiobjects, data.quality)
+   self.v_uicompents.CharName_txt.text = data.name
++  pcall(function()
++    local name_txt = self.v_uicompents.CharName_txt
++    self.v_name_base_size = self.v_name_base_size or name_txt.fontSize
++    local len = utf8 and utf8.len(data.name) or #data.name
++    local size = self.v_name_base_size
++    if len > 10 then
++      size = math.max(14, math.floor(self.v_name_base_size * 9.5 / len))
++    end
++    name_txt.fontSize = size
++  end)
+   self.v_uiobjects.Lock:SetActive(not data.own)
+   self.v_uiobjects.Redpoint:SetActive(data.redpoint)
+   self.v_buddy_id = buddy_id
+chunk: uimodule/building/adventrue/building_adventrue_char_head_item.lua
+@@ ui:set_data
+       self.v_uiobjects.EleIcon:SetActive(true)
+       local element_icon = Char_Helper.get_char_element_icon(show_char_id)
+       ResMgr:load_set_icon(self.v_uicompents.EleIcon_img, element_icon)
+-      require("uimodule.character.char_helper").refresh_second_element_icon(self.v_uicompents.EleIcon_img, show_char_id)
++      require("uimodule.character.char_helper").refresh_second_element_icon(self.v_uicompents.EleIcon_img, show_char_id, 0, -self.v_uicompents.EleIcon_img.transform.sizeDelta.y)
+     end
+     Util.set_color(self.v_uicompents.CharIcon_img, color_str)
+   else
+chunk: uimodule/building/adventrue/building_adventrue_char_item.lua
+@@ ui:set_data
+   ResMgr:load_set_icon(self.v_uicompents.QualityBg_img, quality_icon)
+   ResMgr:load_set_icon(self.v_uicompents.CharIcon_img, head_icon)
+   ResMgr:load_set_icon(self.v_uicompents.Ele_img, element_icon)
+-  require("uimodule.character.char_helper").refresh_second_element_icon(self.v_uicompents.Ele_img, char_id)
++  require("uimodule.character.char_helper").refresh_second_element_icon(self.v_uicompents.Ele_img, char_id, 0, -self.v_uicompents.Ele_img.transform.sizeDelta.y)
+   ResMgr:load_set_icon(self.v_uicompents.Occupation_img, job_icon)
+   self.v_uicompents.CharName_txt.text = buddy_cfg.Name
+   local has_add_ratio = self.v_parent_ui:get_add_task_ratio(char_id, buddy_cfg.Quality) > 0
+chunk: uimodule/building/adventrue/building_one_key_tips_item.lua
+@@ ui:set_data
+         elseif has_char then
+           local element_path = Char_Helper.get_char_element_icon(char_id)
+           ResMgr:load_set_icon(ele_icon, element_path)
+-          require("uimodule.character.char_helper").refresh_second_element_icon(ele_icon, char_id)
++          require("uimodule.character.char_helper").refresh_second_element_icon(ele_icon, char_id, 0, -ele_icon.transform.sizeDelta.y)
+         end
+         if has_char then
+           local head_icon = UtilUI.get_hero_images(char_id, 1)
+chunk: uimodule/character/Assist/assist_select_item.lua
+@@ ui:refresh_element_icon
+ function ui:refresh_element_icon()
+   local icon_path = Char_Helper.get_char_element_icon(self.v_buddy_id)
+   ResMgr:load_set_icon(self.v_uicompents.EleIcon_img, icon_path)
+-  require("uimodule.character.char_helper").refresh_second_element_icon(self.v_uicompents.EleIcon_img, self.v_buddy_id)
++  require("uimodule.character.char_helper").refresh_second_element_icon(self.v_uicompents.EleIcon_img, self.v_buddy_id, self.v_uicompents.EleIcon_img.transform.sizeDelta.x * 0.78)
+ end
+ 
+ function ui:refresh_job_icon()
+chunk: uimodule/character/char_helper.lua
+@@ helper.refresh_second_element_icon
+     obj.transform:SetAnchoredPositionA(base.x + (offset_x or image.transform.sizeDelta.x * 0.55), base.y + (offset_y or 0))
+     ResMgr:load_set_icon(Util.get_image(nil, obj), path)
+     obj:SetActive(true)
++  end)
++end
++
++function helper.shift_symbols_for_second_element(owner, job_image, element_image, buddy_id)
++  pcall(function()
++    local parent = element_image.transform.parent
++    for i = 0, parent.childCount - 1 do
++      local child = parent:GetChild(i)
++      if "Job_" == child.name then
++        job_image = child
++        break
++      end
++    end
++    if not owner.v_symbol_base_pos then
++      local job_pos = job_image.transform.anchoredPosition
++      local ele_pos = element_image.transform.anchoredPosition
++      owner.v_symbol_base_pos = {
++        jx = job_pos.x,
++        jy = job_pos.y,
++        ex = ele_pos.x,
++        ey = ele_pos.y
++      }
++    end
++    local base = owner.v_symbol_base_pos
++    local shift = 0
++    if helper.get_char_element2_icon(buddy_id) then
++      shift = element_image.transform.sizeDelta.x * 1.1
++    end
++    job_image.transform:SetAnchoredPositionA(base.jx - shift, base.jy)
++    element_image.transform:SetAnchoredPositionA(base.ex - shift, base.ey)
++  end)
++end
++
++function helper.refresh_second_element_circle(image, buddy_id)
++  pcall(function()
++    local circle = image.transform.parent
++    local holder = circle.parent
++    local circle2
++    for i = 0, holder.childCount - 1 do
++      local child = holder:GetChild(i)
++      if "Ele2Circle_" == child.name then
++        circle2 = child.gameObject
++        break
++      end
++    end
++    local path = helper.get_char_element2_icon(buddy_id)
++    if not path then
++      if circle2 then
++        circle2:SetActive(false)
++      end
++      return
++    end
++    if not circle2 then
++      circle2 = UnityGameObject.Instantiate(circle.gameObject, holder)
++      circle2.name = "Ele2Circle_"
++    end
++    local circle_img = Util.get_image(nil, circle.gameObject)
++    local base = circle_img.transform.anchoredPosition
++    Util.get_image(nil, circle2).transform:SetAnchoredPositionA(base.x + circle_img.transform.sizeDelta.x * 1.1, base.y)
++    for i = 0, circle2.transform.childCount - 1 do
++      local child = circle2.transform:GetChild(i)
++      if child.name == "EleIcon_" then
++        ResMgr:load_set_icon(Util.get_image(nil, child.gameObject), path)
++      end
++    end
++    circle2:SetActive(true)
++  end)
++end
++
++function helper.refresh_second_element_badge(obj, buddy_id)
++  pcall(function()
++    local bg, icon, bg2, icon2
++    for i = 0, obj.transform.childCount - 1 do
++      local child = obj.transform:GetChild(i)
++      if "Ele" == child.name then
++        bg = child
++      elseif child.name == "Ele_" then
++        icon = child
++      elseif child.name == "Ele2Bg_" then
++        bg2 = child.gameObject
++      elseif child.name == "Ele2Icon_" then
++        icon2 = child.gameObject
++      end
++    end
++    local path = helper.get_char_element2_icon(buddy_id)
++    if not (path and bg) or not icon then
++      if bg2 then
++        bg2:SetActive(false)
++      end
++      if icon2 then
++        icon2:SetActive(false)
++      end
++      return
++    end
++    if not bg2 then
++      bg2 = UnityGameObject.Instantiate(bg.gameObject, obj.transform)
++      bg2.name = "Ele2Bg_"
++    end
++    if not icon2 then
++      icon2 = UnityGameObject.Instantiate(icon.gameObject, obj.transform)
++      icon2.name = "Ele2Icon_"
++    end
++    local bg_img = Util.get_image(nil, bg.gameObject)
++    local icon_img = Util.get_image(nil, icon.gameObject)
++    local step = bg_img.transform.sizeDelta.x * 1.05
++    local bg_pos = bg_img.transform.anchoredPosition
++    local icon_pos = icon_img.transform.anchoredPosition
++    Util.get_image(nil, bg2).transform:SetAnchoredPositionA(bg_pos.x - step, bg_pos.y)
++    Util.get_image(nil, icon2).transform:SetAnchoredPositionA(icon_pos.x - step, icon_pos.y)
++    ResMgr:load_set_icon(Util.get_image(nil, icon2), path)
++    bg2:SetActive(true)
++    icon2:SetActive(true)
+   end)
+ end
+ 
+chunk: uimodule/character/char_inside_list_select_item.lua
+@@ ui:refresh_element_icon
+ function ui:refresh_element_icon()
+   local icon_path = ShareRes.get_element_cfg(self.v_buddy_cfg.Element).ElementIconPath
+   ResMgr:load_set_icon(self.v_uicompents.EleIcon_img, icon_path)
+-  require("uimodule.character.char_helper").refresh_second_element_icon(self.v_uicompents.EleIcon_img, self.v_buddy_cfg.Id)
++  require("uimodule.character.char_helper").refresh_second_element_icon(self.v_uicompents.EleIcon_img, self.v_buddy_cfg.Id, 0, -self.v_uicompents.EleIcon_img.transform.sizeDelta.y)
+ end
+ 
+ function ui:refresh_char_icon()
+chunk: uimodule/character/character_attr.lua
+@@ ui:update_buddy_advance_info
+   Char_Helper.set_buddy_tag_txt(self.v_uicompents.Tag1_txt, self.v_uicompents.Tag2_txt, buddy_cfg)
+   local element_icon_path = Char_Helper.get_char_element_icon(self.v_buddy_id)
+   ResMgr:load_set_icon(self.v_element, element_icon_path)
++  require("uimodule.character.char_helper").shift_symbols_for_second_element(self, nil, self.v_element, self.v_buddy_id)
+   require("uimodule.character.char_helper").refresh_second_element_icon(self.v_element, self.v_buddy_id, self.v_element.transform.sizeDelta.x * 1.1)
+-  require("uimodule.character.char_helper").shift_text_for_second_element(self, self.v_char_name, self.v_element, self.v_buddy_id)
+   local job_icon_path = Char_Helper.get_char_job_icon(self.v_buddy_id)
+   ResMgr:load_set_icon(self.v_uicompents.Job_img, job_icon_path)
+ end
+chunk: uimodule/friend/char_item.lua
+@@ ui:refresh_element_icon
+   local icon_path = Char_Helper.get_char_element_icon(self.v_buddy_info.id)
+   local element_icon = self.v_uicompents.Ele_img
+   ResMgr:load_set_icon(element_icon, icon_path)
+-  require("uimodule.character.char_helper").refresh_second_element_icon(element_icon, self.v_buddy_info.id)
++  require("uimodule.character.char_helper").refresh_second_element_icon(element_icon, self.v_buddy_info.id, element_icon.transform.sizeDelta.x * 0.78)
+ end
+ 
+ function ui:refresh_job_icon()
+chunk: uimodule/friend/player_hero_info/player_hero_attr.lua
+@@ ui:update_buddy_advance_info
+   Char_Helper.set_buddy_tag_txt(self.v_uicompents.Tag1_txt, self.v_uicompents.Tag2_txt, buddy_cfg)
+   local element_icon_path = Char_Helper.get_char_element_icon(self.v_buddy_id)
+   ResMgr:load_set_icon(self.v_element, element_icon_path)
++  require("uimodule.character.char_helper").shift_symbols_for_second_element(self, nil, self.v_element, self.v_buddy_id)
+   require("uimodule.character.char_helper").refresh_second_element_icon(self.v_element, self.v_buddy_id, self.v_element.transform.sizeDelta.x * 1.1)
+-  require("uimodule.character.char_helper").shift_text_for_second_element(self, self.v_char_name, self.v_element, self.v_buddy_id)
+   local job_icon_path = Char_Helper.get_char_job_icon(self.v_buddy_id)
+   ResMgr:load_set_icon(self.v_uicompents.Job_img, job_icon_path)
+ end
+chunk: uimodule/friend/player_new_info.lua
+@@ ui:set_player_aid_char_info
+   ResMgr:load_set_icon(char_icon, path, nil, true, self)
+   local ele_path = Char_Helper.get_char_element_icon(data.id)
+   ResMgr:load_set_icon(element_icon, ele_path)
+-  require("uimodule.character.char_helper").refresh_second_element_icon(element_icon, data.id)
++  require("uimodule.character.char_helper").refresh_second_element_icon(element_icon, data.id, element_icon.transform.sizeDelta.x * 0.78)
+   local quality = ShareRes.get_buddy_cfg(data.id).Quality
+   for index = 1, 5 do
+     local star_obj = Util.get_child_gameobj("QualityStarLayout_/QualityStar" .. index, item)
+chunk: uimodule/player/player.lua
+@@ ui:set_player_aid_char_info
+   ResMgr:load_set_icon(char_icon, path, nil, true, self)
+   path = Char_Helper.get_char_element_icon(data.id)
+   ResMgr:load_set_icon(element_icon, path)
+-  require("uimodule.character.char_helper").refresh_second_element_icon(element_icon, data.id)
++  require("uimodule.character.char_helper").refresh_second_element_icon(element_icon, data.id, element_icon.transform.sizeDelta.x * 0.78)
+   local quality = ShareRes.get_buddy_cfg(data.id).Quality
+   for index = 1, 5 do
+     local star_obj = Util.get_child_gameobj("QualityStarLayout_/QualityStar" .. index, item)
+chunk: uimodule/player/player_new.lua
+@@ ui:set_player_aid_char_info
+   ResMgr:load_set_icon(char_icon, path, nil, true, self)
+   local ele_path = Char_Helper.get_char_element_icon(data.id)
+   ResMgr:load_set_icon(element_icon, ele_path)
+-  require("uimodule.character.char_helper").refresh_second_element_icon(element_icon, data.id)
++  require("uimodule.character.char_helper").refresh_second_element_icon(element_icon, data.id, element_icon.transform.sizeDelta.x * 0.78)
+   local bg_path = Char_Helper.get_char_icon_quality(data.id, Config.CHAR_QUALITY_TYPE.LONG)
+   ResMgr:load_set_icon(quality_bg, bg_path)
+   char_lv.text = string.format("%.2d", data.lv)
+chunk: uimodule/team/team_inside_list_select_item.lua
+@@ ui:refresh_element_icon
+ function ui:refresh_element_icon()
+   local icon_path = ShareRes.get_element_cfg(self.v_buddy_cfg.Element).ElementIconPath
+   ResMgr:load_set_icon(self.v_uicompents.EleIcon_img, icon_path)
+-  require("uimodule.character.char_helper").refresh_second_element_icon(self.v_uicompents.EleIcon_img, self.v_buddy_cfg.Id)
++  require("uimodule.character.char_helper").refresh_second_element_icon(self.v_uicompents.EleIcon_img, self.v_buddy_cfg.Id, 0, -self.v_uicompents.EleIcon_img.transform.sizeDelta.y)
+ end
+ 
+ function ui:refresh_char_icon()
+chunk: uimodule/ui_draw_card/drawcard_rule_base_buddy_item.lua
+@@ ui:set_data
+   ResMgr:load_set_icon(self.v_uicompents.CharIcon_img, path)
+   local element_icon_path = Char_Helper.get_char_element_icon(buddy_id)
+   ResMgr:load_set_icon(self.v_uicompents.EleIcon_img, element_icon_path)
+-  require("uimodule.character.char_helper").refresh_second_element_icon(self.v_uicompents.EleIcon_img, buddy_id)
++  require("uimodule.character.char_helper").refresh_second_element_circle(self.v_uicompents.EleIcon_img, buddy_id)
+   local job_icon_path = Char_Helper.get_char_job_icon(buddy_id)
+   ResMgr:load_set_icon(self.v_uicompents.ProfessionIcon_img, job_icon_path)
+   local quality = buddy_config.Quality
+chunk: uimodule/ui_draw_card/uidrawcard_detail_sub_part_character.lua
+@@ ui:set_show_buddy_info
+   end
+   local element_icon_path = Char_Helper.get_char_element_icon(buddy_id)
+   ResMgr:load_set_icon(element_icon, element_icon_path)
+-  require("uimodule.character.char_helper").refresh_second_element_icon(element_icon, buddy_id)
++  require("uimodule.character.char_helper").refresh_second_element_badge(obj, buddy_id)
+   local buddy_cfg = ShareRes.get_buddy_cfg(buddy_id)
+   name_txt.text = buddy_cfg.Name
+   if offset then
+chunk: uimodule/ui_draw_card/uidrawcard_detail_sub_part_selectable.lua
+@@ ui:set_show_buddy_info
+   end
+   local element_icon_path = Char_Helper.get_char_element_icon(buddy_id)
+   ResMgr:load_set_icon(element_icon, element_icon_path)
+-  require("uimodule.character.char_helper").refresh_second_element_icon(element_icon, buddy_id)
++  require("uimodule.character.char_helper").refresh_second_element_badge(obj, buddy_id)
+   local buddy_cfg = ShareRes.get_buddy_cfg(buddy_id)
+   name_txt.text = buddy_cfg.Name
+   if offset then

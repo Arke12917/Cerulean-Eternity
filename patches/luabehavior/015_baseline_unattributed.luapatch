@@ -1,0 +1,130 @@
+# Changes to these chunks were made before the first backup of the chain, and the patch record names no entry for them.
+# Each hunk is exactly the difference between the game's own chunk and the chunk the server ships.
+patch: 15
+title: changes made before the backup chain starts (not yet attributed to a patch record entry)
+pack: luabehavior
+chunk: scene/daily/skill_teach/25/teach_mesera_01.lua
+targets: global ios
+new-chunk
+@@ source
++local Base = require("manager.scene.custom_scene_logic_runner")
++local M = Util.create_child_mt(Base)
++
++function M:_init(...)
++  Base._init(self, ...)
++  self.room_num, self.floor_num = self:get_tower_floor_info()
++  self.room_type = self:get_room_type()
++  self.normal_level = self:get_tower_monster_level("MonLevel1")
++  self.rare_level = self:get_tower_monster_level("MonLevel2")
++  self.boss_level = self:get_tower_monster_level("MonLevel3")
++  self.monster_lv = {
++    monster1 = self.normal_level,
++    monster2 = self.rare_level,
++    monster3 = self.boss_level
++  }
++end
++
++function M:on_enter()
++  self:set_sync_var("cancel_born_skill", true)
++  self:skip_finish_anim(true)
++  local x, y = self:get_scene_map_pos_postion("center")
++  self:lookat_position(Global.hero, x, y, true)
++  self:actvie_obstacle("AW1", "wall", true)
++  self:set_scene_camera(111)
++  self:set_ui_object_visible("fight", "Btn_skill1", false)
++  self:set_ui_object_visible("fight", "Btn_skill3", false)
++  self:set_ui_object_visible("fight", "Btn_skill4", false)
++  self:set_ui_object_visible("fight", "Btn_skill5", false)
++  self:set_ui_object_visible("fight", "Btn_skill7", false)
++  self:set_ui_object_visible("fight", "Btn_skill8", false)
++  self:set_ui_object_visible("fight", "Btn_lock7", false)
++  self:set_ui_object_visible("fight", "JoystickContent", false)
++  self:set_ui_object_visible("fight", "Button_rune", false)
++  self:set_ui_object_visible("fight", "ChangHero1", false)
++  self:timer_call_out(nil, function()
++    self:cast_magic(Global.hero, SceneMgr:get_god_npc(), 4032251, 0)
++  end, 1)
++end
++
++function M:on_npc_dead(npc)
++end
++
++function M:on_frame()
++end
++
++function M:on_end_teach_level(win)
++  if self:is_pass_room() then
++    return
++  end
++  self:fight_end(true)
++end
++
++function M:on_enter_area(npc, area)
++  if not npc:is_hero() then
++    return
++  end
++  self:judge_all_tp(area)
++end
++
++function M:on_leave_area(npc, area)
++end
++
++function M:on_save()
++end
++
++function M:on_load(data)
++end
++
++return M
++
+chunk: spell/equip/6170821.lua
+@@ M:after_damage_target
+ 
+ function M:after_damage_target(target, magic_id, damage_sign, damage_type, is_crit, damage_val, base_dmg, element_dmg, skill_id, missile)
+   local kind = get_role_kind(target)
+-  if 2 == kind or 3 == kind or 4 == kind and not check_npc_die(target) and not check_magic(target, rogueMgr.baojin) then
++  if (2 == kind or 3 == kind or 4 == kind) and not check_npc_die(target) and not check_magic(target, rogueMgr.baojin) then
+     local info = missile and get_missile_skill_action_info(missile)
+     local skAct = info and info.skAct
+     if skAct and skAct:deemUlt() then
+chunk: spell/equip/6170825.lua
+@@
+ local M = Util.create_class()
+ local tool = import("common.tool")
+ local rogueMgr = import("common.rogueManager")
+-local last_coin = get_fate_book_coin_count()
+ 
+ function M:_init(npc)
+ end
+ 
+ function M:on_start()
+   self.level = get_ability_level(50016) or 1
++  self.last_coin = get_fate_book_coin_count()
+ end
+ 
+ function M:on_room_change(npc)
+@@ M:before_damage_target
+ function M:before_damage_target(target, magic_id, damage_sign, damage_type, target_camp, change_level, magic_level, skill_id, missile)
+   if (2 == get_role_kind(target) or 3 == get_role_kind(target) or 4 == get_role_kind(target)) and not check_magic(self.npc, 61708251) then
+     local curr_coin = get_fate_book_coin_count()
+-    local earn_coin = curr_coin - last_coin
++    local earn_coin = curr_coin - (self.last_coin or curr_coin)
+     local level = 0
+     if earn_coin >= 1 then
+       if self.level and self.level > 1 then
+@@ M:before_damage_target
+         level = self:calculate_Value(earn_coin)
+       end
+       cast_magic(self.npc, self.npc, 61708251, level)
+-      last_coin = curr_coin
++      self.last_coin = curr_coin
+     end
+   end
+ end
+ 
+ function M:on_fate_book_battle_start()
+-  last_coin = get_fate_book_coin_count()
++  self.last_coin = get_fate_book_coin_count()
+ end
+ 
+ function M:calculate_Value(num)

@@ -1,0 +1,20 @@
+# Patch record #31: XLS/sound/ui_sound.lua: Petteia's Deduction plays the chapter-select music
+# Why: `sound.ui_sound` maps a screen to the BGM it switches to. `ui_act_minesweeper` (the activity's main screen; the
+# board and its popups have no row of their own and keep the track) used `storybgm_075`; the chapter select (`chapter`,
+# `ui_chapter_detail`, ...) uses `bgm_chapter_mainline`. User request: use the chapter-select track.
+# Fix: the row's SoundName constant is rewritten (`storybgm_075` is a short-string constant used by that row only):
+# Checked by loading the old and new chunk (228 rows): only `ui_act_minesweeper.SoundName` differs on each root. The
+# music priority table needs lua #93 (below in lua/index.md) or the hub's track keeps playing.
+patch: 24
+title: XLS/sound/ui_sound.lua: Petteia's Deduction plays the chapter-select music [msbgm]
+pack: luaconfig
+chunk: XLS/sound/ui_sound.lua
+@@
+     UiName = "ui_act_bird_shoot_UI_SOUND"
+   },
+   ui_act_minesweeper = {
+-    SoundName = "storybgm_075",
++    SoundName = "bgm_chapter_mainline",
+     UiName = "ui_act_minesweeper"
+   },
+   ui_act_minesweeper_UI_SOUND = {

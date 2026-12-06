@@ -1,0 +1,11 @@
+# libuwa.so (the UWA performance profiler's native library): its three hook entry points made into `mov x0,#0 ; ret` (D8; the D6 Zygisk module did it in memory).
+# UWA hooks functions in the system libraries; on Android 16 that crashes the game in libstagefright a few minutes after start. Nothing in the game needs the profiler.
+# File offset = virtual address - 0x1000 (the executable segment). Only these three are patched: patching the four other entries was tried and changed nothing.
+# The Global and CN builds ship the same libuwa.so, so one block serves both.
+patch: 2
+title: uwa: the profiler's hook entry points do nothing
+file: lib/arm64-v8a/libuwa.so
+targets: global cn
+at 0x32D4A8  fe0f1df8f65701a9 -> 000080d2c0035fd6   # A64HookFunction
+at 0x32D7F0  fe57bea9f44f01a9 -> 000080d2c0035fd6   # shadowhook()
+at 0x32D868  e80300aae0031f2a -> 000080d2c0035fd6   # hook()

@@ -1,0 +1,40 @@
+# After a sweep the settle screen can sweep the same stage again: it closes itself and tells the material-stage screen
+# to select that stage and start the sweep.
+patch: 115
+title: sweep-again button on the settle screen
+chunk: uimodule/fight/not_progress_battle_suc_settle.lua
+@@ ui:ui_finish_load
+   end)
+   self:set_button("BtnQuickFight", function()
+     if not self:check_btn_can_click() then
++      return
++    end
++    if self.v_is_sweep_mode then
++      self:sweep_again()
+       return
+     end
+     if self:is_need_show_left_btn_with_fight_type() then
+@@ ui:refresh_re_fight_btn
+   self:bind_auto_mq(Const.MSG_ON_ITEM_UPDATE, self.refresh_award_lack, self)
+ end
+ 
++function ui:sweep_again()
++  local stage = UIMgr:try_get_ui("material_stage")
++  self:ui_hide()
++  if stage and self.v_sweep_data then
++    stage.v_auto_click_sweep = true
++    stage.need_select_epi_id = self.v_sweep_data.chapter_id
++    stage:select_item_with_epi_id()
++  end
++end
++
+ function ui:refresh_re_fight_btn()
+   self.v_uiobjects.BtnQuickFight:SetActive(false)
+   self.v_uiobjects.BtnReFight:SetActive(false)
++  if self.v_is_sweep_mode then
++    self.v_uiobjects.BtnQuickFight:SetActive(true)
++    return
++  end
+   local fight_type = TowerMgr:get_fight_type()
+   if fight_type == CommonDefine.CHALLENGE_TYPE.NEW_MATERIAL then
+     self.v_uiobjects.BtnReFight:SetActive(true)

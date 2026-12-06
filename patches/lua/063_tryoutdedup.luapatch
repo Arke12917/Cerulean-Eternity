@@ -1,0 +1,33 @@
+# Patch record #89: Character Trial list: one row per character
+# Why: with the version events' trials all active at once (ids 15-30) four characters are listed twice (the same
+# character in two versions: Hephae 17 / 28, Shamash 18 / 25, Ninsar 19 / 26, Enki 22 / 30; identical award groups), 16
+# rows for 12 characters.
+# Fix: after the priority sort `refresh_list` keeps the first row of each `BuddyID`; a selected id (the hub passes its
+# own tryout id, lua #87) that belongs to a dropped row maps to the kept one.
+patch: 63
+title: Character Trial list: one row per character [tryoutdedup]
+chunk: uimodule/buddy_tryout/ui_buddy_tryout.lua
+@@ ui:refresh_list
+     end
+     return cfg_a.Id > cfg_b.Id
+   end)
++  local first_row = {}
++  local unique_list = {}
++  for _, data in ipairs(self.v_buddy_list) do
++    local buddy_id = data.cfg.BuddyID
++    if not first_row[buddy_id] then
++      first_row[buddy_id] = data
++      unique_list[#unique_list + 1] = data
++    end
++  end
++  self.v_buddy_list = unique_list
++  if selected_id then
++    local selected_cfg = ShareRes.get_buddy_tryout_cfg(selected_id)
++    local kept_row = selected_cfg and first_row[selected_cfg.BuddyID]
++    if kept_row then
++      selected_id = kept_row.id
++    end
++  end
+   local empty_slot = 6 - #self.v_buddy_list
+   if empty_slot > 0 then
+     for i = 1, empty_slot do

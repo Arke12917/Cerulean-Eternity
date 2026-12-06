@@ -1,0 +1,94 @@
+# Patch record #102: Black Florence POTENTIALS, step 1: data
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 153
+title: Black Florence POTENTIALS, step 1: data [potentials]
+pack: luaconfig
+chunk: XLS/buddy/buddy_advance.lua
+targets: global
+@@
+       UpSkillLv = 0
+     },
+     {
+-      BornMagicId = 1016901,
++      BornMagicId = 0,
+       Condition = 3,
+       CostCnt = 1,
+       CostId = 20029,
+@@
+       Lv = 2,
+       ShowLv = 2,
+       Skill = 0,
+-      SkillDesc = "No additional effect is available for this potential yet.",
+-      SkillName = "Potential 2",
++      SkillDesc = "Crownless Swordsmanship becomes immune to interruption.",
++      SkillName = "Potential 1",
+       UpSkillLv = 0
+     },
+     {
+-      BornMagicId = 1016903,
++      BornMagicId = 0,
+       Condition = 5,
+       CostCnt = 1,
+       CostId = 20029,
+@@
+       Lv = 3,
+       ShowLv = 3,
+       Skill = 0,
+-      SkillDesc = "No additional effect is available for this potential yet.",
+-      SkillName = "Potential 3",
++      SkillDesc = "Sinner's Turmoil gains 1 extra charge.",
++      SkillName = "Potential 2",
+       UpSkillLv = 0
+     },
+     {
+-      BornMagicId = 1016904,
++      BornMagicId = 0,
+       Condition = 6,
+       CostCnt = 1,
+       CostId = 20029,
+@@
+       ShowLv = 4,
+       Skill = 0,
+       SkillDesc = "No additional effect is available for this potential yet.",
+-      SkillName = "Potential 4",
++      SkillName = "Potential 3",
+       UpSkillLv = 0
+     },
+     {
+@@
+       ShowLv = 5,
+       Skill = 0,
+       SkillDesc = "",
+-      SkillName = "Potential 5",
++      SkillName = "Potential 4",
+       UpSkillLv = 2
+     },
+     {
+-      BornMagicId = 1016902,
++      BornMagicId = 0,
+       Condition = 0,
+       CostCnt = 1,
+       CostId = 20029,
+@@
+       ShowLv = 6,
+       Skill = 0,
+       SkillDesc = "No additional effect is available for this potential yet.",
+-      SkillName = "Potential 6",
++      SkillName = "Potential 5",
+       UpSkillLv = 0
+     },
+     {
+-      BornMagicId = 1016905,
++      BornMagicId = 0,
+       Condition = 0,
+       CostCnt = 1,
+       CostId = 20029,
+@@
+       ShowLv = 7,
+       Skill = 0,
+       SkillDesc = "No additional effect is available for this potential yet.",
+-      SkillName = "Potential 7",
++      SkillName = "Potential 6",
+       UpSkillLv = 0
+     }
+   },

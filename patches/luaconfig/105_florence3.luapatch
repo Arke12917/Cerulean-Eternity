@@ -1,0 +1,53 @@
+# Step FLORENCE3 of the build chain. The patch record has no entry for it yet.
+patch: 105
+title: florence3 (not described in the patch record yet)
+pack: luaconfig
+chunk: XLS/buddy/buddy_puzzle_area_open.lua
+targets: global
+@@
+     Id = 1001030,
+     RecommendID = {23},
+     RecommendSuitID = {23}
++  },
++  [1001029] = {
++    Condition = {2100102902},
++    GraphID = {3},
++    Id = 1001029,
++    RecommendID = {},
++    RecommendSuitID = {}
+   }
+ }
+ 
+chunk: XLS/condition/condition.lua
+targets: global
+@@
+     },
+     Type = 1083,
+     Value = 1
++  },
++  [2100102902] = {
++    Desc = "Black Florence's Breakthrough: Level 2",
++    Id = 2100102902,
++    Param = {
++      1001029,
++      3,
++      40,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0
++    },
++    Type = 1071,
++    Value = 1
+   }
+ }
+ 

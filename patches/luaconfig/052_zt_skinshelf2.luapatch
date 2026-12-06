@@ -1,0 +1,170 @@
+# Patch record #33: Gift Shop skin shelves: one row per skin
+# Symptom: the costume / weapon-skin shelves (10000 / 10001) listed a skin 2-3 times; after a first cut (drop the
+# `SharedGiftId` rows) Viola's skins vanished. CN stages a skin as a chain of rows (sale window with `EndTime`, then
+# open-ended rows) whose schemes open one after another; the gate serves the Abroad column to every client, where those
+# windows are open at once or already ended.
+# Fix: keep ONE row per `AwardID` per shelf: the open-ended one (no `EndTime`), else the highest `Priority`. Global kept
+# 3 outfits + 3 weapon skins; CN dropped 7 rows (`zt22_cn_*`); the hybrid iOS got it with the Zhantan replay (#35) and
+# the script is a no-op there.
+patch: 52
+title: Gift Shop skin shelves: one row per skin [zt_skinshelf2]
+pack: luaconfig
+chunk: XLS/recharge/gift_shop_type.lua
+targets: global
+@@
+   },
+   [10000] = {
+     {
++      AwardID = 91017,
++      BuyLimit = 1,
++      CostItem = 5,
++      CostItemNum = 980,
++      GiftQuality = 3,
++      Id = 30030161,
++      LockDesc = "",
++      LoseCondition = 300301601,
++      Name = LanguageMgr:get_text("6490"),
++      Paging = 10000,
++      Priority = 1001,
++      SDKDesc = LanguageMgr:get_text("6490"),
++      SharedGiftId = 3003016,
++      SoldoutShow = 1,
++      StartTime = 70003,
++      StateTipBg = "",
++      sdkkey = {}
++    },
++    {
+       AwardID = 91022,
+       BuyLimit = 1,
+       CostItem = 5,
+-      CostItemNum = 1680,
+-      Discount = 2400,
+-      EndTime = 10014,
++      CostItemNum = 2400,
+       GiftQuality = 3,
+-      Id = 3003026,
++      Id = 30030261,
+       LockDesc = "",
+       LoseCondition = 300302601,
+       Name = "\232\143\178\229\168\156\231\177\179\229\168\156\230\179\179\232\163\133\231\154\174\232\130\164",
+       Paging = 10000,
+-      Priority = 1006,
++      Priority = 1007,
+       SDKDesc = "\232\143\178\229\168\156\231\177\179\229\168\156\230\179\179\232\163\133\231\154\174\232\130\164",
++      SharedGiftId = 3003026,
+       SoldoutShow = 1,
+-      StartTime = 10013,
+-      StateTipBg = "UIShop/Shop_bg_xsthd",
+-      StateTipTxt = LanguageMgr:get_text("15343"),
++      StartTime = 10015,
++      StateTipBg = "",
+       sdkkey = {}
+     },
+     {
+@@
+       StateTipBg = "UIShop/Shop_bg_xsxjd",
+       StateTipTxt = LanguageMgr:get_text("15343"),
+       sdkkey = {}
+-    },
+-    {
+-      AwardID = 91017,
+-      BuyLimit = 1,
+-      CostItem = 5,
+-      CostItemNum = 680,
+-      Discount = 980,
+-      EndTime = 70002,
+-      GiftQuality = 3,
+-      Id = 3003016,
+-      LockDesc = "",
+-      LoseCondition = 300301601,
+-      Name = LanguageMgr:get_text("6490"),
+-      Paging = 10000,
+-      Priority = 1000,
+-      SDKDesc = LanguageMgr:get_text("6490"),
+-      SoldoutShow = 1,
+-      StartTime = 70001,
+-      StateTipBg = "UIShop/Shop_bg_xsthd",
+-      StateTipTxt = LanguageMgr:get_text("15343"),
+-      sdkkey = {}
+     }
+   },
+   [10001] = {
+     {
++      AwardID = 91018,
++      BuyLimit = 1,
++      CostItem = 5,
++      CostItemNum = 300,
++      GiftQuality = 3,
++      Id = 500116011,
++      LockDesc = "",
++      LoseCondition = 5001160101,
++      Name = LanguageMgr:get_text("14040"),
++      Paging = 10001,
++      Priority = 1003,
++      SDKDesc = LanguageMgr:get_text("14040"),
++      SharedGiftId = 50011601,
++      SoldoutShow = 1,
++      StartTime = 70010,
++      StateTipBg = "",
++      sdkkey = {}
++    },
++    {
+       AwardID = 91023,
+       BuyLimit = 1,
+       CostItem = 5,
+-      CostItemNum = 210,
+-      Discount = 300,
+-      EffectTime = 10014,
+-      EndTime = 10014,
++      CostItemNum = 300,
+       GiftQuality = 3,
+-      Id = 50012601,
++      Id = 500126012,
+       LockDesc = "",
+       LoseCondition = 5001260101,
+       Name = "\232\143\178\229\168\156\231\177\179\229\168\156\230\179\179\232\163\133\230\173\166\229\153\168\231\154\174\232\130\164",
+       Paging = 10001,
+-      Priority = 1008,
++      Priority = 1010,
+       SDKDesc = "\232\143\178\229\168\156\231\177\179\229\168\156\230\179\179\232\163\133\230\173\166\229\153\168\231\154\174\232\130\164",
++      SharedGiftId = 50012601,
+       SoldoutShow = 1,
+-      SpecialJumpId = 27001,
+-      StartTime = 10013,
+-      StateTipBg = "UIShop/Shop_bg_xsthd",
+-      StateTipTxt = LanguageMgr:get_text("15210"),
++      StartTime = 13,
++      StateTipBg = "",
+       sdkkey = {}
+     },
+     {
+@@
+       StartTime = 31004,
+       StateTipBg = "UIShop/Shop_bg_xsxjd",
+       StateTipTxt = LanguageMgr:get_text("15344"),
+-      sdkkey = {}
+-    },
+-    {
+-      AwardID = 91018,
+-      BuyLimit = 1,
+-      CostItem = 5,
+-      CostItemNum = 210,
+-      Discount = 300,
+-      EffectTime = 70005,
+-      EndTime = 70005,
+-      GiftQuality = 3,
+-      Id = 50011601,
+-      LockDesc = "",
+-      LoseCondition = 5001160101,
+-      Name = LanguageMgr:get_text("14040"),
+-      Paging = 10001,
+-      Priority = 1002,
+-      SDKDesc = LanguageMgr:get_text("14040"),
+-      SoldoutShow = 1,
+-      SpecialJumpId = 30001,
+-      StartTime = 70004,
+-      StateTipBg = "UIShop/Shop_bg_xsthd",
+-      StateTipTxt = LanguageMgr:get_text("15210"),
+       sdkkey = {}
+     }
+   }

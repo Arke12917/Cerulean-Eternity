@@ -1,0 +1,118 @@
+# Step ZT_SKINSHELF of the build chain. The patch record has no entry for it yet.
+patch: 51
+title: zt_skinshelf (not described in the patch record yet)
+pack: luaconfig
+chunk: XLS/recharge/gift_shop_type.lua
+targets: global
+@@
+   },
+   [10000] = {
+     {
+-      AwardID = 91017,
+-      BuyLimit = 1,
+-      CostItem = 5,
+-      CostItemNum = 980,
+-      GiftQuality = 3,
+-      Id = 30030161,
+-      LockDesc = "",
+-      LoseCondition = 300301601,
+-      Name = LanguageMgr:get_text("6490"),
+-      Paging = 10000,
+-      Priority = 1001,
+-      SDKDesc = LanguageMgr:get_text("6490"),
+-      SharedGiftId = 3003016,
+-      SoldoutShow = 1,
+-      StartTime = 70003,
+-      StateTipBg = "",
+-      sdkkey = {}
+-    },
+-    {
+-      AwardID = 91022,
+-      BuyLimit = 1,
+-      CostItem = 5,
+-      CostItemNum = 2400,
+-      GiftQuality = 3,
+-      Id = 30030261,
+-      LockDesc = "",
+-      LoseCondition = 300302601,
+-      Name = "\232\143\178\229\168\156\231\177\179\229\168\156\230\179\179\232\163\133\231\154\174\232\130\164",
+-      Paging = 10000,
+-      Priority = 1007,
+-      SDKDesc = "\232\143\178\229\168\156\231\177\179\229\168\156\230\179\179\232\163\133\231\154\174\232\130\164",
+-      SharedGiftId = 3003026,
+-      SoldoutShow = 1,
+-      StartTime = 10015,
+-      StateTipBg = "",
+-      sdkkey = {}
+-    },
+-    {
+       AwardID = 91022,
+       BuyLimit = 1,
+       CostItem = 5,
+@@
+     }
+   },
+   [10001] = {
+-    {
+-      AwardID = 91018,
+-      BuyLimit = 1,
+-      CostItem = 5,
+-      CostItemNum = 300,
+-      GiftQuality = 3,
+-      Id = 500116011,
+-      LockDesc = "",
+-      LoseCondition = 5001160101,
+-      Name = LanguageMgr:get_text("14040"),
+-      Paging = 10001,
+-      Priority = 1003,
+-      SDKDesc = LanguageMgr:get_text("14040"),
+-      SharedGiftId = 50011601,
+-      SoldoutShow = 1,
+-      StartTime = 70010,
+-      StateTipBg = "",
+-      sdkkey = {}
+-    },
+-    {
+-      AwardID = 91023,
+-      BuyLimit = 1,
+-      CostItem = 5,
+-      CostItemNum = 300,
+-      GiftQuality = 3,
+-      Id = 500126012,
+-      LockDesc = "",
+-      LoseCondition = 5001260101,
+-      Name = "\232\143\178\229\168\156\231\177\179\229\168\156\230\179\179\232\163\133\230\173\166\229\153\168\231\154\174\232\130\164",
+-      Paging = 10001,
+-      Priority = 1010,
+-      SDKDesc = "\232\143\178\229\168\156\231\177\179\229\168\156\230\179\179\232\163\133\230\173\166\229\153\168\231\154\174\232\130\164",
+-      SharedGiftId = 50012601,
+-      SoldoutShow = 1,
+-      StartTime = 13,
+-      StateTipBg = "",
+-      sdkkey = {}
+-    },
+-    {
+-      AwardID = 91023,
+-      BuyLimit = 1,
+-      CostItem = 5,
+-      CostItemNum = 300,
+-      EffectTime = 10016,
+-      EndTime = 10016,
+-      GiftQuality = 3,
+-      Id = 500126011,
+-      LockDesc = "",
+-      LoseCondition = 5001260101,
+-      Name = "\232\143\178\229\168\156\231\177\179\229\168\156\230\179\179\232\163\133\230\173\166\229\153\168\231\154\174\232\130\164",
+-      Paging = 10001,
+-      Priority = 1009,
+-      SDKDesc = "\232\143\178\229\168\156\231\177\179\229\168\156\230\179\179\232\163\133\230\173\166\229\153\168\231\154\174\232\130\164",
+-      SharedGiftId = 50012601,
+-      SoldoutShow = 1,
+-      SpecialJumpId = 27001,
+-      StartTime = 10015,
+-      StateTipBg = "",
+-      sdkkey = {}
+-    },
+     {
+       AwardID = 91023,
+       BuyLimit = 1,

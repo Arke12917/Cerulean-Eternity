@@ -1,0 +1,167 @@
+# Patch record #33: (2026-12-11) -- Shamash
+# Change (3 edits, chunk `character/role/1001015_n.lua` only, no new globals): store `part_npc`; `RemoveLock` forgets
+# the stored unit every time; `on_npc_hp_zero` clears a dead stored unit (and removes the mark first when Shamash
+# himself dies). The "re-open the follow-up window" rule is untouched.
+patch: 41
+title: (2026-12-11) -- Shamash [shamlock]
+pack: luabehavior
+chunk: character/role/1001015_n.lua
+strip-names
+@@ L26_2
+   L21_2[2] = L26_2
+   
+   function L26_2(A0_3, A1_3, A2_3, A3_3, A4_3, A5_3, A6_3, A7_3)
+-    local L8_3, L9_3, L10_3, L11_3, L12_3, L13_3, L14_3, L15_3, L16_3, L17_3
+-    L8_3 = nil
+-    L9_3 = nil
+-    L10_3 = nil
+-    L11_3 = nil
+-    L12_3 = nil
+-    L13_3 = nil
++    local L8_3, L9_3, L10_3, L11_3, L12_3, L13_3
+     
+-    function L14_3(A0_4)
++    function L8_3(A0_4)
+       local L1_4, L2_4, L3_4, L4_4, L5_4
+-      L1_4 = up1_0.cast_magic
++      L1_4 = cast_magic
+       L2_4 = up3_1.npc
+       L3_4 = up3_1.npc
+       L4_4 = up3_1.destiniesMagic
+@@ L14_3
+       L1_4(L2_4, L3_4, L4_4, L5_4)
+     end
+     
+-    L8_3 = L14_3
+-    
+-    function L14_3(A0_4)
++    function L9_3(A0_4)
+       local L1_4, L2_4, L3_4
+-      L1_4 = up1_0.abort_magic_by_id
++      L1_4 = abort_magic_by_id
+       L2_4 = up3_1.npc
+       L3_4 = up3_1.destiniesMagic
+       L3_4 = L3_4.Lv3
+       L1_4(L2_4, L3_4)
+     end
+     
+-    L9_3 = L14_3
+     L10_3 = A1_3.insert
+     L11_3 = A3_3.ult
+     L12_3 = "onBegin"
+     L13_3 = L8_3
+-    L14_3 = L10_3
+-    L15_3 = L11_3
+-    L16_3 = L12_3
+-    L17_3 = L13_3
+-    L14_3(L15_3, L16_3, L17_3)
++    L10_3(L11_3, L12_3, L13_3)
+     L10_3 = A1_3.insert
+     L11_3 = A3_3.ult
+     L12_3 = "onEnd"
+     L13_3 = L9_3
+-    L14_3 = L10_3
+-    L15_3 = L11_3
+-    L16_3 = L12_3
+-    L17_3 = L13_3
+-    L14_3(L15_3, L16_3, L17_3)
++    L10_3(L11_3, L12_3, L13_3)
+     L10_3 = A1_3.insert
+     L11_3 = A3_3.ultFast
+     L12_3 = "onBegin"
+     L13_3 = L8_3
+-    L14_3 = L10_3
+-    L15_3 = L11_3
+-    L16_3 = L12_3
+-    L17_3 = L13_3
+-    L14_3(L15_3, L16_3, L17_3)
++    L10_3(L11_3, L12_3, L13_3)
+     L10_3 = A1_3.insert
+     L11_3 = A3_3.ultFast
+     L12_3 = "onEnd"
+     L13_3 = L9_3
+-    L14_3 = L10_3
+-    L15_3 = L11_3
+-    L16_3 = L12_3
+-    L17_3 = L13_3
+-    L14_3(L15_3, L16_3, L17_3)
++    L10_3(L11_3, L12_3, L13_3)
+   end
+   
+   L21_2[3] = L26_2
+@@ L28_2
+       L10_3 = 101528
+       L11_3 = 0
+       L7_3(L8_3, L9_3, L10_3, L11_3)
+-      L7_3 = up2_2.target
+-      up2_2.skill02_hit_target = L7_3
++      up2_2.skill02_hit_target = A6_3
+     else
+       L7_3 = cast_missile
+       L8_3 = up2_2.npc
+@@ L27_2
+   L27_2.onHit = L28_2
+   
+   function L27_2()
+-    local L0_3, L1_3, L2_3
+-    L0_3 = check_magic
+-    L1_3 = up2_1.skill02_hit_target
+-    L2_3 = 101528
+-    L0_3 = L0_3(L1_3, L2_3)
++    local L0_3, L1_3, L2_3, L3_3
++    L0_3 = up2_0.skill02_hit_target
++    up2_0.skill02_hit_target = nil
+     if L0_3 then
+-      L0_3 = abort_magic_by_id
+-      L1_3 = up2_1.skill02_hit_target
+-      L2_3 = 101528
+-      L0_3(L1_3, L2_3)
+-      up2_1.skill02_hit_target = nil
++      L1_3 = check_magic
++      L2_3 = L0_3
++      L3_3 = 101528
++      L1_3 = L1_3(L2_3, L3_3)
++      if L1_3 then
++        L1_3 = abort_magic_by_id
++        L2_3 = L0_3
++        L3_3 = 101528
++        L1_3(L2_3, L3_3)
++        up2_0.skill02_hit_target = nil
++      end
+     end
+   end
+   
+@@ L2_1
+       L5_2 = L5_2.id
+       L6_2 = 0
+       L2_2(L3_2, L4_2, L5_2, L6_2)
++    end
++  end
++  L2_2 = A0_2.npc
++  if A1_2 == L2_2 then
++    L2_2 = A0_2.skill02_hit_target
++    if L2_2 then
++      L3_2 = check_magic
++      L4_2 = L2_2
++      L5_2 = 101528
++      L3_2 = L3_2(L4_2, L5_2)
++      if L3_2 then
++        L3_2 = abort_magic_by_id
++        L4_2 = L2_2
++        L5_2 = 101528
++        L3_2(L4_2, L5_2)
++      end
++    end
++    A0_2.skill02_hit_target = nil
++    A0_2.skill02_1Target = nil
++  else
++    L2_2 = A0_2.skill02_hit_target
++    if A1_2 == L2_2 then
++      A0_2.skill02_hit_target = nil
++    end
++    L2_2 = A0_2.skill02_1Target
++    if A1_2 == L2_2 then
++      A0_2.skill02_1Target = nil
+     end
+   end
+ end

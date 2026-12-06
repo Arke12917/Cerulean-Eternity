@@ -1,0 +1,33 @@
+# Patch record #129: Hub world chat preview spans the screen width
+patch: 101
+title: Hub world chat preview spans the screen width [chatwide]
+chunk: uimodule/uimain/uimain.lua
+@@ sure_callback
+   self.v_light_color = Util.get_unity_color_by_hex(COLOR_LIGHT)
+   self.v_dime_color = Util.get_unity_color_by_hex(COLOR_DIME)
+   self.v_msg_lab = self:get_text(nil, self.v_uiobjects.ChatCont)
++  pcall(function()
++    local view = self.v_uiobjects.ChatCont.transform.parent
++    local btn = view.parent
++    local lower = btn.parent
++    local br = Util.get_rect_transform(nil, btn.gameObject)
++    local bc = br.component
++    local w0 = bc.sizeDelta.x
++    local left = bc.anchoredPosition.x - w0 / 2
++    local w = Util.get_rect_transform(nil, lower.gameObject).component.rect.width - 2 * left
++    if w0 < w then
++      local dw = w - w0
++      br:SetSizeDeltaA(w, bc.sizeDelta.y)
++      bc:SetAnchoredPositionA(left + w / 2, bc.anchoredPosition.y)
++      local vr = Util.get_rect_transform(nil, view.gameObject)
++      vr:SetSizeDeltaA(vr.component.sizeDelta.x + dw, vr.component.sizeDelta.y)
++      local icon = btn:Find("Icon")
++      if icon then
++        local ic = Util.get_rect_transform(nil, icon.gameObject).component
++        ic:SetAnchoredPositionA(ic.anchoredPosition.x + dw, ic.anchoredPosition.y)
++      end
++    end
++  end)
+   self.v_timer = {}
+   self.v_safe_area_obj = Util.get_child_gameobj("SafeArea", self.v_object)
+   self.v_full_screen_background = Util.get_child_gameobj("FullScreenBackground", self.v_object)

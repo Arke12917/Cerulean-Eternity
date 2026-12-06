@@ -1,0 +1,4640 @@
+# Changes to these chunks were made before the first backup of the chain, and the patch record names no entry for them.
+# Each hunk is exactly the difference between the game's own chunk and the chunk the server ships.
+patch: 44
+title: changes made before the backup chain starts (not yet attributed to a patch record entry)
+chunk: base/vec3.lua
+targets: global ios
+@@ vec3.SignedProjectLen
+   return angle * (vec3.Dot(axis, vec3.CrossA(temp_vec3_00, temp_vec3_02, temp_vec3_00)) < 0 and -1 or 1)
+ end
+ 
+-function vec3.SignedProjectLen(normal_x, normal_y, normal_z, vec_x, vec_y, vec_z)
+-  local sqrMang = normal_x * normal_x + normal_y * normal_y + normal_z * normal_z
+-  if sqrMang < 1.175494E-38 then
+-    return 0, 0, 0
+-  end
+-  local dotValue = vec3.DotA(normal_x, normal_y, normal_z, vec_x, vec_y, vec_z)
+-  return dotValue / math.sqrt(sqrMang)
+-end
+-
+ function vec3.ProjectLen(normal_x, normal_y, normal_z, vec_x, vec_y, vec_z)
+   local sqrMang = normal_x * normal_x + normal_y * normal_y + normal_z * normal_z
+   if sqrMang < 1.175494E-38 then
+chunk: gamelogic/activity/activity_mgr.lua
+targets: global ios
+@@ M:sync_update_acty_open
+     else
+       Log.Error("repeat create activity! activity_id=", data.acty_type)
+     end
+-  elseif activity then
++  elseif not activity then
++    Log.Error("get activity failure! activity_id=", data.acty_type)
++  else
+     self:_close_activity(data.acty_type)
+   end
+ end
+chunk: gamelogic/activity/daily_act_mgr.lua
+targets: global ios
+@@
+ local Base = require("gamelogic.base_system")
+ local M = Util.create_child_mt(Base)
+ local TASK_STATE = Config.TASK_STATE
++local Timer = Global.timer
++local LocalStorage = require("utils.localstorage")
+ 
+ function M:init_sys()
+   Base.init_sys(self)
+@@ M:on_gs2c_activity_shooting_game_update
+   if ui_activity_daily1 and ui_activity then
+     ui_activity:set_full_mask_active(true)
+     ui_activity_daily1:play_shoot_ani(data.shooting_target_list)
+-    ui_activity_daily1:on_shooting_game_partly_update()
++    Timer:add_timer("shooting_game_ani", 2.1, function()
++      ui_activity:set_full_mask_active(false)
++      ui_activity_daily1:set_allow_shoot()
++      ui_activity_daily1:refresh_target_list()
++    end)
+   end
+ end
+ 
+@@ M:on_gs2c_activity_shooting_game_info
+   self:check_activity_task()
+   local ui_activity_daily1 = UIMgr:try_get_visible_ui("ui_activity_daily1")
+   if ui_activity_daily1 then
+-    ui_activity_daily1:on_shooting_game_update()
++    Timer:add_timer("shooting_game_ani", 2, function()
++      ui_activity_daily1:set_allow_shoot()
++      ui_activity_daily1:refresh_target_list()
++    end)
+   end
+ end
+ 
+chunk: gamelogic/character/bag_mgr.lua
+targets: global ios
+@@ M:show_reward_list
+     spetial_process(self.award_list)
+   else
+     local tower = TowerMgr:get_tower()
+-    if tower and TowerMgr:get_fight_type() == CommonDefine.CHALLENGE_TYPE.LONG_CHAPTER or award_data.source_system_id == Config.CommonDefine.SYSTEM_TYPE.CHAPTER or award_data.source_system_id == Config.CommonDefine.SYSTEM_TYPE.VERSION_EPISODE then
++    if tower and TowerMgr:get_fight_type() == CommonDefine.CHALLENGE_TYPE.LONG_CHAPTER or award_data.source_system_id == Config.CommonDefine.SYSTEM_TYPE.CHAPTER then
+       TowerMgr:record_long_chapter_award(self.award_list)
+     elseif not M.check_new_char(self.award_list) then
+       UIMgr:add_ui_queue(Config.UI_QUEUE_GROUP.Common_Reward, "award_show_panel", self.award_list)
+chunk: gamelogic/fashion_mgr/fashion_mgr.lua
+targets: global ios
+@@ M:init_all_fashion
+       self.v_all_main_scene_fashion[id] = {}
+       self.v_all_main_scene_fashion[id].id = id
+       self.v_all_main_scene_fashion[id].name = cfg.AtmosphereName
+-      self.v_all_main_scene_fashion[id].pd_name = cfg.DrawcardPDName
+-      self.v_all_main_scene_fashion[id].anim_name = cfg.ClockAnimName
+       self.v_all_main_scene_fashion[id].state = Config.CommonDefine.MAIN_SCENE_FASHION_STATE.None
+     end
+   end
+@@ M:get_curr_fashion_draw_card_pd_name
+   self.v_scene_illumination_index = index
+ end
+ 
+-function M:get_curr_fashion_draw_card_pd_name()
+-  if self.v_use_main_scene_fashion then
+-    return self.v_use_main_scene_fashion.pd_name
+-  end
+-  return "Drawcard_PD"
+-end
+-
+-function M:get_curr_fashion_clock_anim_name()
+-  if self.v_use_main_scene_fashion then
+-    return self.v_use_main_scene_fashion.anim_name
+-  end
+-  return "FocusOnClock_clock"
+-end
+-
+-function M:show_fashion_draw_card_pd(pd_name, camera_control)
+-  local tarns = camera_control.transform
+-  for i = 0, tarns.childCount - 1 do
+-    local child_trans = tarns:GetChild(i)
+-    local name = child_trans.name
+-    if name == pd_name then
+-      child_trans.gameObject:SetActive(true)
+-    elseif "CM_vcam" ~= name then
+-      child_trans.gameObject:SetActive(false)
+-    end
+-    local shuttle = Util.get_child_gameobj("Shuttle", child_trans.gameObject)
+-    if shuttle then
+-      shuttle:SetActive(false)
+-    end
+-  end
+-end
+-
+ return M
+ 
+chunk: gamelogic/fight/fight_data_mgr.lua
+targets: global ios
+@@
+ local TMP_Sprite_Color_Template = "<sprite index=%s color=%s>"
+ local TMP_Sprite_Template = "<sprite=%s>"
+ local TOWER_TASK_TYPE = Config.CommonDefine.TOWER_TASK_TYPE
+-local TimingOfLinkSystemsCheck = ShareRes.get_comm_string_value("TimingOfLinkSystemsCheck")
+-local TimingOfLinkSystemsCheckLimit = ShareRes.get_comm_string_value("TimingOfLinkSystemsCheckLimit")
+-local Math = require("base.mathx")
+ M.FIGHT_UI_DATA_NAME = {
+   v_skill_id_gray_params = "gray_params",
+   v_skill_charged_data = "skill_charged_data",
+@@ M:exit_tower
+   self.v_last_monster_dead_pos = nil
+   self.v_monster_born_magic_list = nil
+   self.v_pause_start_time = nil
+-  self.v_link_duration_list = nil
+-  self.v_link_dura_over_list = nil
+   self:unbind_battle_event()
+   self:stop_fight_timer()
+   self:release_all_magic_sub_list()
+@@ M:enter_tower
+ end
+ 
+ function M:enter_tower()
+-  self:init_skill_link_duration()
+   self:create_latest_hero_pos()
+   self:bind_battle_event()
+ end
+@@ M:init_sys
+   self.v_use_time = 0
+   self.v_pause_total_time = 0
+   self.v_sub_magic_list_pool = LuaObjPoolMgr.get_pool("sub_magic_list_pool") or LuaObjPoolMgr.register("sub_magic_list_pool", 100, SubMagicList)
+-  self:enter_tower()
+ end
+ 
+ function M:on_hero_attr_change(msg)
+@@ M:init_skill_link_duration
+   self.latest_hero_pos = self.latest_hero_pos or Util.VEC3_TEMP.New()
+ end
+ 
+-function M:init_skill_link_duration()
+-  self.v_link_duration_list = {}
+-  self.v_link_dura_over_list = {}
+-  for key, value in pairs(TimingOfLinkSystemsCheck) do
+-    self.v_link_dura_over_list[key] = 0
+-    self.v_link_duration_list[key] = value
+-  end
+-end
+-
+-function M:change_skill_link_duration(stage, delta)
+-  if not (self.v_link_duration_list and self.v_link_duration_list[stage] and delta) or 0 == delta then
+-    return
+-  end
+-  local limit = TimingOfLinkSystemsCheckLimit[stage]
+-  local cur_duration = self.v_link_duration_list[stage]
+-  if delta > 0 then
+-    local result = cur_duration + delta
+-    if limit < result then
+-      self.v_link_dura_over_list[stage] = result - limit
+-      delta = limit - self.v_link_duration_list[stage]
+-      Log.Error("change_skill_link_duration \232\174\190\231\189\174\230\151\182\233\151\180\232\182\133\229\135\186\228\184\138\233\153\144", debug.traceback())
+-    end
+-  elseif delta < 0 then
+-    if self.v_link_dura_over_list[stage] then
+-      local result = self.v_link_dura_over_list[stage] + delta
+-      if result < 0 then
+-        self.v_link_dura_over_list[stage] = 0
+-        delta = result
+-      else
+-        delta = 0
+-      end
+-    end
+-    local result = cur_duration + delta
+-    if result <= 0 then
+-      Log.Error("change_skill_link_duration \232\174\190\231\189\174\230\151\182\233\151\180\232\182\133\229\135\186\228\184\138\233\153\144", debug.traceback())
+-      self.v_link_duration_list[stage] = 0
+-      return
+-    end
+-  end
+-  self.v_link_duration_list[stage] = Math.Clamp(self.v_link_duration_list[stage] + delta, 0, limit)
+-  if cur_duration ~= self.v_link_duration_list[stage] then
+-    local fight = UIMgr:try_get_loaded_ui(UIMgr.FIGHT_UI_NAME)
+-    if fight then
+-      local ult_skill_view = fight:get_panel("ult_skill_view")
+-      ult_skill_view:set_duration_change()
+-    end
+-  end
+-end
+-
+-function M:get_link_duration_list()
+-  return self.v_link_duration_list
+-end
+-
+ return M
+ 
+chunk: gamelogic/minesweeper/minesweeper_battle_mgr.lua
+targets: global ios
+@@ M:start_timer
+ function M:on_reconnect()
+ end
+ 
+-function M:start_timer()
++function M:start_timer(use_time)
+   local ui = UIMgr:get_ui("ui_act_minesweeper_battle"):ui_show()
+ end
+ 
+chunk: gamelogic/minesweeper/minesweeper_mgr.lua
+targets: global ios
+@@
+ local Base = require("gamelogic.base_system")
+ local M = Util.create_child_mt(Base)
+ local CommonDefine = require("cs_share.common_define")
+-local LocalStorage = require("utils.localstorage")
+ M.GRID_STATE = {
+   NOTSHOW = 0,
+   SHOW = 1,
+@@
+   HEALTH = 2,
+   SCORE = 3
+ }
+-M.MINESWEEPER_KEY = "MINESWEEPER_KEY"
+ 
+ function M:init_sys()
+   Base.init_sys(self)
+@@ M:on_gs2c_activity_minesweeper_info
+ end
+ 
+ function M:on_gs2c_activity_minesweeper_info(data)
+-  if not data.minesweeper_chapter[1] then
+-    return
+-  end
+   self.activity_id = data.activity_id
+   local pre_grids = self.v_minesweeper_chapter_info and self.v_minesweeper_chapter_info.grids
+   self.v_minesweeper_chapter_info = data.minesweeper_chapter[1]
+@@ M:on_gs2c_activity_minesweeper_info
+   else
+     self.exit_grid_unlocked = false
+   end
+-  self:refresh_redpoint()
+   MsgGame:mq_publish2(Const.MSG_ON_UPDATE_MINESWEEPER_INFO)
+ end
+ 
+@@ M:request_flip_grid
+   if grid_info.grid_type == M.GRID_TYPE.MONSTER or grid_info.grid_type == M.GRID_TYPE.BOSS then
+     self.exit_grid_unlocked = false
+   end
+-  Network:call("c2gs_activity_minesweeper_open_grid", {
++  Network:protect_call("c2gs_activity_minesweeper_open_grid", {
+     activity_id = self.activity_id,
+     chapter_group_id = self.chapter_group_id,
+     grid_index = grid_index
+@@ M:request_rank_list
+   Network:protect_call("c2gs_get_rank_list", body, function(ok, resp)
+     if ok and 0 == resp.errcode then
+       self.minesweeper_rank_list = resp.rank_list
+-      self.minesweeper_rank_user_count = body.count
+       if callback then
+         callback()
+       end
+@@ M:request_reset_floor
+   end)
+ end
+ 
+-function M:request_reset_floor(callback, fall_callback)
++function M:request_reset_floor(callback)
+   local body = {
+     activity_id = self.activity_id,
+     chapter_group_id = self.chapter_group_id
+@@ M:request_reset_floor
+       if callback then
+         callback()
+       end
+-      self.cool_down_time = Global.real_time + 20
+       MsgGame:mq_publish2(Const.MSG_ON_MINESWEEPER_RESET_FLOOR)
+-    elseif fall_callback then
+-      fall_callback()
+     end
+   end)
+ end
+@@ M:use_grid
+   if grid_info.grid_type == M.GRID_TYPE.EXIT or grid_info.grid_type == M.GRID_TYPE.ITEM or grid_info.grid_type == M.GRID_TYPE.BLESS or grid_info.grid_type == M.GRID_TYPE.SHOP then
+     self:request_use_grid(grid_index, args, callback)
+   elseif grid_info.grid_type == M.GRID_TYPE.MONSTER or grid_info.grid_type == M.GRID_TYPE.BOSS then
+-    if not DebugSetting:is_enter_chapter() then
+-      local function confirm_cb()
+-        local tower_id = DebugSetting:get_tower_id()
+-        
+-        if tower_id and tower_id > 0 then
+-          TowerMgr:on_gm_enter_tower(tower_id)
+-        end
+-      end
+-      
+-      Util.show_notify_popup_message(confirm_cb, LanguageMgr:get_code_text("550"), LanguageMgr:get_code_text("550"))
+-    else
+-      if TowerMgr:check_fight_progress() then
+-        return
+-      end
+-      local temp = {
+-        self.activity_id,
+-        self.chapter_group_id,
+-        grid_info.index
+-      }
+-      self.battle_grid_id = grid_info.grid_id
+-      UIMgr:get_ui("team"):ui_show(nil, grid_info.args[1], CommonDefine.CHALLENGE_TYPE.ACTIVITY_MINESWEEPER, nil, nil, nil, temp)
++    if TowerMgr:check_fight_progress() then
++      return
+     end
++    local temp = {
++      self.activity_id,
++      self.chapter_group_id,
++      grid_info.index
++    }
++    UIMgr:get_ui("team"):ui_show(nil, grid_info.args[1], CommonDefine.CHALLENGE_TYPE.ACTIVITY_MINESWEEPER, nil, nil, nil, temp)
+   end
+ end
+ 
+@@ M:refresh_redpoint
+   end
+ end
+ 
+-function M:refresh_redpoint()
+-  local t = LocalStorage:load_table(M.MINESWEEPER_KEY, true)
+-  local redpoint_enable = t and t[self.chapter_group_id]
+-  if not redpoint_enable then
+-    RedPointMgr:enable_redpoint(RedEnum.MINESWEEPER_AWARD, true)
+-  else
+-    local minesweep_chapter_id = self:get_minesweeper_chapter_id()
+-    local minesweeper_chapter_cfg = ShareRes.create("minesweeper.minesweeper_chapter")[minesweep_chapter_id]
+-    local score_award_id = minesweeper_chapter_cfg.ScoreAwardId
+-    local award_list = ShareRes.create("minesweeper.minesweeper_score_award")[score_award_id]
+-    local record_scroe = self:get_minesweeper_record_score()
+-    local enable_redpoint = false
+-    for _, data in ipairs(award_list) do
+-      if record_scroe >= data.NeedScore then
+-        if not self.gained_score_award_id_map[data.KeyId] then
+-          enable_redpoint = true
+-          break
+-        end
+-      else
+-        break
+-      end
+-    end
+-    RedPointMgr:enable_redpoint(RedEnum.MINESWEEPER_AWARD, enable_redpoint)
+-  end
+-end
+-
+ return M
+ 
+chunk: gamelogic/novice/barbecue_game_mgr.lua
+targets: global ios
+@@
+ local Base = require("gamelogic.base_system")
+ local UpgradeCfg = ShareRes.create("activity.barbecue_stall_sys_update")
+-local AllStageCfg = ShareRes.create("activity.barbecue_stall_episode")
+ local LocalStorage = require("utils.localstorage")
+ local M = Util.create_child_mt(Base)
+ local BASE_STAGE_READ_RECOED_STORAGE_KEY = "BBQ_STAGE_READ_RECOED_STORAGE_KEY"
+ 
+ function M:init_sys()
+   Base.init_sys(self)
+-  self:sys_mq_bind(Const.MSG_ON_NOVICE_ACTIVITY_OPEN, self.update_new_stage_red, self)
+ end
+ 
+ function M:on_reconnect()
+@@ M:update_new_stage_red
+   local history = LocalStorage:load_table(self.STAGE_READ_RECOED_STORAGE_KEY, true) or {}
+   if self.v_stage_datas then
+     for _, data in pairs(self.v_stage_datas) do
+-      local act_data = AllStageCfg[data.episode_id]
+-      if act_data and act_data.ActivityId == self.v_activity_id and data.is_challenge and not data.is_lock and 0 == data.score and not history[data.episode_id] then
++      if data.is_challenge and not data.is_lock and 0 == data.score and not history[data.episode_id] then
+         any_new = true
+         break
+       end
+@@ M:read_stage
+ end
+ 
+ function M:read_stage(stage_id)
+-  local is_new = false
+   local data = self:get_stage_data(stage_id)
+   if data and data.is_challenge and not data.is_lock and 0 == data.score then
+     local history = LocalStorage:load_table(self.STAGE_READ_RECOED_STORAGE_KEY, true) or {}
+     if not history[data.episode_id] then
+       history[data.episode_id] = 1
+       LocalStorage:save_table(self.STAGE_READ_RECOED_STORAGE_KEY, history, true)
+-      is_new = true
++      local is_active = NoviceMgr:get_novice_activity_active(self.v_activity_id)
++      if not is_active then
++        RedPointMgr:enable_redpoint(RedEnum.BBQ_GAME_NEW_STAGE, false)
++        return true
++      end
++      local any_new = false
++      for _, _data in pairs(self.v_stage_datas) do
++        if _data.is_challenge and not _data.is_lock and 0 == _data.score and not history[_data.episode_id] then
++          RedPointMgr:enable_redpoint(RedEnum.BBQ_GAME_NEW_STAGE, any_new)
++          return true
++        end
++      end
++      return true
+     end
+   end
+-  self:update_new_stage_red()
+-  return is_new
+ end
+ 
+ function M:is_any_upgrade()
+chunk: gamelogic/player/player_mgr.lua
+targets: global ios
+@@ M:get_player_head_id
+   [CommDefine.CHALLENGE_TYPE.BUDDY_TEACH] = EXP_UP_HANDLE_TYPE.HOLD_PARAM,
+   [CommDefine.CHALLENGE_TYPE.CHAPTER] = EXP_UP_HANDLE_TYPE.HOLD_PARAM,
+   [CommDefine.CHALLENGE_TYPE.LONG_CHAPTER] = EXP_UP_HANDLE_TYPE.HOLD_PARAM,
+-  [CommDefine.CHALLENGE_TYPE.NEW_MATERIAL] = EXP_UP_HANDLE_TYPE.HOLD_PARAM,
+-  [CommDefine.CHALLENGE_TYPE.VERSION_EPISODE] = EXP_UP_HANDLE_TYPE.HOLD_PARAM
++  [CommDefine.CHALLENGE_TYPE.NEW_MATERIAL] = EXP_UP_HANDLE_TYPE.HOLD_PARAM
+ }
+ 
+ function M:on_get_role_base_info(base_info)
+chunk: gamelogic/screen/screen_mgr.lua
+targets: global ios
+@@ M:set_graphic_resolution
+   local_resolution = local_resolution or QualityCfg.RESOLUTION.HIGH
+   local max_height = self:get_max_resolution_height()
+   local screen_width, screen_height = UnityEngine.Screen.width, UnityEngine.Screen.height
++  if 5 == resolution_level then
++    max_height = screen_height
++    down_rate = 1
++  end
+   local height = math.floor(math.min(screen_height, max_height) / down_rate)
+   local org_down_rate = screen_height / height
+   local width = math.floor(screen_width / org_down_rate)
+@@ M:set_graphic_resolution_for_pc
+   CSGameMgr.SetCurResolution(width, height, 4)
+   self.v_cur_resolution_width = width
+   self.v_cur_resolution_height = height
+-  Global.screen_width = self.v_cur_resolution_width
+-  Global.screen_height = self.v_cur_resolution_height
+-  Global.screen_factor = math.max(Global.screen_width / 1920, Global.screen_height / 1080)
+-  Global.screen_ratio = Global.screen_width / Global.screen_height
+-  local target_ui = UIMgr:try_get_visible_ui("uimain")
+-  if target_ui then
+-    target_ui:bind_uimain_to_signboard_view()
+-  end
+ end
+ 
+ function M:get_cur_graphic_resolution()
+chunk: gamelogic/screen/screen_mgr.lua
+targets: cn
+@@ M:set_graphic_resolution
+   local_resolution = local_resolution or QualityCfg.RESOLUTION.HIGH
+   local max_height = self:get_max_resolution_height()
+   local screen_width, screen_height = UnityEngine.Screen.width, UnityEngine.Screen.height
++  if 5 == resolution_level then
++    max_height = screen_height
++    down_rate = 1
++  end
+   local height = math.floor(math.min(screen_height, max_height) / down_rate)
+   local org_down_rate = screen_height / height
+   local width = math.floor(screen_width / org_down_rate)
+chunk: gamelogic/shop/liveness_gift_mgr.lua
+targets: global ios
+@@ M:get_id_list
+   local list = {}
+   for id, _ in pairs(self.v_liveness_gifts) do
+     local cfg = ShareRes.get_liveness_gift_cfg(id)
+-    if RechargeMgr:is_product_valid(cfg) then
+-      local order = cfg.Order
+-      list[#list + 1] = {id = id, order = order}
+-    end
++    local order = cfg.Order
++    list[#list + 1] = {id = id, order = order}
+   end
+   table.sort(list, function(a, b)
+     return a.order < b.order
+@@ M:update_red
+ function M:update_red()
+   local is_red = false
+   if self.v_liveness_gifts then
+-    for id, data in pairs(self.v_liveness_gifts) do
+-      local free_award_id = ShareRes.get_liveness_gift_cfg(id).FreeAwardGroupId
+-      local day_num = #ShareRes.create("recharge.liveness_day_award", id)
+-      is_red = free_award_id and data.can_gain_day_free_award or data.buyed_sign_day > data.buyed_gained_day and day_num > data.buyed_gained_day
++    for _, data in pairs(self.v_liveness_gifts) do
++      is_red = data.can_gain_day_free_award or data.buyed_sign_day > data.buyed_gained_day
+       if is_red then
+         break
+       end
+chunk: gamelogic/story_mgr/story_mgr.lua
+targets: global ios
+@@ M:on_start
+   end
+   local story_ui = UIMgr:get_ui("uistory")
+   if story_ui:visible() then
+-    local path = "story." .. story_id
+-    local story_cfg = ShareRes.create(path)
+-    if story_cfg.HideGlobalHero == true then
+-      Global.hero:set_obj_enable(false)
+-    end
+     story_ui:play_next(story_id, true, no_skip_story)
+-    if finish_cb then
+-      story_ui:set_finish_cb(finish_cb)
+-    end
+   else
+     self.v_cur_step_id = 0
+     if TowerMgr then
+chunk: gamelogic/sys_open/jump_helper.lua
+targets: global ios
+@@
+   },
+   ui_activity_summer_shop = {
+     [1] = "_ui_activity_summer_shop"
+-  },
+-  ui_maze_game_main = {
+-    [1] = "_ui_maze_game_main"
+   }
+ }
+ local helper = {}
+@@ helper._ui_maze_game_main
+   return true
+ end
+ 
+-function helper._ui_maze_game_main(jump_cfg, ...)
+-  local activity_id = tonumber(jump_cfg.param[1])
+-  UIMgr:get_ui("ui_maze_game_main"):ui_show(activity_id)
+-  return true
+-end
+-
+ return helper
+ 
+chunk: gamelogic/task/task_mgr.lua
+targets: global ios
+@@ M:on_ret_task_list
+   end
+   self:_refresh_novice_redpoint()
+   self:refresh_summer_epi_redpoint()
+-  self:refresh_maze_game_red_point()
+ end
+ 
+ function M:update_task(task_data)
+@@ M:update_task
+   self:_refresh_novice_redpoint()
+   self:_refresh_top_ver_redpoint()
+   self:refresh_summer_epi_redpoint()
+-  self:refresh_maze_game_red_point()
+   self:record_cur_chapter_finish_task(task_data)
+ end
+ 
+@@ M:get_task_by_id
+ 
+ function M:get_task_by_id(task_id)
+   return self.v_task_list and self.v_task_list[task_id]
+-end
+-
+-function M:get_sort_task_list(task_group_id)
+-  local task_list = ShareRes.get_task_group_cfg(task_group_id)
+-  local task_id_list = {}
+-  local task_id_state_list = {}
+-  local all_task_got = true
+-  local is_have_task_receive = false
+-  for task_id in pairs(task_list) do
+-    local task_state = TaskMgr:get_task_state(task_id)
+-    if task_state ~= Config.CommonDefine.TaskState.GotAward then
+-      all_task_got = false
+-    end
+-    local state = 2
+-    if task_state == Config.CommonDefine.TaskState.Complete then
+-      is_have_task_receive = true
+-      state = 1
+-    elseif task_state == Config.CommonDefine.TaskState.GotAward then
+-      state = 3
+-    end
+-    task_id_list[#task_id_list + 1] = task_id
+-    task_id_state_list[task_id] = state
+-  end
+-  table.sort(task_id_list, function(a, b)
+-    if task_id_state_list[a] == task_id_state_list[b] then
+-      return a < b
+-    end
+-    return task_id_state_list[a] < task_id_state_list[b]
+-  end)
+-  task_id_state_list = nil
+-  return task_id_list, all_task_got, is_have_task_receive
+ end
+ 
+ function M:get_task_group(group_id)
+@@ M:refresh_summer_epi_redpoint
+     end
+   end
+   RedPointMgr:enable_redpoint(RedEnum.SUMMER_ACTIVITY_TASK, show)
+-end
+-
+-function M:refresh_maze_game_red_point()
+-  local version_activity_cfg = TimeLimitedActMgr:get_activity_cfg_with_activity_type(TimeLimitedActMgr.Type.MazeGame)
+-  if not version_activity_cfg then
+-    return
+-  end
+-  local is_open = TimeLimitedActMgr:is_activity_open(version_activity_cfg.Id)
+-  if not is_open then
+-    return
+-  end
+-  local activity_id = tonumber(version_activity_cfg.Param[1])
+-  local maze_activity_cfg = ShareRes.get_ponder_maze_activity_cfg(activity_id)
+-  if not maze_activity_cfg then
+-    return
+-  end
+-  local task_group_id = maze_activity_cfg.TaskGroup
+-  local _, _, is_have_task_receive = TaskMgr:get_sort_task_list(task_group_id)
+-  RedPointMgr:enable_dynamic_redpoint(RedEnum.MAZE_ACT_TASK, RedEnum.TIME_LIMITED_ACTIVITY_BTN_5_1_2, is_have_task_receive)
+ end
+ 
+ function M:record_cur_chapter_finish_task(task_data)
+chunk: gamelogic/treasure_chest/treasure_chest_mgr.lua
+targets: global ios
+@@ M:get_all_chapter_treasure_chest_can_open
+ function M:get_all_chapter_treasure_chest_can_open()
+   local chapter_cfg_list = {}
+   for _, chapter_cfg in pairs(ShareRes.get_chapter_cfg()) do
+-    if chapter_cfg.ChapterPage == Config.Chapter_Mode.NORMAL and chapter_cfg.ChapterMode == Config.Chapter_Mode.NORMAL and not chapter_cfg_list[chapter_cfg.SerialNum] then
+-      chapter_cfg_list[chapter_cfg.SerialNum] = chapter_cfg
++    if chapter_cfg.ChapterPage == Config.Chapter_Mode.NORMAL and chapter_cfg.ChapterMode == Config.Chapter_Mode.NORMAL and not chapter_cfg_list[chapter_cfg.Order] then
++      chapter_cfg_list[chapter_cfg.Order] = chapter_cfg
+     end
+   end
+   for _, chapter_cfg in pairs(chapter_cfg_list) do
+@@ M:get_all_box_chapter_cfg_list
+ 
+ function M:get_all_box_chapter_cfg_list()
+   local chapter_cfg_list = {}
+-  local temp_chapter_cfg_list = {}
+   for _, chapter_cfg in pairs(ShareRes.get_chapter_cfg()) do
+-    if self:is_contains_box(chapter_cfg) and chapter_cfg.ChapterMode == Config.Chapter_Mode.NORMAL and not chapter_cfg_list[chapter_cfg.SerialNum] and not temp_chapter_cfg_list[chapter_cfg.SerialNum] then
+-      temp_chapter_cfg_list[chapter_cfg.SerialNum] = chapter_cfg
++    if self:is_contains_box(chapter_cfg) and chapter_cfg.ChapterMode == Config.Chapter_Mode.NORMAL and not chapter_cfg_list[chapter_cfg.Order] then
++      chapter_cfg_list[chapter_cfg.Order] = chapter_cfg
+     end
+   end
+-  for _, cfg in pairs(temp_chapter_cfg_list) do
+-    table.insert(chapter_cfg_list, cfg)
+-  end
+-  table.sort(chapter_cfg_list, function(a, b)
+-    return a.SerialNum < b.SerialNum
+-  end)
+   return chapter_cfg_list
+ end
+ 
+@@ M:get_need_open_chapter_info
+ 
+ function M:get_need_open_chapter_info()
+   local chapter_cfg_list = self:get_all_box_chapter_cfg_list()
++  local chapter_id = 0
+   local total_count = 0
+   local opened_count = 0
++  local last_chapter_id = 0
+   for _, chapter_cfg in pairs(chapter_cfg_list) do
+     local node_cfg_list = ShareRes.get_chapter_all_node_id_by_chapter_id(chapter_cfg.Id)
++    local is_need_break = false
+     local chapter_data = ChapterMgr:get_chapter_data_by_chapter_id(chapter_cfg.Id)
+     if not chapter_data then
+-    else
+-      for _, node_cfg in pairs(node_cfg_list) do
+-        local state = ChapterMgr:get_node_state(chapter_cfg.Id, node_cfg.Id)
+-        local is_finished = state == Config.CommonDefine.CHAPTER_NODE_STATE.FINISHED
+-        if is_finished then
+-          local box_group_id = node_cfg.BoxGroupId
+-          if box_group_id and box_group_id > 0 then
+-            local box_cfg_list = group_box_cfg_list[box_group_id]
+-            for _, box_cfg in pairs(box_cfg_list) do
+-              total_count = total_count + 1
+-              if scene_treasure_chest_list[box_cfg.Id] then
+-                opened_count = opened_count + 1
+-              end
+-            end
++      chapter_id = last_chapter_id
++      break
++    end
++    last_chapter_id = chapter_cfg.Id
++    for _, node_cfg in pairs(node_cfg_list) do
++      local state = ChapterMgr:get_node_state(chapter_cfg.Id, node_cfg.Id)
++      local is_finished = state == Config.CommonDefine.CHAPTER_NODE_STATE.FINISHED
++      if not is_finished then
++        is_need_break = true
++        break
++      end
++      local box_group_id = node_cfg.BoxGroupId
++      if box_group_id and box_group_id > 0 then
++        local box_cfg_list = group_box_cfg_list[box_group_id]
++        for _, box_cfg in pairs(box_cfg_list) do
++          total_count = total_count + 1
++          if scene_treasure_chest_list[box_cfg.Id] then
++            opened_count = opened_count + 1
++          end
++          if total_count ~= opened_count and 0 == chapter_id then
++            chapter_id = chapter_cfg.Id
+           end
+         end
+       end
+     end
++    if is_need_break then
++      if 0 == chapter_id then
++        chapter_id = chapter_cfg.Id
++      end
++      break
++    end
+   end
+-  return nil, total_count, opened_count
++  if 0 == chapter_id then
++    for _, chapter_cfg in pairs(chapter_cfg_list) do
++      chapter_id = chapter_cfg.Id
++    end
++  end
++  return chapter_id, total_count, opened_count
+ end
+ 
+ return M
+chunk: gamemode/game_mode.lua
+targets: ios
+@@ M:gd_on_enter
+ 
+ function M:gd_on_enter()
+   Base.gd_on_enter(self)
++  Global.v_publish_gm_backup = PUBLISH_GM
++  _G.PUBLISH_GM = true
+   if GAME_DEBUG or UNITY_EDITOR or PUBLISH_GM then
+     UIMgr:get_ui("ui_debug_info"):ui_show()
+   end
+@@ M:gd_on_leave
+   local swtich_login_mode = new_mode == Const.MODE_CHECK_UPDATE or new_mode == Const.MODE_LOGIN
+   SceneMgr:clear_scene(not swtich_login_mode)
+   if swtich_login_mode then
++    _G.PUBLISH_GM = Global.v_publish_gm_backup
+     UIMgr:on_switch_to_login_mode()
+   end
+   Global.render_mgr:leave_game_mode()
+chunk: manager/fight/behavior.lua
+targets: global ios
+@@ M.get_missile_uuid
+ end
+ 
+ function M.get_missile_uuid(missile)
+-  local uuid = missile.id
++  local uuid = missile.uuid
+   return uuid
+ end
+ 
+@@ M.change_skill_link_duration
+   end
+ end
+ 
+-function M.change_skill_link_duration(stage, delta)
+-  FightDataMgr:change_skill_link_duration(stage, delta)
++function M.change_skill_link_duration(state, delta)
++  local fight = UIMgr:try_get_loaded_ui(UIMgr.FIGHT_UI_NAME)
++  if fight then
++    local ult_skill_view = fight:get_panel("ult_skill_view")
++    ult_skill_view:change_skill_link_duration(state, delta)
++  end
+ end
+ 
+ function M.change_ult_effect(npc, state)
+@@ M.decrease_closeup_camera_priority
+   return role:get_role_job()
+ end
+ 
+-function M.decrease_closeup_camera_priority()
+-  if Cinemachine then
+-    Cinemachine:decrease_closeup_camera_priority()
+-  end
+-end
+-
+ return M
+ 
+chunk: manager/fight/behaviormgr.lua
+targets: global ios
+@@
+   ON_TREASURE_CHEST_GUIDE_STATE_UPDATE = "on_treasure_chest_guide_state_update",
+   ON_ACTIVATE_POV_CAMERA = "on_activate_pov_camera",
+   ON_DEACTIVATE_POV_CAMERA = "on_deactivate_pov_camera",
+-  ON_FORCE_SHIFT_END = "on_force_shift_end",
+-  ON_SKILL_SHIFT_CHANGE = "on_skill_shift_change"
++  ON_FORCE_SHIFT_END = "on_force_shift_end"
+ }
+ M.EVENTS = EVENTS
+ 
+chunk: manager/fight/keyframe_action.lua
+targets: global ios
+@@ M.Shift
+   local acc = params[5] or 0
+   local deg = params[6] or 0
+   local break_config = params[7]
+-  local turn_type = params[8]
+-  local notify_type = params[9]
+   Util.assert(duration, skill.skill_id)
+-  skill:play_skill_shift(start_speed, duration, acc, deg, break_config, turn_type, notify_type)
++  skill:play_skill_shift(start_speed, duration, acc, deg, break_config)
+ end
+ 
+ function M.FixedTimeShift(skill, params)
+chunk: manager/fight/missile.lua
+targets: global ios
+@@ M:_init
+     self.v_born_pos = target_pos
+   else
+     self.v_born_pos = born_pos or Vec3.zero
+-  end
+-  if not target_pos then
+-    Log.Error("target_pos\228\184\186\231\169\186, missile_id: " .. missile_id, debug.traceback())
+   end
+   self.v_target_pos = target_pos:Clone()
+   self.v_target_pos.y = self.v_owner:get_pos_height()
+@@ M:change_linetype
+ end
+ 
+ function M:change_linetype(line_type, lineparams)
+-  if self.v_movement then
+-    if Util.is_more_than_zero(self.missile_cfg.BindLauncher) then
+-      self.v_movement:on_destroy()
+-    else
+-      Global.missile_movement_pool_mgr:release(self.v_real_line_type, self.v_movement)
+-    end
++  if Util.is_more_than_zero(self.missile_cfg.BindLauncher) then
++    self.v_movement:on_destroy()
++  else
++    Global.missile_movement_pool_mgr:release(self.v_real_line_type, self.v_movement)
+   end
+   self.v_real_line_type = line_type
+   self.v_movement = Global.missile_movement_pool_mgr:new_obj(line_type, self, lineparams)
+chunk: manager/fight/skill.lua
+targets: global ios
+@@
+ local M = Util.create_class()
+ local SKILL_FX_ABORT_TYPE = SkillDefine.SKILL_FX_ABORT_TYPE
+ local SKILL_MOVE_TYPE = SkillDefine.SKILL_MOVE_TYPE
+-local TURN_TYPE = SkillDefine.TURN_TYPE
+-local NOTIFY_TYPE = SkillDefine.NOTIFY_TYPE
+ local MAGIC_TURN_DIR_TYPE = SkillDefine.MAGIC_TURN_DIR_TYPE
+ local SKILL_FACE_TYPE = SkillDefine.SKILL_FACE_TYPE
+ local SOUND_ABORT_TYPE = SkillDefine.SOUND_ABORT_TYPE
+@@ M:_init
+   self.v_shift_speed = 0
+   self.v_duration = 0
+   self.v_shift_time = 0
+-  self.v_shift_start_time = self.v_char.time_mgr:get_time()
+   self.v_last_touch_terrain = 0
+   self.v_touch_terrain_interval = skill_cfg.LandIntTime or Config.A_LARGE_NUM
+   self.v_shift_acc = 0
+@@ M:_update_turn_dir
+ }
+ 
+ function M:_update_turn_dir()
+-  if self.v_pause_turn_dir then
+-    return
+-  end
+   if self.v_turn_dir_time and self.v_turn_dir_time > 0 then
+     local dt = self.v_char.time_mgr:get_dt_time()
+     self.v_turn_dir_time = self.v_turn_dir_time - dt
+@@ M:play_skill_shift
+   self.v_char.role_move_ctrl:set_fixed_time_shift_data(self.fixed_time_shift_data)
+ end
+ 
+-function M:play_skill_shift(start_speed, duration, acc, deg, break_config, turn_type, notify_type)
++function M:play_skill_shift(start_speed, duration, acc, deg, break_config)
+   if not break_config then
+     if self.v_skill_move_type == SKILL_MOVE_TYPE.DONT_MOVE then
+       return
+@@ M:play_skill_shift
+   self.v_shift_time = 0
+   self.v_shift_deg = nil
+   self.v_shift_trace = false
+-  self.v_shift_turn_type = turn_type
+-  self.v_shift_notify_type = notify_type
+   local x, z = self.v_char:get_pos2()
+   local tpos = self:get_target_pos()
+   self.v_break_x, self.v_break_z = Mathx.normalize2(x - tpos.x, z - tpos.z)
+@@ M:play_skill_shift
+     self.v_shift_deg = deg
+   end
+   local target
+-  if break_config then
+-    if break_config and turn_type == TURN_TYPE.TO_TARGET_TRACK_ALWAYS then
+-      target = self.v_target
+-      self.v_shift_trace = true
+-    end
+-  elseif self.v_skill_move_type == SKILL_MOVE_TYPE.TO_TARGET_TRACK_ALWAYS or self.v_skill_move_type == SKILL_MOVE_TYPE.TO_TARGET_TRACK_ALWAYS_WITHOUT_BODY then
++  if not break_config and (self.v_skill_move_type == SKILL_MOVE_TYPE.TO_TARGET_TRACK_ALWAYS or self.v_skill_move_type == SKILL_MOVE_TYPE.TO_TARGET_TRACK_ALWAYS_WITHOUT_BODY) then
+     target = self.v_target
+     self.v_shift_trace = true
+   end
+@@ M:get_skill_shift_remain_time
+   end
+ end
+ 
+-function M:get_skill_shift_remain_time()
+-  return math.max(self.v_char.time_mgr:get_time() - self.v_shift_start_time, 0)
+-end
+-
+ function M:update_fixed_time_shift()
+   if not self.fixed_time_shift_data then
+     return
+@@ M:pause_skill_shift
+   self.v_char.role_move_ctrl:update_fixed_time_shift()
+ end
+ 
+-function M:pause_skill_shift(is_pause)
+-  if is_pause then
+-    if self.v_shift_turn_type == TURN_TYPE.PAUSE_ROTATE_ON_MOVE_PAUSE then
+-      self.v_pause_turn_dir = true
+-    end
+-    if self.v_shift_notify_type == NOTIFY_TYPE.ON_PAUSE_AND_STOP then
+-      BehaviorMgr:call_behavior_fun(self.v_char, BehaviorMgr.EVENTS.ON_SKILL_SHIFT_CHANGE, self.skill_id, false)
+-    end
+-  else
+-    self.v_pause_turn_dir = nil
+-  end
+-end
+-
+ function M:stop_skill_shift()
+   self.v_shift = false
+-  if self.v_shift_turn_type == TURN_TYPE.STOP_ROTATE_ON_MOVE_STOP then
+-    self:clear_turn_dir()
+-  end
+-  if self.v_shift_notify_type == NOTIFY_TYPE.ON_STOP then
+-    BehaviorMgr:call_behavior_fun(self.v_char, BehaviorMgr.EVENTS.ON_SKILL_SHIFT_CHANGE, self.skill_id, true)
+-  end
+-  self.v_shift_turn_type = nil
+-  self.v_shift_notify_type = nil
+-  self.v_pause_turn_dir = nil
+   self.v_char.role_move_ctrl:set_move_by_skill(false)
+ end
+ 
+chunk: manager/fight/skill_define.lua
+targets: global ios
+@@
+   BEHIT_ABORT = 2,
+   BOTH_ABORT = 3
+ }
+-M.TURN_TYPE = {
+-  NONE = 0,
+-  TO_TARGET_TRACK_ALWAYS = 1,
+-  STOP_ROTATE_ON_MOVE_STOP = 2,
+-  PAUSE_ROTATE_ON_MOVE_PAUSE = 3
+-}
+-M.NOTIFY_TYPE = {
+-  NONE = 0,
+-  ON_STOP = 1,
+-  ON_PAUSE_AND_STOP = 2
+-}
+ return M
+ 
+chunk: manager/magic/magic_param.lua
+targets: global ios
+@@ M:_init
+     self.owner_skill_id = owner_missile:get_skill_id()
+   end
+   self.not_send_msg = not_send_msg
+-  self.is_destroy = false
+ end
+ 
+ function M:on_destroy()
+-  self.is_destroy = true
+   self.magic_id = nil
+   self.attacker = nil
+   self.owner_missile = nil
+chunk: manager/magic/magic_reporter.lua
+targets: global ios
+@@ M:add_magic_start
+   if Util.is_client_only() then
+     return
+   end
+-  if magic_info and magic_info.is_destroy then
+-    Log.Errorf("magic report error, magic is destroy, owner id:%s, attacker id:%s  %s", char.id, attacker.id, debug.traceback())
+-    return
+-  end
+   local magic_type = logic_cfg.type
+   local attacker_uuid = assert(attacker.uuid)
+   local target_uuid = assert(char.uuid)
+chunk: manager/scene/scene_logic.lua
+targets: global ios
+@@ M:is_need_open_fail_win
+ 
+ function M:is_need_open_fail_win()
+   local fight_type = TowerMgr:get_fight_type()
+-  if fight_type == CommonDefine.CHALLENGE_TYPE.WEEK_ACTY_PERPARE_EPI or fight_type == CommonDefine.CHALLENGE_TYPE.WEEK_ACTY_PVP_EPI or fight_type == CommonDefine.CHALLENGE_TYPE.ACTIVITY_PONDER then
++  if fight_type == CommonDefine.CHALLENGE_TYPE.WEEK_ACTY_PERPARE_EPI or fight_type == CommonDefine.CHALLENGE_TYPE.WEEK_ACTY_PVP_EPI then
+     return true
+   end
+   return false
+@@ M:play_scene_timeline
+     self.v_scene_normal_timeline_list[timeline_name] = scene_timeline_player
+     scene_timeline_player:PlayTimeline(timeline_name, function(timeline_path)
+       self.v_scene_normal_timeline_list[timeline_name] = nil
+-      if Network:is_can_c2gs_call_scene() then
+-        SceneMgr:c2gs_call_scene(BehaviorMgr.EVENTS.ON_TIMELINE_END, timeline_path)
+-      end
++      SceneMgr:c2gs_call_scene(BehaviorMgr.EVENTS.ON_TIMELINE_END, timeline_path)
+       BehaviorMgr:call_scene_logic_event_fun(BehaviorMgr.EVENTS.ON_TIMELINE_END, timeline_path)
+     end)
+     if self.v_cache_timeline_speed[timeline_name] then
+chunk: manager/sdk/base_sdk_mgr.lua
+targets: cn ios
+@@ M:is_use_sdk
+ end
+ 
+ function M:is_use_sdk()
+-  if UNITY_EDITOR then
+-    return false
+-  end
+-  if GAME_RELEASE and not PUBLISH_GM then
+-    return true
+-  end
+-  return self.v_is_use_sdk
++  return false
+ end
+ 
+ function M:set_is_use_sdk(is_use_sdk)
+chunk: manager/utility/cinemachine.lua
+targets: global ios
+@@ M:decrease_closeup_camera_priority
+   ct_transform:SetEulerY(char:get_dir())
+ end
+ 
+-function M:decrease_closeup_camera_priority()
+-  if self.v_now_ct and self.v_now_ct.vcamera then
+-    self.v_now_ct.vcamera.Priority = 50
+-  end
+-end
+-
+ return M
+ 
+chunk: network/network.lua
+targets: global ios
+@@ M:is_can_c2gs_call_scene
+   end
+ end
+ 
+-function M:is_can_c2gs_call_scene()
+-  return Network:is_connected() and Network:is_fs_connected() and Network:is_fs_connected():get_is_forward()
+-end
+-
+ function M:register_cb(proto_name, callback, is_show_debug)
+   self.v_notify_pool[proto_name] = callback
+   if nil == is_show_debug or true == is_show_debug then
+chunk: obj/act/act_effect_ctl_new.lua
+targets: global ios
+@@ M:play_attach_effect
+             table.insert(effect_owner_list, bind_target_name_list[i])
+             table.insert(effect_active_state, active_state_list[i])
+           end
+-        end
+-        if not role_go then
+-          Log.Error("role_go\228\184\186\231\169\186:" .. effect_param.prefab_name)
+         end
+         timeline_helper:BindingRes(self.v_char.model_cfg.ModelPath, role_go.gameObject, raw_obj_list)
+         local attach_point_com = role_go:GetComponent(typeof(CS.AttachPoint))
+chunk: ui/asset_bar/asset_bar.lua
+targets: global ios
+@@ M:_register_exist_auto_template
+ end
+ 
+ function M:_register_exist_auto_template()
+-  self.template_key = string.format("ASSET_BAR_%s_%s", self.v_ui, self.v_ui.v_ui_name or "")
++  self.template_key = string.format("ASSET_BAR_%s", self.v_ui)
+   self.v_ui:register_exist_auto_template(self.template_key, self.asset_item, self.v_asset_bar)
+ end
+ 
+chunk: ui/model_rt_view/model_rt_view_new.lua
+targets: global ios
+@@ M:set_visible
+   if is_on and self.v_gameobj then
+     self:set_all_character_mat(self.v_gameobj, true)
+     if self:get_is_signboard() then
+-      MsgGame:mq_publish2(Const.MSG_ON_LIGHT_DATA_INDEX_UPDATE)
++      self:set_model_color_msg()
+     end
+   end
+   if not is_on and self.v_mat_tween then
+@@ M:set_model_color
+     local idx = FashionMgr:get_scene_illumination_index()
+     local trans = trans_param
+     if 3 == idx then
+-      local blue_color = Color.New(0.8, 0.9, 1, 1)
++      local blue_color = Color.New(0.69, 0.9, 1, 1)
+       self:set_all_mat_instance(trans, function(mat)
+         mat:SetColor(ColorPropID, blue_color)
+       end)
+chunk: uimodule/activity/barbecue_game/barbecue_game_main_panel.lua
+targets: global ios
+@@ ui:ui_finish_load
+   end
+   self:register_exist_auto_template(BBQ_GAME_FOOD_ITEM_TEMP_KEY, self.v_uiobjects.FoodObj, self.v_uiobjects.TableContent)
+   self:register_exist_auto_template(BBQ_GAME_MENU_ITEM_TEMP_KEY, self.v_uiobjects.RecipeTem, self.v_uiobjects.RecipeContent)
+-  RedPointMgr:bind_redpoint(self, self.v_uiobjects.RedDot, RedEnum.BBQ_GAME_NEW_STAGE)
+-  RedPointMgr:bind_redpoint(self, self.v_uiobjects.TaskRed, RedEnum.BBQ_GAME_TASK_AWARD)
++  RedPointMgr:bind_redpoint(self, self.v_uiobjects.TaskRed, RedEnum.MUSIC_GAME_ACT_TASK)
+ end
+ 
+ function ui:ui_on_show()
+@@ ui:ui_on_show
+     self:show_main_view()
+     self:set_menu_box()
+   end
++  RedPointMgr:bind_redpoint(self, self.v_uiobjects.RedDot, RedEnum.BBQ_GAME_NEW_STAGE)
++  RedPointMgr:bind_redpoint(self, self.v_uiobjects.TaskRed, RedEnum.BBQ_GAME_TASK_AWARD)
+   self:bind_auto_mq(Const.MSG_ON_NOVICE_ACTIVITY_OPEN, self.check_close, self)
+   self:bind_auto_mq(Const.MSG_ON_BBQ_STAGE_BACK_TO_MAIN, self.show_main_view, self)
+   self:bind_auto_mq(Const.MSG_ON_BBQ_STAGE_ENTER_GAME, self.on_enter_stage, self)
+   self:bind_auto_mq(Const.MSG_ON_BBQ_SYS_UPDATE, self.update_upgrade_red, self)
+-  self:bind_auto_mq(Const.MSG_ROLE_RES_CHANGE, self.update_upgrade_red, self)
+   self:bind_auto_mq(Const.MSG_ON_HIDE_UI, self.response_hide_ui_event, self)
+   self:bind_auto_mq(Const.MSG_ON_SHOW_UI, self.response_show_ui_event, self)
+ end
+ 
+-function ui:check_close()
+-  if NoviceMgr:check_close_activity_ui(self.v_activity_id, self.v_ui_name) then
++function ui:check_close(force_close)
++  if NoviceMgr:check_close_activity_ui(self.v_activity_id, self.v_ui_name, true == force_close) then
+     self:stop_ct()
+   end
+ end
+@@ ui:show_main_view
+ end
+ 
+ function ui:show_main_view()
+-  local need_first_guide = 0 == LocalStorage:load_int(BBQ_FIRST_GUIDE_STORAGE_KEY, 0, true)
+-  if need_first_guide and GUIDE_STAGE_ID then
+-    LocalStorage:save_int(BBQ_FIRST_GUIDE_STORAGE_KEY, 1, true)
+-  end
+   self.v_uiobjects.Main:SetActiveEx(true)
+   self.v_uiobjects.CharGroup:SetActiveEx(false)
+   self.v_uiobjects.TableContent:SetActiveEx(false)
+@@ ui:enter_stage
+ end
+ 
+ function ui:enter_stage(stage_id)
+-  self.v_need_first_guide = 0 == LocalStorage:load_int(BBQ_FIRST_GUIDE_STORAGE_KEY, 0, true)
+   local stage_cfg = ShareRes.create("activity.barbecue_stall_episode", stage_id)
+   self.v_stage_id = stage_id
+   self.v_stage_cfg = stage_cfg
+@@ ui:get_free_dish_idx
+     self.v_dish_pool[free_dish_idx] = item
+   end
+   self.v_free_dish[free_dish_idx] = nil
+-  for _, idx in ipairs(self.v_active_dish_idx_list) do
+-    if free_dish_idx == idx then
+-      return self:get_free_dish_idx()
+-    end
+-  end
+   return free_dish_idx
+ end
+ 
+chunk: uimodule/activity/barbecue_game/barbecue_game_result_tips.lua
+targets: global ios
+@@ ui:on_click_lock
+   self:ui_hide()
+ end
+ 
+-function ui:on_click_lock()
+-  if self.v_lock_tips then
+-    Util.show_message_tip(self.v_lock_tips)
+-  end
++function ui:ui_finish_load()
+ end
+ 
+ function ui:ui_finish_load()
+@@ ui:ui_finish_load
+     self:ui_hide()
+   end)
+   self:set_button("BtnLock", function()
+-    self:on_click_lock()
++    Util.show_message_tip(LanguageMgr:get_code_text("201"))
+   end)
+   self:set_button("BtnRestart", function()
+     UIMgr:try_get_visible_ui("barbecue_game_main_panel"):enter_stage(self.v_stage_id)
+@@ ui:ui_on_show
+   self.v_uiobjects.BtnRestart:SetActiveEx(not is_success)
+   self.v_uiobjects.Success:SetActiveEx(is_success)
+   self.v_uiobjects.Fail:SetActiveEx(not is_success)
+-  self.v_uiobjects.BtnContinue:SetActiveEx(is_success and is_unlock)
++  self.v_uiobjects.BtnContinue:SetActiveEx(is_success and self.v_next_stage_id ~= nil)
+   self.v_uiobjects.BtnLock:SetActiveEx(is_success and next_stage_data and not is_unlock)
+-  local tips
+-  if is_success and next_stage_data then
+-    if next_stage_data.is_lock then
+-      local next_stage_cfg = ShareRes.create("activity.barbecue_stall_episode", self.v_next_stage_id)
+-      local start_time = next_stage_cfg.StartTime and Date.get_time_stamp_by_scheme_id(next_stage_cfg.StartTime) or 0
+-      local now_time = Date.server_time()
+-      local remain_time = start_time - now_time
+-      if remain_time > 86400 then
+-        tips = string.format(LanguageMgr:get_code_text("814"), math.ceil(remain_time / 86400))
+-      elseif remain_time > 3600 then
+-        tips = string.format(LanguageMgr:get_code_text("1117"), math.ceil(remain_time / 3600))
+-      else
+-        remain_time = remain_time > 0 and remain_time or 1
+-        tips = string.format(LanguageMgr:get_code_text("1118"), math.ceil(remain_time / 60))
+-      end
+-    elseif not next_stage_data.is_challenge then
+-      tips = LanguageMgr:get_code_text("919")
+-    end
+-  end
+-  self.v_lock_tips = tips
+ end
+ 
+ return ui
+chunk: uimodule/activity/barbecue_game/barbecue_game_stage_item.lua
+targets: global ios
+@@ ui:refresh_view
+     local remain_time = start_time - now_time
+     if remain_time > 86400 then
+       self.v_uicompents.LockTipsTxt_txt.text = string.format(LanguageMgr:get_code_text("814"), math.ceil(remain_time / 86400))
+-    elseif remain_time > 3600 then
+-      self.v_uicompents.LockTipsTxt_txt.text = string.format(LanguageMgr:get_code_text("1117"), math.ceil(remain_time / 3600))
+     else
+-      remain_time = remain_time > 0 and remain_time or 1
+-      self.v_uicompents.LockTipsTxt_txt.text = string.format(LanguageMgr:get_code_text("1118"), math.ceil(remain_time / 60))
++      self.v_uicompents.LockTipsTxt_txt.text = string.format(LanguageMgr:get_code_text("815"), math.ceil(remain_time / 3600))
+     end
+   elseif not condition_open then
+     self.v_uicompents.LockTipsTxt_txt.text = LanguageMgr:get_code_text("919")
+chunk: uimodule/activity/barbecue_game/barbecue_game_stage_panel.lua
+targets: global ios
+@@ ui:check_close
+   self:bind_auto_mq(Const.MSG_ON_NOVICE_ACTIVITY_OPEN, self.check_close, self)
+ end
+ 
+-function ui:check_close()
+-  NoviceMgr:check_close_activity_ui(self.v_activity_id, self.v_ui_name, true)
++function ui:check_close(force_close)
++  NoviceMgr:check_close_activity_ui(self.v_activity_id, self.v_ui_name, true == force_close)
+ end
+ 
+ function ui:ui_on_hide()
+chunk: uimodule/activity/barbecue_game/barbecue_game_upgrade_item.lua
+targets: global ios
+@@ ui:set_data
+   Util.set_color(self.v_uicompents.Now_txt, color)
+   Util.set_color(self.v_uicompents.split_txt, color)
+   Util.set_color(self.v_uicompents.Need_txt, color)
+-  self.v_uicompents.CtTaskDone_img.fillAmount = data.is_finish and 1 or own_num / cfg.CostCount
++  self.v_uicompents.CtTaskDone_img.fillAmount = own_num / cfg.CostCount
+   local icon_path = UtilUI.get_item_images(cfg.CostItem)
+   ResMgr:load_set_icon(self.v_uicompents.UpgradeItem_img, icon_path)
+ end
+chunk: uimodule/activity/barbecue_game/barbecue_material_content.lua
+targets: global ios
+@@ ui:set_data
+   self.v_material_id = material_cfg.Id
+   self.v_cfg = material_cfg
+   self.v_limit_sys_id = material_cfg.LimitSysId
+-  self.v_output_sys_id = material_cfg.OutputSysId
+   self:reset_ui()
+ end
+ 
+@@ ui:on_upgrade
+   end
+ end
+ 
+-function ui:on_upgrade()
+-  if not self.v_limit_sys_id then
++function ui:on_upgrade(msg)
++  if not self.v_limit_sys_id or self.v_cfg.LimitSysId ~= msg.mm_x then
+     return
+   end
+   self:reset_limit_num()
+@@ ui:on_try_move_mat_to_content
+   if not self.v_current_num or self.v_current_num >= self.v_max_num then
+     return false
+   end
+-  local current_num = self.v_current_num + BarbecueGameMgr:get_val_by_sys_id(self.v_output_sys_id)
+-  self.v_current_num = current_num > self.v_max_num and self.v_max_num or current_num
++  self.v_current_num = self.v_current_num + 1
+   self:refresh_child_objs()
+   local _msg = MsgGame:mq_publish2(Const.MSG_BBQ_MATERIAL_MOVE_TO_CONTENT)
+   _msg.mm_x = self.v_material_id
+chunk: uimodule/activity/barbecue_game/barbecue_material_produce.lua
+targets: global ios
+@@ ui:on_upgrade
+   self:try_move_mat_to_content()
+ end
+ 
+-function ui:on_upgrade()
+-  if not self.v_duration_sys_id then
++function ui:on_upgrade(msg)
++  if not self.v_duration_sys_id or self.v_duration_sys_id ~= msg.mm_x then
+     return
+   end
+   self.v_duration_second = BarbecueGameMgr:get_val_by_sys_id(self.v_duration_sys_id)
+chunk: uimodule/activity/fish_game/fish_game_battle.lua
+targets: global ios
+@@ ui:ui_on_hide
+ end
+ 
+ function ui:ui_on_hide()
+-  local stage_ui = UIMgr:try_get_visible_ui("fish_game_stage")
+-  if stage_ui then
+-    stage_ui:check_close()
+-  end
+ end
+ 
+ function ui:ui_on_destroy()
+@@ ui:update_normalstate_item
+ end
+ 
+ function ui:update_normalstate_item(data, delta_time)
+-  CSHelper.SetRectTransLocalRot(data.cur_item_rect.component, 0, 0, 0)
+-  CSHelper.SetRectTransLocalRot(data.cur_use_item_rect.component, 0, 0, 0)
++  CSHelper.SetRectTransLocalRot(data.cur_item_rect, 0, 0, 0)
++  CSHelper.SetRectTransLocalRot(data.cur_use_item_rect, 0, 0, 0)
+   if data.item_detail.MoveSpeed <= 0 then
+     return
+   end
+chunk: uimodule/activity/fish_game/fish_game_stage.lua
+targets: global ios
+@@ ui:ui_on_show
+   self.v_stage_view:refresh_data(self.v_stage_list_cfg)
+   self:bind_auto_mq(Const.ON_FISH_GAME_REFRESH, self.refresh_epi, self)
+   self:bind_auto_mq(Const.MSG_ON_TASK_UPDATE, self.refresh_task_red, self)
+-  self:bind_auto_mq(Const.MSG_ON_NOVICE_ACTIVITY_OPEN, self.check_close2, self)
++  self:bind_auto_mq(Const.MSG_ON_NOVICE_ACTIVITY_OPEN, self.check_close, self)
+   self:refresh_task_red()
+ end
+ 
+@@ ui:_set_time
+       self:update_red_state()
+     else
+       self.v_is_end = true
+-      self:clear_reset_timer()
++      if self:visible() then
++        self:clear_reset_timer()
++        
++        local function confirmCb()
++          if self:visible() then
++            self:ui_hide()
++          end
++        end
++        
++        Util.show_notify_popup_message(confirmCb, LanguageMgr:get_code_text("472"), nil, LanguageMgr:get_code_text("3"), nil, nil, true)
++      end
+     end
+   end)
+ end
+@@ ui:check_close2
+   NoviceMgr:check_close_activity_ui(self.v_activity_id, self.v_ui_name, false, true)
+ end
+ 
+-function ui:check_close2()
+-  if UIMgr:try_get_visible_ui("fish_game_battle") then
+-    return
+-  end
+-  NoviceMgr:check_close_activity_ui(self.v_activity_id, self.v_ui_name, false, true)
+-end
+-
+ return ui
+ 
+chunk: uimodule/activity/maze_game/ui_maze_game_battle_tips.lua
+targets: global ios
+@@ ui:on_click_BtnStart
+ local ui = Util.create_child_mt(Base)
+ 
+ function ui:on_click_BtnStart()
++  local battle_param = NoviceMgr.ponder_maze_mgr:get_battle_pass_id(self.v_point_id, self.v_node_id)
++  local activity_id = NoviceMgr.ponder_maze_mgr:get_game_param()
++  local point_id, node_id, event_id, option_id = NoviceMgr.ponder_maze_mgr:get_battke_param()
++  UIMgr:get_ui("team"):ui_show(nil, self.v_point_id, Config.CommonDefine.CHALLENGE_TYPE.ACTIVITY_PONDER, nil, nil, nil, {activity_id, battle_param})
++  UIMgr:set_main_scene_after_load_ui("ui_maze_game_event", activity_id, point_id, node_id, event_id, option_id, true)
+   self:ui_hide()
+-  NoviceMgr.ponder_maze_mgr:start_battle()
+ end
+ 
+ function ui:ui_finish_load()
+chunk: uimodule/activity/maze_game/ui_maze_game_main_item.lua
+targets: global ios
+@@ ui:on_click_btn
+ 
+ function ui:on_click_btn()
+   if self.v_unlock_str then
+-    Util.show_message_tip(self.v_uicompents.Time_txt.text .. LanguageMgr:get_code_text("819"))
++    Util.show_message_tip(self.v_unlock_str .. LanguageMgr:get_code_text("819"))
+     return
+   end
+   self:close_red()
+@@ ui:set_data
+ end
+ 
+ function ui:set_data(activity_id, point_id)
+-  self:clear_timer()
+   self.v_activity_id = activity_id
+   self.v_point_id = point_id
+   self:refresh_data()
+@@ ui:refresh_data
+     remain_lock_time = unlock_time and unlock_time - server_time
+     self.v_unlock_str = nil
+     if in_lock_time then
+-      self.v_unlock_str = Date.get_time_format_7(remain_lock_time)
+-      self:add_timer(remain_lock_time)
++      self.v_unlock_str = Date.get_time_desc2(remain_lock_time)
+     elseif is_lock then
+       local pre_point_cfg = ShareRes.get_ponder_maze_point_cfg(point_cfg.PrePoint)
+-      self.v_unlock_str = LanguageMgr:get_code_text("1105") .. pre_point_cfg.Name
++      self.v_unlock_str = "\233\128\154\229\133\179" .. pre_point_cfg.Name
+     end
+     self.v_uicompents.Time_txt.text = self.v_unlock_str
+     local content_root = point_cfg.UsePosUp and self.v_uicompents.PosUp_rect or self.v_uicompents.PosDown_rect
+@@ ui:ui_on_hide
+ end
+ 
+ function ui:ui_on_hide()
+-  self:clear_timer()
+-end
+-
+-function ui:add_timer(remain_lock_time)
+-  self.v_timer = Global.ct_timer:add_timer("ui_maze_game_main_item_timer_" .. self.v_point_id, remain_lock_time, function(result_time)
+-    self.v_uicompents.Time_txt.text = Date.get_time_format_7(result_time)
+-    if result_time <= 0 then
+-      self:clear_timer()
+-      self.v_parent_ui:refresh_view()
+-    end
+-  end)
+-end
+-
+-function ui:clear_timer()
+-  if not self.v_timer then
+-    return
+-  end
+-  Global.ct_timer:remove_timer(self.v_timer)
+-  self.v_timer = nil
+ end
+ 
+ function ui:ui_on_destroy()
+chunk: uimodule/activity/maze_game/ui_maze_game_settle_tips.lua
+targets: global ios
+@@ ui:ui_on_show
+   end)
+ end
+ 
+-function ui:ui_on_show(ponder_id, activity_id, close_callback)
++function ui:ui_on_show(ponder_id)
+   self.v_only_show = nil ~= ponder_id
+-  self.v_activity_id = activity_id
+-  if not ponder_id then
+-    local temp_ponder_id = NoviceMgr:get_maze_game_settle_tips_ponder_id()
+-    ponder_id = 0 ~= temp_ponder_id and temp_ponder_id or nil
+-  end
+-  if not ponder_id and NoviceMgr.ponder_maze_mgr then
+-    ponder_id = NoviceMgr.ponder_maze_mgr:get_ponder_result()
+-  end
+   self:refresh_view(ponder_id)
+-  self.v_close_callback = close_callback
+-  NoviceMgr:set_is_need_show_maze_game_settle_tips(false)
+-  NoviceMgr:set_maze_game_settle_tips_ponder_id(0)
+ end
+ 
+ function ui:ui_on_hide()
+   self.v_only_show = false
+-  if self.v_close_callback then
+-    self.v_close_callback()
+-    self.v_close_callback = nil
+-  end
+ end
+ 
+ function ui:ui_on_destroy()
+ end
+ 
++local TRIGGER_TYPE = {
++  DEFAULT_UNLOCK = 1,
++  PONDER_UNLOCK = 2,
++  POINT_UNLOCK = 3
++}
++local TYPE2_STORY_FIRST_PLAY_KEY = "TYPE2_STORY_FIRST_PLAY_KEY"
++local LocalStorage = require("utils.localstorage")
++
+ function ui:refresh_view(ponder_id)
++  ponder_id = self.v_only_show and ponder_id or NoviceMgr.ponder_maze_mgr and NoviceMgr.ponder_maze_mgr:get_ponder_result()
+   if ponder_id then
+     local ponder_cfg = ShareRes.get_ponder_cfg(ponder_id)
+     self.v_uicompents.AnswerDesc_txt.text = ponder_cfg.Desc
+     self.v_uicompents.AnswerName_txt.text = ponder_cfg.Name
+     ResMgr:load_set_icon(self.v_uicompents.AnswerIcon_img, ponder_cfg.IconPath)
+-    self.v_uiobjects.BtnReStart:SetActive(false)
+-    self.v_uiobjects.TitleDef:SetActive(false)
+-    self.v_uiobjects.Button:SetActive(false)
+-    self.v_uiobjects.TitleSuc:SetActive(not self.v_only_show)
++    if self.v_only_show then
++      self.v_uiobjects.TitleDef:SetActive(false)
++      self.v_uiobjects.TitleSuc:SetActive(false)
++    else
++      local is_victory = NoviceMgr.ponder_maze_mgr:is_game_victory()
++      self.v_uiobjects.BtnReStart:SetActive(not is_victory)
++      self.v_uiobjects.TitleDef:SetActive(not is_victory)
++      self.v_uiobjects.TitleSuc:SetActive(is_victory)
++    end
++    self.v_uiobjects.Button:SetActive(not self.v_only_show)
+   end
+   if not self.v_only_show then
+-    local cfg_list = ShareRes.get_ponder_maze_story_cfg()
+-    for story_id, cfg in pairs(cfg_list) do
+-      if NoviceMgr:get_maze_game_story_state(story_id) == Config.CommonDefine.MAZE_GAME_STORY_STATE.NO_PLAY then
+-        if cfg.StoryType == Config.CommonDefine.MAZE_GAME_TRIGGER_TYPE.PONDER_UNLOCK and cfg.Param[1] == ponder_id then
+-          NoviceMgr:set_maze_game_story_state(story_id, Config.CommonDefine.MAZE_GAME_STORY_STATE.NEED_PLAY)
+-        elseif cfg.StoryType == Config.CommonDefine.MAZE_GAME_TRIGGER_TYPE.POINT_UNLOCK then
++    local cfgs = ShareRes.get_ponder_maze_story_cfg()
++    for story_id, cfg in pairs(cfgs) do
++      if 0 == LocalStorage:load_int(TYPE2_STORY_FIRST_PLAY_KEY .. story_id, 0, true) then
++        if cfg.StoryType == TRIGGER_TYPE.PONDER_UNLOCK and cfg.Param[1] == ponder_id then
++          StoryMgr:on_start(story_id)
++          LocalStorage:save_int(TYPE2_STORY_FIRST_PLAY_KEY .. story_id, 1, true)
++          break
++        elseif cfg.StoryType == TRIGGER_TYPE.POINT_UNLOCK then
+           local pass_all_point = true
+-          if not self.v_activity_id then
+-            self.v_activity_id = NoviceMgr.ponder_maze_mgr:get_game_param()
+-          end
++          local activity_id = NoviceMgr.ponder_maze_mgr:get_game_param()
+           for key, point_id in pairs(cfg.Param) do
+-            if not NoviceMgr:get_ponder_maze_point_is_comp(self.v_activity_id, point_id) then
++            if not NoviceMgr:get_ponder_maze_point_is_comp(activity_id, point_id) then
+               pass_all_point = false
++              break
+             end
+           end
+           if pass_all_point then
+-            NoviceMgr:set_maze_game_story_state(story_id, Config.CommonDefine.MAZE_GAME_STORY_STATE.NEED_PLAY)
++            StoryMgr:on_start(story_id)
++            LocalStorage:save_int(TYPE2_STORY_FIRST_PLAY_KEY .. story_id, 1, true)
++            break
+           end
+         end
+       end
+chunk: uimodule/activity/maze_game/ui_maze_game_start.lua
+targets: global ios
+@@ ui:ui_on_show
+   self.v_point_cfg = ShareRes.get_ponder_maze_point_cfg(self.v_point_id)
+   self.v_map_id = self.v_point_cfg.MapID
+   self:refresh_view()
+-  self:bind_auto_mq(Const.MSG_ON_NOVICE_ACTIVITY_OPEN, self.check_close, self)
+ end
+ 
+ function ui:ui_on_hide()
+@@ ui:check_close
+   return self.v_activity_id, self.v_point_id
+ end
+ 
+-function ui:check_close()
+-  NoviceMgr:check_close_activity_ui(self.v_activity_id, self.v_ui_name, false, true)
+-end
+-
+ return ui
+ 
+chunk: uimodule/activity/maze_game/ui_maze_game_task_item.lua
+targets: global ios
+@@
+ local Base = require("ui.uiobject")
+ local ui = Util.create_child_mt(Base)
+ local TASK_CONFIG = require("gamelogic.task.task_config")
+-local TaskState = Config.CommonDefine.TaskState
+ local TASK_STATE = TASK_CONFIG.TASK_STATE
+ local Math = require("base.mathx")
+ 
+@@ ui:refresh_task_item
+   local objs = self.v_uiobjects
+   local name_txt = coms.CtTitle_txt
+   name_txt.text = task_cfg.Name
+-  local is_receive = task_data.state == TaskState.Complete
++  local is_receive = task_data.state == TASK_STATE.receive
+   local desc_txt = coms.CtContent_txt
+   desc_txt.text = task_cfg.Desc
++  local color = STATE_TO_COLOR[is_receive]
++  Util.set_color(desc_txt, color)
+   local progress_list = task_data.progress
+   local progress = progress_list and #progress_list > 0 and progress_list[1].progress or 0
+   local max = condition_cfg.Value
+@@ ui:refresh_task_get_state
+   slider_img.fillAmount = (condition_progress or 0) / condition_cfg.Value
+   local get_state = task_data.state
+   local btn_obj = objs.CtGet
+-  btn_obj:SetActive(get_state == TaskState.Complete)
++  btn_obj:SetActive(get_state == TASK_STATE.receive)
+   local mask = objs.FinishMask
+-  mask:SetActive(get_state == TaskState.GotAward)
++  mask:SetActive(get_state == TASK_STATE.received)
+   local now_obj = objs.NowText
+-  now_obj:SetActive(get_state == TaskState.Accept and not show_jump)
++  now_obj:SetActive(get_state == TASK_STATE.none and not show_jump)
+   local jump_btn_obj = objs.CtJump
+   if jump_btn_obj then
+-    jump_btn_obj:SetActive(get_state == TaskState.Accept and show_jump)
++    jump_btn_obj:SetActive(get_state == TASK_STATE.none and show_jump)
+   end
+   local suc_obj = objs.FinishText
+-  suc_obj:SetActive(get_state == TaskState.GotAward)
++  suc_obj:SetActive(get_state == TASK_STATE.received)
+   local bg = objs.Bg
+-  bg:SetActive(get_state == TaskState.Accept)
++  bg:SetActive(get_state == TASK_STATE.none or get_state == TASK_STATE.received)
+   local BgComplete_ = objs.BgComplete
+-  BgComplete_:SetActive(get_state == TaskState.Accept or get_state == TaskState.Complete)
++  BgComplete_:SetActive(get_state == TASK_STATE.none or get_state == TASK_STATE.received)
+   local complete_img = objs.TaskComplete
+-  complete_img:SetActive(get_state == TaskState.GotAward)
++  complete_img:SetActive(get_state == TASK_STATE.received)
+   local finish = objs.FinishMask
+   finish:SetActive(false)
+-  if get_state == TaskState.GotAward then
++  if get_state == TASK_STATE.received then
+     finish:SetActive(true)
+     btn_obj:SetActive(false)
+   end
+@@ ui:refresh_award
+     local icon = Util.get_image("CiItemIcon", award_ui.transform)
+     self:update_item_img(icon, icon_path)
+     local mask = self:get_child_gameobj("Mask_", award_ui)
+-    mask.gameObject:SetActive(state == TaskState.GotAward)
++    mask.gameObject:SetActive(state == TASK_STATE.received)
+     local amount_txt = Util.get_text("AmoBg/CiItemAmount", award_ui)
+     amount_txt.text = data[2]
+     self:set_button_listener(Util.get_button(nil, award_ui), function()
+chunk: uimodule/activity/maze_game/ui_maze_game_view.lua
+targets: global ios
+@@ sure_cb
+     UIMgr:try_show_ui("ui_maze_game_main", nil, self.v_activity_id)
+   end
+   
+-  if self.v_all_finish then
+-    sure_cb()
+-    return
+-  end
+-  Util.show_conform_tip(LanguageMgr:get_code_text("1107"), LanguageMgr:get_code_text("58"), LanguageMgr:get_code_text("3"), nil, sure_cb)
++  Util.show_conform_tip("\233\128\128\229\135\186\229\144\142\229\189\147\229\137\141\232\191\155\229\186\166\229\176\134\233\135\141\229\136\182\239\188\140\230\152\175\229\144\166\233\128\128\229\135\186\239\188\159", LanguageMgr:get_code_text("58"), LanguageMgr:get_code_text("3"), nil, sure_cb)
+ end
+ 
+ function ui:on_click_BtnMain()
+@@ sure_cb
+     NoviceMgr:stop_ponder_maze_game()
+   end
+   
+-  if self.v_all_finish then
+-    sure_cb()
+-    return
+-  end
+-  Util.show_conform_tip(LanguageMgr:get_code_text("1107"), LanguageMgr:get_code_text("58"), LanguageMgr:get_code_text("3"), nil, sure_cb)
++  Util.show_conform_tip("\233\128\128\229\135\186\229\144\142\229\189\147\229\137\141\232\191\155\229\186\166\229\176\134\233\135\141\229\136\182\239\188\140\230\152\175\229\144\166\233\128\128\229\135\186\239\188\159", LanguageMgr:get_code_text("58"), LanguageMgr:get_code_text("3"), nil, sure_cb)
+ end
+ 
+ function ui:on_ponder_maze_game_node_update()
+@@ ui:ui_on_show
+ end
+ 
+ function ui:ui_on_show()
+-  UIMgr:remove_stace_by_ui_name("ui_maze_game_event")
++  self:bind_auto_mq(Const.ON_PONDER_MAZE_NODE_UPDATE, self.on_ponder_maze_game_node_update, self)
++  self:bind_auto_mq(Const.ON_PONDER_MAZE_ITEM_UPDATE, self.on_ponder_maze_game_thought_update, self)
++  self:bind_auto_mq(Const.ON_PONDER_MAZE_RESTART, self.on_ponder_maze_restart, self)
+   self.v_activity_id, self.v_point_id = NoviceMgr.ponder_maze_mgr:get_game_param()
+-  local is_active = NoviceMgr:get_novice_activity_active(self.v_activity_id)
+-  if not is_active then
+-    UIMgr:go_to_main()
+-    return
+-  end
+   self.v_point_cfg = ShareRes.get_ponder_maze_point_cfg(self.v_point_id)
+   self.v_map_id = self.v_point_cfg.MapID
+   self:refresh_view()
+-  NoviceMgr:check_maze_game_tips_and_story(self.v_activity_id)
+-  self:bind_auto_mq(Const.ON_PONDER_MAZE_NODE_UPDATE, self.on_ponder_maze_game_node_update, self)
+-  self:bind_auto_mq(Const.ON_PONDER_MAZE_ITEM_UPDATE, self.on_ponder_maze_game_thought_update, self)
+-  self:bind_auto_mq(Const.ON_PONDER_MAZE_RESTART, self.on_ponder_maze_restart, self)
+-  self:bind_auto_mq(Const.MSG_ON_NOVICE_ACTIVITY_OPEN, self.check_close, self)
+ end
+ 
+ function ui:ui_on_hide()
+@@ ui:refresh_thought_and_clue
+ function ui:refresh_thought_and_clue()
+   local map_cfg = ShareRes.get_ponder_maze_map_cfg(self.v_map_id)
+   self.v_uicompents.Content_rect:SetSizeDeltaA(map_cfg.MapSize[1], map_cfg.MapSize[2])
+-  self.v_all_finish = true
+   for i = 1, 3 do
+     local clue_obj = self.v_uiobjects["Clue" .. i]
+     local clue_id = map_cfg.TargetClue[i]
+@@ ui:refresh_thought_and_clue
+       local clue_num_txt = self:get_text("NumText", clue_obj)
+       local clue_cfg = ShareRes.get_ponder_maze_clue_cfg(clue_id)
+       clue_txt.text = clue_cfg.Name
+-      local curr_count = NoviceMgr.ponder_maze_mgr:get_clue_count(clue_id)
+-      local total_count = map_cfg.ClueCount[i] or 0
+-      clue_num_txt.text = curr_count .. "/" .. total_count
+-      if self.v_all_finish and curr_count < total_count then
+-        self.v_all_finish = false
+-      end
++      clue_num_txt.text = NoviceMgr.ponder_maze_mgr:get_clue_count(clue_id) .. "/" .. (map_cfg.ClueCount[i] or 0)
+     else
+       clue_obj:SetActive(false)
+     end
+@@ ui:create_line
+ function ui:create_line(node_id, pre_node_id, is_active)
+   local temp_key = node_id .. pre_node_id
+   if self.v_line_obj_temp[temp_key] then
+-    if is_active then
+-      self.v_line_obj_temp[temp_key]:SetActive(is_active)
+-      local active_obj = self:get_child_gameobj("Active", self.v_line_obj_temp[temp_key])
+-      if active_obj then
+-        active_obj:SetActive(true == is_active)
+-      end
+-    end
++    Log.Errorf("\229\173\152\229\156\168\233\135\141\229\164\141\232\191\158\231\186\191\232\138\130\231\130\185\239\188\140\232\175\183\230\163\128\230\159\165\232\167\163\233\148\129\229\133\179\231\179\187\230\152\175\229\144\166\230\173\163\231\161\174 \229\189\147\229\137\141\232\138\130\231\130\185\239\188\154%s \229\144\142\231\189\174\232\138\130\231\130\185\239\188\154 %s", node_id, pre_node_id, debug.traceback())
+     return
+   end
++  self.v_line_obj_temp[temp_key] = true
++  self.v_line_obj_temp[pre_node_id .. node_id] = true
+   local node_cfg = ShareRes.get_ponder_maze_node_cfg(node_id)
+   local pre_node_cfg = ShareRes.get_ponder_maze_node_cfg(pre_node_id)
+   local node_pos = node_cfg.Position
+@@ ui:create_line
+   if active_obj then
+     active_obj:SetActive(true == is_active)
+   end
+-  self.v_line_obj_temp[temp_key] = line_obj
+-  self.v_line_obj_temp[pre_node_id .. node_id] = line_obj
+ end
+ 
+ function ui:create_node(node_id)
+@@ ui:create_node
+   local event_cfg = ShareRes.get_ponder_maze_node_event_cfg(node_cfg.Event)
+   local icon_path, event_icon_path
+   local is_active = NoviceMgr.ponder_maze_mgr:get_node_active_state(node_id)
+-  local is_comp = NoviceMgr.ponder_maze_mgr:get_node_comp_state(node_id)
+   if 1 == node_cfg.NodeType then
+     node_obj = self.v_uiobjects.Start
+   elseif 2 == node_cfg.NodeType then
+@@ ui:create_node
+     local name_txt = self:get_text("ClueName_", node_obj)
+     local clue_cfg = ShareRes.get_ponder_maze_clue_cfg(node_cfg.RelevantClue)
+     name_txt.text = clue_cfg.Name
+-    local color_str = is_active and "EDDA84" or "AE9577"
+-    Util.set_color(name_txt, color_str)
+     local active = self:get_child_gameobj("Active", node_obj)
+     active:SetActive(is_active)
+   end
+@@ ui:create_node
+     end)
+   end
+   if mask then
+-    mask:SetActive(not is_comp)
++    mask:SetActive(not is_active)
+   end
+ end
+ 
+@@ ui:check_close
+   return true
+ end
+ 
+-function ui:check_close()
+-  NoviceMgr:check_close_activity_ui(self.v_activity_id, self.v_ui_name, false, true)
+-end
+-
+ return ui
+ 
+chunk: uimodule/activity/minesweeper/ui_act_minesweeper.lua
+targets: global ios
+@@
+ local SaticSv = require("ui.widget.static_scroll_view")
+ local AwardTemClass = Util.create_child_mt(require("ui.uiobject"))
+ local AwardTemKey = "MINESWEEPER_AWARDTEM"
+-local LocalStorage = require("utils.localstorage")
+ local color = {16117218, 6237702}
+-local height = 168
+ 
+ function AwardTemClass:ui_finish_load()
+ end
+@@ AwardTemClass:set_data
+       receivemask:SetActiveEx(false)
+       redpoint:SetActiveEx(true)
+       Util.set_color(scorenum_txt, color[1])
+-      self.v_parent_ui:mark_acceptable(data.idx)
+     end
+   else
+     receivebg:SetActiveEx(false)
+     receivemask:SetActiveEx(false)
+     redpoint:SetActiveEx(false)
+     Util.set_color(scorenum_txt, color[2])
+-    self.v_parent_ui:mark_acceptable(data.idx)
+   end
+   local btn = Util.get_button(nil, self.v_object)
+   self:set_button_listener(btn, function()
+@@ ui:ui_finish_load
+     self:on_click_start_btn()
+   end)
+   self.v_static_sv_award = SaticSv:new(self, self.v_uiobjects.AwardList, AwardTemClass, AwardTemKey)
+-  local viewport = self.v_uiobjects.AwardList.transform.parent
+-  local viewport_rect = Util.get_rect_transform(nil, viewport)
+-  local _, h = viewport_rect:GetRectWH()
+-  self.v_viewport_height = h
+ end
+ 
+ function ui:ui_on_show()
+   self:refresh()
+   self:bind_auto_mq(Const.MSG_ON_UPDATE_MINESWEEPER_INFO, self.on_update_minesweeper_info, self)
+-  self:bind_auto_mq(Const.MSG_ON_NOVICE_ACTIVITY_OPEN, self.check_close, self)
++  Global.sound_mgr:play_ui_sound(Config.UI_SOUND_CFG.ui_act_minesweeper_UI_SOUND)
+ end
+ 
+ function ui:ui_on_hide()
+@@ ui:refresh
+ end
+ 
+ function ui:refresh()
+-  local t = LocalStorage:load_table(MineSweeperMgr.MINESWEEPER_KEY, true) or {}
+-  t[MineSweeperMgr.chapter_group_id] = 1
+-  LocalStorage:save_table(MineSweeperMgr.MINESWEEPER_KEY, t, true)
+-  MineSweeperMgr:refresh_redpoint()
+   local minesweep_chapter_info = MineSweeperMgr:get_minesweeper_chapter_info()
+   local minesweep_activity_id = MineSweeperMgr.activity_id
+   local minesweep_chapter_id = MineSweeperMgr:get_minesweeper_chapter_id()
+   local minesweeper_chapter_cfg = ShareRes.create("minesweeper.minesweeper_chapter")[minesweep_chapter_id]
+   local score_award_id = minesweeper_chapter_cfg.ScoreAwardId
+   local award_list = ShareRes.create("minesweeper.minesweeper_score_award")[score_award_id]
+-  self.v_min_idx = #award_list
+   self.v_static_sv_award:update_list(award_list)
+-  self:scroll_to_index(self.v_min_idx)
+   local activity_cfg = ShareRes.get_activity_cfg(minesweep_activity_id)
+   local remain_time = NoviceMgr:get_time_remaining(activity_cfg.TimeType, activity_cfg.StopTime, activity_cfg.OpenTime, activity_cfg.SustainTime)
+   self.v_uicompents.Time_txt.text = Date.get_time_format_7(remain_time)
+@@ ui:refresh
+   remain_time = Date.get_time_stamp_by_scheme_id(endtime_id) - Date.server_time()
+   self.v_uicompents.ChapTime_txt.text = Date.get_time_format_7(remain_time)
+   self.v_uicompents.ChapName_txt.text = minesweeper_chapter_cfg.ChapterName
+-  self.v_uicompents.LvGroupNum1_txt.text = minesweeper_chapter_cfg.LevelName
++  self.v_uicompents.LvGroupNum1_txt.text = minesweeper_chapter_cfg.LevelRangeText
+   self.v_uicompents.Title_txt.text = LanguageMgr:get_code_text("1091") .. minesweeper_chapter_cfg.LevelRangeText
+   self.v_uicompents.ScoreNum_txt.text = MineSweeperMgr:get_minesweeper_record_score()
+   local level, level_range_begin, level_range_end = MineSweeperMgr:calc_minesweeper_knowledge_level(minesweep_chapter_info.knowledge_level_score, minesweep_chapter_id, true)
+@@ ui:scroll_to_index
+   end
+ end
+ 
+-function ui:scroll_to_index(index)
+-  local list_height = #self.v_static_sv_award:get_items() * height
+-  self.v_uicompents.AwardList_rect:SetAnchoredPositionY(math.min((index - 1) * height, list_height - self.v_viewport_height))
+-end
+-
+-function ui:mark_acceptable(index)
+-  self.v_min_idx = math.min(index, self.v_min_idx)
+-end
+-
+ function ui:on_update_minesweeper_info()
+   self:refresh()
+ end
+ 
+-function ui:check_close()
+-  NoviceMgr:check_close_activity_ui(MineSweeperMgr.activity_id, self.v_ui_name, nil, true)
+-end
+-
+ return ui
+ 
+chunk: uimodule/activity/minesweeper/ui_act_minesweeper_battle.lua
+targets: global ios
+@@ ui:ui_on_update
+     end
+     local hp_cost = time_cost_tuple[index][2]
+     self.v_uicompents.TimeNum_txt.text = -hp_cost
+-    self.v_uicompents.HpNumText_txt.text = LanguageMgr:get_code_text("1119") .. hp_cost
++    self.v_uicompents.HpNumText_txt.text = "\233\128\154\229\133\179\229\144\142\228\189\147\229\138\155-" .. hp_cost
+     self.v_pre_fight_time = fight_time
+     local count_down_text = self.v_uicompents.TimeNum1_txt
+     local remain_hour = math.floor(fight_time / 3600)
+chunk: uimodule/activity/minesweeper/ui_act_minesweeper_handbook.lua
+targets: global ios
+@@ ui:ui_on_show
+ 
+ function ui:ui_on_show()
+   self:refresh()
+-  self:bind_auto_mq(Const.MSG_ON_NOVICE_ACTIVITY_OPEN, self.check_close, self)
++  Global.sound_mgr:play_ui_sound(Config.UI_SOUND_CFG.ui_act_minesweeper_handbook_UI_SOUND)
+ end
+ 
+ function ui:ui_on_hide()
+@@ ui:check_close
+   self.v_uicompents.ItemDesc_txt.text = bless_cfg.Desc
+ end
+ 
+-function ui:check_close()
+-  NoviceMgr:check_close_activity_ui(MineSweeperMgr.activity_id, self.v_ui_name, nil, true)
+-end
+-
+ return ui
+ 
+chunk: uimodule/activity/minesweeper/ui_act_minesweeper_rank.lua
+targets: global ios
+@@ MemberTemClass:set_data
+ end
+ 
+ function MemberTemClass:set_data(item_obj, data_list, index)
+-  local data_info = data_list[index]
+-  if data_info.ranking > 3 then
++  if index > 3 then
+     self.v_uiobjects.RankNumBgList:SetActiveEx(false)
+     self.v_uiobjects.RankNum:SetActiveEx(true)
+-    self.v_uicompents.RankNum_txt.text = data_info.ranking
++    self.v_uicompents.RankNum_txt.text = index
+   else
+     self.v_uiobjects.RankNumBgList:SetActiveEx(true)
+     self.v_uiobjects.RankNum:SetActiveEx(false)
+     for idx, bg_name in ipairs(index_to_bgname_map) do
+-      self.v_uiobjects[bg_name]:SetActiveEx(idx == data_info.ranking)
++      self.v_uiobjects[bg_name]:SetActiveEx(idx == index)
+     end
+   end
++  local data_info = data_list[index]
+   local snapinfo = data_info.snapinfo
+   self.v_uicompents.PlayerName_txt.text = snapinfo.name
+   self.v_uicompents.Score_txt.text = data_info.value
+@@ ui:ui_on_show
+ 
+ function ui:ui_on_show(level_range_index)
+   self:refresh(level_range_index)
+-  self:bind_auto_mq(Const.MSG_ON_UPDATE_MINESWEEPER_INFO, self.on_update_minesweeper_info, self)
+-  self:bind_auto_mq(Const.MSG_ON_NOVICE_ACTIVITY_OPEN, self.check_close, self)
++  Global.sound_mgr:play_ui_sound(Config.UI_SOUND_CFG.ui_act_minesweeper_rank_UI_SOUND)
+ end
+ 
+ function ui:ui_on_hide()
+@@ ui:refresh
+   self.v_uicompents.Lv_txt.text = minesweeper_chapter_cfg.LevelRangeText
+   local rank_list = MineSweeperMgr.minesweeper_rank_list
+   local my_rank = rank_list.my_rank
+-  local preranking = 0
+-  local prevalue = -1
+-  local samevaluecount = 1
+-  local onthelist = false
+-  local insert_index, remove_index
+-  for index, rank_data in ipairs(rank_list.rank_list) do
+-    if rank_data.value == prevalue then
+-      rank_data.ranking = preranking
+-      samevaluecount = samevaluecount + 1
+-    else
+-      preranking = preranking + samevaluecount
+-      rank_data.ranking = preranking
+-      prevalue = rank_data.value
+-      samevaluecount = 1
+-    end
+-    if not onthelist and rank_data.value == my_rank.value then
+-      insert_index = index
+-      onthelist = true
+-      my_rank.ranking = preranking
+-    end
+-    if rank_data.snapinfo.uuid == my_rank.snapinfo.uuid then
+-      remove_index = index
+-    end
+-  end
+-  if onthelist then
+-    if remove_index then
+-      table.remove(rank_list.rank_list, remove_index)
+-    end
+-    table.insert(rank_list.rank_list, insert_index, my_rank)
+-    if #rank_list.rank_list > MineSweeperMgr.minesweeper_rank_user_count then
+-      table.remove(rank_list.rank_list)
+-    end
+-  end
+   self.v_uiobjects.BestRecord:SetActiveEx(-1 ~= my_rank.rank)
+   self.v_uiobjects.NoRecord:SetActiveEx(-1 == my_rank.rank)
+   self.v_uiobjects.RankNum:SetActiveEx(-1 ~= my_rank.rank)
+@@ ui:refresh
+   if -1 ~= my_rank.rank then
+     self.v_uicompents.ScoreNum_txt.text = my_rank.value
+     self.v_uicompents.DifficultyNum_txt.text = my_rank.floor_idx
+-    self.v_uicompents.RankNum_txt.text = my_rank.ranking or my_rank.rank
++    self.v_uicompents.RankNum_txt.text = my_rank.rank
+   end
+   local player_snapinfo = my_rank.snapinfo
+   local avatar_cfg = ShareRes.create("player.player_avatar", player_snapinfo.face_id)
+   ResMgr:load_set_icon(self.v_uicompents.Profile_img, string.format(HERO_ICON_PATH, avatar_cfg.Icon))
+   self.v_uicompents.PlayerName_txt.text = player_snapinfo.name
+-  self.v_uiobjects.MemberEmptyTip:SetActiveEx(UtilTable.is_empty(rank_list.rank_list))
+   self.v_rank_loop_list:refresh_data(rank_list.rank_list)
+ end
+ 
+@@ ui:on_update_minesweeper_info
+   end)
+ end
+ 
+-function ui:on_update_minesweeper_info()
+-  self:refresh()
+-end
+-
+-function ui:check_close()
+-  NoviceMgr:check_close_activity_ui(MineSweeperMgr.activity_id, self.v_ui_name, nil, true)
+-end
+-
+ return ui
+ 
+chunk: uimodule/activity/minesweeper/ui_minesweeper_battle_suc.lua
+targets: global ios
+@@ ui:ui_on_show
+ 
+ function ui:ui_on_show()
+   self:refresh()
++  Global.sound_mgr:play_ui_sound(Config.UI_SOUND_CFG.ui_minesweeper_battle_suc_UI_SOUND)
+ end
+ 
+ function ui:ui_on_hide()
+@@ ui:refresh
+   end
+   self.v_uicompents.TimeHpNum_txt.text = hp_cost
+   self.v_uicompents.HpReduceNum_txt.text = hp_cost + character_hp_cost
+-  Util.set_color(self.v_uicompents.TimeHpNum_txt, 0 == hp_cost and 16117218 or 16735838)
+-  local grid_cfg = ShareRes.get_minesweeper_grid_cfg(MineSweeperMgr.battle_grid_id)
+-  if grid_cfg.AwardTime and grid_cfg.AwardScore and cost_time < grid_cfg.AwardTime then
+-    local awardscore = math.floor((grid_cfg.AwardTime - cost_time) / grid_cfg.AwardTime * grid_cfg.AwardScore)
+-    self.v_uiobjects.AwardScore:SetActiveEx(true)
+-    self.v_uicompents.AwardScoreNum_txt.text = awardscore
+-  else
+-    self.v_uiobjects.AwardScore:SetActiveEx(false)
+-  end
+ end
+ 
+ return ui
+chunk: uimodule/activity/minesweeper/ui_minesweeper_buff.lua
+targets: global ios
+@@ BuffTemClass:ui_finish_load
+             end)
+           end)
+         end
+       end
+-    end, LanguageMgr:get_code_text("1120"), nil, LanguageMgr:get_code_text("194"), LanguageMgr:get_code_text("193"), nil, nil, nil, true)
++    end, "\230\152\175\229\144\166\229\136\160\233\153\164\232\175\165\232\176\139\231\149\165", nil, LanguageMgr:get_code_text("194"), LanguageMgr:get_code_text("193"), nil, nil, nil, true)
+   end)
+ end
+ 
+ function BuffTemClass:set_data(data)
+@@ BuffTemClass:set_data
+   local bless_cfg = ShareRes.get_minesweeper_bless_cfg(data.bless_id)
+   local bless_quality_cfg = ShareRes.get_minesweeper_bless_quality_cfg(bless_cfg.Quality)
+   self.v_uicompents.BuffName_txt.text = bless_cfg.Name
+   self.v_uicompents.BuffDesc_txt.text = bless_cfg.Desc
+-  if self.v_data.cost then
+-    self.v_uicompents.GoldNum_txt.text = self.v_data.cost
+-    local minesweeper_info = MineSweeperMgr:get_minesweeper_chapter_info()
+-    local gold_count = minesweeper_info.gold_count
+-    Util.set_color(self.v_uicompents.GoldNum_txt, gold_count >= self.v_data.cost and 16117218 or 16735838)
+-  end
+   ResMgr:load_set_icon(self.v_uicompents.BuffIcon_img, bless_cfg.Icon)
+   ResMgr:load_set_icon(self.v_uicompents.QualityIcon_img, bless_quality_cfg.Icon)
+   local ui_type = self.v_parent_ui:get_type()
+   if ui_type == ui.Type.Bag or ui_type == ui.Type.Remove or ui_type == ui.Type.Replace then
+@@ ui:ui_on_show
+ end
+ 
+ function ui:ui_on_show(type, param)
+   self:refresh(type, param)
++  Global.sound_mgr:play_ui_sound(Config.UI_SOUND_CFG.ui_minesweeper_buff_UI_SOUND)
+ end
+ 
+ function ui:ui_on_hide()
+-  local wrap_uis = self:get_wraps()
+-  for wrap_ui, _ in pairs(wrap_uis) do
+-    self:remove_wrap_ui(wrap_ui)
++  if self.v_bufftem_list then
++    self:remove_wrap_ui_list(self.v_bufftem_list)
++    self.v_bufftem_list = nil
++  end
++  if self.v_new_bless_tem then
++    self:remove_wrap_ui(self.v_new_bless_tem)
++    self.v_new_bless_tem = nil
+   end
+ end
+ 
+ function ui:ui_on_destroy()
+@@ ui:refresh_bag
+   self.v_uiobjects.BuffScrollView:SetActiveEx(#bless_list > 3)
+   self.v_uiobjects.BuffLayout:SetActiveEx(#bless_list <= 3)
+   self.v_uiobjects.NoBuff:SetActiveEx(0 == #bless_list)
+   self:give_back_auto_cache(BuffTemKey)
++  self.v_bufftem_list = {}
+   for i, data in ipairs(bless_list) do
+     local buff_obj = self:get_auto_cache(BuffTemKey)
+     local parent = #bless_list > 3 and self.v_uiobjects.BuffSVContent or self.v_uiobjects.BuffLayout
+     buff_obj.transform:SetParent(parent.transform, false)
+     local buff_tem = BuffTemClass:ui_wrap_ex(self, buff_obj, true)
+     buff_tem:set_data(data)
++    self.v_bufftem_list[i] = buff_tem
+   end
+ end
+ 
+ function ui:refresh_remove(grid_index)
+@@ ui:refresh_remove
+   end
+   self.v_uiobjects.BuffScrollView:SetActiveEx(#bless_list > 3)
+   self.v_uiobjects.BuffLayout:SetActiveEx(#bless_list <= 3)
+   self.v_uiobjects.NoBuff:SetActiveEx(0 == #bless_list)
++  self.v_bufftem_list = {}
+   self:give_back_auto_cache(BuffTemKey)
+   for i, data in ipairs(bless_list) do
+     local buff_obj = self:get_auto_cache(BuffTemKey)
+     local parent = #bless_list > 3 and self.v_uiobjects.BuffSVContent or self.v_uiobjects.BuffLayout
+     buff_obj.transform:SetParent(parent.transform, false)
+     local buff_tem = BuffTemClass:ui_wrap_ex(self, buff_obj, true)
+     buff_tem:set_data(data)
++    self.v_bufftem_list[i] = buff_tem
+   end
+ end
+ 
+ function ui:refresh_shop(param)
+@@ ui:refresh_shop
+   self.v_uiobjects.BuffChangeObj:SetActiveEx(false)
+   self.shop_grid_index = param.shop_grid_index
+   self.id = param.id
+   self.bless_id = param.bless_id
+-  self.cost = param.cost
+   bless_list = {
+     {
+-      bless_id = self.bless_id,
+-      cost = self.cost
++      bless_id = self.bless_id
+     }
+   }
+   self.v_uiobjects.BuffScrollView:SetActiveEx(#bless_list > 3)
+   self.v_uiobjects.BuffLayout:SetActiveEx(#bless_list <= 3)
++  self.v_bufftem_list = {}
+   self:give_back_auto_cache(BuffTemKey)
+   for i, data in ipairs(bless_list) do
+     local buff_obj = self:get_auto_cache(BuffTemKey)
+     local parent = #bless_list > 3 and self.v_uiobjects.BuffSVContent or self.v_uiobjects.BuffLayout
+     buff_obj.transform:SetParent(parent.transform, false)
+     local buff_tem = BuffTemClass:ui_wrap_ex(self, buff_obj, true)
+     buff_tem:set_data(data)
++    self.v_bufftem_list[i] = buff_tem
+   end
+ end
+ 
+ function ui:refresh_item(grid_index)
+@@ ui:refresh_item
+   }
+   self.v_uiobjects.BuffScrollView:SetActiveEx(#bless_list > 3)
+   self.v_uiobjects.BuffLayout:SetActiveEx(#bless_list <= 3)
+   self:give_back_auto_cache(BuffTemKey)
++  self.v_bufftem_list = {}
+   for i, data in ipairs(bless_list) do
+     local buff_obj = self:get_auto_cache(BuffTemKey)
+     local parent = #bless_list > 3 and self.v_uiobjects.BuffSVContent or self.v_uiobjects.BuffLayout
+     buff_obj.transform:SetParent(parent.transform, false)
+     local buff_tem = BuffTemClass:ui_wrap_ex(self, buff_obj, true)
+     buff_tem:set_data(data)
++    self.v_bufftem_list[i] = buff_tem
+   end
+ end
+ 
+ function ui:refresh_replace(param)
+@@ ui:refresh_replace
+       table.insert(temp_list, {bless_id = id})
+     end
+   end
+   local new_bless_obj = #temp_list >= 3 and self.v_uiobjects.ReplaceBuff1 or self.v_uiobjects.ReplaceBuff2
+-  local new_bless_tem = BuffTemClass:ui_wrap_ex(self, new_bless_obj, true)
+-  new_bless_tem:set_data({bless_id = new_bless_id})
+-  new_bless_tem:hide_all_button()
++  self.v_new_bless_tem = BuffTemClass:ui_wrap_ex(self, new_bless_obj, true)
++  self.v_new_bless_tem:set_data({bless_id = new_bless_id})
++  self.v_new_bless_tem:hide_all_button()
+   self:give_back_auto_cache(BuffTemKey1)
+   self:give_back_auto_cache(BuffTemKey2)
+   if #temp_list >= 3 then
+     self.v_uiobjects.ChangeType1:SetActiveEx(true)
+@@ ui:refresh_replace
+       local buff_tem = BuffTemClass:ui_wrap_ex(self, buff_obj, true)
+       buff_tem:set_data(data)
+     end
+   end
+-  new_bless_tem.v_uiobjects.BtnBuy:SetActiveEx(self.shop_grid_index and true or false)
+-  if self.shop_grid_index then
+-    local grid_info = MineSweeperMgr:get_minesweeper_grid(self.shop_grid_index)
+-    local grid_cfg = ShareRes.get_minesweeper_grid_cfg(grid_info.grid_id)
+-    local shop_id = grid_cfg.Args[1]
+-    new_bless_tem.v_uicompents.GoldNum_txt.text = ShareRes.create("minesweeper.minesweeper_shop")[shop_id][self.id].ConsumeCount
+-  end
+ end
+ 
+ function ui:get_type()
+   return self.v_type
+chunk: uimodule/activity/minesweeper/ui_minesweeper_settle.lua
+targets: global ios
+@@ ui:refresh
+   local cur_knowledge_level = MineSweeperMgr.knowledge_level
+   self.v_uicompents.LvNum_txt.text = cur_knowledge_level
+   local next_score = minesweeper_chapter_info.knowledge_level_score + minesweeper_chapter_info.cur_score
+-  local next_knowledge_level, _, level_range_end = MineSweeperMgr:calc_minesweeper_knowledge_level(next_score, minesweeper_chapter_info.chapter_id, true)
+-  local diff = level_range_end and next_knowledge_level - cur_knowledge_level or 0
++  local next_knowledge_level = MineSweeperMgr:calc_minesweeper_knowledge_level(next_score, minesweeper_chapter_info.chapter_id)
++  local diff = next_knowledge_level - cur_knowledge_level
+   self.v_uicompents.LvNumAdd_txt.text = "+" .. diff
+-  self.v_uiobjects.Max:SetActiveEx(not level_range_end)
++  local minesweeper_chapter_cfg = ShareRes.create("minesweeper.minesweeper_chapter")[minesweeper_chapter_info.chapter_id]
++  local knowledge_level_id = minesweeper_chapter_cfg.KnowledgeLevelId
++  local max_knowledge_level = #ShareRes.create("minesweeper.minesweeper_level")[knowledge_level_id]
++  self.v_uiobjects.Max:SetActiveEx(max_knowledge_level == next_knowledge_level)
+ end
+ 
+ return ui
+chunk: uimodule/activity/minesweeper/ui_minesweeper_shop.lua
+targets: global ios
+@@ ShopTemClass:ui_finish_load
+       local param = {
+         shop_grid_index = self.v_parent_ui.shop_grid_index,
+         id = self.v_id,
+-        bless_id = self.v_bless_id,
+-        cost = self.v_cost
++        bless_id = self.v_bless_id
+       }
+       UIMgr:get_ui("ui_minesweeper_buff"):ui_show(MineSweeperBuffUI.Type.Shop, param)
+     else
+-      Util.show_notify_popup_message(function()
+-        local args = {
+-          self.v_id
+-        }
+-        MineSweeperMgr:use_grid(self.v_parent_ui.shop_grid_index, args, function()
+-          self.v_parent_ui:refresh()
+-        end)
+-      end, LanguageMgr:get_code_text("1109"), nil, LanguageMgr:get_code_text("194"), LanguageMgr:get_code_text("193"), nil, nil, nil, true)
++      local args = {
++        self.v_id
++      }
++      MineSweeperMgr:use_grid(self.v_parent_ui.shop_grid_index, args, function()
++        self.v_parent_ui:refresh()
++      end)
+     end
+   end)
+ end
+@@ ShopTemClass:set_data
+   local id = data.Id
+   self.v_id = id
+   self.v_award_type = award_type
+-  self.v_cost = data.ConsumeCount
+   if award_type == AwardType.Bless then
+     local args = grid_info.args
+     local bless_id
+@@ ShopTemClass:set_data
+     self.v_uicompents.GoldNum_txt.text = data.ConsumeCount
+     ResMgr:load_set_icon(self.v_uicompents.Icon_img, data.Icon)
+   end
+-  local minesweeper_info = MineSweeperMgr:get_minesweeper_chapter_info()
+-  local gold_count = minesweeper_info.gold_count
+-  Util.set_color(self.v_uicompents.GoldNum_txt, gold_count >= data.ConsumeCount and 16117218 or 16735838)
+   local purchased
+   for _, v in ipairs(bought_shop_id_list) do
+     if v == id then
+@@ ui:ui_on_show
+ 
+ function ui:ui_on_show(grid_index)
+   self:refresh(grid_index)
++  Global.sound_mgr:play_ui_sound(Config.UI_SOUND_CFG.ui_minesweeper_shop_UI_SOUND)
+ end
+ 
+ function ui:ui_on_hide()
+chunk: uimodule/activity/ui_activity_daily1_panel.lua
+targets: global ios
+@@ ui:ui_finish_load
+   self.v_moveSpeed = 0.05
+   self.v_minDistance = 10
+   self.v_targetPos = self:GetRandomPositionInRect()
+-  self.v_shoot_ani_timer = {}
+ end
+ 
+ function ui:ui_on_show()
+@@ ui:ui_on_hide
+ 
+ function ui:ui_on_hide()
+   self.v_static_sv:clear()
+-  if not UtilTable.is_empty(self.v_shoot_ani_timer) then
+-    for _, timer in pairs(self.v_shoot_ani_timer) do
+-      Timer:remove_timer(timer)
+-    end
+-    UtilTable.clear_map(self.v_shoot_ani_timer)
++  if self.v_shoot_ani_timer then
++    Timer:remove_timer(self.v_shoot_ani_timer)
++    self.v_shoot_ani_timer = nil
+   end
+ end
+ 
+ function ui:ui_on_destroy()
+   self.v_static_sv = nil
+-  self.v_shoot_ani_timer = nil
+ end
+ 
+ function ui:GetRandomPositionInRect()
+@@ ui:refresh_shoot_button
+     end
+     if shooting_type == SHOOT_TYPE.ACCURATE and self.v_allow_shoot then
+       if not selectIndex then
+-        Util.show_message_tip(LanguageMgr:get_code_text("1111"))
++        Util.show_message_tip("\232\175\183\233\128\137\230\139\169\231\155\174\230\160\135\233\157\182")
+         return
+       end
+       Global.sound_mgr:play_ui_sound(Config.UI_SOUND_CFG.ui_act_bird_shoot_UI_SOUND)
+@@ ui:play_shoot_ani
+         self.v_uiobjects.RandomCrosshairs:SetActive(false)
+         item.v_uiobjects.BirdBreak:SetActive(true)
+         item.v_uiobjects.Crosshairs:SetActive(true)
+-        local timer = Timer:add_timer("target_out_ani", 1.2, function()
++        self.v_shoot_ani_timer = Timer:add_timer("target_out_ani", 1.2, function()
+           item.v_uiobjects.Crosshairs:SetActive(false)
+           item.v_uiobjects.NotClaimed:SetActive(false)
+           item.v_uiobjects.Claimed:SetActive(true)
+@@ ui:play_shoot_ani
+           item.v_uiobjects.Ani_Claimed_Break:SetActive(true)
+           self.v_uiobjects.RandomCrosshairs:SetActive(false)
+         end)
+-        _tinsert(self.v_shoot_ani_timer, timer)
+       else
+         item.v_uiobjects.Crosshairs:SetActive(false)
+       end
+@@ ui:on_shooting_game_partly_update
+   end)
+ end
+ 
+-function ui:on_shooting_game_partly_update()
+-  local ui_activity = UIMgr:try_get_visible_ui("ui_activity")
+-  local timer = Timer:add_timer("shooting_game_partial_ani", 2.1, function()
+-    ui_activity:set_full_mask_active(false)
+-    self:set_allow_shoot()
+-    self:refresh_target_list()
+-  end)
+-  _tinsert(self.v_shoot_ani_timer, timer)
+-end
+-
+-function ui:on_shooting_game_update()
+-  local timer = Timer:add_timer("shooting_game_ani", 2, function()
+-    self:set_allow_shoot()
+-    self:refresh_target_list()
+-  end)
+-  _tinsert(self.v_shoot_ani_timer, timer)
+-end
+-
+ return ui
+ 
+chunk: uimodule/activity/ui_return_activity_new.lua
+targets: global ios
+@@ ui:set_simple_act_info
+   if data_param.SpineID ~= nil and nil ~= data_param.TitleIcon then
+     ResMgr:load_set_icon(self.v_new_act_bg_img, data_param.SpineID)
+     ResMgr:load_set_icon(self.v_uicompents.Title_img, data_param.TitleIcon)
+-    self.v_uicompents.Title_img:SetNativeSize()
+   end
+ end
+ 
+@@ ui:set_role_act_info
+   self.v_spine_offset = data_param.DisplayViewOffset
+   self:set_show_buddy_info(self.v_uiobjects.BtnCharInfoMajor, self.v_select_buddy_id)
+   ResMgr:load_set_icon(self.v_uicompents.CharTitle_img, data_param.TitleIcon, nil, true)
+-  self.v_uicompents.CharTitle_img:SetNativeSize()
+ end
+ 
+ function ui:ui_on_update()
+chunk: uimodule/activity/ui_task_activity3_item.lua
+targets: global ios
+@@ ui:set_data
+   self.v_uiobjects.ProfileLock:SetActive(not is_unlock)
+   self.v_uiobjects.Profile:SetActive(is_unlock)
+   self.v_uiobjects.BtnDetail:SetActive(is_unlock)
+-  local icon_path = ShareRes.get_item_icon_path(puzzle_id)
+-  ResMgr:load_set_icon(self.v_uicompents.PuzzleIcon_img, icon_path)
+   local buddy_name = "\239\188\159\239\188\159\239\188\159"
+   if is_unlock then
+     local puzzle_cfg = ShareRes.get_buddy_puzzle_cfg(puzzle_id)
++    local icon_path = ShareRes.get_item_icon_path(puzzle_id)
++    ResMgr:load_set_icon(self.v_uicompents.PuzzleIcon_img, icon_path)
+     self.v_uicompents.PuzzleName_txt.text = puzzle_cfg.Name
+     local buddy_cfg = ShareRes.get_buddy_cfg(role_id)
+     buddy_name = buddy_cfg.Name
+chunk: uimodule/battle_bag/battle_bag_main4.lua
+targets: global ios
+@@
+   [CommonDef.CHALLENGE_TYPE.BOSS] = true,
+   [CommonDef.CHALLENGE_TYPE.ACTIVITY_MINI_GAME] = true,
+   [CommonDef.CHALLENGE_TYPE.ACTIVITY_MINESWEEPER] = true,
+-  [CommonDef.CHALLENGE_TYPE.VERSION_EPISODE] = true,
+-  [CommonDef.CHALLENGE_TYPE.ACTIVITY_PONDER] = true
++  [CommonDef.CHALLENGE_TYPE.VERSION_EPISODE] = true
+ }
+ local TOG_OPEN_FUNC = {
+   [TOG_INDEX.STAGE_SKILL] = function()
+chunk: uimodule/building/adventrue/building_adventrue_clue_tips.lua
+targets: global ios
+@@ ui:refresh_clue_info
+   local data_list = self:get_clue_data_list()
+   if UtilTable.is_empty(data_list) then
+     self.v_uiobjects.NoClue:SetActive(true)
+-    self.v_uiobjects.ClueContent:SetActive(false)
+     return
+   else
+     self.v_uiobjects.NoClue:SetActive(false)
+-    self.v_uiobjects.ClueContent:SetActive(true)
+   end
+   self.v_clue_loop_list:refresh_data(data_list)
+ end
+chunk: uimodule/building/adventrue/building_adventrue_room.lua
+targets: global ios
+@@ ui:on_click_refresh_btn
+   local cur_flush_count = self.v_task_data.flush_count or 0
+   local max_flush_count = self.v_misc_cfg.TaskFlushCount
+   if cur_flush_count >= max_flush_count then
+-    Util.show_message_tip(LanguageMgr:get_code_text("1121"))
++    Util.show_message_tip("\229\136\183\230\150\176\230\172\161\230\149\176\229\183\178\231\148\168\229\176\189")
+     return
+   end
+   self.v_uicompents.Ani_UIHomeTask_Task_In_pd:ResetPD()
+@@ ui:on_click_refresh_btn
+     if not self:visible() then
+       return
+     end
+-    Util.show_message_tip(LanguageMgr:get_code_text("1122"))
++    Util.show_message_tip("\228\187\187\229\138\161\229\183\178\229\136\183\230\150\176")
+   end)
+ end
+ 
+chunk: uimodule/chapter/endless/endless_entry_group_item.lua
+targets: global ios
+@@ sort
+ }
+ 
+ local function sort(a, b)
+-  if a.DifficultyCeof ~= b.DifficultyCeof then
+-    return a.DifficultyCeof < b.DifficultyCeof
++  if a.Serial ~= b.Serial then
++    return a.Serial < b.Serial
+   else
+     return false
+   end
+chunk: uimodule/chapter/endless/endless_main.lua
+targets: global ios
+@@ ui:on_click_fight_btn
+ 
+ function ui:on_click_fight_btn()
+   if TowerMgr:check_fight_progress() then
+-    return
+-  end
+-  local infinite_cfg = ShareRes.get_inf_chapter_cfg(self.v_infinite_id)
+-  if infinite_cfg and infinite_cfg.Id == 1005 and not Util.get_res_is_integrity() then
+     return
+   end
+   ChapterEndlessMgr:set_last_select_infinite_id(self.v_infinite_id)
+chunk: uimodule/chat/chat_config.lua
+targets: global ios
+@@
+     "W O R L D"
+   },
+   [3] = {
+-    Util.format_str(LanguageMgr:get_code_text("303")),
+-    "G U I L D"
++    "Friend",
++    "F R I E N D"
+   }
+ }
+ config.CHANNEL_TYPE = {
+   SYSTEM = 1,
+   WORLD = 2,
+   GUILD = 3,
++  FRIEND = 3,
+   TEAM = 4
+ }
+ config.Channnel_red_point = {
+chunk: uimodule/chat/chat_config.lua
+targets: cn
+@@
+     Util.format_str("\228\184\150\231\149\140"),
+     "W O R L D"
+   },
+-  [3] = {
+-    Util.format_str("\229\133\172\228\188\154"),
+-    "G U I L D"
+-  }
++  [3] = {"\229\165\189\229\143\139", "\229\165\189 \229\143\139"}
+ }
+ config.CHANNEL_TYPE = {
+   SYSTEM = 1,
+   WORLD = 2,
+   GUILD = 3,
++  FRIEND = 3,
+   TEAM = 4
+ }
+ config.Channnel_red_point = {
+chunk: uimodule/chat/chat_item.lua
+targets: global ios
+@@
+ local ZERO = Vec2.zero
+ local FRIEND_WORLD_WIDTH = 500
+ local DEFAULT_WORLD_WIDTH = 672
+ local PLAYER_ICON_PATH = "Icon/Profile/%s"
+ local FACE_ICON_PATH = "UIChat/Face/%s"
++local STICKER_BOX = 150
++local STICKER_ASSET_DIR = "assets/product/ui/images/uichat/face/"
++local STICKER_FRAMES = {}
++
++local function get_sticker_frames(cfg)
++  local list = STICKER_FRAMES[cfg.anim_prefix]
++  if list then
++    return list
++  end
++  list = {}
++  for i = 0, cfg.frames - 1 do
++    local path = string.format("%s%s%02d.png", STICKER_ASSET_DIR, cfg.anim_prefix, i)
++    local ok, sprite = pcall(function()
++      return ResMgr:load_res(path, UnityEngine.Sprite)
++    end)
++    if not ok or not sprite then
++      return nil
++    end
++    list[i + 1] = sprite
++  end
++  STICKER_FRAMES[cfg.anim_prefix] = list
++  return list
++end
++
+ local UNION_TITLE = UnionCfg.UNION_TITLE
+ local UNION_TITLE_LAB = {
+   [UNION_TITLE.CHAIRMAN] = Util.format_str(LanguageMgr:get_code_text("304"))
+ }
+ local MODEL = {
+@@ ui:set_data
+ 
+ function ui:ui_on_hide()
+ end
+ 
+ function ui:set_data(go, data_list, index)
++  self.v_sticker_anim = nil
+   self.v_msg_list = data_list
+   self.v_msg_data = data_list[index]
+   self.v_msg_obj = go
+   self.v_index = index
+   local chat_type = self.v_msg_data.chat_type
+@@ ui:_set_friend_or_world_msg
+     controls.long_msg_bg:SetActive(not face_character)
+     controls.face_bg:SetActive(face_character)
+     if face_character then
+       local cfg = ChatConfig.chat_face[face_character]
+       if cfg then
+-        ResMgr:load_set_icon(controls.face_img, string.format(FACE_ICON_PATH, cfg.icon))
++        self:_show_sticker(controls, cfg)
+       end
+     else
+       controls.short_msg_lab.text = self.v_chat_msg.msg
+       local len = self:calc_text_width(controls.short_msg_lab)
+       controls.short_msg_bg:SetActive(len <= self.v_world_width)
+@@ ui:_set_union_msg
+     controls.long_msg_bg:SetActive(not face_character)
+     controls.face_bg:SetActive(face_character)
+     if face_character then
+       local cfg = ChatConfig.chat_face[face_character]
+       if cfg then
+-        ResMgr:load_set_icon(controls.face_img, string.format(FACE_ICON_PATH, cfg.icon))
++        self:_show_sticker(controls, cfg)
+       end
+     else
+       controls.short_msg_lab.text = self.v_chat_msg.msg
+       local len = self:calc_text_width(controls.short_msg_lab)
+       controls.short_msg_bg.gameObject:SetActive(len <= self.v_world_width)
+@@ ui:_set_union_msg
+       if len <= self.v_world_width then
+       else
+         controls.long_msg_lab.text = self.v_chat_msg.msg
+       end
+     end
++  end
++end
++
++function ui:_show_sticker(controls, cfg)
++  local w, h = cfg.w or 128, cfg.h or 128
++  local scale = math.min(STICKER_BOX / w, STICKER_BOX / h)
++  local dw, dh = w * scale, h * scale
++  self:get_rect_transform(nil, controls.face_bg):SetSizeDeltaA(dw + 68, dh + 42)
++  self:get_rect_transform(nil, controls.face_img.gameObject):SetSizeDeltaA(dw, dh)
++  controls.face_img.preserveAspect = true
++  ResMgr:load_set_icon(controls.face_img, string.format(FACE_ICON_PATH, cfg.icon))
++  if (cfg.frames or 1) > 1 then
++    self.v_sticker_anim = {
++      cfg = cfg,
++      img = controls.face_img,
++      t = 0,
++      idx = 0
++    }
++  end
++end
++
++function ui:tick_sticker(delta_time)
++  local a = self.v_sticker_anim
++  if not a or a.img:IsNull() then
++    return
++  end
++  a.t = a.t + delta_time
++  local cfg = a.cfg
++  local idx = math.floor(a.t * (cfg.fps or 25)) % cfg.frames
++  if idx == a.idx then
++    return
++  end
++  local frames = get_sticker_frames(cfg)
++  local sprite = frames and frames[idx + 1]
++  if sprite then
++    a.img.sprite = sprite
++    a.idx = idx
+   end
+ end
+ 
+ function ui:calc_text_width(text)
+   if not text then
+@@ ui:_on_click_player_head
+ local function callback(player_data)
+   UIMgr:get_ui("ui_player_info"):ui_show(player_data)
+ end
+ 
+ function ui:_on_click_player_head()
++  if self.v_msg_data and self.v_msg_data.friend_row then
++    local chat_ui = UIMgr:try_get_visible_ui("uichat")
++    if chat_ui then
++      chat_ui:open_friend(self.v_msg_data.friend_row)
++    end
++    return
++  end
+   local speak_side = self:get_speak_side()
+   if speak_side ~= SPEAK_SIDE.OTHER then
+     return
+   end
+   ChatMgr:request_get_role_snapinfo(self.v_speaker.uuid, callback)
+chunk: uimodule/chat/chat_item.lua
+targets: cn
+@@
+ local ZERO = Vec2.zero
+ local FRIEND_WORLD_WIDTH = 500
+ local DEFAULT_WORLD_WIDTH = 672
+ local PLAYER_ICON_PATH = "Icon/Profile/%s"
+ local FACE_ICON_PATH = "UIChat/Face/%s"
++local STICKER_BOX = 150
++local STICKER_ASSET_DIR = "assets/product/ui/images/uichat/face/"
++local STICKER_FRAMES = {}
++
++local function get_sticker_frames(cfg)
++  local list = STICKER_FRAMES[cfg.anim_prefix]
++  if list then
++    return list
++  end
++  list = {}
++  for i = 0, cfg.frames - 1 do
++    local path = string.format("%s%s%02d.png", STICKER_ASSET_DIR, cfg.anim_prefix, i)
++    local ok, sprite = pcall(function()
++      return ResMgr:load_res(path, UnityEngine.Sprite)
++    end)
++    if not ok or not sprite then
++      return nil
++    end
++    list[i + 1] = sprite
++  end
++  STICKER_FRAMES[cfg.anim_prefix] = list
++  return list
++end
++
+ local UNION_TITLE = UnionCfg.UNION_TITLE
+ local UNION_TITLE_LAB = {
+   [UNION_TITLE.CHAIRMAN] = Util.format_str("\228\188\154\233\149\191")
+ }
+ local MODEL = {
+@@ ui:set_data
+ 
+ function ui:ui_on_hide()
+ end
+ 
+ function ui:set_data(go, data_list, index)
++  self.v_sticker_anim = nil
+   self.v_msg_list = data_list
+   self.v_msg_data = data_list[index]
+   self.v_msg_obj = go
+   self.v_index = index
+   local chat_type = self.v_msg_data.chat_type
+@@ ui:_set_friend_or_world_msg
+     controls.long_msg_bg:SetActive(not face_character)
+     controls.face_bg:SetActive(face_character)
+     if face_character then
+       local cfg = ChatConfig.chat_face[face_character]
+       if cfg then
+-        ResMgr:load_set_icon(controls.face_img, string.format(FACE_ICON_PATH, cfg.icon))
++        self:_show_sticker(controls, cfg)
+       end
+     else
+       controls.short_msg_lab.text = self.v_chat_msg.msg
+       local len = self:calc_text_width(controls.short_msg_lab)
+       controls.short_msg_bg:SetActive(len <= self.v_world_width)
+@@ ui:_set_union_msg
+     controls.long_msg_bg:SetActive(not face_character)
+     controls.face_bg:SetActive(face_character)
+     if face_character then
+       local cfg = ChatConfig.chat_face[face_character]
+       if cfg then
+-        ResMgr:load_set_icon(controls.face_img, string.format(FACE_ICON_PATH, cfg.icon))
++        self:_show_sticker(controls, cfg)
+       end
+     else
+       controls.short_msg_lab.text = self.v_chat_msg.msg
+       local len = self:calc_text_width(controls.short_msg_lab)
+       controls.short_msg_bg.gameObject:SetActive(len <= self.v_world_width)
+@@ ui:_set_union_msg
+       if len <= self.v_world_width then
+       else
+         controls.long_msg_lab.text = self.v_chat_msg.msg
+       end
+     end
++  end
++end
++
++function ui:_show_sticker(controls, cfg)
++  local w, h = cfg.w or 128, cfg.h or 128
++  local scale = math.min(STICKER_BOX / w, STICKER_BOX / h)
++  local dw, dh = w * scale, h * scale
++  self:get_rect_transform(nil, controls.face_bg):SetSizeDeltaA(dw + 68, dh + 42)
++  self:get_rect_transform(nil, controls.face_img.gameObject):SetSizeDeltaA(dw, dh)
++  controls.face_img.preserveAspect = true
++  ResMgr:load_set_icon(controls.face_img, string.format(FACE_ICON_PATH, cfg.icon))
++  if (cfg.frames or 1) > 1 then
++    self.v_sticker_anim = {
++      cfg = cfg,
++      img = controls.face_img,
++      t = 0,
++      idx = 0
++    }
++  end
++end
++
++function ui:tick_sticker(delta_time)
++  local a = self.v_sticker_anim
++  if not a or a.img:IsNull() then
++    return
++  end
++  a.t = a.t + delta_time
++  local cfg = a.cfg
++  local idx = math.floor(a.t * (cfg.fps or 25)) % cfg.frames
++  if idx == a.idx then
++    return
++  end
++  local frames = get_sticker_frames(cfg)
++  local sprite = frames and frames[idx + 1]
++  if sprite then
++    a.img.sprite = sprite
++    a.idx = idx
+   end
+ end
+ 
+ function ui:calc_text_width(text)
+   if not text then
+@@ ui:_on_click_player_head
+ local function callback(player_data)
+   UIMgr:get_ui("ui_player_info"):ui_show(player_data)
+ end
+ 
+ function ui:_on_click_player_head()
++  if self.v_msg_data and self.v_msg_data.friend_row then
++    local chat_ui = UIMgr:try_get_visible_ui("uichat")
++    if chat_ui then
++      chat_ui:open_friend(self.v_msg_data.friend_row)
++    end
++    return
++  end
+   local speak_side = self:get_speak_side()
+   if speak_side ~= SPEAK_SIDE.OTHER then
+     return
+   end
+   ChatMgr:request_get_role_snapinfo(self.v_speaker.uuid, callback)
+chunk: uimodule/chat/uichat.lua
+targets: global ios
+@@
+ local CHANNEL_SYS_IDS = {
+   [CHANNEL_TYPE.SYSTEM] = 11,
+   [CHANNEL_TYPE.WORLD] = 11,
+-  [CHANNEL_TYPE.GUILD] = 21
++  [CHANNEL_TYPE.GUILD] = 12
+ }
+ local UnityEventSystem = UnityEngine.EventSystems.EventSystem
+ local GUILD_NUM_UPDATE_INTERVAL = 10
+@@ ui:ui_finish_load
+   self.v_send_msg = ""
+   self.v_input_max_len = ShareRes.get_game_const("ChatMsgLenLimit") or 200
+   self.v_change_channel_mode = false
++  self.v_world_channel_name_text = self.v_channel_name.text
+   self.v_scroll_rect = self:get_rect_transform(nil, self.v_uiobjects.ChatScrollView)
+   self.v_old_height = self.v_scroll_rect.sizeDelta.y
+-  self.v_chat_list = LoopListClass:new(self, self.v_uiobjects.ChatScrollView, ChatItemClass, nil, function()
++  self.v_chat_list = LoopListClass:new(self, self.v_uiobjects.ChatScrollView, ChatItemClass, function()
++    self:_on_scroll_to_top()
++  end, function()
+     self:_on_scroll_to_bottom()
+   end)
+   self.v_send_cd = ShareRes.get_game_const("WorldChatCDTTL") or 5
+@@ ui:_set_channel_toggle
+   RedPointMgr:bind_redpoint(self, red, ChatConfig.Channnel_red_point[index], SYS_REDPOINT_ID)
+   local lock = self:get_child_gameobj("Lock", togObj.gameObject)
+   local is_locked = not SysOpenMgr:get_sys_is_open(CHANNEL_SYS_IDS[index])
+-  if not is_locked and index == CHANNEL_TYPE.GUILD then
+-    is_locked = not UnionMgr:get_in_union()
+-  end
+   lock:SetActive(is_locked)
+   if is_locked then
+     lab.text = string.format("<color=#68645f>%s</color>", lab_str)
+@@ ui:_init_face_page_toggle_list
+     self.v_face_tog_list[idx] = tog
+     self:_set_face_page_toggle(tog, idx, v)
+   end
++  pcall(function()
++    local cont = self:get_rect_transform(nil, self.v_uiobjects.FacePageList.gameObject)
++    local w = cont.rect.width / #list - 6
++    for _, tog in ipairs(self.v_face_tog_list) do
++      local rt = self:get_rect_transform(nil, tog.gameObject)
++      rt:SetSizeDeltaA(w, rt.rect.height)
++      local lab = self:get_text("Label", tog.gameObject)
++      lab.resizeTextForBestFit = true
++      lab.resizeTextMinSize = 14
++      lab.resizeTextMaxSize = 30
++      lab.text = string.format("<color=black>%s</color>", (lab.text:gsub("<[^>]+>", "")))
++      for _, g in pairs({
++        tog.graphic,
++        tog.targetGraphic
++      }) do
++        if g and g.gameObject ~= tog.gameObject then
++          self:get_rect_transform(nil, g.gameObject):SetSizeDeltaA(w, rt.rect.height)
++        end
++      end
++    end
++  end)
+ end
+ 
+ function ui:_set_face_page_toggle(togObj, index, data)
+@@ ui:_set_face_page_toggle
+     if isOn then
+       lab.text = string.format("<color=black>%s</color>", data.page_name)
+     else
+-      lab.text = string.format("<color=white>%s</color>", data.page_name)
++      lab.text = string.format("<color=black>%s</color>", data.page_name)
+     end
+     self:_onclick_face_page_tog(isOn, index)
+   end)
+ end
+ 
+ function ui:ui_on_show(channel, ...)
++  self.v_friend_uuid = nil
++  self.v_friend_info = nil
++  self:_reset_channel_box()
++  self.v_uiobjects.BtnFace:SetActive(true)
+   self:_refresh_channel_toggle_list()
+   local default_channel
+   if channel then
+@@ ui:ui_on_hide
+ function ui:ui_on_hide()
+   self.v_cur_page_idx = nil
+   self.v_cur_channel = nil
++  self.v_friend_uuid = nil
++  self.v_friend_info = nil
++  self.v_older_before = nil
++  self:_reset_channel_box()
+   self.v_send_msg = ""
+   self.v_show_face_panel = false
+   self.v_chat_list:ui_on_hide()
+@@ ui:ui_on_update
+     self.v_last_update_time = self.v_last_update_time + delta_time
+     if self.v_last_update_time > GUILD_NUM_UPDATE_INTERVAL then
+       self.v_last_update_time = self.v_last_update_time - GUILD_NUM_UPDATE_INTERVAL
+-      UnionMgr:request_union_online_num(function(num)
+-        self.v_online_num.text = num
+-      end)
++      FriendMgr:request_get_friend_list(nil, true)
+     end
+   else
+     self.v_last_update_time = 0
++  end
++  local items = self.v_chat_list and self.v_chat_list.v_items
++  if items then
++    for _, item in pairs(items) do
++      if item.tick_sticker then
++        item:tick_sticker(delta_time)
++      end
++    end
+   end
+ end
+ 
+@@ ui:_regist_client_event
+   self:bind_auto_mq(Const.MSG_WORLD_CHAT_CHANNEL_UPDATE, self.response_world_channel_update_event, self)
+   self:bind_auto_mq(Const.MSG_SYS_MSG_UPDATE, self.response_sys_msg_update_event, self)
+   self:bind_auto_mq(Const.MSG_UNION_CHAT_MSG_UPDATE, self.response_union_msg_update_event, self)
++  self:bind_auto_mq(Const.MSG_FRIEND_CHAT_MSG_UPDATE, self.response_friend_msg_update_event, self)
++  self:bind_auto_mq(Const.MSG_PULL_FRIEND_CHAT_MSG_SUCCESS, self.response_friend_msg_update_event, self)
++  self:bind_auto_mq(Const.MSG_ON_CHANGE_FRIEND_LIST, self.response_friend_list_update_event, self)
+ end
+ 
+ function ui:response_world_msg_update_event(msg)
+@@ ui:_refresh_chat_panel
+   self:_refresh_chat_panel()
+ end
+ 
++function ui:response_friend_list_update_event()
++  if self.v_cur_channel == CHANNEL_TYPE.FRIEND and not self.v_friend_uuid then
++    self:_refresh_chat_panel()
++  end
++end
++
++function ui:response_friend_msg_update_event(msg)
++  if self.v_cur_channel ~= CHANNEL_TYPE.FRIEND or not self.v_friend_uuid then
++    return
++  end
++  local uuid = msg and msg.mm_obj
++  if uuid and uuid ~= self.v_friend_uuid then
++    return
++  end
++  if self.v_older_before then
++    local list = ChatMgr:get_friend_chat_list(self.v_friend_info)
++    local added = #list - self.v_older_before
++    self.v_older_before = nil
++    if added > 0 then
++      self.v_msg_list = list
++      self.v_msg_num = #list
++      self.v_chat_list:refresh_data(list)
++      self.v_chat_list:scroll_to_item(added + 1)
++      self.v_read_num = #list
++      return
++    end
++  end
++  self:_refresh_chat_panel()
++end
++
++function ui:_on_scroll_to_top()
++  if not (self.v_cur_channel == CHANNEL_TYPE.FRIEND and self.v_friend_info) or self.v_older_before then
++    return
++  end
++  if ChatMgr.v_cur_pull_friend then
++    return
++  end
++  local friend = self.v_friend_info
++  local before = #ChatMgr:get_friend_chat_list(friend)
++  ChatMgr:pull_friend_chat_record(friend)
++  if ChatMgr.v_cur_pull_friend == friend.uuid then
++    self.v_older_before = before
++  end
++end
++
++function ui:_friend_rows()
++  local arr = {}
++  for _, f in pairs(FriendMgr:get_friend_list()) do
++    arr[#arr + 1] = f
++  end
++  table.sort(arr, function(a, b)
++    local ao = 0 == a.offline_time
++    local bo = 0 == b.offline_time
++    if ao ~= bo then
++      return ao
++    end
++    return a.uuid < b.uuid
++  end)
++  local rows = {}
++  for _, f in ipairs(arr) do
++    local state = 0 == f.offline_time and "<color=#2f8f5f>Online</color>" or "<color=#8c8473>Offline</color>"
++    local name = f.name
++    if f.note and f.note ~= "" then
++      name = name .. "(" .. f.note .. ")"
++    end
++    rows[#rows + 1] = {
++      chat_type = ChatConfig.CHAT_TYPE.FRIEND,
++      send_time = 0,
++      friend_row = f,
++      speaker = {
++        uuid = f.uuid,
++        icon = f.icon,
++        lv = f.lv,
++        name = name,
++        title = f.title or 0,
++        position = 0,
++        guild_name = ""
++      },
++      msg = {
++        type = 0,
++        msg = string.format("%s  -  tap my avatar to chat", state)
++      }
++    }
++  end
++  return rows
++end
++
++function ui:_friend_msg_list()
++  self.v_channel_idx.text = ""
++  if self.v_friend_uuid and self.v_friend_info then
++    self.v_channel_name.text = string.format("%s (tap to pick another friend)", self.v_friend_info.name)
++    return ChatMgr:get_friend_chat_list(self.v_friend_info)
++  end
++  self.v_channel_name.text = "Friends (tap an avatar to chat)"
++  return self:_friend_rows()
++end
++
++function ui:open_friend(friend)
++  self.v_older_before = nil
++  ChatMgr.v_cur_pull_friend = nil
++  self.v_friend_uuid = friend.uuid
++  self.v_friend_info = friend
++  ChatMgr.v_friend_msgs[friend.uuid] = {}
++  ChatMgr.v_record_idx[friend.uuid] = nil
++  ChatMgr.v_start_record_idx[friend.uuid] = nil
++  ChatMgr:request_friend_chat_record({
++    target_uuid = friend.uuid,
++    limit_num = ChatMgr.v_pull_num
++  })
++  self.v_msg_list = nil
++  self.v_msg_input.text = ""
++  self:_refresh_chat_panel()
++end
++
++function ui:_fit_scroll_height()
++  local parent = self.v_scroll_rect.parent
++  if not parent then
++    return
++  end
++  local prect = self:get_rect_transform(nil, parent.gameObject)
++  local h = prect and prect.rect.height or 0
++  if h > 100 then
++    self.v_old_height = h
++  end
++end
++
++function ui:_reset_channel_box()
++  self.v_change_channel_mode = false
++  self.v_channel_input:SetActive(false)
++  self.v_channel_input.text = ""
++  self.v_channel_idx:SetActive(true)
++  self.v_channel_name:SetActive(true)
++  self.v_uiobjects.ChantMask:SetActive(false)
++end
++
++function ui:_back_to_friend_list()
++  self:_reset_channel_box()
++  self.v_older_before = nil
++  self.v_friend_uuid = nil
++  self.v_friend_info = nil
++  self.v_msg_list = nil
++  self:_refresh_chat_panel()
++end
++
++function ui:_send_message(msg)
++  if self.v_cur_channel == CHANNEL_TYPE.FRIEND then
++    if self.v_friend_info then
++      ChatMgr:request_send_friend_chat_msg(self.v_friend_info, msg)
++    end
++    return
++  end
++  ChatMgr:request_send_msg(self.v_cur_channel, msg)
++end
++
+ function ui:_refresh_chat_panel()
++  self:_fit_scroll_height()
+   local is_world_channel = self.v_cur_channel == CHANNEL_TYPE.WORLD
+   local is_sys_channel = self.v_cur_channel == CHANNEL_TYPE.SYSTEM
+   local is_guild_channel = self.v_cur_channel == CHANNEL_TYPE.GUILD
+-  self.v_world_chat_title:SetActive(is_world_channel)
+-  self.v_operate_panel:SetActive(not is_sys_channel)
+-  self.v_guild_chat_title:SetActive(is_guild_channel)
++  self.v_world_chat_title:SetActive(is_world_channel or is_guild_channel)
++  self.v_operate_panel:SetActive(not is_sys_channel and (not is_guild_channel or not not self.v_friend_uuid))
++  self.v_guild_chat_title:SetActive(false)
+   if is_sys_channel then
+     self.v_scroll_rect:SetSizeDeltaHeightA(self.v_old_height + EXPAND_HEIGHT)
+   else
+@@ ui:_refresh_chat_panel
+   local is_first_show = self.v_msg_list == nil
+   if is_world_channel then
+     self.v_channel_idx.text = ChatMgr:get_world_channel_id()
++    self.v_channel_name.text = self.v_world_channel_name_text
+     self.v_msg_list = ChatMgr:get_world_chat_list()
+   elseif is_sys_channel then
+     self.v_msg_list = ChatMgr:get_sys_list()
+   elseif is_guild_channel then
+-    self.v_msg_list = ChatMgr:get_guild_chat_list()
++    self.v_msg_list = self:_friend_msg_list()
++    if not self.v_friend_uuid then
++      is_first_show = true
++    end
+   end
+   self:_check_msg_list()
+   local in_bottom = self.v_chat_list:get_visual_end_idx() == self.v_msg_num
+@@ ui:_set_face_item
+ function ui:_set_face_item(obj, data)
+   obj:SetActive(true)
+   local icon = self:get_image("Image", obj)
++  icon.preserveAspect = true
++  self:get_rect_transform(nil, icon.gameObject):SetSizeDeltaA(72, 72)
+   ResMgr:load_set_icon(icon, string.format(FACE_ICON_PATH, data.icon))
+   local btn = self:get_button(nil, obj)
+   btn.onClick:RemoveAllListeners()
+@@ ui:_set_face_item
+     if self:_get_can_chat() == false then
+       return
+     end
+-    ChatMgr:request_send_msg(self.v_cur_channel, data.face_character)
++    self:_send_message(data.face_character)
+     self:_onclick_face_btn()
+     self:_start_send_cd()
+   end)
+@@ ui:_onclick_send_btn
+     Util.show_message_tip(2167)
+     return
+   end
+-  ChatMgr:request_send_msg(self.v_cur_channel, self.v_send_msg)
++  self:_send_message(self.v_send_msg)
+   self.v_msg_input.text = ""
+   self:_start_send_cd()
+   self.v_uiobjects.BtnClear:SetActive(false)
+@@ ui:_onclick_channel_tog
+       end
+       return
+     end
+-    if index == CHANNEL_TYPE.GUILD and not UnionMgr:get_in_union() then
+-      Util.show_message_tip(2169)
+-      self.v_channel_tog_list[self.v_cur_channel].isOn = true
+-      return
+-    end
+     if index == CHANNEL_TYPE.WORLD and 0 == ChatMgr:get_world_channel_id() then
+       if isOn then
+         ChatMgr:request_join_world_chat(tonumber(self.v_channel_input.text) or 1)
+@@ ui:_onclick_channel_tog
+   end
+   if isOn then
+     self.v_cur_channel = index
++    self:_reset_channel_box()
++    self.v_last_update_time = GUILD_NUM_UPDATE_INTERVAL
+     self.v_msg_list = nil
+     self.v_change_channel = true
+     self.v_msg_input.text = ""
+@@ ui:_onclick_change_channel_btn
+ end
+ 
+ function ui:_onclick_change_channel_btn()
++  if self.v_cur_channel == CHANNEL_TYPE.FRIEND then
++    self:_back_to_friend_list()
++    return
++  end
+   self.v_change_channel_mode = not self.v_change_channel_mode
+   self.v_channel_input:SetActive(self.v_change_channel_mode)
+   self.v_channel_idx:SetActive(not self.v_change_channel_mode)
+@@ ui:_on_channel_finish_input
+ end
+ 
+ function ui:_on_channel_finish_input()
++  if self.v_cur_channel ~= CHANNEL_TYPE.WORLD then
++    return
++  end
+   local new_id = tonumber(self.v_channel_input.text)
+   if not new_id then
+     return
+chunk: uimodule/chat/uichat.lua
+targets: cn
+@@
+ local CHANNEL_SYS_IDS = {
+   [CHANNEL_TYPE.SYSTEM] = 11,
+   [CHANNEL_TYPE.WORLD] = 11,
+-  [CHANNEL_TYPE.GUILD] = 21
++  [CHANNEL_TYPE.GUILD] = 12
+ }
+ local UnityEventSystem = UnityEngine.EventSystems.EventSystem
+ local GUILD_NUM_UPDATE_INTERVAL = 10
+@@ ui:ui_finish_load
+   self.v_send_msg = ""
+   self.v_input_max_len = ShareRes.get_game_const("ChatMsgLenLimit") or 200
+   self.v_change_channel_mode = false
++  self.v_world_channel_name_text = self.v_channel_name.text
+   self.v_scroll_rect = self:get_rect_transform(nil, self.v_uiobjects.ChatScrollView)
+   self.v_old_height = self.v_scroll_rect.sizeDelta.y
+-  self.v_chat_list = LoopListClass:new(self, self.v_uiobjects.ChatScrollView, ChatItemClass, nil, function()
++  self.v_chat_list = LoopListClass:new(self, self.v_uiobjects.ChatScrollView, ChatItemClass, function()
++    self:_on_scroll_to_top()
++  end, function()
+     self:_on_scroll_to_bottom()
+   end)
+   self.v_send_cd = ShareRes.get_game_const("WorldChatCDTTL") or 5
+@@ ui:_set_channel_toggle
+   RedPointMgr:bind_redpoint(self, red, ChatConfig.Channnel_red_point[index], SYS_REDPOINT_ID)
+   local lock = self:get_child_gameobj("Lock", togObj.gameObject)
+   local is_locked = not SysOpenMgr:get_sys_is_open(CHANNEL_SYS_IDS[index])
+-  if not is_locked and index == CHANNEL_TYPE.GUILD then
+-    is_locked = not UnionMgr:get_in_union()
+-  end
+   lock:SetActive(is_locked)
+   if is_locked then
+     lab.text = string.format("<color=#68645f>%s</color>", lab_str)
+@@ ui:_init_face_page_toggle_list
+     self.v_face_tog_list[idx] = tog
+     self:_set_face_page_toggle(tog, idx, v)
+   end
++  pcall(function()
++    local cont = self:get_rect_transform(nil, self.v_uiobjects.FacePageList.gameObject)
++    local w = cont.rect.width / #list - 6
++    for _, tog in ipairs(self.v_face_tog_list) do
++      local rt = self:get_rect_transform(nil, tog.gameObject)
++      rt:SetSizeDeltaA(w, rt.rect.height)
++      local lab = self:get_text("Label", tog.gameObject)
++      lab.resizeTextForBestFit = true
++      lab.resizeTextMinSize = 14
++      lab.resizeTextMaxSize = 30
++      lab.text = string.format("<color=black>%s</color>", (lab.text:gsub("<[^>]+>", "")))
++      for _, g in pairs({
++        tog.graphic,
++        tog.targetGraphic
++      }) do
++        if g and g.gameObject ~= tog.gameObject then
++          self:get_rect_transform(nil, g.gameObject):SetSizeDeltaA(w, rt.rect.height)
++        end
++      end
++    end
++  end)
+ end
+ 
+ function ui:_set_face_page_toggle(togObj, index, data)
+@@ ui:_set_face_page_toggle
+     if isOn then
+       lab.text = string.format("<color=black>%s</color>", data.page_name)
+     else
+-      lab.text = string.format("<color=white>%s</color>", data.page_name)
++      lab.text = string.format("<color=black>%s</color>", data.page_name)
+     end
+     self:_onclick_face_page_tog(isOn, index)
+   end)
+ end
+ 
+ function ui:ui_on_show(channel, ...)
++  self.v_friend_uuid = nil
++  self.v_friend_info = nil
++  self:_reset_channel_box()
++  self.v_uiobjects.BtnFace:SetActive(true)
+   self:_refresh_channel_toggle_list()
+   local default_channel
+   if channel then
+@@ ui:ui_on_hide
+ function ui:ui_on_hide()
+   self.v_cur_page_idx = nil
+   self.v_cur_channel = nil
++  self.v_friend_uuid = nil
++  self.v_friend_info = nil
++  self.v_older_before = nil
++  self:_reset_channel_box()
+   self.v_send_msg = ""
+   self.v_show_face_panel = false
+   self.v_chat_list:ui_on_hide()
+@@ ui:ui_on_update
+     self.v_last_update_time = self.v_last_update_time + delta_time
+     if self.v_last_update_time > GUILD_NUM_UPDATE_INTERVAL then
+       self.v_last_update_time = self.v_last_update_time - GUILD_NUM_UPDATE_INTERVAL
+-      UnionMgr:request_union_online_num(function(num)
+-        self.v_online_num.text = num
+-      end)
++      FriendMgr:request_get_friend_list(nil, true)
+     end
+   else
+     self.v_last_update_time = 0
++  end
++  local items = self.v_chat_list and self.v_chat_list.v_items
++  if items then
++    for _, item in pairs(items) do
++      if item.tick_sticker then
++        item:tick_sticker(delta_time)
++      end
++    end
+   end
+ end
+ 
+@@ ui:_regist_client_event
+   self:bind_auto_mq(Const.MSG_WORLD_CHAT_CHANNEL_UPDATE, self.response_world_channel_update_event, self)
+   self:bind_auto_mq(Const.MSG_SYS_MSG_UPDATE, self.response_sys_msg_update_event, self)
+   self:bind_auto_mq(Const.MSG_UNION_CHAT_MSG_UPDATE, self.response_union_msg_update_event, self)
++  self:bind_auto_mq(Const.MSG_FRIEND_CHAT_MSG_UPDATE, self.response_friend_msg_update_event, self)
++  self:bind_auto_mq(Const.MSG_PULL_FRIEND_CHAT_MSG_SUCCESS, self.response_friend_msg_update_event, self)
++  self:bind_auto_mq(Const.MSG_ON_CHANGE_FRIEND_LIST, self.response_friend_list_update_event, self)
+ end
+ 
+ function ui:response_world_msg_update_event(msg)
+@@ ui:_refresh_chat_panel
+   self:_refresh_chat_panel()
+ end
+ 
++function ui:response_friend_list_update_event()
++  if self.v_cur_channel == CHANNEL_TYPE.FRIEND and not self.v_friend_uuid then
++    self:_refresh_chat_panel()
++  end
++end
++
++function ui:response_friend_msg_update_event(msg)
++  if self.v_cur_channel ~= CHANNEL_TYPE.FRIEND or not self.v_friend_uuid then
++    return
++  end
++  local uuid = msg and msg.mm_obj
++  if uuid and uuid ~= self.v_friend_uuid then
++    return
++  end
++  if self.v_older_before then
++    local list = ChatMgr:get_friend_chat_list(self.v_friend_info)
++    local added = #list - self.v_older_before
++    self.v_older_before = nil
++    if added > 0 then
++      self.v_msg_list = list
++      self.v_msg_num = #list
++      self.v_chat_list:refresh_data(list)
++      self.v_chat_list:scroll_to_item(added + 1)
++      self.v_read_num = #list
++      return
++    end
++  end
++  self:_refresh_chat_panel()
++end
++
++function ui:_on_scroll_to_top()
++  if not (self.v_cur_channel == CHANNEL_TYPE.FRIEND and self.v_friend_info) or self.v_older_before then
++    return
++  end
++  if ChatMgr.v_cur_pull_friend then
++    return
++  end
++  local friend = self.v_friend_info
++  local before = #ChatMgr:get_friend_chat_list(friend)
++  ChatMgr:pull_friend_chat_record(friend)
++  if ChatMgr.v_cur_pull_friend == friend.uuid then
++    self.v_older_before = before
++  end
++end
++
++function ui:_friend_rows()
++  local arr = {}
++  for _, f in pairs(FriendMgr:get_friend_list()) do
++    arr[#arr + 1] = f
++  end
++  table.sort(arr, function(a, b)
++    local ao = 0 == a.offline_time
++    local bo = 0 == b.offline_time
++    if ao ~= bo then
++      return ao
++    end
++    return a.uuid < b.uuid
++  end)
++  local rows = {}
++  for _, f in ipairs(arr) do
++    local state = 0 == f.offline_time and "<color=#2f8f5f>\229\156\168\231\186\191</color>" or "<color=#8c8473>\231\166\187\231\186\191</color>"
++    local name = f.name
++    if f.note and f.note ~= "" then
++      name = name .. "(" .. f.note .. ")"
++    end
++    rows[#rows + 1] = {
++      chat_type = ChatConfig.CHAT_TYPE.FRIEND,
++      send_time = 0,
++      friend_row = f,
++      speaker = {
++        uuid = f.uuid,
++        icon = f.icon,
++        lv = f.lv,
++        name = name,
++        title = f.title or 0,
++        position = 0,
++        guild_name = ""
++      },
++      msg = {
++        type = 0,
++        msg = string.format("%s  -  \231\130\185\229\135\187\230\136\145\231\154\132\229\164\180\229\131\143\232\129\138\229\164\169", state)
++      }
++    }
++  end
++  return rows
++end
++
++function ui:_friend_msg_list()
++  self.v_channel_idx.text = ""
++  if self.v_friend_uuid and self.v_friend_info then
++    self.v_channel_name.text = string.format("%s\239\188\136\231\130\185\229\135\187\229\136\135\230\141\162\229\165\189\229\143\139\239\188\137", self.v_friend_info.name)
++    return ChatMgr:get_friend_chat_list(self.v_friend_info)
++  end
++  self.v_channel_name.text = "\229\165\189\229\143\139\239\188\136\231\130\185\229\135\187\229\164\180\229\131\143\229\188\128\229\167\139\232\129\138\229\164\169\239\188\137"
++  return self:_friend_rows()
++end
++
++function ui:open_friend(friend)
++  self.v_older_before = nil
++  ChatMgr.v_cur_pull_friend = nil
++  self.v_friend_uuid = friend.uuid
++  self.v_friend_info = friend
++  ChatMgr.v_friend_msgs[friend.uuid] = {}
++  ChatMgr.v_record_idx[friend.uuid] = nil
++  ChatMgr.v_start_record_idx[friend.uuid] = nil
++  ChatMgr:request_friend_chat_record({
++    target_uuid = friend.uuid,
++    limit_num = ChatMgr.v_pull_num
++  })
++  self.v_msg_list = nil
++  self.v_msg_input.text = ""
++  self:_refresh_chat_panel()
++end
++
++function ui:_fit_scroll_height()
++  local parent = self.v_scroll_rect.parent
++  if not parent then
++    return
++  end
++  local prect = self:get_rect_transform(nil, parent.gameObject)
++  local h = prect and prect.rect.height or 0
++  if h > 100 then
++    self.v_old_height = h
++  end
++end
++
++function ui:_reset_channel_box()
++  self.v_change_channel_mode = false
++  self.v_channel_input:SetActive(false)
++  self.v_channel_input.text = ""
++  self.v_channel_idx:SetActive(true)
++  self.v_channel_name:SetActive(true)
++  self.v_uiobjects.ChantMask:SetActive(false)
++end
++
++function ui:_back_to_friend_list()
++  self:_reset_channel_box()
++  self.v_older_before = nil
++  self.v_friend_uuid = nil
++  self.v_friend_info = nil
++  self.v_msg_list = nil
++  self:_refresh_chat_panel()
++end
++
++function ui:_send_message(msg)
++  if self.v_cur_channel == CHANNEL_TYPE.FRIEND then
++    if self.v_friend_info then
++      ChatMgr:request_send_friend_chat_msg(self.v_friend_info, msg)
++    end
++    return
++  end
++  ChatMgr:request_send_msg(self.v_cur_channel, msg)
++end
++
+ function ui:_refresh_chat_panel()
++  self:_fit_scroll_height()
+   local is_world_channel = self.v_cur_channel == CHANNEL_TYPE.WORLD
+   local is_sys_channel = self.v_cur_channel == CHANNEL_TYPE.SYSTEM
+   local is_guild_channel = self.v_cur_channel == CHANNEL_TYPE.GUILD
+-  self.v_world_chat_title:SetActive(is_world_channel)
+-  self.v_operate_panel:SetActive(not is_sys_channel)
+-  self.v_guild_chat_title:SetActive(is_guild_channel)
++  self.v_world_chat_title:SetActive(is_world_channel or is_guild_channel)
++  self.v_operate_panel:SetActive(not is_sys_channel and (not is_guild_channel or not not self.v_friend_uuid))
++  self.v_guild_chat_title:SetActive(false)
+   if is_sys_channel then
+     self.v_scroll_rect:SetSizeDeltaHeightA(self.v_old_height + EXPAND_HEIGHT)
+   else
+@@ ui:_refresh_chat_panel
+   local is_first_show = self.v_msg_list == nil
+   if is_world_channel then
+     self.v_channel_idx.text = ChatMgr:get_world_channel_id()
++    self.v_channel_name.text = self.v_world_channel_name_text
+     self.v_msg_list = ChatMgr:get_world_chat_list()
+   elseif is_sys_channel then
+     self.v_msg_list = ChatMgr:get_sys_list()
+   elseif is_guild_channel then
+-    self.v_msg_list = ChatMgr:get_guild_chat_list()
++    self.v_msg_list = self:_friend_msg_list()
++    if not self.v_friend_uuid then
++      is_first_show = true
++    end
+   end
+   self:_check_msg_list()
+   local in_bottom = self.v_chat_list:get_visual_end_idx() == self.v_msg_num
+@@ ui:_set_face_item
+ function ui:_set_face_item(obj, data)
+   obj:SetActive(true)
+   local icon = self:get_image("Image", obj)
++  icon.preserveAspect = true
++  self:get_rect_transform(nil, icon.gameObject):SetSizeDeltaA(72, 72)
+   ResMgr:load_set_icon(icon, string.format(FACE_ICON_PATH, data.icon))
+   local btn = self:get_button(nil, obj)
+   btn.onClick:RemoveAllListeners()
+@@ ui:_set_face_item
+     if self:_get_can_chat() == false then
+       return
+     end
+-    ChatMgr:request_send_msg(self.v_cur_channel, data.face_character)
++    self:_send_message(data.face_character)
+     self:_onclick_face_btn()
+     self:_start_send_cd()
+   end)
+@@ ui:_onclick_send_btn
+     Util.show_message_tip(2167)
+     return
+   end
+-  ChatMgr:request_send_msg(self.v_cur_channel, self.v_send_msg)
++  self:_send_message(self.v_send_msg)
+   self.v_msg_input.text = ""
+   self:_start_send_cd()
+   self.v_uiobjects.BtnClear:SetActive(false)
+@@ ui:_onclick_channel_tog
+       end
+       return
+     end
+-    if index == CHANNEL_TYPE.GUILD and not UnionMgr:get_in_union() then
+-      Util.show_message_tip(2169)
+-      self.v_channel_tog_list[self.v_cur_channel].isOn = true
+-      return
+-    end
+     if index == CHANNEL_TYPE.WORLD and 0 == ChatMgr:get_world_channel_id() then
+       if isOn then
+         ChatMgr:request_join_world_chat(tonumber(self.v_channel_input.text) or 1)
+@@ ui:_onclick_channel_tog
+   end
+   if isOn then
+     self.v_cur_channel = index
++    self:_reset_channel_box()
++    self.v_last_update_time = GUILD_NUM_UPDATE_INTERVAL
+     self.v_msg_list = nil
+     self.v_change_channel = true
+     self.v_msg_input.text = ""
+@@ ui:_onclick_change_channel_btn
+ end
+ 
+ function ui:_onclick_change_channel_btn()
++  if self.v_cur_channel == CHANNEL_TYPE.FRIEND then
++    self:_back_to_friend_list()
++    return
++  end
+   self.v_change_channel_mode = not self.v_change_channel_mode
+   self.v_channel_input:SetActive(self.v_change_channel_mode)
+   self.v_channel_idx:SetActive(not self.v_change_channel_mode)
+@@ ui:_on_channel_finish_input
+ end
+ 
+ function ui:_on_channel_finish_input()
++  if self.v_cur_channel ~= CHANNEL_TYPE.WORLD then
++    return
++  end
+   local new_id = tonumber(self.v_channel_input.text)
+   if not new_id then
+     return
+chunk: uimodule/fight/bar/hero_bar.lua
+targets: global ios
+@@ ui:update_recover_hp
+ end
+ 
+ function ui:update_recover_hp()
+-  local hero = Global.hero
+-  if not hero or hero:is_destroy() then
+-    return
+-  end
+   local hp_percent = Global.hero.attr_mgr:get_hp_percent()
+   local x, _ = self.v_uicompents.BloodFill1_rect:GetSizeDeltaA()
+   local cur_per = (x - HP_BAR_MIN_WIDTH) / HP_BAR_RANGE
+chunk: uimodule/fight/child/ult_skill_view.lua
+targets: global ios
+@@ ui:init_data
+ end
+ 
+ function ui:init_data()
++  self:init_skill_link_duration()
+   self:init_skill_link_effect()
+   self:change_cur_show_stage()
+ end
+@@ ui:ui_on_show
+ function ui:ui_on_show()
+   self.v_slider2_visible = self.v_uiobjects.StageSlider2.activeSelf
+   self.v_state_change_value = {}
++  self:init_skill_link_duration()
+   self:init_skill_link_effect()
+   self:_regist_client_event()
+   self:set_damage_visible()
+@@ ui:set_duration_change
+   end
+ end
+ 
+-function ui:set_duration_change()
++function ui:init_skill_link_duration()
++  self.v_skill_link_duration_list = UtilTable.copy_table(TimingOfLinkSystemsCheck)
++end
++
++function ui:change_skill_link_duration(stage, delta)
++  if not (self.v_skill_link_duration_list[stage] and delta) or 0 == delta then
++    return
++  end
++  local limit = TimingOfLinkSystemsCheckLimit[stage]
++  self.v_skill_link_duration_list[stage] = Math.Clamp(self.v_skill_link_duration_list[stage] + delta, 0, limit)
+   self.v_duration_change = true
+ end
+ 
+@@ ui:_get_cur_stage_timer_percent
+ 
+ function ui:_get_cur_stage_timer_percent()
+   local stage = self.v_ult_stage
+-  local duration_list = FightDataMgr:get_link_duration_list()
+-  local time = stage and duration_list[stage] or duration_list[1]
++  local time = stage and self.v_skill_link_duration_list[stage] or self.v_skill_link_duration_list[1]
+   local percent = 1 == stage and 0.66 or 1
+   return percent, time
+ end
+chunk: uimodule/fight/in_game/ui_ct_timer.lua
+targets: global ios
+@@ M:ui_on_update
+     self.v_millisecond_counter = self.v_millisecond_counter + dt
+     JournalMgr:record_cur_time(self.v_ct_seconds + self.v_start_time - Date.server_time() + self.v_millisecond_counter)
+   end
+-  if self.v_pause_start_time then
+-    return
++  if self.v_ct_timer and not self.v_pause_start_time and self.v_ct_seconds and self.v_start_time then
++    local seconds = self.v_ct_seconds + self.v_start_time - Date.server_time()
++    if seconds <= 0 then
++      self:clear_timer()
++      self:ui_hide()
++      if scene_logic_timer_end_event_name then
++        BehaviorMgr:call_scene_logic_event_fun("on_ct_timer_end", scene_logic_timer_end_event_name)
++        scene_logic_timer_end_event_name = nil
++      end
++    end
+   end
+-  self:refresh_count_down_time()
+ end
+ 
+ function M:start_count_down_timer(seconds)
+   self.v_ct_seconds = seconds or self.v_ct_seconds
+-  if self.v_ct_seconds > 0 and Global.is_open_timer and JournalMgr:get_oepn_record_jiournal_info() then
+-    self.v_millisecond_counter = 0
++  if self.v_ct_seconds > 0 then
++    if Global.is_open_timer and JournalMgr:get_oepn_record_jiournal_info() then
++      self.v_millisecond_counter = 0
++    end
++    if not self.v_ct_timer then
++      self:refresh_count_down_time()
++      self:create_countdown_timer("ui_in_game_timer", self.v_ct_seconds, function()
++        self:refresh_count_down_time()
++      end)
++      return true
++    end
+   end
+   return false
+ end
+@@ M:refresh_count_down_time
+ 
+ function M:refresh_count_down_time()
+   local seconds = self.v_ct_seconds + self.v_start_time - Date.server_time()
+-  if self.v_curr_show_seconds and self.v_curr_show_seconds == seconds then
+-    return
+-  end
+-  self.v_curr_show_seconds = seconds
+   TowerMgr:check_tower_task_update(Config.CommonDefine.TOWER_TASK_TYPE.FIGHT_TIME, false, math.max(0, Date.server_time() - self.v_start_time))
+   if seconds <= 0 then
+-    self:clear_timer()
+-    self:ui_hide()
+-    if scene_logic_timer_end_event_name then
+-      BehaviorMgr:call_scene_logic_event_fun("on_ct_timer_end", scene_logic_timer_end_event_name)
+-      scene_logic_timer_end_event_name = nil
+-    end
+     return
+   end
+   local count_down_text = self.v_uicompents.CTTime_txt
+chunk: uimodule/fight/not_progress_battle_def_settle.lua
+targets: global ios
+@@ cb
+   
+   if SceneMgr:check_main_scene() then
+     self:ui_hide()
+-  end
+-  if TowerMgr:get_has_exist() then
+-    Global.scene_mgr:on_enter_main_scene()
+-    UIMgr:clear_ui_stack()
+-    return
+   end
+   if not self.v_is_get_award then
+     TowerMgr:get_fight_reward(cb)
+chunk: uimodule/fight/not_progress_battle_suc_settle.lua
+targets: global ios
+@@ ui:ui_finish_load
+       return
+     end
+     if self:is_need_show_left_btn_with_fight_type() then
+-      if not self:check_fight_cost() then
+-        self.v_is_can_click_btn = true
+-        self:remove_click_btn_timer()
+-        return
+-      end
+       TowerMgr:restart_tower(self.next_epi_id, self.next_epi_param, self.v_is_need_refresh_red)
+     elseif self:is_buddy_teach_need_tp_next_floor() then
+       SceneMgr:check_continue_tp_room()
+@@ ui:ui_finish_load
+     y,
+     scale
+   }
+-end
+-
+-function ui:check_fight_cost()
+-  local is_enough = true
+-  if self.v_fight_type == CommonDef.CHALLENGE_TYPE.VERSION_EPISODE then
+-    local fight_cost = TimeLimitedActMgr:get_fight_cost(self.v_episode_id)
+-    is_enough = BagMgr:get_cost_enough(Config.PLAYER_SP_ITEMID, fight_cost)
+-  end
+-  if not is_enough then
+-    Util.show_message_tip(LanguageMgr:get_code_text("647"))
+-  end
+-  return is_enough
+ end
+ 
+ function ui:on_click_synthesis_btn()
+@@ ui:remove_click_btn_timer
+   self:refresh_data()
+ end
+ 
+-function ui:remove_click_btn_timer()
++function ui:ui_on_hide()
+   if self.v_click_btn_timer then
+     Timer:remove_timer(self.v_click_btn_timer)
+     self.v_click_btn_timer = nil
+   end
+-end
+-
+-function ui:ui_on_hide()
+-  self:remove_click_btn_timer()
+   self.v_uiobjects.Black:SetActive(false)
+   if self.v_hide_follow_bar then
+     self:set_follow_bar_show_state(true)
+@@ ui:refresh_button_new
+     btn_left:SetActive(true)
+     if 0 == next_epi_id then
+       left_text.text = LanguageMgr:get_code_text("333")
+-      if self.v_fight_type == CommonDefine.CHALLENGE_TYPE.VERSION_EPISODE then
+-        left_text.text = LanguageMgr:get_code_text("1103")
+-      end
+     else
+       self.v_is_need_refresh_red = true
+       left_text.text = LanguageMgr:get_code_text("334")
+@@ ui:is_need_show_left_btn_with_fight_type
+       is_need_show_left_btn = true
+       next_epi_id = next_id
+     end
+-  elseif self.v_fight_type == CommonDefine.CHALLENGE_TYPE.VERSION_EPISODE then
+-    is_need_show_left_btn = true
+-    next_epi_id = 0
+   end
+   return is_need_show_left_btn, next_epi_id, next_epi_param
+ end
+chunk: uimodule/friend/player_hero_info/player_hero_puzzle.lua
+targets: global ios
+@@ ui:ui_on_show
+ 
+ function ui:ui_on_show()
+   self.v_buddy_info = Player_Hero_Helper.get_hero_data()
+-  if not self:check_puzzle_unlock() then
+-    return
+-  end
+   self.v_uicompents.PageAttr_tog.isOn = true
+   self.v_uiobjects.BtnEquip:SetActive(false)
+   if self.v_uiobjects.DragEndReciver then
+@@ ui:ui_on_show
+   end
+   self:refresh_graph()
+   self:refresh_map_nodes_occupy()
+-end
+-
+-function ui:check_puzzle_unlock()
+-  local hero_data = self.v_buddy_info
+-  local is_map_unlock = false
+-  local condition_id = ShareRes.get_buddy_puzzle_map_unlock_cond(self.v_buddy_info.id)
+-  local condition = ShareRes.create("condition.condition", condition_id)
+-  if hero_data and condition.Type == 1071 and condition.Param then
+-    local break_lv = condition.Param[2]
+-    local buddy_lv = condition.Param[3]
+-    is_map_unlock = break_lv <= hero_data.break_lv and buddy_lv <= hero_data.lv
+-  else
+-    Log.Error("\230\143\146\228\187\182\229\156\176\229\155\190\232\167\163\233\148\129\230\157\161\228\187\182\233\133\141\231\189\174\233\148\153\232\175\175\239\188\140\232\175\183\230\163\128\230\159\165condition_id=", condition_id, debug.traceback())
+-  end
+-  local show_tog = hero_data.uuid ~= nil and hero_data and nil ~= hero_data.puzzle_graph
+-  return show_tog and is_map_unlock
+ end
+ 
+ function ui:clear_node_objs()
+chunk: uimodule/friend/player_hero_info/player_hero_skill_new.lua
+targets: global ios
+@@ ui:set_skill_item
+   skill_item.select_obj:SetActiveEx(false)
+   Util.load_skill_icon(skill_detail_cfg.Icon, skill_item.icon)
+   self:set_button_listener(skill_item.btn, function()
+-    self:on_selected(idx, Select_Type.Skill)
++    if Player_Hero_Helper.is_fake then
++      self:on_selected(idx, Select_Type.Skill)
++    end
+   end)
+   skill_item.red_obj:SetActiveEx(false)
+ end
+@@ ui:set_talent_item
+   talent_item.select_obj:SetActiveEx(false)
+   Util.load_talent_icon(talent_detail_cfg.Icon, talent_item.icon)
+   self:set_button_listener(talent_item.btn, function()
+-    self:on_selected(idx, Select_Type.Talent)
++    if Player_Hero_Helper.is_fake then
++      self:on_selected(idx, Select_Type.Talent)
++    end
+   end)
+   local red = false
+   talent_item.red_obj:SetActiveEx(red)
+chunk: uimodule/friend/player_new_info.lua
+targets: global ios
+@@ ui:ui_finish_load
+   self:on_click_tog(TOG_TYPE.ASSIST)
+   self.v_uiobjects.BtnLogout:SetActive(false)
+   self.v_uiobjects.PlayerFunctionList:SetActive(false)
+-  self.v_uiobjects.InfoFunctionList:SetActive(false)
+   self.quotation_input_field = self:get_inputfield(nil, self.v_uiobjects.QuotationField)
+   self.v_uiobjects.BtnLayout:SetActive(false)
+   self.v_uiobjects.Slider:SetActive(false)
+   self.v_uiobjects.BtnClose:SetActive(false)
+   self.v_uiobjects.BtnSavePos:SetActive(false)
+   self.v_uiobjects.BtnPosReset:SetActive(false)
+-  self.v_uiobjects.EditTitle:SetActive(false)
+   self:set_button("BtnReturn", function()
+     self:ui_hide()
+     self:reset_data()
+@@ ui:ui_on_show
+     FriendMgr:set_show_player_info(player_data)
+   else
+     self.v_player_data = FriendMgr:get_show_player_info()
+-    self.v_uuid = self.v_player_data.uuid
+   end
+   self:init_event()
+   self:update_player_info()
+@@ ui:set_title
+   if 0 == title or 3 == title_cfg.Type then
+     local text = Util.get_text("Text", self.v_no_title)
+     self.v_no_title:SetActive(true)
+-    text.text = LanguageMgr:get_code_text("1112")
++    text.text = "\230\154\130\230\151\160\231\167\176\229\143\183"
+   else
+     local suffix
+     local title_quality_path_cfg = ShareRes.get_title_quality_path(title_cfg.Quality)
+chunk: uimodule/gm/gm_config.lua
+targets: global ios
+@@
+           "score"
+         },
+         Tips = "\231\142\169\229\174\182ID = {0},\230\180\187\229\138\168id = {1}, \231\167\175\229\136\134{2}"
+-      },
+-      {
+-        name = "\230\137\171\233\155\183\230\142\146\232\161\140\230\166\156\228\184\138\230\166\156",
+-        Instruct = "update_minesweeper_rank",
+-        ParamsKey = {
+-          "uuid",
+-          "activity_id",
+-          "score",
+-          "floor"
+-        },
+-        Tips = "\231\142\169\229\174\182ID = {0},\230\180\187\229\138\168id = {1}, \231\167\175\229\136\134{2}, \229\177\130{3}"
+       }
+     }
+   },
+chunk: uimodule/player/change_name_view.lua
+targets: global ios
+@@ ui:ui_finish_load
+     end
+     local old_name = PlayerMgr:on_get_player_info_list().base_info.name
+     if name == old_name then
+-      Util.show_message_tip(LanguageMgr:get_code_text("1113"))
++      Util.show_message_tip("\228\184\141\229\143\175\230\155\180\230\148\185\228\184\186\229\142\159\230\152\181\231\167\176")
+       return
+     end
+     self.v_is_click = true
+chunk: uimodule/player/player_new_bosschaltips.lua
+targets: global ios
+@@ ui:ui_on_show
+ end
+ 
+ function ui:ui_on_show(data_list, select_id)
+-  local dataList = data_list or {}
+-  if UtilTable.is_empty(dataList) then
+-    _tinsert(dataList, {
+-      Id = -1,
+-      Score = 0,
+-      Name = nil,
+-      Rank = -1
+-    })
+-    self.v_static_sv:update_list(dataList)
+-  else
+-    self.v_static_sv:update_list(dataList)
+-    local togs = {}
++  self.v_static_sv:update_list(data_list)
++  local togs = {}
++  local items = self.v_static_sv:get_items()
++  local defualt_index
++  for index, item in ipairs(items) do
++    local tog = item.v_uicompents.BossBg_tog
++    if item.v_boss_id == select_id then
++      defualt_index = index
++    end
++    _tinsert(togs, tog)
++  end
++  
++  local function init_cb()
+     local items = self.v_static_sv:get_items()
+-    local defualt_index
+-    for index, item in ipairs(items) do
+-      local tog = item.v_uicompents.BossBg_tog
+-      if item.v_boss_id == select_id then
+-        defualt_index = index
++    for i, v in ipairs(items) do
++      if v.boss_id == select_id then
++        v.v_uiobjects.BossActive:SetActive(true)
++        goto lbl_21
+       end
+-      _tinsert(togs, tog)
+     end
+-    
+-    local function init_cb()
+-      local items = self.v_static_sv:get_items()
+-      for i, v in ipairs(items) do
+-        if v.boss_id == select_id and -1 ~= v.boss_id then
+-          v.v_uiobjects.BossActive:SetActive(true)
+-          goto lbl_24
+-        end
+-      end
+-      ::lbl_24::
+-    end
+-    
+-    self.v_toggle_tab:init_by_toggles(togs, function(index)
+-      self:refresh_select_view(index)
+-    end, defualt_index, nil, init_cb)
++    ::lbl_21::
+   end
++  
++  self.v_toggle_tab:init_by_toggles(togs, function(index)
++    self:refresh_select_view(index)
++  end, defualt_index, nil, init_cb)
+ end
+ 
+ function ui:refresh_select_view(index)
+   local items = self.v_static_sv:get_items()
+   for idx, item in ipairs(items) do
+     if idx == index then
+-      item.v_uiobjects.BossActive:SetActive(-1 ~= item.v_boss_id)
++      item.v_uiobjects.BossActive:SetActive(true)
+       self.v_select_boss = item.v_boss_id
+       print(item.v_boss_id)
+     else
+chunk: uimodule/player/player_new_bosschaltips_item.lua
+targets: global ios
+@@ ui:refresh_bosschal_items
+ end
+ 
+ function ui:refresh_bosschal_items(Boss_data)
+-  self.v_boss_id = Boss_data.chapId
++  self.v_boss_id = Boss_data.Id
+   self.v_uicompents.BossName_txt.text = Boss_data.Name
+-  if -1 == Boss_data.Id then
+-    self.v_uiobjects.Time:SetActive(false)
+-    self.v_uiobjects.NoTime:SetActive(true)
+-    self.v_uicompents.BossName_txt.text = LanguageMgr:get_code_text("1061")
+-    self.v_uiobjects.BossBg:SetActive(false)
+-    self.v_object:SetActive(true)
+-    self.v_uiobjects.BossActive:SetActive(false)
+-    return
+-  end
+-  if not Boss_data.Score then
++  if Boss_data.Score == "--" or not Boss_data.Score then
+     self.v_uiobjects.Time:SetActive(false)
+     self.v_uiobjects.NoTime:SetActive(true)
+   else
+     self.v_uiobjects.Time:SetActive(true)
+     self.v_uiobjects.NoTime:SetActive(false)
+     self.v_uicompents.Time_txt.text = Boss_data.Score
++  end
++  if -1 == Boss_data.Rank or not Boss_data.Rank then
++    self.v_uiobjects.Rank:SetActive(false)
++    self.v_uiobjects.NoRank:SetActive(true)
++  else
++    self.v_uiobjects.Rank:SetActive(true)
++    self.v_uiobjects.NoRank:SetActive(false)
++    self.v_uicompents.Rank_txt.text = Boss_data.Rank
+   end
+ end
+ 
+chunk: uimodule/player/player_new_endlesstips.lua
+targets: global ios
+@@ ui:ui_on_show
+       _tinsert(chapter_list, v)
+     end
+   end
+-  if UtilTable.is_empty(chapter_list) then
+-    _tinsert(chapter_list, {id = -1, score = 0})
+-    self.v_static_sv:update_list(chapter_list)
+-  else
+-    self.v_static_sv:update_list(chapter_list)
+-    local togs = {}
++  self.v_static_sv:update_list(chapter_list)
++  local togs = {}
++  local items = self.v_static_sv:get_items()
++  local defualt_index
++  for index, item in ipairs(items) do
++    local tog = item.v_uicompents.Bg_tog
++    if item.v_chapter_id == select_id then
++      defualt_index = index
++    end
++    _tinsert(togs, tog)
++  end
++  
++  local function init_cb()
+     local items = self.v_static_sv:get_items()
+-    local defualt_index
+-    for index, item in ipairs(items) do
+-      local tog = item.v_uicompents.Bg_tog
+-      if item.v_chapter_id == select_id then
+-        defualt_index = index
++    for i, v in ipairs(items) do
++      if v.v_chapter_id == select_id then
++        v.v_uiobjects.Active:SetActive(true)
++        goto lbl_21
+       end
+-      _tinsert(togs, tog)
+     end
+-    
+-    local function init_cb()
+-      local items = self.v_static_sv:get_items()
+-      for i, v in ipairs(items) do
+-        if v.v_chapter_id == select_id then
+-          v.v_uiobjects.Active:SetActive(true)
+-          goto lbl_21
+-        end
+-      end
+-      ::lbl_21::
+-    end
+-    
+-    self.v_toggle_tab:init_by_toggles(togs, function(index)
+-      self:refresh_select_view(index)
+-    end, defualt_index, nil, init_cb)
++    ::lbl_21::
+   end
++  
++  self.v_toggle_tab:init_by_toggles(togs, function(index)
++    self:refresh_select_view(index)
++  end, defualt_index, nil, init_cb)
+ end
+ 
+ function ui:init_infinite_list()
+chunk: uimodule/player/player_new_endlesstips_item.lua
+targets: global ios
+@@ ui:refresh_endless_items
+ function ui:refresh_endless_items(endless_data)
+   self.v_object:SetActive(true)
+   local chapter_id = endless_data.id
+-  if -1 == chapter_id then
+-    self.v_uiobjects.NoScore:SetActive(true)
+-    self.v_uiobjects.Score:SetActive(false)
+-    self.v_uicompents.StageName_txt.text = "\212\221\206\180\189\226\203\248"
+-    self.v_uiobjects.Bg:SetActive(false)
+-  else
+-    self.v_chapter_id = chapter_id
+-    self.v_infinite_cfg = ShareRes.get_inf_chapter_cfg(chapter_id)
+-    local score = endless_data.score
+-    local StageName = self.v_infinite_cfg.Name
+-    self.v_uiobjects.Score:SetActive(score and 0 ~= score)
+-    self.v_uiobjects.NoScore:SetActive(0 == score or nil)
+-    if 0 ~= score then
+-      self.v_uicompents.Score_txt.text = score
+-    end
+-    self.v_uicompents.StageName_txt.text = StageName
++  self.v_chapter_id = chapter_id
++  self.v_infinite_cfg = ShareRes.get_inf_chapter_cfg(chapter_id)
++  local score = endless_data.score
++  local StageName = self.v_infinite_cfg.Name
++  self.v_uiobjects.Score:SetActive(score and 0 ~= score)
++  self.v_uiobjects.NoScore:SetActive(0 == score or nil)
++  if 0 ~= score then
++    self.v_uicompents.Score_txt.text = score
+   end
++  self.v_uicompents.StageName_txt.text = StageName
+ end
+ 
+ function ui:clear_static_view()
+chunk: uimodule/recultivate/recultivate_tips.lua
+targets: global ios
+@@ callback
+   if self.v_is_weapon then
+     local equip_data = CharacterMgr:get_equip_info(self.v_weapon_uuid)
+     if 1 == equip_data.lock then
+-      msg = LanguageMgr:get_code_text("1098")
++      msg = "\231\161\174\229\174\154\232\167\163\233\148\129\229\185\182\233\135\141\231\189\174\232\175\165\230\173\166\229\153\168\229\133\187\230\136\144\232\191\155\229\186\166\239\188\159"
+     else
+-      msg = LanguageMgr:get_code_text("1099")
++      msg = "\231\161\174\232\174\164\233\135\141\231\189\174\232\175\165\230\173\166\229\153\168\229\133\187\230\136\144\232\191\155\229\186\166\239\188\159"
+     end
+   else
+-    msg = LanguageMgr:get_code_text("1114")
++    msg = "\231\161\174\232\174\164\233\135\141\231\189\174\232\175\165\232\167\146\232\137\178\229\133\187\230\136\144\232\191\155\229\186\166\239\188\159"
+   end
+   Util.show_notify_popup_message(confirm_cb, msg)
+ end
+@@ ui:get_char_skill_item_list
+   return list
+ end
+ 
+-local skill_order = {
+-  1,
+-  5,
+-  3,
+-  4,
+-  2,
+-  6
+-}
+-
+ function ui:set_skill_info_view()
+   if self.v_is_showing_skill then
+     self.v_uiobjects.SkillLayout:SetActiveEx(true)
+@@ ui:set_skill_info_view
+   end
+   self:give_back_auto_cache(RECULTIVATE_TIPS_SKILL_TEMP_KEY)
+   local all_skill_id_list = ShareRes.get_buddy_skill_list_cfg(self.v_buddy_id).Skill
+-  for _, idx in ipairs(skill_order) do
+-    local skill_id = all_skill_id_list[idx]
++  for _, skill_id in ipairs(all_skill_id_list) do
+     local obj = self:get_auto_cache(RECULTIVATE_TIPS_SKILL_TEMP_KEY)
+     local detail_cfg = ShareRes.get_buddy_skill_details_cfg(skill_id)
+     Util.get_text("TittleBg/SkillText", obj).text = detail_cfg.Name
+chunk: uimodule/shop/recommond_shop/liveness_gift_view.lua
+targets: global ios
+@@ ui:ui_on_show
+   self.v_gift_cfg = ShareRes.get_liveness_gift_cfg(id)
+   self.v_uicompents.Tips1_txt.text = self.v_gift_cfg.Tips1
+   self.v_uicompents.Tips2_txt.text = self.v_gift_cfg.Tips2
+-  self.v_uicompents.CurrNum_txt.text = RechargeMgr:get_product_show_price_str(self.v_gift_cfg)
+   self:bind_auto_mq(Const.MSG_ON_LIVENESS_GIFT_UPDATE, self.refresh_view, self)
+   self:refresh_view()
+ end
+@@ ui:refresh_btn
+   local can_get = data and data.buyed_sign_day > data.buyed_gained_day and day_num > data.buyed_gained_day
+   self.v_uiobjects.BtnBuy:SetActiveEx(not_buy)
+   self.v_uiobjects.BtnRecive:SetActiveEx(not not_buy and can_get)
+-  local is_recive = not not_buy and not can_get
+-  local day_list = ShareRes.create("recharge.liveness_day_award", self.v_id)
+-  local is_all_recive = is_recive and data and #day_list <= data.buyed_gained_day
+-  self.v_uiobjects.Recived:SetActiveEx(is_recive)
+-  if self.v_uiobjects.RecivedText then
+-    self.v_uiobjects.RecivedText:SetActiveEx(is_recive and not is_all_recive)
+-    self.v_uiobjects.AllRecivedText:SetActiveEx(is_all_recive)
+-  end
++  self.v_uiobjects.Recived:SetActiveEx(not not_buy and not can_get)
+ end
+ 
+ return ui
+chunk: uimodule/shop/recommond_shop/recommond_shop.lua
+targets: global ios
+@@ ui:ui_on_show
+     default_select = SHOP_TYPE.ORDER
+   end
+   self:_refresh_liveness_gift_tog(true)
+-  self:check_first_charge_tog_show()
+   if self:_check_toggle_valid(default_select) then
+     self.v_tog_list[default_select].isOn = true
+     self:_on_click_tog(default_select, true)
+chunk: uimodule/shop/ui_activity_summer_shop_item.lua
+targets: global ios
+@@ M:set_data
+   self:refresh_time()
+   self:refresh_condition()
+   self:refresh_count()
+-  self:refresh_red()
+   Global.listener_mgr:add_listener(self.v_object, self.v_uicompents.BuyBtn_btn.onClick, function()
+     self:on_item_click()
+   end)
+@@ M:set_data
+     if condition and condition.Desc then
+       Util.show_message_tip(condition.Desc)
+     end
+-    UIMgr:get_ui("itemTip"):ui_show({
+-      item_id = self.v_item_cfg.Id
+-    })
+   end)
+ end
+ 
+@@ M:refresh_red
+   self.v_uicompents.ItemNmu_txt.text = self.v_goods_data.ItemCnt
+ end
+ 
+-function M:refresh_red()
+-  if not self.v_goods_data.RedDotShow or 0 == self.v_goods_data.RedDotShow then
+-    self.v_uiobjects.redpoint:SetActiveEx(false)
+-    return
+-  end
+-  local is_can_buy = ShopMgr:get_is_can_buy_goods_red(self.v_goods_data, SHOP_TYPE.COOMMON_SHOP)
+-  self.v_uiobjects.redpoint:SetActiveEx(is_can_buy)
+-end
+-
+ function M:on_item_click()
+   if self.v_goods_data == nil then
+     return
+chunk: uimodule/stage_activity/fate_book/fate_book_file.lua
+targets: global ios
+@@ ui:check_vit_is_enough
+           Util.show_message_tip(2103)
+           return
+         end
+-        local fateExchange = UIMgr:try_get_visible_ui("fate_exchange")
+-        if fateExchange and fateExchange:check_can_exchange() then
+-          local cur_lack_cnt = fateExchange:get_cur_lack_cnt()
+-          if cur_lack_cnt ~= lack_cnt then
+-            fateExchange:response_click_confirm_btn()
+-            return
+-          end
+-        end
+         if exchange_cost_cnt > material_cur_count then
+           UIMgr:get_ui("uiforcerecharg"):ui_show(nil, exchange_cost_cnt - material_cur_count)
+           return
+chunk: uimodule/story/story.lua
+targets: global ios
+@@ ui:play_story_end_anim
+       cb()
+     end
+   end
+-end
+-
+-function ui:set_finish_cb(finish_cb)
+-  ui.finish_cb = finish_cb
+ end
+ 
+ function ui:story_end_fun(is_skip)
+chunk: uimodule/time_limited_activity/mini_game_compilation/ui_act_battle_game.lua
+targets: global ios
+@@ ui:refresh_update
+     local open_time = Date.get_time_stamp_by_scheme_id(self.v_tag_b_cfg_list[self.v_tag_b_index].OpenTime)
+     time_length = open_time - Date.server_time()
+     if time_length > 0 then
+-      uicom.Text_txt.text = string.format(LanguageMgr:get_code_text("1123"), Date.get_time_format_7(time_length))
++      uicom.Text_txt.text = string.format("\229\156\168%s\229\144\142\232\167\163\233\148\129\229\133\179\229\141\161", Date.get_time_format_7(time_length))
+     elseif self.v_minigame_locked then
+       uicom.Text_txt.text = LanguageMgr:get_code_text("919")
+     end
+chunk: uimodule/time_limited_activity/ui_activity_summer_main.lua
+targets: global ios
+@@ ui:ui_on_show
+ end
+ 
+ function ui:ui_on_show(activity_id)
+-  activity_id = activity_id or TimeLimitedActMgr:get_summer_activity_id()
+   self.v_activity_id = activity_id
+   local is_active = NoviceMgr:get_novice_activity_active(activity_id)
+   if is_active then
+@@ ui:on_click_btn
+ 
+ function ui:on_click_btn(index)
+   local cfg = self.v_activities_detail_cfg[index]
+-  if cfg and cfg.Type == TimeLimitedActMgr.Type.SummerFight and not Util.get_res_is_integrity() then
+-    return
+-  end
+   local fun = TimeLimitedActMgr:get_btn_jump_fun(cfg.Type)
+   local is_open, tips, is_time_check_fail, open_time_tip = TimeLimitedActMgr:is_activity_open(cfg.Id)
+   if is_open then
+chunk: uimodule/time_limited_activity/ui_activity_summer_stage.lua
+targets: global ios
+@@ ui:ui_on_show
+   if not self.v_activity_id then
+     self.v_activity_id = TimeLimitedActMgr:get_summer_stage_activity_id()
+   end
+-  local is_close = NoviceMgr:check_close_activity_ui(self.v_activity_id, self.v_ui_name)
+-  if is_close then
+-    return
+-  end
+   self:refresh_item_obj_list()
+   self:refresh()
+   RedPointMgr:bind_redpoint(self, self.v_uiobjects.TaskRed, RedEnum.SUMMER_ACTIVITY_TASK, RedEnum.SUMMER_ACTIVITY_STAGE)
+   self:bind_auto_mq(Const.MSG_ON_NOVICE_ACTIVITY_OPEN, self.check_close, self)
++  TimeLimitedActMgr:on_summer_stage_open()
+ end
+ 
+ function ui:refresh_item_obj_list()
+@@ ui:refresh_item_info
+ function ui:refresh_item_info(info, obj, index)
+   self:refresh_time(info, obj, index)
+   self:refresh_power(info, obj)
+-  self:refresh_red(obj)
+   local btn = Util.get_button("Select_", obj)
+   local fight_info = {
+     fight_type = Config.CommonDefine.CHALLENGE_TYPE.VERSION_EPISODE,
+@@ ui:refresh_item_info
+   }
+   Global.listener_mgr:add_listener(self.v_object, btn.onClick, function()
+     UIMgr:get_ui("ui_activity_summer_stage_info"):ui_show(fight_info)
+-    TimeLimitedActMgr:hide_summer_stage_red()
+-    self:hide_all_red()
+   end)
+ end
+ 
+@@ ui:refresh_red
+   self:add_timer(index, left_time, stage_time)
+ end
+ 
+-function ui:refresh_red(obj)
+-  local is_need_show = TimeLimitedActMgr:get_is_need_show_summer_stage_red()
+-  local red = Util.get_child_gameobj("RedDot_", obj)
+-  red:SetActive(is_need_show)
+-end
+-
+-function ui:hide_all_red()
+-  for i = 1, item_count do
+-    local obj = self.v_obj_list[i]
+-    self:refresh_red(obj)
+-  end
+-end
+-
+ function ui:add_timer(index, left_time, text)
+   if not left_time or left_time <= 0 then
+     return
+@@ ui:add_timer
+   local timer = Global.ct_timer:add_timer("ui_summer_stage_timer" .. index, left_time, function(result_time)
+     text.text = Date.get_time_format_7(result_time)
+     if result_time <= 0 then
+-      self:clear_timer()
++      self:refresh()
+     end
+   end)
+   table.insert(self.v_timer_list, timer)
+@@ ui:ui_on_hide
+ 
+ function ui:ui_on_hide()
+   self:clear_timer()
+-  TimeLimitedActMgr:hide_summer_stage_red()
+ end
+ 
+ function ui:ui_on_destroy()
+chunk: uimodule/tip/input_listener.lua
+@@ ui:ui_on_show
+ end
+ 
+ function ui:ui_on_show(btn_name, key_name)
++  InputMgr.v_pad_cap = nil
+   self.v_uicompents.NewBtn_txt.text = key_name
+   self.v_block_event_flag = nil
+   self.v_btn_name = btn_name
+@@ ui:ui_on_update
+ end
+ 
+ function ui:ui_on_update()
+-  local key = CSHelper.GetAnyKeyDown()
++  local key
++  if InputMgr:is_pad_mode() then
++    key = InputMgr:pad_any_down()
++  else
++    key = CSHelper.GetAnyKeyDown()
++  end
+   if 27 == key then
+     self:ui_hide()
+     return
+chunk: uimodule/tip/ui_user_agreement_tips.lua
+targets: global ios
+remove-chunk
+chunk: uimodule/ui_draw_card/uidrawcard.lua
+targets: global ios
+@@ ui:init_container
+   self.v_container = root_gameobj:GetComponent(TypeSceneContainer)
+   self.v_video_player = self.v_container:Get("Video")
+   self.v_vcamera_control = self.v_container:Get("VirtualCamera_Control")
+-  local draw_card_pd_name = FashionMgr:get_curr_fashion_draw_card_pd_name()
+-  FashionMgr:show_fashion_draw_card_pd(draw_card_pd_name, self.v_vcamera_control)
+-  local draw_card_pd_go = Util.get_child_gameobj(draw_card_pd_name, self.v_vcamera_control)
+-  self.v_drawcard_focus_on_clock_pd = Util.get_playabledirector("FocusOnClock", draw_card_pd_go)
+-  self.v_drawcard_close_to_clock_pd = Util.get_playabledirector("CloseToClock", draw_card_pd_go)
+-  local shuttle_pd = Util.get_playabledirector("Shuttle", draw_card_pd_go)
++  self.v_drawcard_focus_on_clock_pd = Util.get_playabledirector("Drawcard_PD/FocusOnClock", self.v_vcamera_control)
++  self.v_drawcard_close_to_clock_pd = Util.get_playabledirector("Drawcard_PD/CloseToClock", self.v_vcamera_control)
++  local shuttle_pd = Util.get_playabledirector("Drawcard_PD/Shuttle", self.v_vcamera_control)
+   shuttle_pd.time = 0
+   shuttle_pd:Evaluate()
++  self.v_drawcard_close_to_clock_pd:Stop()
++  self.v_drawcard_focus_on_clock_pd.time = 0
++  self.v_drawcard_focus_on_clock_pd:Evaluate()
+   self.v_drawcard_close_to_clock_pd:Stop()
+   self.v_drawcard_focus_on_clock_pd.time = 0
+   self.v_drawcard_focus_on_clock_pd:Evaluate()
+chunk: uimodule/ui_draw_card/uidrawcard_trigger_panel.lua
+targets: global ios
+@@ ui:init_container
+   self.v_uicompents.CenterRoot_rect:SetLocalEuler(0, 0, -angle_z)
+   self.v_vcamera_control = self.v_container:Get("VirtualCamera_Control")
+   local vcamera_control = self.v_vcamera_control
+-  local draw_card_pd_name = FashionMgr:get_curr_fashion_draw_card_pd_name()
+-  FashionMgr:show_fashion_draw_card_pd(draw_card_pd_name, self.v_vcamera_control)
+-  self.v_draw_card_pd_go = Util.get_child_gameobj(draw_card_pd_name, vcamera_control)
+-  self.v_eff2 = Util.get_component("FocusOnClock/Fx_Chouka_2", self.v_draw_card_pd_go, TYPE_EFFECT_STATUS)
+-  self.v_eff3 = Util.get_component("FocusOnClock/Fx_Chouka_3", self.v_draw_card_pd_go, TYPE_EFFECT_STATUS)
++  self.v_eff2 = Util.get_component("Drawcard_PD/FocusOnClock/Fx_Chouka_2", vcamera_control, TYPE_EFFECT_STATUS)
++  self.v_eff3 = Util.get_component("Drawcard_PD/FocusOnClock/Fx_Chouka_3", vcamera_control, TYPE_EFFECT_STATUS)
+   self.v_eff2:SetSpeed(1)
+   self.v_eff3:SetSpeed(1)
+   self:load_stars()
+-  self.v_ani_step_eff = Util.get_child_gameobj("FocusOnClock", self.v_draw_card_pd_go):GetComponent(TypeUnityAnimator)
++  self.v_ani_step_eff = Util.get_child_gameobj("Drawcard_PD/FocusOnClock", vcamera_control):GetComponent(TypeUnityAnimator)
+   self.v_ani_step_camera = Util.get_child_gameobj("CM_vcam", vcamera_control):GetComponent(TypeUnityAnimator)
+   self.v_ani_step_clock = self.v_container:Get("Clock"):GetComponent(TypeUnityAnimator)
+   self.v_ani_step_eff.speed = 0
+@@ ui:load_stars
+     end
+   end
+   self.v_star_audio_id = max_quality >= 5 and Config.HIGH_QUALITY_AUDIO_ID or Config.NORMAL_QUALITY_AUDIO_ID
+-  local shuttle_position = Util.get_child_gameobj("CloseToClock/Chongdong", self.v_draw_card_pd_go)
++  local shuttle_position = Util.get_child_gameobj("Drawcard_PD/CloseToClock/Chongdong", self.v_vcamera_control)
+   for q, name in pairs(Config.DRAW_RESULT_QUALITY2_EFFECT_NAME) do
+     Util.get_child_gameobj(name, shuttle_position):SetActive(max_quality == q)
+   end
+@@ ui:change_effect_speed
+   self.v_eff3:SetSpeed(speed)
+   self.v_ani_step_eff:Play("FocusOnClock", -1, ratio)
+   self.v_ani_step_camera:Play("FocusOnClock_camera", -1, ratio)
+-  self.v_ani_step_clock:Play(FashionMgr:get_curr_fashion_clock_anim_name(), -1, ratio)
++  self.v_ani_step_clock:Play("FocusOnClock_clock", -1, ratio)
+   local lv = 1
+   for i, t in ipairs(EFF_AUDIO_ID_LIST) do
+     if ratio >= (i - 1) / 3 then
+@@ ui:check_move_end
+     self.v_uimain:close_to_clock(function()
+       self.v_ani_step_eff:Play("FocusOnClock", -1, 0)
+       self.v_ani_step_camera:Play("FocusOnClock_camera", -1, 0)
+-      self.v_ani_step_clock:Play(FashionMgr:get_curr_fashion_clock_anim_name(), -1, 0)
++      self.v_ani_step_clock:Play("FocusOnClock_clock", -1, 0)
+     end)
+     if self.v_audio_level then
+       Global.sound_mgr:stop_sound_by_id_ex(EFF_AUDIO_ID_LIST[self.v_audio_level][2])
+chunk: uimodule/uimain/fate_exchange.lua
+targets: global ios
+@@ ui:ui_finish_load
+ local SHOW_STR_COLOR = ShareRes.get_comm_string_value("ItemExchangeNumColor") or "EC7F00"
+ 
+ function ui:ui_finish_load()
+-  Util.get_text("Main/Text", self.v_object).text = LanguageMgr:get_code_text("1115")
++  Util.get_text("Main/Text", self.v_object).text = "\233\129\147\229\133\183\229\133\145\230\141\162"
+   self:set_button("Add_Btn", function()
+     self:on_click_add_btn()
+   end)
+@@ ui:on_click_add_btn
+     return
+   end
+   self.v_cur_exchange_num = self.v_cur_exchange_num + 1
+-  self.v_lack_cnt = self.v_lack_cnt + 1
+   self.v_uicompents.Slider_sld.value = self.v_cur_exchange_num
+-  self:refresh_view()
++  self:update_exchange_num(self.v_target_id, self.v_lack_cnt, self.v_item_id)
+ end
+ 
+ function ui:on_click_reduce_btn()
+@@ ui:on_click_reduce_btn
+     return
+   end
+   self.v_cur_exchange_num = self.v_cur_exchange_num - 1
+-  self.v_lack_cnt = self.v_lack_cnt - 1
+   self.v_uicompents.Slider_sld.value = self.v_cur_exchange_num
+-  self:refresh_view()
++  self:update_exchange_num(self.v_target_id, self.v_lack_cnt, self.v_item_id)
+ end
+ 
+ function ui:on_click_confirm_btn()
+   if self.v_callback then
+     self.v_callback()
+   else
+-    self:response_click_confirm_btn()
++    local target_id = self.v_target_id
++    local item_id = self.v_item_id
++    local target_item_cfg = UtilUI.get_item_cfg(target_id)
++    local item_possess_num = BagMgr:get_item_num(target_id)
++    if item_possess_num < target_item_cfg.MaxCount and self.v_can_exchange_max_num < 1 then
++      UIMgr:get_ui("uiforcerecharg"):ui_show(nil, self.v_need_sp_count)
++      return
++    end
++    local exchange_config = CharacterMgr:get_exchange_config(Config.EXCHANGE_TYPE.DEFAULT, target_id, item_id)
++    CharacterMgr:request_exchange_item(exchange_config.Id, self.v_cur_exchange_num, function()
++      Util.show_message_tip(2229)
++      self:ui_hide()
++    end)
+   end
+-end
+-
+-function ui:response_click_confirm_btn()
+-  local target_id = self.v_target_id
+-  local item_id = self.v_item_id
+-  local target_item_cfg = UtilUI.get_item_cfg(target_id)
+-  local item_possess_num = BagMgr:get_item_num(target_id)
+-  if item_possess_num < target_item_cfg.MaxCount and self.v_can_exchange_max_num < 1 then
+-    UIMgr:get_ui("uiforcerecharg"):ui_show(nil, self.v_need_sp_count)
+-    return
+-  end
+-  local exchange_config = CharacterMgr:get_exchange_config(Config.EXCHANGE_TYPE.DEFAULT, target_id, item_id)
+-  CharacterMgr:request_exchange_item(exchange_config.Id, self.v_cur_exchange_num, function()
+-    Util.show_message_tip(2229)
+-    self:ui_hide()
+-  end)
+ end
+ 
+ function ui:onclick_slider()
+@@ ui:refresh_view
+ function ui:refresh_view()
+   local target_id, item_id = self.v_target_id, self.v_item_id
+   local lack_cnt = self.v_lack_cnt
+-  self:show_item(target_id, lack_cnt, item_id)
++  self:show_item(target_id, nil, item_id)
+   self:update_exchange_num(target_id, lack_cnt, item_id)
+ end
+ 
+@@ ui:update_exchange_num
+ 
+ function ui:update_exchange_num(target_id, lack_cnt, item_id, exchange_item_cnt)
+   lack_cnt = lack_cnt or 1
+-  self.v_cur_exchange_num = lack_cnt or self.v_cur_exchange_num
++  self.v_cur_exchange_num = self.v_cur_exchange_num or lack_cnt
+   self.v_cur_exchange_num = self.v_cur_exchange_num > 1 and self.v_cur_exchange_num or 1
+   local cfg = CharacterMgr:get_exchange_config(Config.EXCHANGE_TYPE.DEFAULT, target_id, item_id)
+   local cfg1 = UtilUI.get_item_cfg(target_id)
+@@ ui:check_can_exchange
+   self.v_open_charg_on_hide = is_open
+ end
+ 
+-function ui:check_can_exchange()
+-  return self.v_can_exchange_max_num >= self.v_lack_cnt
+-end
+-
+-function ui:get_cur_lack_cnt()
+-  return self.v_lack_cnt
+-end
+-
+ return ui
+ 
+chunk: uimodule/weapon/weapon_detail_tongtiao.lua
+targets: global ios
+@@ ui:auto_add
+   local counter = need_count
+   local need_select_list = {}
+   for i, equip_info in pairs(new_equip_list) do
+-    if 0 ~= equip_info.uuid then
++    if 0 == equip_info.lock then
+       if counter <= 0 then
+         break
+       end
+@@ ui:auto_add
+       local selected_obj = Util.get_child_gameobj("Select_", equip_ui)
+       self:change_select_list_with_id(uuid, selected_obj)
+       suc = true
++    end
++  end
++  if counter > 0 and self.v_cost_item_id then
++    local own_item_num = BagMgr:get_item_num(self.v_cost_item_id)
++    if own_item_num > 0 then
++      local use_num = counter < own_item_num and counter or own_item_num
++      if use_num > 0 and self.v_equip_list[0] then
++        local equip_ui = self.v_equip_list[0].object
++        local selected_obj = Util.get_child_gameobj("Select_", equip_ui)
++        for i = 1, use_num do
++          self:change_select_list_with_id(0, selected_obj)
++        end
++        self:response_refresh_equip_view({mm_x = 0})
++        suc = true
++      end
+     end
+   end
+   if not suc then
+@@ ui:ui_on_hide
+ end
+ 
+ function ui:ui_on_hide()
+-  self:set_left_list_visiable(false)
+   self.v_last_uuid = nil
+   if self.v_weapon_model_rt then
+     self.v_weapon_model_rt:on_destroy()
+chunk: uimodule/weekly/weekly_pvp_stage.lua
+targets: global ios
+@@ ui:refresh_remain_time
+ function ui:refresh_remain_time()
+   local remain_time = WeeklyMgr:get_pvp_remaining_time()
+   if not remain_time or remain_time < 0 then
+-    self.v_uicompents.Time_txt.text = LanguageMgr:get_code_text("1116")
++    self.v_uicompents.Time_txt.text = "\229\183\178\231\187\147\230\157\159"
+     return
+   end
+   if remain_time <= 3600 then
+@@ ui:refresh_remain_text
+ function ui:refresh_remain_text(remain_time)
+   if remain_time <= 0 then
+     self:remove_timer()
+-    self.v_uicompents.Time_txt.text = LanguageMgr:get_code_text("1116")
++    self.v_uicompents.Time_txt.text = "\229\183\178\231\187\147\230\157\159"
+     return
+   end
+   local show_desc = Date.get_time_desc(remain_time)
+chunk: utils/red_enum.lua
+targets: global ios
+@@
+   SUMMER_ACTIVITY_BTN_4 = 423,
+   SUMMER_ACTIVITY_TASK = 424,
+   SUMMER_EPISODE_UPDATE_RED = 425,
+-  MINESWEEPER_AWARD = 426,
+-  TIME_LIMITED_ACTIVITY_BTN_5_1_2 = 1205,
+   RET_ACT_MAIN = 409,
+   LIVENESS_GIFT = 450,
+   MAZE_ACT = 600,
+chunk: utils/util.lua
+targets: global ios
+@@ M.get_res_is_integrity
+   M.show_recharge_box(item_id, lack_cnt, exchange_cost_id, exchange_cost_cnt, next_exchange_cost_id, next_exchange_cost_cnt, callback)
+ end
+ 
+-function M.get_res_is_integrity()
+-  if Game_AssetBundle and DownloadMgr and not DownloadMgr:check_res_is_integrity() then
+-    local Setting_Cfg = require("uimodule.battle_setting.battle_setting_cfg")
+-    local msg = LanguageMgr:get_code_text("594")
+-    Util.show_notify_popup_message(function()
+-      UIMgr:get_ui("battle_setting"):ui_show(Setting_Cfg.PageTag.Download)
+-    end, msg, LanguageMgr:get_code_text("129"), LanguageMgr:get_code_text("3"), LanguageMgr:get_code_text("58"), nil, false)
+-    return false
+-  end
+-  return true
+-end
+-
+ return M
+ 
+chunk: version.lua
+targets: global ios
+@@
+ return {
+   100,
+-  517,
++  473,
+   show_version = "1.2",
+   uuid = "383f4c31-1c6a-48a5-b6f5-b5de17d268dd"
+ }

@@ -1,0 +1,133 @@
+# Patch record #59: Echoes of the Past boss 8
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 99
+title: Echoes of the Past boss 8 [ac]
+pack: luaconfig
+chunk: XLS/award/award.lua
+targets: global ios
+@@
+       0
+     },
+     Id = 106631,
+-    ItemId = 991003,
++    ItemId = 991008,
+     Limit = 1,
+-    Name = LanguageMgr:get_text("2855"),
++    Name = LanguageMgr:get_text("2679"),
+     Num = 1
+   },
+   [106700] = {
+@@
+     Name = LanguageMgr:get_text("3092"),
+     Num = 12
+   },
+-  [3001030] = {
+-    Arg = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Id = 3001030,
+-    ItemId = 3,
+-    Limit = 30,
+-    Name = LanguageMgr:get_text("959"),
+-    Num = 30
+-  },
++  [3001030] = {["Arg"]={[1]=0,[2]=0,[3]=0},["Id"]=3001030,["ItemId"]=3,["Limit"]=30,["Name"]=LanguageMgr:get_text("959"),["Num"]=30},
+   [3001031] = {
+     Arg = {
+       0,
+@@
+     Name = LanguageMgr:get_text("3092"),
+     Num = 12
+   },
+-  [3002030] = {
+-    Arg = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Id = 3002030,
+-    ItemId = 3,
+-    Limit = 30,
+-    Name = LanguageMgr:get_text("959"),
+-    Num = 30
+-  },
++  [3002030] = {["Arg"]={[1]=0,[2]=0,[3]=0},["Id"]=3002030,["ItemId"]=3,["Limit"]=30,["Name"]=LanguageMgr:get_text("959"),["Num"]=30},
+   [3002031] = {
+     Arg = {
+       0,
+@@
+     Name = LanguageMgr:get_text("2058"),
+     Num = 3
+   },
+-  [1582] = {
+-    Arg = {
+-      [1] = 0,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Id = 1582,
+-    ItemId = 2010302,
+-    Limit = 1,
+-    Name = "Zhantan's Exclusive Weapon",
+-    Num = 1
+-  },
++  [1582] = {["Arg"]={[1]=0,[2]=0,[3]=0},["Id"]=1582,["ItemId"]=2010302,["Limit"]=1,["Name"]="Zhantan's Exclusive Weapon",["Num"]=1},
+   [341240] = {
+     Arg = {
+       0,
+chunk: XLS/award/award.lua
+targets: cn
+@@
+       0
+     },
+     Id = 106631,
+-    ItemId = 991003,
++    ItemId = 991008,
+     Limit = 1,
+-    Name = "\229\143\140\230\152\159",
++    Name = "\229\174\162\232\135\170\229\148\144\233\151\168\230\157\165",
+     Num = 1
+   },
+   [106700] = {
+chunk: XLS/main_scene_video/chartlet.lua
+targets: global ios
+@@
+     Quality = 5,
+     WorldDesc = LanguageMgr:get_text("15354")
+   },
++  [991008] = {
++    Desc = LanguageMgr:get_text("11427"),
++    Icon = "991003",
++    Id = 991008,
++    MaxWidth = 600,
++    Name = LanguageMgr:get_text("2679"),
++    Path = "SideStoryBg03_01",
++    Priority = 29,
++    Quality = 5,
++    WorldDesc = LanguageMgr:get_text("2960")
++  },
+   [992001] = {
+     Desc = LanguageMgr:get_text("17225"),
+     Icon = "992001",
+chunk: XLS/main_scene_video/chartlet.lua
+targets: cn
+@@
+     Quality = 5,
+     WorldDesc = "\230\130\168\228\185\159\229\146\140\230\136\145\228\184\128\230\160\183\239\188\140\229\164\177\229\142\187\228\186\134\232\174\176\229\191\134\239\188\140\229\191\152\232\174\176\228\186\134\232\135\170\229\183\177\232\186\171\228\184\186\228\189\149\228\186\186\239\188\140\229\143\136\229\186\148\229\189\147\232\186\171\229\164\132\228\189\149\229\164\132\229\144\151\239\188\159"
+   },
++  [991008] = {
++    Desc = "\231\148\168\228\186\142\232\163\133\233\165\176\229\138\158\229\133\172\229\174\164\231\154\132\231\155\184\230\161\134\239\188\140\233\128\154\229\133\179\231\149\170\229\164\150\229\137\167\230\131\133\232\142\183\229\190\151",
++    Icon = "991003",
++    Id = 991008,
++    MaxWidth = 600,
++    Name = "\229\174\162\232\135\170\229\148\144\233\151\168\230\157\165",
++    Path = "SideStoryBg03_01",
++    Priority = 29,
++    Quality = 5,
++    WorldDesc = "\229\156\168\228\184\139\229\148\144\231\180\171\239\188\140\229\148\144\233\151\168\228\188\160\228\186\186\230\152\175\228\185\159\227\128\130"
++  },
+   [992001] = {
+     Desc = "\231\148\168\228\186\142\232\163\133\233\165\176\229\138\158\229\133\172\229\174\164\231\154\132\231\155\184\230\161\134\239\188\140\233\128\154\229\133\179\229\164\150\231\175\135\229\137\167\230\131\133\232\142\183\229\190\151",
+     Icon = "992001",

@@ -1,0 +1,15 @@
+# Patch record #84: Time and Thoughts
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 55
+title: Time and Thoughts [maze7]
+chunk: uimodule/activity/maze_game/ui_maze_game_main.lua
+targets: global ios
+@@ ui:on_click_item
+ function ui:on_click_item(point_id)
+   local point_cfg = ShareRes.get_ponder_maze_point_cfg(point_id)
+   local unlock_time = point_cfg.UnlockTime and Date.get_time_stamp_by_scheme_id(point_cfg.UnlockTime)
+-  if unlock_time and unlock_time < Date.server_time() then
++  if unlock_time and unlock_time > Date.server_time() then
+     return
+   end
+   if Util.is_more_than_zero(point_cfg.PrePoint) and not NoviceMgr:get_ponder_maze_point_is_comp(self.v_activity_id, point_cfg.PrePoint) then

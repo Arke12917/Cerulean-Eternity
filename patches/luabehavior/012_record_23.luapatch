@@ -1,0 +1,58 @@
+# Patch record #23: spell/equip/6171101.lua : branch 1602 gaining a shield removes it and summons a Judgment
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Why: the 1602 texts (14105 Lv1, 14123 Lv2) say "This character is unable to gain Shield. Upon gaining Shield, summons
+# a [Judgment Spear] instead." The shipped `after_shield_B1` did neither: it left the shield in place and cast
+# `61710011` (a Lock stack, not a spear) on the hero. Lv2 had no shield handler at all. `after_shield` is raised by the
+# HP-shield magic class for any shield magic landing on a hero, from any source.
+# Change: - `after_damage_default` remembers the last enemy (role kind 2/3/4) that hit the active hero
+# (`self.last_enemy`). - `after_shield_B1`, for any team hero: `abort_magic_by_id(target, magic_id, 99)` removes the
+# shield, then `cast_missile3(hero, enemy, nil, nil, 61711910406)` drops a Judgment Spear on the remembered enemy if it
+# is alive, otherwise on the hero (`cast_missile3(hero, hero, ...)`). Same call as the base effect, which targets the
+# attacking enemy. The Lock stack on shield gain is gone. - Lv2 now also installs the handler.
+patch: 12
+title: spell/equip/6171101.lua : branch 1602 gaining a shield removes it and summons a Judgment
+pack: luabehavior
+chunk: spell/equip/6171101.lua
+@@ M:after_damage_default
+   if target ~= hero then
+     return
+   end
++  if npc ~= hero then
++    local kind = get_role_kind(npc)
++    if 2 == kind or 3 == kind or 4 == kind then
++      self.last_enemy = npc
++    end
++  end
+   if get_npc_time(self.npc) > self.init_time + self.cd then
+     local curr_hp = get_npc_attr(hero, 1)
+     local max_hp = get_npc_attr(hero, 4)
+@@ M:after_shield_B1
+   local hero = get_come_on_hero()
+   local hero1 = get_scene_hero_by_poskey(21)
+   local hero2 = get_scene_hero_by_poskey(22)
+-  if (target == hero1 or target == hero or target == hero2) and get_magic_num(target, 61710011) < 4 then
+-    cast_magic(target, target, 61710011)
++  if target == hero1 or target == hero or target == hero2 then
++    abort_magic_by_id(target, magic_id, 99)
++    if self.last_enemy and not check_npc_die(self.last_enemy) then
++      cast_missile3(hero, self.last_enemy, nil, nil, caijuezhiqiang)
++    else
++      cast_missile3(hero, hero, nil, nil, caijuezhiqiang)
++    end
+   end
+ end
+ 
+@@ M:update_fangcheng_jindu
+       self.after_shield = self.after_shield_B1
+       self.on_magic_begin = self.on_magic_begin_B1
+     elseif 1602 == branch_id and 2 == branch_level then
++      self.after_shield = self.after_shield_B1
+       self.on_magic_begin = self.on_magic_begin_B2
+       self.on_toughness_change = self.on_toughness_change_B2
+     end
+   end
++  BehaviorMgr:_add_event_listener(self)
+ end
+ 
+ function M:on_magic_end(npc, target, magic_id, magic_kind, magic_type, magic_type, is_break)

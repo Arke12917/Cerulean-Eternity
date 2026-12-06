@@ -1,0 +1,48 @@
+# Patch record #29: utils/ct_timer.lua : M:update
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Why: patch #28 closed the *escalating* half of the orphaned-timer bug class (a destroyed cached screen can no longer
+# react to a stale message binding and register brand-new doomed entries), but live re-testing the same session found a
+# real, narrower residual gap patch #28 explicitly flagged as unresolved: a screen can still do ONE last background
+# `Global.ct_timer:add_timer(...)` registration (via a still-bound message handler) in the brief window between being
+# cache-hidden and being finally destroyed; that one registration's entries survive into the destroy and crash on every
+# tick forever, identical in symptom to the pre-#28 bug. Rather than chase every possible remaining upstream trigger
+# (user correctly pushed back: "isn't the core issue the orphaned timers? why is that related to a cached event screen?"
+# — see session transcript), this patch fixes the actual mechanism that crashes: `ct_
+# Fix: wrap both `timer.callback(...)` call sites in `pcall`. Wheel path (one-shot expiry): `local ok, result =
+# pcall(timer.callback, ...)`, and gate the existing `timer.cycle > 0 and result` re-add check on `ok` too (don't
+# resurrect a timer whose callback just threw) — the existing unconditional `self:remove_timer(idx)` immediately after
+# already handles cleanup for this path, now reliably on both success AND failure. Every-10- frames path (long-lived
+# repeating entries like `fight_timer` and every countdown badge): `local ok = pcall(timer.callback, ...)`, and on `not
+# ok` explicitly `self:remove_timer(timer.id)` — this path had no existing cleanup call at all (by design, since these
+# entries are meant to persist indefinitely), so an explicit self-heal-on-failure was added. A well-behaved callback
+# that never throws is completely unaffected on every code path (`pcall` returning `true, <origina
+patch: 13
+title: utils/ct_timer.lua : M:update
+chunk: utils/ct_timer.lua
+@@ M:update
+     for idx, timer in pairs(slot) do
+       local remain_time = timer.sec - self.v_current_sec
+       INNER_BARRIER = true
+-      local result = timer.callback(remain_time, timer.arg1, timer.arg2, timer.id)
++      local ok, result = pcall(timer.callback, remain_time, timer.arg1, timer.arg2, timer.id)
+       INNER_BARRIER = false
+       self:remove_timer(idx)
+-      if timer.cycle > 0 and result then
++      if ok and timer.cycle > 0 and result then
+         timer.expires = timer.expires + timer.cycle
+         self:_internal_add_timer(self.v_wheels, self.v_current_frame_idx, self.v_index_slot_map, timer)
+       end
+@@ M:update
+       for _, timer in pairs(timer_list) do
+         local remain_time = timer.sec - self.v_current_sec
+         INNER_BARRIER = true
+-        timer.callback(remain_time, timer.arg1, timer.arg2, timer.id)
++        local ok = pcall(timer.callback, remain_time, timer.arg1, timer.arg2, timer.id)
+         INNER_BARRIER = false
++        if not ok then
++          self:remove_timer(timer.id)
++        end
+       end
+     end
+     self.v_current_sec = math.floor(self.v_current_frame_idx / FRAME_RATE)

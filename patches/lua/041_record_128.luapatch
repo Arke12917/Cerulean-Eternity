@@ -1,0 +1,52 @@
+# Patch record #128: Reconnect: retry for ~90 s instead of ~5 s
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+patch: 41
+title: Reconnect: retry for ~90 s instead of ~5 s
+chunk: network/fs_conn.lua
+targets: global ios
+@@ conn_mt:on_update
+ end
+ 
+ function conn_mt:on_update(state)
+-  if state == Defines.STATE_FORWARD then
+-    if Global.real_time - self.v_last_ping_send >= HEARTBEAT_INTERVAL then
+-      self.v_is_forward = true
+-      self.v_last_ping_send = Global.real_time
+-      self.v_latency_obj:start()
+-      Network:call("c2gs_heartbeat_fs", E, function(ok, resp)
+-        if not ok then
+-          return
+-        end
+-        self.v_latency_obj:stop()
+-        if 0 == resp.errcode then
+-          Network:call("c2gs_heartbeat_fs_ack", E)
+-        end
+-      end)
+-    end
+-  else
+-    self.v_is_forward = false
++  if state == Defines.STATE_FORWARD and Global.real_time - self.v_last_ping_send >= HEARTBEAT_INTERVAL then
++    self.v_last_ping_send = Global.real_time
++    self.v_latency_obj:start()
++    Network:call("c2gs_heartbeat_fs", E, function(ok, resp)
++      if not ok then
++        return
++      end
++      self.v_latency_obj:stop()
++      if 0 == resp.errcode then
++        Network:call("c2gs_heartbeat_fs_ack", E)
++      end
++    end)
+   end
+ end
+ 
+ function conn_mt:send_msg(data, proto_id)
+   self.v_sconn:send_msg(data, proto_id)
+-end
+-
+-function conn_mt:get_is_forward()
+-  return self.v_is_forward
+ end
+ 
+ function conn_mt:close()

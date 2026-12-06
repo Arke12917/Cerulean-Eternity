@@ -1,0 +1,39 @@
+# Patch record #92: Black Florence second element: Element2 = 6
+patch: 144
+title: Black Florence second element: Element2 = 6 [dualelem]
+pack: luaconfig
+chunk: XLS/buddy/buddy.lua
+targets: global
+@@
+       -283,
+       1.4
+     },
+-    SettleViewOffset1 = {
+-      -226,
+-      -283,
+-      1.4
+-    },
++    SettleViewOffset1 = {-226, -283, 1.4},
+     SettleViewSpine1 = 1001025,
+     ShowFightResType = 2,
+     SpineId = 1001025,
+@@
+       0.58
+     },
+     Element = 3,
++    Element2 = 6,
+     ExchangeCount = 15,
+     ExchangeId = 24,
+     FashionInitId = 3001029,
+@@
+       "Rune_red_com1_",
+       "Rune_blue_com1_"
+     },
+-    RuneName = {
+-      LanguageMgr:get_text("1295"),
+-      LanguageMgr:get_text("796")
+-    },
++    RuneName = {LanguageMgr:get_text("1295"), LanguageMgr:get_text("796")},
+     RuneType = {1, 3},
+     SettleViewOffset1 = {
+       -226,

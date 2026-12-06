@@ -1,0 +1,25 @@
+# Patch record #35: gamelogic/challenge_ring/challenge_ring_plus_mgr.lua : M:init_data
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Root cause: `M:init_data` (run once at app start via `_init_systems` -> `init_sys`) never sets
+# `before_fight_curse_value`, `before_fight_debuff_list`, or `v_drop_award_data_queue`. `M:exit_tower` sets all three,
+# but only runs when a run exits. On a cold boot the first Tome board opens with `before_fight_curse_value == nil`;
+# `uimodule/stage_activity/challenge_ring_plus/curse_obj.lua:142` does arithmetic on it (`fillAmount = last_curse /
+# cur_curse_val_limit`), the error aborts `challenge_ring_plus.refresh_data` before `refresh_point_info` (leaving the
+# "Stage Name" placeholder and a stale count), and every later run works because it passes through `exit_tower` first.
+# Device-confirmed via logcat (`LuaException ... curse_obj.lua:142 ... local 'last_curse'`).
+# Fix: three lines added to `init_data`, after `self.v_is_frist_enter = true`: `before_fight_curse_value = 0`,
+# `before_fight_debuff_list = {}`, `v_drop_award_data_queue = {}`. Same values `exit_tower` assigns.
+patch: 17
+title: gamelogic/challenge_ring/challenge_ring_plus_mgr.lua : M:init_data
+chunk: gamelogic/challenge_ring/challenge_ring_plus_mgr.lua
+@@ M:init_data
+ function M:init_data()
+   self.v_battle_msg_handles = {}
+   self.v_is_frist_enter = true
++  self.before_fight_curse_value = 0
++  self.before_fight_debuff_list = {}
++  self.v_drop_award_data_queue = {}
+   self.v_last_total_curse = 0
+   self.v_curse_val = 0
+   self.v_debuff_list = {}

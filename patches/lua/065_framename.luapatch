@@ -1,0 +1,20 @@
+# Patch record #91: Second home-screen frame label follows the client language
+# Symptom (cn android): the cloned second frame (lua #12, Whispers of the Stars) labelled itself with the literal
+# English `Whispers of the Stars`, while the first frame (Forsaken Eternity) reads `cfg25.Name` and showed the native
+# Chinese name.
+# Fix: the label reads activity 42's own `Name` (`ShareRes.create("activity.time_limited_activity")[42].Name`, the
+# English literal stays as the fallback), the same way the first frame does. Bytecode check: only
+# `_setup_second_version_activity_frame` changed (313 -> 324 instructions) on all three roots.
+patch: 65
+title: Second home-screen frame label follows the client language [framename]
+chunk: uimodule/uimain/uimain.lua
+@@ self.refresh_climbing_tower_btn
+     clone_btn.name = "BtnActMain2"
+     local name_txt = Util.get_text("ActInfo/ActName_", clone_btn)
+     if name_txt then
+-      name_txt.text = "Whispers of the Stars"
++      local act42 = ShareRes.create("activity.time_limited_activity")[42]
++      name_txt.text = act42 and act42.Name or "Whispers of the Stars"
+     end
+     local btn_comp = Util.get_button(nil, clone_btn)
+     if btn_comp then

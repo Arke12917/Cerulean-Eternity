@@ -1,0 +1,406 @@
+# Patch record #45: Zhantan's second costume 3002030 "Colorful" wired to its real model H1001130
+# Change (every target, each against its own chunk; edits appended as code before the chunk's final `return`, asserted):
+# `buddy_fashion[3002030]` and `buddy_fashion_list[1001030][2]`: `ModelId` -> `H1001130`, `ReleaseTime` cleared (the
+# costume menu, `ui_fashionable_dress.init_fashion_list`, drops costumes whose release scheme has not passed;
+# Balalaika's staged costumes carry none); `role_shadow` / `grand_shadow` +`H1001130_UI` (the `H1001030_UI` group, `id`
+# swapped); `role_edge_light` / `role_shadow_offset` +`H1001130_UI` (cloned, `RoleId` swapped, `Id`s renumbered after
+# the maximum 702 / 100 -> 703.. / 101..); `assettobundle` +2 prefab rows and `bundle_deps` +3 rows (CN's own rows,
+# copied) on Global and iOS. No `scene_model` rows: Global has none for her base model either.
+patch: 72
+title: Zhantan's second costume 3002030 "Colorful" wired to its real model H1001130 [zt_skin]
+pack: luaconfig
+chunk: XLS/buddy/buddy_fashion.lua
+targets: global ios
+@@
+-return {
++local __T = {
+   [3001001] = {
+     Batch = 1,
+     BuddyId = 1001001,
+@@
+     Type = 1,
+     Year = 1
+   },
+-  [3001030] = {
+-    Batch = 1,
+-    BuddyId = 1001030,
+-    Describe = [[
+-The Secret Alliances have no mandatory uniform.
+-Members freely choose outfits that suit their own taste.]],
+-    DisplayRegionCfg = 1,
+-    GetDesc = LanguageMgr:get_text("214"),
+-    Icon = {},
+-    Id = 3001030,
+-    IsBase = 1,
+-    ModelId = "H1001030",
+-    Name = LanguageMgr:get_text("8545"),
+-    Painter = "\226\128\148\226\128\148",
+-    Quality = 3,
+-    ShopBgType = 1,
+-    ShowPriority = 2,
+-    SpriteId = "Hero/Skin/1001030_F_1",
+-    Tag = 0,
+-    Type = 1,
+-    Year = 1
+-  },
++  [3001030] = {["Batch"]=1,["BuddyId"]=1001030,["Describe"]="The Secret Alliances have no mandatory uniform.\nMembers freely choose outfits that suit their own taste.",["DisplayRegionCfg"]=1,["GetDesc"]=LanguageMgr:get_text("214"),["Icon"]={},["Id"]=3001030,["IsBase"]=1,["ModelId"]="H1001030",["Name"]=LanguageMgr:get_text("8545"),["Painter"]="——",["Quality"]=3,["ShopBgType"]=1,["ShowPriority"]=2,["SpriteId"]="Hero/Skin/1001030_F_1",["Tag"]=0,["Type"]=1,["Year"]=1},
+   [3002001] = {
+     Batch = 1,
+     BuddyId = 1001001,
+@@
+     Type = 2,
+     Year = 1
+   },
+-  [3002030] = {
+-    Batch = 1,
+-    BuddyId = 1001030,
+-    Describe = [[
+-The Secret Alliances have no mandatory uniform.
+-Members freely choose outfits that suit their own taste.
+-Everyone has a different idea of "color".]],
+-    DisplayRegionCfg = 1,
+-    DisplayViewOffset2 = {
+-      [1] = 4,
+-      [2] = -44,
+-      [3] = 0.482
+-    },
+-    GetDesc = LanguageMgr:get_text("14663"),
+-    Icon = {
+-      [2] = "tx_l2_30",
+-      [3] = "Hero/1001030_half2",
+-      [5] = "Hero/1001030_Skin01"
+-    },
+-    Id = 3002030,
+-    ItemIcon = "tx_f2_30_",
+-    ModelId = "H1001030",
+-    Name = LanguageMgr:get_text("8546"),
+-    Painter = "\226\128\148\226\128\148",
+-    Quality = 4,
+-    ReleaseTime = 997,
+-    ShopBgType = 1,
+-    ShowPriority = 1,
+-    SpriteId = "Hero/Skin/1001030_F_2",
+-    Tag = 0,
+-    Type = 2,
+-    Year = 1
+-  },
++  [3002030] = {["Batch"]=1,["BuddyId"]=1001030,["Describe"]="The Secret Alliances have no mandatory uniform.\nMembers freely choose outfits that suit their own taste.\nEveryone has a different idea of \"color\".",["DisplayRegionCfg"]=1,["DisplayViewOffset2"]={[1]=4,[2]=-44,[3]=0.482},["GetDesc"]=LanguageMgr:get_text("14663"),["Icon"]={[2]="tx_l2_30",[3]="Hero/1001030_half2",[5]="Hero/1001030_Skin01"},["Id"]=3002030,["ItemIcon"]="tx_f2_30_",["ModelId"]="H1001030",["Name"]=LanguageMgr:get_text("8546"),["Painter"]="——",["Quality"]=4,["ReleaseTime"]=997,["ShopBgType"]=1,["ShowPriority"]=1,["SpriteId"]="Hero/Skin/1001030_F_2",["Tag"]=0,["Type"]=2,["Year"]=1},
+   [3003001] = {
+     Batch = 1,
+     BuddyId = 1001001,
+@@
+     Year = 1
+   }
+ }
++do
++  local r = __T[3002030]
++  assert(r and (r.ModelId == "H1001030" or r.ModelId == "H1001130"))
++  r.ModelId = "H1001130"
++end
++return __T
+ 
+chunk: XLS/buddy/buddy_fashion.lua
+targets: cn
+@@
+ L2_1.Type = 4
+ L2_1.Year = 1
+ L0_1[L1_1] = L2_1
++do
++  local r = L0_1[3002030]
++  assert(r and (r.ModelId == "H1001030" or r.ModelId == "H1001130"))
++  r.ModelId = "H1001130"
++end
+ return L0_1
+ 
+chunk: XLS/buddy/buddy_fashion_list.lua
+targets: global ios
+@@
+-return {
++local __T = {
+   [1001001] = {
+     {
+       Batch = 1,
+@@
+       Year = 1
+     }
+   },
+-  [1001030] = {
+-    [1] = {
+-      Batch = 1,
+-      BuddyId = 1001030,
+-      Describe = [[
+-The Secret Alliances have no mandatory uniform.
+-Members freely choose outfits that suit their own taste.]],
+-      DisplayRegionCfg = 1,
+-      GetDesc = LanguageMgr:get_text("214"),
+-      Icon = {},
+-      Id = 3001030,
+-      IsBase = 1,
+-      ModelId = "H1001030",
+-      Name = LanguageMgr:get_text("8545"),
+-      Painter = "\226\128\148\226\128\148",
+-      Quality = 3,
+-      ShopBgType = 1,
+-      ShowPriority = 2,
+-      SpriteId = "Hero/Skin/1001030_F_1",
+-      Tag = 0,
+-      Type = 1,
+-      Year = 1
+-    },
+-    [2] = {
+-      Batch = 1,
+-      BuddyId = 1001030,
+-      Describe = [[
+-The Secret Alliances have no mandatory uniform.
+-Members freely choose outfits that suit their own taste.
+-Everyone has a different idea of "color".]],
+-      DisplayRegionCfg = 1,
+-      DisplayViewOffset2 = {
+-        [1] = 4,
+-        [2] = -44,
+-        [3] = 0.482
+-      },
+-      GetDesc = LanguageMgr:get_text("14663"),
+-      Icon = {
+-        [2] = "tx_l2_30",
+-        [3] = "Hero/1001030_half2",
+-        [5] = "Hero/1001030_Skin01"
+-      },
+-      Id = 3002030,
+-      ItemIcon = "tx_f2_30_",
+-      ModelId = "H1001030",
+-      Name = LanguageMgr:get_text("8546"),
+-      Painter = "\226\128\148\226\128\148",
+-      Quality = 4,
+-      ReleaseTime = 997,
+-      ShopBgType = 1,
+-      ShowPriority = 1,
+-      SpriteId = "Hero/Skin/1001030_F_2",
+-      Tag = 0,
+-      Type = 2,
+-      Year = 1
+-    }
+-  }
++  [1001030] = {[1]={["Batch"]=1,["BuddyId"]=1001030,["Describe"]="The Secret Alliances have no mandatory uniform.\nMembers freely choose outfits that suit their own taste.",["DisplayRegionCfg"]=1,["GetDesc"]=LanguageMgr:get_text("214"),["Icon"]={},["Id"]=3001030,["IsBase"]=1,["ModelId"]="H1001030",["Name"]=LanguageMgr:get_text("8545"),["Painter"]="——",["Quality"]=3,["ShopBgType"]=1,["ShowPriority"]=2,["SpriteId"]="Hero/Skin/1001030_F_1",["Tag"]=0,["Type"]=1,["Year"]=1},[2]={["Batch"]=1,["BuddyId"]=1001030,["Describe"]="The Secret Alliances have no mandatory uniform.\nMembers freely choose outfits that suit their own taste.\nEveryone has a different idea of \"color\".",["DisplayRegionCfg"]=1,["DisplayViewOffset2"]={[1]=4,[2]=-44,[3]=0.482},["GetDesc"]=LanguageMgr:get_text("14663"),["Icon"]={[2]="tx_l2_30",[3]="Hero/1001030_half2",[5]="Hero/1001030_Skin01"},["Id"]=3002030,["ItemIcon"]="tx_f2_30_",["ModelId"]="H1001030",["Name"]=LanguageMgr:get_text("8546"),["Painter"]="——",["Quality"]=4,["ReleaseTime"]=997,["ShopBgType"]=1,["ShowPriority"]=1,["SpriteId"]="Hero/Skin/1001030_F_2",["Tag"]=0,["Type"]=2,["Year"]=1}}
+ }
++do
++  local r = __T[1001030][2]
++  assert(r and r.Id == 3002030 and (r.ModelId == "H1001030" or r.ModelId == "H1001130"))
++  r.ModelId = "H1001130"
++end
++return __T
+ 
+chunk: XLS/buddy/buddy_fashion_list.lua
+targets: cn
+@@
+ L2_1[1] = L3_1
+ L2_1[2] = L4_1
+ L0_1[L1_1] = L2_1
++do
++  local r = L0_1[1001030][2]
++  assert(r and r.Id == 3002030 and (r.ModelId == "H1001030" or r.ModelId == "H1001130"))
++  r.ModelId = "H1001130"
++end
+ return L0_1
+ 
+chunk: XLS/role_shadow/grand_shadow.lua
+targets: global ios
+@@
+-return {
++local __T = {
+   H1001001_UI = {
+     hight = -0.2,
+     id = "H1001001_UI",
+@@
+     rot = 3
+   }
+ }
++do
++  local s = __T.H1001030_UI
++  assert(s and not __T.H1001130_UI)
++  local n = {}
++  for k, v in pairs(s) do n[k] = v end
++  n.id = "H1001130_UI"
++  __T.H1001130_UI = n
++end
++return __T
+ 
+chunk: XLS/role_shadow/grand_shadow.lua
+targets: cn
+@@
+ L1_1.id = "H1003209_UI"
+ L1_1.rot = 3
+ L0_1.H1003209_UI = L1_1
++do
++  local s = L0_1.H1001030_UI
++  assert(s and not L0_1.H1001130_UI)
++  local n = {}
++  for k, v in pairs(s) do n[k] = v end
++  n.id = "H1001130_UI"
++  L0_1.H1001130_UI = n
++end
+ return L0_1
+ 
+chunk: XLS/role_shadow/role_edge_light.lua
+targets: global ios
+@@
+-return {
++local __T = {
+   H1001001_UI = {
+     KB1 = {
+       Id = 2,
+@@
+     }
+   }
+ }
++do
++  local function clone(v)
++    if type(v) ~= "table" then return v end
++    local c = {}
++    for k, x in pairs(v) do c[k] = clone(x) end
++    return setmetatable(c, getmetatable(v))
++  end
++  local mx = 0
++  for _, g in pairs(__T) do
++    if type(g) == "table" then
++      for _, r in pairs(g) do
++        if type(r) == "table" and type(r.Id) == "number" and r.Id > mx then mx = r.Id end
++      end
++    end
++  end
++  local s = __T.H1001030_UI
++  assert(s and not __T.H1001130_UI)
++  local n = clone(s)
++  local names = {}
++  for k in pairs(n) do names[#names + 1] = k end
++  table.sort(names)
++  for _, k in ipairs(names) do
++    local r = n[k]
++    if type(r) == "table" then
++      if r.RoleId then r.RoleId = "H1001130_UI" end
++      if type(r.Id) == "number" then mx = mx + 1; r.Id = mx end
++    end
++  end
++  __T.H1001130_UI = n
++end
++return __T
+ 
+chunk: XLS/role_shadow/role_edge_light.lua
+targets: cn
+@@
+ L3_1.defaultLightInfo = L4_1
+ L2_1.uimain_close = L3_1
+ L0_1[L1_1] = L2_1
++do
++  local function clone(v)
++    if type(v) ~= "table" then return v end
++    local c = {}
++    for k, x in pairs(v) do c[k] = clone(x) end
++    return setmetatable(c, getmetatable(v))
++  end
++  local mx = 0
++  for _, g in pairs(L0_1) do
++    if type(g) == "table" then
++      for _, r in pairs(g) do
++        if type(r) == "table" and type(r.Id) == "number" and r.Id > mx then mx = r.Id end
++      end
++    end
++  end
++  local s = L0_1.H1001030_UI
++  assert(s and not L0_1.H1001130_UI)
++  local n = clone(s)
++  local names = {}
++  for k in pairs(n) do names[#names + 1] = k end
++  table.sort(names)
++  for _, k in ipairs(names) do
++    local r = n[k]
++    if type(r) == "table" then
++      if r.RoleId then r.RoleId = "H1001130_UI" end
++      if type(r.Id) == "number" then mx = mx + 1; r.Id = mx end
++    end
++  end
++  L0_1.H1001130_UI = n
++end
+ return L0_1
+ 
+chunk: XLS/role_shadow/role_shadow.lua
+targets: global ios
+@@
+-return {
++local __T = {
+   H1001001_UI = {
+     CameraHeight = 1.6,
+     LookAtHeight = 1.51,
+@@
+     id = "H1003209_UI"
+   }
+ }
++do
++  local s = __T.H1001030_UI
++  assert(s and not __T.H1001130_UI)
++  local n = {}
++  for k, v in pairs(s) do n[k] = v end
++  n.id = "H1001130_UI"
++  __T.H1001130_UI = n
++end
++return __T
+ 
+chunk: XLS/role_shadow/role_shadow.lua
+targets: cn
+@@
+ L1_1.LookAtHeight = 1.45
+ L1_1.id = "H1003209_UI"
+ L0_1.H1003209_UI = L1_1
++do
++  local s = L0_1.H1001030_UI
++  assert(s and not L0_1.H1001130_UI)
++  local n = {}
++  for k, v in pairs(s) do n[k] = v end
++  n.id = "H1001130_UI"
++  L0_1.H1001130_UI = n
++end
+ return L0_1
+ 
+chunk: XLS/role_shadow/role_shadow_offset.lua
+@@
+-return {
++local __T = {
+   H1001001_UI = {
+     KB3 = {
+       Id = 1,
+@@
+     }
+   }
+ }
++do
++  local function clone(v)
++    if type(v) ~= "table" then return v end
++    local c = {}
++    for k, x in pairs(v) do c[k] = clone(x) end
++    return setmetatable(c, getmetatable(v))
++  end
++  local mx = 0
++  for _, g in pairs(__T) do
++    if type(g) == "table" then
++      for _, r in pairs(g) do
++        if type(r) == "table" and type(r.Id) == "number" and r.Id > mx then mx = r.Id end
++      end
++    end
++  end
++  local s = __T.H1001030_UI
++  assert(s and not __T.H1001130_UI)
++  local n = clone(s)
++  local names = {}
++  for k in pairs(n) do names[#names + 1] = k end
++  table.sort(names)
++  for _, k in ipairs(names) do
++    local r = n[k]
++    if type(r) == "table" then
++      if r.RoleId then r.RoleId = "H1001130_UI" end
++      if type(r.Id) == "number" then mx = mx + 1; r.Id = mx end
++    end
++  end
++  __T.H1001130_UI = n
++end
++return __T
+ 

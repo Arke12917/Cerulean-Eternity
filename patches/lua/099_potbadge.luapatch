@@ -1,0 +1,117 @@
+# Patch record #127: Potential numbers on leaderboard lineups
+patch: 99
+title: Potential numbers on leaderboard lineups [potbadge]
+chunk: uimodule/chapter/infinite/infinite_rank_item.lua
+@@
+ local _floor = math.floor
+ local ONE_HOUR_SEC = 3600
+ local ONE_MINUTE_SEC = 60
++
++function M:_wk_set_pot(char_obj, char_pow, pos)
++  pcall(function()
++    local found = char_obj.transform:Find("WkPot")
++    local obj
++    if found then
++      obj = found.gameObject
++    else
++      obj = UnityGameObject.Instantiate(char_pow.gameObject, char_obj.transform)
++      obj.name = "WkPot"
++      local rect = Util.get_rect_transform(nil, obj)
++      rect.component:SetAnchoredMinMax(1, 1, 1, 1)
++      rect.component:SetPivot(1, 1)
++      rect.component:SetAnchoredPositionA(-6, -4)
++      rect:SetSizeDeltaA(80, 70)
++      local txt = Util.get_text(nil, obj)
++      txt.alignment = UnityEngine.TextAnchor.UpperRight
++      txt.fontSize = 30
++      txt.raycastTarget = false
++      pcall(function()
++        txt.verticalOverflow = UnityEngine.VerticalWrapMode.Overflow
++        txt.horizontalOverflow = UnityEngine.HorizontalWrapMode.Overflow
++      end)
++      txt.color = UnityEngine.Color(0.94, 0.78, 0.43, 1)
++    end
++    local count = pos >= 100 and math.floor(pos / 100) - 1 or nil
++    obj:SetActive(nil ~= count)
++    if nil ~= count then
++      Util.get_text(nil, obj).text = count > 0 and Config.NUM_2_ROMAN[count] or "0"
++    end
++  end)
++end
+ 
+ function M:ui_finish_load()
+ end
+@@ M:set_data
+     table.insert(buddy_list, v)
+   end
+   table.sort(buddy_list, function(a, b)
+-    return a.pos < b.pos
++    return a.pos % 100 < b.pos % 100
+   end)
+   local len = UtilTable.hash_lenth(buddy_list)
+   for i = 1, 3 do
+@@ M:set_data
+       ResMgr:load_set_icon(char_bg, quality_path)
+       ResMgr:load_set_icon(char_icon, icon_path)
+       char_pow.text = buddy_info.power
++      self:_wk_set_pot(char_obj, char_pow, buddy_info.pos)
+     end
+   end
+   local icon_btn = Util.get_button(nil, self.v_uiobjects.OccupyObj)
+chunk: uimodule/weekly/weekly_pvp_top_rank_item.lua
+@@ ui.wk_score_text
+     text = text .. "  " .. string.format("%d:%02d", math.floor(seconds / 60), seconds % 60)
+   end
+   return text
++end
++
++function ui:_wk_set_pot(slot, pos)
++  pcall(function()
++    local found = slot.transform:Find("WkPot")
++    local obj
++    if found then
++      obj = found.gameObject
++    else
++      obj = UnityGameObject.Instantiate(self.v_uicompents.Score_txt.gameObject, slot.transform)
++      obj.name = "WkPot"
++      local rect = Util.get_rect_transform(nil, obj)
++      rect.component:SetAnchoredMinMax(1, 1, 1, 1)
++      rect.component:SetPivot(1, 1)
++      rect.component:SetAnchoredPositionA(4, 6)
++      rect:SetSizeDeltaA(110, 100)
++      local txt = Util.get_text(nil, obj)
++      txt.alignment = UnityEngine.TextAnchor.UpperRight
++      txt.fontSize = 46
++      txt.raycastTarget = false
++      pcall(function()
++        txt.verticalOverflow = UnityEngine.VerticalWrapMode.Overflow
++        txt.horizontalOverflow = UnityEngine.HorizontalWrapMode.Overflow
++      end)
++      txt.color = UnityEngine.Color(0.94, 0.78, 0.43, 1)
++    end
++    local count = pos >= 100 and math.floor(pos / 100) - 1 or nil
++    obj:SetActive(nil ~= count)
++    if nil ~= count then
++      Util.get_text(nil, obj).text = count > 0 and Config.NUM_2_ROMAN[count] or "0"
++    end
++  end)
+ end
+ 
+ function ui:_wk_set_lineup(data)
+@@ ui:_wk_set_lineup
+       list[#list + 1] = v
+     end
+     table.sort(list, function(a, b)
+-      return a.pos < b.pos
++      return a.pos % 100 < b.pos % 100
+     end)
+     for i, obj in ipairs(self.v_wk_slots) do
+       local buddy = list[i]
+@@ ui:_wk_set_lineup
+       if buddy then
+         local img = Util.get_image("Bg/ProfileIcon_", obj)
+         ResMgr:load_set_icon(img, UtilUI.get_hero_images(buddy.buddy_id, 1, buddy.fashion))
++        self:_wk_set_pot(obj, buddy.pos)
+       end
+     end
+   end)

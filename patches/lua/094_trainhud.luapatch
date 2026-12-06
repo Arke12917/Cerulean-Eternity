@@ -1,0 +1,334 @@
+# Patch record #122: Training Room live damage meter
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 94
+title: Training Room live damage meter [trainhud]
+chunk: manager/fight/element_abnormal_mgr.lua
+targets: global ios
+@@ M:trigger_damage
+     Util.insert_abhurt_info_to_journal(new_attacker, self.v_owner, hurt, magic, cfg_index, is_sustain)
+   end
+   self.v_owner.attr_mgr:change_attr(ATTR_GROUP_TYPE.BASE, Config.CHAR_ATTR_TYPE.CHAR_HP, hurt)
++  pcall(function()
++    if hurt < 0 and not self.v_owner:is_hero() then
++      local ui_fight = UIMgr:try_get_ui("fight")
++      if ui_fight and ui_fight.v_training_hud then
++        SceneMgr:c2gs_call_scene("training_anomaly_damage", new_attacker.uuid, element_id, -hurt)
++      end
++    end
++  end)
+   MagicReporter:push_action_start(is_building, CommonDef.MAGIC_ACTION_TYPE.on_after_element_abnormal_effect)
+   BehaviorMgr:call_event_fun(BehaviorMgr.EVENTS.AFTER_ABNORMAL_DAMAGE, magic.magic_info.attacker, new_attacker, self.v_owner, magic.magic_id)
+   MagicReporter:push_action_end(is_building, CommonDef.MAGIC_ACTION_TYPE.on_after_element_abnormal_effect)
+@@ M:trigger_dark_remove_damage
+     Util.insert_abhurt_info_to_journal(new_attacker, self.v_owner, hurt, magic, 2, true)
+   end
+   self.v_owner.attr_mgr:change_attr(Config.ATTR_GROUP_TYPE.BASE, Config.CHAR_ATTR_TYPE.CHAR_HP, hurt)
++  pcall(function()
++    if hurt < 0 and not self.v_owner:is_hero() then
++      local ui_fight = UIMgr:try_get_ui("fight")
++      if ui_fight and ui_fight.v_training_hud then
++        SceneMgr:c2gs_call_scene("training_anomaly_damage", new_attacker.uuid, element_id, -hurt)
++      end
++    end
++  end)
+   MagicReporter:push_action_start(is_building, CommonDef.MAGIC_ACTION_TYPE.on_after_element_abnormal_effect)
+   BehaviorMgr:call_event_fun(BehaviorMgr.EVENTS.AFTER_ABNORMAL_DAMAGE, magic.magic_info.attacker, new_attacker, self.v_owner, magic.magic_id)
+   MagicReporter:push_action_end(is_building, CommonDef.MAGIC_ACTION_TYPE.on_after_element_abnormal_effect)
+chunk: manager/fight/element_abnormal_mgr.lua
+targets: cn
+@@ M:trigger_damage
+     Util.insert_abhurt_info_to_journal(new_attacker, self.v_owner, hurt, magic, cfg_index, is_sustain)
+   end
+   self.v_owner.attr_mgr:change_attr(ATTR_GROUP_TYPE.BASE, Config.CHAR_ATTR_TYPE.CHAR_HP, hurt)
++  pcall(function()
++    if hurt < 0 and not self.v_owner:is_hero() then
++      local ui_fight = UIMgr:try_get_ui("fight")
++      if ui_fight and ui_fight.v_training_hud then
++        SceneMgr:c2gs_call_scene("training_anomaly_damage", new_attacker.uuid, element_id, -hurt)
++      end
++    end
++  end)
+   MagicReporter:push_action_start(is_building, CommonDef.MAGIC_ACTION_TYPE.on_after_element_abnormal_effect)
+   BehaviorMgr:call_event_fun(BehaviorMgr.EVENTS.AFTER_ABNORMAL_DAMAGE, magic_info.attacker, new_attacker, self.v_owner, magic.magic_id)
+   MagicReporter:push_action_end(is_building, CommonDef.MAGIC_ACTION_TYPE.on_after_element_abnormal_effect)
+@@ M:trigger_dark_remove_damage
+     Util.insert_abhurt_info_to_journal(new_attacker, self.v_owner, hurt, magic, 2, true)
+   end
+   self.v_owner.attr_mgr:change_attr(Config.ATTR_GROUP_TYPE.BASE, Config.CHAR_ATTR_TYPE.CHAR_HP, hurt)
++  pcall(function()
++    if hurt < 0 and not self.v_owner:is_hero() then
++      local ui_fight = UIMgr:try_get_ui("fight")
++      if ui_fight and ui_fight.v_training_hud then
++        SceneMgr:c2gs_call_scene("training_anomaly_damage", new_attacker.uuid, element_id, -hurt)
++      end
++    end
++  end)
+   MagicReporter:push_action_start(is_building, CommonDef.MAGIC_ACTION_TYPE.on_after_element_abnormal_effect)
+   BehaviorMgr:call_event_fun(BehaviorMgr.EVENTS.AFTER_ABNORMAL_DAMAGE, magic_info.attacker, new_attacker, self.v_owner, magic.magic_id)
+   MagicReporter:push_action_end(is_building, CommonDef.MAGIC_ACTION_TYPE.on_after_element_abnormal_effect)
+chunk: manager/magic/magic_event/magic_effect_func.lua
+@@ effect_func.attr_additive
+     oWnerAttrMgr:change_attr(ATTR_GROUP_TYPE.BASE, FightDefine.ATTR_TYPE.CHAR_HP, lArg[1])
+     Global.BloodHelper.play_abnor_hurt_dmg(oWner, -lArg[1], lArg[2])
+     local after_hp = oWnerAttrMgr:get_attr(FightDefine.ATTR_TYPE.CHAR_HP)
++    pcall(function()
++      if lArg[2] and lArg[1] and lArg[1] < 0 and not oWner:is_hero() then
++        local ui_fight = UIMgr:try_get_ui("fight")
++        if ui_fight and ui_fight.v_training_hud then
++          SceneMgr:c2gs_call_scene("training_anomaly_damage", attacker.uuid, lArg[2], -lArg[1])
++        end
++      end
++    end)
+     return after_hp
+   end,
+   [MagicDefine.MAGIC_CUSTOM_EVENTS_DEFINE_TYPE.CHANGE_ATTR] = function(oWner, attacker, mTypeArg)
+chunk: manager/scene/scene_rpc.lua
+@@ M:show_tips_banner
+   CSSceneIllumination.SetRoomColliderVisible(index, is_visible, room_collider_name)
+ end
+ 
++local function _training_fmt(n)
++  local r = string.reverse(string.format("%d", math.floor(n + 0.5))):gsub("(%d%d%d)", "%1,")
++  r = string.reverse(r)
++  if string.sub(r, 1, 1) == "," then
++    r = string.sub(r, 2)
++  end
++  return r
++end
++
++local _TRAINING_ELEMENT_NAMES = {
++  "Overload",
++  "Stasis (Water)",
++  "Burning (Fire)",
++  "Thunderclap (Thunder)",
++  "Glaring (Light)",
++  "Erosion (Dark)"
++}
++
++local function _training_make_panel(ui_fight, name, y)
++  local tmpl = ui_fight.v_panels.fight_DBM.v_uiobjects.DBMText
++  local obj = UnityGameObject.Instantiate(tmpl, ui_fight.v_object_transform)
++  obj.name = name
++  obj:SetActive(true)
++  Util.get_canvas_group(nil, obj).component.alpha = 1
++  local icon = Util.get_child_gameobj("Icon", obj)
++  if icon then
++    icon:SetActive(false)
++  end
++  local img = Util.get_image(nil, obj)
++  ResMgr:load_set_icon(img, "UICommon2/Com/sj_bg_dbzz2")
++  img.color = Util.get_unity_color_by_hex(tonumber("FFFFFF", 16))
++  local rect = Util.get_rect_transform(nil, obj).component
++  rect:SetAnchoredMinMax(0, 1, 0, 1)
++  rect:SetPivot(0, 1)
++  rect:SetAnchoredPositionA(24, y)
++  pcall(function()
++    Util.get_text("Content", obj).alignment = UnityEngine.TextAnchor.MiddleLeft
++  end)
++  return obj
++end
++
++function M:set_training_stats(total, age_ms, nchars, ...)
++  local args = {
++    ...
++  }
++  local ok, err = pcall(function()
++    local ui_fight = UIMgr:try_get_ui("fight")
++    if not ui_fight then
++      return
++    end
++    local hud = ui_fight.v_training_hud
++    if not hud then
++      hud = _training_make_panel(ui_fight, "TrainingStats_", -170)
++      ui_fight.v_training_hud = hud
++    end
++    local dps = ui_fight.v_training_dps
++    if not dps then
++      local dps_obj = _training_make_panel(ui_fight, "TrainingDps_", -400)
++      pcall(function()
++        Util.get_text("Content", dps_obj).fontSize = 34
++      end)
++      dps = {
++        obj = dps_obj,
++        fmt = _training_fmt,
++        running = false,
++        elapsed = 0,
++        total = 0,
++        since = 0
++      }
++      ui_fight.v_training_dps = dps
++    end
++    local lines = {
++      "Damage dealt"
++    }
++    local entries = {}
++    local sum = 0
++    for i = 1, nchars * 2, 2 do
++      local name_ok, name = pcall(ShareRes.get_buddy_name, args[i])
++      name = name_ok and name or tostring(args[i])
++      local value = args[i + 1] or 0
++      sum = sum + value
++      entries[#entries + 1] = {name, value}
++    end
++    for _, entry in ipairs(entries) do
++      lines[#lines + 1] = string.format("%s: %s (%d%%)", entry[1], _training_fmt(entry[2]), sum > 0 and math.floor(entry[2] / sum * 100 + 0.5) or 0)
++    end
++    lines[#lines + 1] = "Team total: " .. _training_fmt(sum)
++    local anomaly_sum = 0
++    local anomaly_lines = {}
++    for i = nchars * 2 + 1, #args, 2 do
++      local value = args[i + 1] or 0
++      anomaly_sum = anomaly_sum + value
++      anomaly_lines[#anomaly_lines + 1] = string.format("  %s: %s", _TRAINING_ELEMENT_NAMES[args[i]] or "Element " .. tostring(args[i]), _training_fmt(value))
++    end
++    if anomaly_sum > 0 then
++      lines[#lines + 1] = "Anomaly damage: " .. _training_fmt(anomaly_sum)
++      for _, line in ipairs(anomaly_lines) do
++        lines[#lines + 1] = line
++      end
++    end
++    if total - sum > 0 then
++      lines[#lines + 1] = "Other sources: " .. _training_fmt(total - sum)
++      lines[#lines + 1] = "All damage: " .. _training_fmt(total)
++    end
++    local content = Util.get_text("Content", hud)
++    local content_rect = Util.get_rect_transform("Content", hud)
++    local hud_rect = Util.get_rect_transform(nil, hud)
++    hud_rect:SetSizeDeltaA(540, 60)
++    content_rect:SetSizeDeltaA(520, 40)
++    content.text = table.concat(lines, "\n")
++    local height = math.max(content.preferredHeight, #lines * 30) + 16
++    hud_rect:SetSizeDeltaA(540, height)
++    content_rect:SetSizeDeltaA(520, height - 8)
++    Util.get_rect_transform(nil, dps.obj).component:SetAnchoredPositionA(24, -170 - height - 12)
++    ui_fight:_training_dps_set(total, age_ms / 1000)
++  end)
++  if not ok then
++    Log.Error("training stats failed: " .. tostring(err))
++  end
++end
++
+ function M:show_tips_banner(is_open, duration, tips)
+   local ui_fight = UIMgr:try_get_ui("fight")
+   if not ui_fight then
+chunk: uimodule/fight/fight.lua
+@@ ui:ui_on_hide
+ end
+ 
+ function ui:ui_on_hide()
++  if self.v_training_hud then
++    UnityDestroy(self.v_training_hud)
++    self.v_training_hud = nil
++  end
++  if self.v_training_dps then
++    UnityDestroy(self.v_training_dps.obj)
++    self.v_training_dps = nil
++  end
+   self:on_up_all_code()
+   if self.v_fight_task then
+     self.v_fight_task:on_hide()
+@@ ui:ui_on_update
+ end
+ 
+ function ui:ui_on_update(delta_time)
++  if self.v_training_dps then
++    self:_training_dps_tick(delta_time)
++  end
+   SkillIndicator.on_update()
+   self.v_panels.enemy_bar:update_elite_enemy_hp_bar()
+   self:update_time_charged_pro()
+@@ ui:ui_on_update
+     self.v_last_updated_time = Global.time
+   end
+   self.v_panels.enemy_bar:update_main_enemy_bar()
++end
++
++function ui:_training_dps_show()
++  local dps = self.v_training_dps
++  if not dps then
++    return
++  end
++  local per_second = dps.total > 0 and dps.total / math.max(dps.elapsed, 1) or 0
++  local content = Util.get_text("Content", dps.obj)
++  content.text = string.format([[
++DPS: %s
++Time: %.1f s]], dps.fmt(per_second), dps.elapsed)
++  if not dps.fitted then
++    dps.fitted = true
++    Util.get_rect_transform(nil, dps.obj):SetSizeDeltaA(540, 60)
++    Util.get_rect_transform("Content", dps.obj):SetSizeDeltaA(520, 40)
++    local height = math.max(content.preferredHeight, 60) + 16
++    Util.get_rect_transform(nil, dps.obj):SetSizeDeltaA(540, height)
++    Util.get_rect_transform("Content", dps.obj):SetSizeDeltaA(520, height - 8)
++  end
++end
++
++function ui:_training_dps_set(total, age)
++  local dps = self.v_training_dps
++  if not dps then
++    return
++  end
++  if total > 0 then
++    dps.total = total
++    if not dps.running then
++      dps.running = true
++      dps.age0 = age
++      dps.clock0 = self:_training_dps_clock()
++      dps.last_clock = dps.clock0
++      dps.sub = 0
++      dps.own = age
++      dps.elapsed = age
++      dps.since = 0
++    end
++  elseif dps.running then
++    dps.running = false
++  end
++  self:_training_dps_show()
++end
++
++function ui:_training_dps_clock()
++  if FightDataMgr and FightDataMgr.v_fight_timer_open then
++    return FightDataMgr:get_use_time()
++  end
++  return nil
++end
++
++function ui:_training_dps_paused()
++  return Global.scene_mgr ~= nil and Global.scene_mgr:get_game_pause() == true
++end
++
++function ui:_training_dps_tick(delta_time)
++  local dps = self.v_training_dps
++  if not dps.running then
++    return
++  end
++  local paused = self:_training_dps_paused()
++  local clock = self:_training_dps_clock()
++  if clock and dps.clock0 then
++    if clock < dps.clock0 then
++      dps.age0 = dps.elapsed
++      dps.clock0 = clock
++      dps.last_clock = clock
++      dps.sub = 0
++    end
++    if clock ~= dps.last_clock then
++      dps.last_clock = clock
++      dps.sub = 0
++    elseif not paused then
++      dps.sub = math.min(dps.sub + delta_time, 0.999)
++    end
++    dps.elapsed = dps.age0 + (clock - dps.clock0) + dps.sub
++  else
++    if not paused then
++      dps.own = dps.own + delta_time
++    end
++    dps.elapsed = dps.own
++  end
++  dps.since = dps.since + delta_time
++  if dps.since >= 0.1 then
++    dps.since = 0
++    pcall(self._training_dps_show, self)
++  end
+ end
+ 
+ function ui:ui_on_low_update(low_delta_time)

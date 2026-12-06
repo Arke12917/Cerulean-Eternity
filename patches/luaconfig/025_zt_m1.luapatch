@@ -1,0 +1,520 @@
+# Patch record #32: Zhantan
+# Why: CN-only character; Global carried placeholder rows (stub buddy row without a release scheme, Yuli's sounds /
+# text, Ariadne's weapon-2 model, nothing for skills / combat). User decision: replace every Zhantan row by CN's,
+# translate.
+# Change (about 130 chunks, global only; cn is native, hybrid ios pending): Tools: (see the project docs),
+# `zt_rows.lua`, `zt_merge.lua`, translations `zt_translations*.json`. Row splices are engine-verified (rows outside the
+# selection unchanged, selected rows equal CN's); whole-table rewrites write `LanguageMgr:get_text("n")` back (lesson 4
+# there).
+patch: 25
+title: Zhantan [zt_m1]
+pack: luaconfig
+chunk: XLS/buddy/buddy.lua
+targets: global
+@@
+       -283,
+       1.4
+     },
+-    SettleViewOffset1 = {
+-      -226,
+-      -283,
+-      1.4
+-    },
++    SettleViewOffset1 = {-226, -283, 1.4},
+     SettleViewSpine1 = 1001025,
+     ShowFightResType = 2,
+     SpineId = 1001025,
+@@
+   [1001030] = {
+     AdvanceItem = 20030,
+     ArchiveIsShow = 0,
+-    CV = LanguageMgr:get_text("770"),
++    CV = "\230\154\130\230\151\160",
+     CV_EN = "",
+     CV_JP = "",
+     ChargePointCount = 2,
+     ComboId = {1},
+-    Desc = LanguageMgr:get_text("14130"),
++    Desc = "\230\151\131\230\170\128",
+     DisplayViewOffset2 = {
+       22,
+       67,
+@@
+         1
+       },
+       "Hero/1001030",
+-      "Hero/1001030"
++      "Hero/1001030",
++      [8] = "1001030"
+     },
+     Id = 1001030,
+     IsChargedRes = 0,
+     IsShow = 0,
+     Job = 3,
+     ModelId = 1001030,
+-    Name = LanguageMgr:get_text("14130"),
++    Name = "\230\151\131\230\170\128",
+     NoFightId = 1001030,
+     Painter = "oldren",
+     Priority = 99,
+     Quality = 5,
+-    ReleaseTime = 997,
++    ReleaseTime = 54001,
+     ResAttrId = 86,
+     RuneColor = {"b14646", "6f97ed"},
+     RuneIcon = {
+       "Rune_red_com1_",
+       "Rune_blue_com1_"
+     },
+-    RuneName = {
+-      LanguageMgr:get_text("1295"),
+-      LanguageMgr:get_text("796")
++    RuneName = {"\232\191\155\230\148\187", "\232\190\133\229\138\169"},
++    RuneType = {1, 3},
++    SettleViewOffset1 = {
++      -226,
++      -283,
++      1.4
+     },
+-    RuneType = {1, 3},
+     SettleViewOffset2 = {
+       -226,
+       -283,
+       1.4
+     },
++    SettleViewSpine1 = 1001030,
+     ShowFightResType = 2,
+-    SpineId = 1001001,
++    SpineId = 1001030,
+     Tag = {9, 11},
+     WeaponInitId = 2010300,
+     WeaponSubType = 30,
+-    WorldDesc = LanguageMgr:get_text("8138")
++    WorldDesc = "\228\186\148\230\152\159\231\186\167\232\167\146\232\137\178"
+   },
+   [1001099] = {
+     AdvanceItem = 20001,
+chunk: XLS/buddy/buddy_advance.lua
+targets: global
+@@
+       CostCnt = 1,
+       CostId = 20030,
+       Id = 1001030,
+-      Keywords = {101},
++      Keywords = {3003},
+       Lv = 2,
+       ShowLv = 2,
+       Skill = 0,
+-      SkillDesc = LanguageMgr:get_text("8510"),
+-      SkillName = LanguageMgr:get_text("8479"),
++      SkillDesc = "<color=#476DBB>\227\128\144\233\135\145\233\179\158\230\181\180\231\129\171\227\128\145</color>\233\153\141\228\189\142\230\149\140\228\186\186<color=#D56D2E>40%</color>\231\129\171\229\177\158\230\128\167\230\138\151\230\128\167\239\188\140\233\153\132\229\138\160<color=#476DBB>\227\128\144\233\135\145\233\179\158\230\181\180\231\129\171\227\128\145</color>\231\138\182\230\128\129\230\151\182\233\128\160\230\136\144\231\154\132\228\188\164\229\174\179\230\143\144\229\141\135<color=#D56D2E>60%</color>\227\128\130",
++      SkillName = "\232\167\130\233\152\180\233\152\179\228\185\139\229\188\128\233\152\150",
+       UpSkillLv = 0
+     },
+     {
+@@
+       CostCnt = 1,
+       CostId = 20030,
+       Id = 1001030,
+-      Keywords = {102},
++      Keywords = {3003},
+       Lv = 3,
+       ShowLv = 3,
+       Skill = 0,
+-      SkillDesc = LanguageMgr:get_text("8511"),
+-      SkillName = LanguageMgr:get_text("2803"),
++      SkillDesc = "<color=#476DBB>\227\128\144\233\135\145\233\179\158\230\181\180\231\129\171\227\128\145</color>\230\143\144\228\190\155\231\154\132\230\138\164\231\155\190\228\188\154\230\143\144\229\141\135\229\133\168\233\152\159 <color=#D56D2E>10 %</color>\231\154\132\231\129\171\229\177\158\230\128\167\228\188\164\229\174\179\239\188\140\229\185\182\228\189\191\229\133\168\233\152\159\231\167\187\229\138\168\233\128\159\229\186\166\230\143\144\229\141\135<color=#D56D2E>10 %</color>\227\128\130",
++      SkillName = "\232\176\139\230\151\182\229\138\191\228\185\139\229\188\160\233\169\176",
+       UpSkillLv = 0
+     },
+     {
+       BornMagicId = 1001924,
+-      Condition = 5,
++      Condition = 6,
+       CostCnt = 1,
+       CostId = 20030,
+       Id = 1001030,
+-      Keywords = {104},
+       Lv = 4,
+       ShowLv = 4,
+       Skill = 0,
+-      SkillDesc = LanguageMgr:get_text("8512"),
+-      SkillName = LanguageMgr:get_text("8480"),
++      SkillDesc = "<color=#D56D2E>[\230\138\128\232\131\1891]</color>\227\128\144\230\128\165\231\129\171\233\149\191\233\169\177\227\128\145\231\154\132\228\188\164\229\174\179\230\143\144\229\141\135<color=#D56D2E>40%</color>\239\188\140<color=#D56D2E>[\230\138\128\232\131\1892]</color>\227\128\144\231\133\189\233\163\142\232\189\172\231\132\176\227\128\145\231\154\132\228\188\164\229\174\179\230\143\144\229\141\135<color=#D56D2E>30%</color>\227\128\130",
++      SkillName = "\229\186\148\230\156\186\229\143\152\228\185\139\231\188\147\230\128\165",
+       UpSkillLv = 0
+     },
+     {
+       BornMagicId = 0,
+-      Condition = 6,
++      Condition = 7,
+       CostCnt = 1,
+       CostId = 20030,
+       Id = 1001030,
+@@
+       ShowLv = 5,
+       Skill = 0,
+       SkillDesc = "",
+-      SkillName = LanguageMgr:get_text("8481"),
++      SkillName = "\232\190\190\228\186\186\229\191\131\228\185\139\231\144\134\229\190\174",
+       UpSkillLv = 2
+     },
+     {
+       BornMagicId = 1001925,
+-      Condition = 7,
++      Condition = 0,
+       CostCnt = 1,
+       CostId = 20030,
+       Id = 1001030,
+-      Keywords = {103, 104},
+       Lv = 6,
+       ShowLv = 6,
+       Skill = 0,
+-      SkillDesc = LanguageMgr:get_text("8513"),
+-      SkillName = LanguageMgr:get_text("8482"),
++      SkillDesc = "<color=#D56D2E>\229\188\186\229\140\150\230\153\174\230\148\187</color>\231\154\132\228\188\164\229\174\179\230\143\144\229\141\135<color=#D56D2E>30%</color>\227\128\130",
++      SkillName = "\232\167\129\229\164\169\230\151\182\228\185\139\231\155\155\232\161\176",
+       UpSkillLv = 0
+     },
+     {
+@@
+       CostCnt = 1,
+       CostId = 20030,
+       Id = 1001030,
+-      Keywords = {104},
++      Keywords = {3003},
+       Lv = 7,
+       ShowLv = 7,
+       Skill = 0,
+-      SkillDesc = LanguageMgr:get_text("8514"),
+-      SkillName = LanguageMgr:get_text("8483"),
++      SkillDesc = "<color=#476DBB>\227\128\144\233\135\145\233\179\158\230\181\180\231\129\171\227\128\145</color>\233\162\157\229\164\150\230\143\144\229\141\135\229\133\168\233\152\159\232\167\146\232\137\178<color=#D56D2E>25%</color>\230\154\180\229\135\187\231\142\135\228\184\142<color=#D56D2E>60%</color>\230\154\180\229\135\187\228\188\164\229\174\179",
++      SkillName = "\231\173\185\228\184\135\231\177\187\228\185\139\231\187\136\229\167\139",
+       UpSkillLv = 0
+     }
+   }
+chunk: XLS/buddy/buddy_archives.lua
+targets: global
+@@
+   },
+   [100102501] = {
+     BuddyID = 1001025,
+-    Desc = "Balalaika was born in Cyril, and appears to have some connection to the Kessler Zero Bureau \226\128\148 though the Bureau's own records claim any information about her was destroyed long ago.\nAs a maid personally hired by Cosimo, Balalaika carries herself with poise and elegance, yet is unexpectedly clumsy \226\128\148 she can somehow botch even the simplest cleaning task while maintaining an air of graceful composure. She doesn't seem especially suited to a maid's actual duties; if anything, her behavior suggests she's far more skilled at... other things.\nAs for what happened to her before she came to the Florentine household, neither Cosimo nor the previous head maid will speak of it, and staff are asked not to keep any visual records related to Balalaika \226\128\148 so much so that even the current head maid, Asti, knows little about this \"clumsy\" maid. Young Duchess Florence seems to sense something is off, but has no intention of pressing the matter.\nThe only certainty is that Balalaika once fled Cyril while being hunted by the Kessler Zero Bureau. Passing through Japh, she struck some kind of agreement with Cosimo, who promised her sanctuary from her pursuers.\nEver since, she has remained with the Florentine household \226\128\148 and, purely out of personal preference, become a maid in good standing.",
++    Desc = "Balalaika was born in Cyril, and appears to have some connection to the Kessler Zero Bureau — though the Bureau's own records claim any information about her was destroyed long ago.\nAs a maid personally hired by Cosimo, Balalaika carries herself with poise and elegance, yet is unexpectedly clumsy — she can somehow botch even the simplest cleaning task while maintaining an air of graceful composure. She doesn't seem especially suited to a maid's actual duties; if anything, her behavior suggests she's far more skilled at... other things.\nAs for what happened to her before she came to the Florentine household, neither Cosimo nor the previous head maid will speak of it, and staff are asked not to keep any visual records related to Balalaika — so much so that even the current head maid, Asti, knows little about this \"clumsy\" maid. Young Duchess Florence seems to sense something is off, but has no intention of pressing the matter.\nThe only certainty is that Balalaika once fled Cyril while being hunted by the Kessler Zero Bureau. Passing through Japh, she struck some kind of agreement with Cosimo, who promised her sanctuary from her pursuers.\nEver since, she has remained with the Florentine household — and, purely out of personal preference, become a maid in good standing.",
+     Event = "ADD",
+     ID = 100102501,
+     Name = "\230\151\160\231\148\168",
+@@
+   [100102502] = {
+     Arg = 2,
+     BuddyID = 1001025,
+-    Desc = "\"First, ensure a stable power supply \226\128\148 proper interior lighting is essential, since good visibility greatly aids any operation.\"\n\"...What is she talking about?\"\n\"I think... she means turn on the lights?\"\n\"Before reaching the target area, maintain distance between the broom and the door \226\128\148 avoid revealing your position too early, and try not to get caught in an unfavorable position right at the doorway.\"\n\"Caught in an... unfavorable position? At the doorway?\"\n\"...Once you've entered the room through the doorway, sweep the entire area to gather sufficient information before beginning methodical cleaning. Reserve the heavy-duty brush for the final blind spots.\"\n\"...Throughout the process of clearing blind spots, never expose your back to a vulnerability, and continuously monitor your surroundings to ensure a clear retreat route at all times.\"\n\"...When leaving the area for the next one, unnecessary lighting may be switched off.\"\n\"Oh \226\128\148 oh, I understood that one! She means turn off the lights!\"\n\"...That concludes my thoughts on the subject of cleaning a room.\"\n\"...\"\n\"...\"\nAt the Florentine estate, during a warm and sunny afternoon tea break, the maids gathered in a circle and gave their newest colleague a round of awed applause.",
++    Desc = "\"First, ensure a stable power supply — proper interior lighting is essential, since good visibility greatly aids any operation.\"\n\"...What is she talking about?\"\n\"I think... she means turn on the lights?\"\n\"Before reaching the target area, maintain distance between the broom and the door — avoid revealing your position too early, and try not to get caught in an unfavorable position right at the doorway.\"\n\"Caught in an... unfavorable position? At the doorway?\"\n\"...Once you've entered the room through the doorway, sweep the entire area to gather sufficient information before beginning methodical cleaning. Reserve the heavy-duty brush for the final blind spots.\"\n\"...Throughout the process of clearing blind spots, never expose your back to a vulnerability, and continuously monitor your surroundings to ensure a clear retreat route at all times.\"\n\"...When leaving the area for the next one, unnecessary lighting may be switched off.\"\n\"Oh — oh, I understood that one! She means turn off the lights!\"\n\"...That concludes my thoughts on the subject of cleaning a room.\"\n\"...\"\n\"...\"\nAt the Florentine estate, during a warm and sunny afternoon tea break, the maids gathered in a circle and gave their newest colleague a round of awed applause.",
+     Event = "FAVOR",
+     ID = 100102502,
+     Name = "",
+@@
+   [100102503] = {
+     Arg = 3,
+     BuddyID = 1001025,
+-    Desc = "\"Good afternoon, esteemed guest. We're the tailoring service Lord Cosimo arranged for you. We'll need to collect some basic information first so we can make something to your exact measurements.\"\n\"Acknowledged. First, confirm this channel is secure.\"\n\"A signal concern? Rest assured, for quality control purposes we keep a written record of every consultation\226\128\148\"\n\"How confidential is that information kept?\"\n\"Ah \226\128\148 ah, please rest assured, all personal information will be kept strictly confidential.\"\n\"Confirmed. I will now transmit the requirements.\"\n\"Wonderful, go ahead.\"\n\"One: the outer layer must be a waterproof, cut-resistant fabric able to withstand standard bladed weapons and prevent liquid penetration, while retaining a silk-like texture suitable for passing close-range security screening. Two: the inner lining requires ultra-high-molecular-weight polyethylene fiber for protection against low-velocity impacts, reducing blunt trauma to the body. Three: the interior of the skirt must incorporate multiple concealed mounting points for standard-issue tactical equipment. Four: the headpiece must reserve space to simultaneously house a micro-communicator and a personal combat radar unit\226\128\148\"\n\"Wait \226\128\148 wait wait wait! Ma'am! This is a custom MAID OUTFIT!\"\n\"Is there a technical limitation?\"\n\"None of what you just described falls within our services at all! We just wanted to ask whether you'd prefer cotton-satin or chiffon, a classic or modern silhouette, whether you'll need a hoop skirt, and your personal measurements!\"\n\"...Oh.\"",
++    Desc = "\"Good afternoon, esteemed guest. We're the tailoring service Lord Cosimo arranged for you. We'll need to collect some basic information first so we can make something to your exact measurements.\"\n\"Acknowledged. First, confirm this channel is secure.\"\n\"A signal concern? Rest assured, for quality control purposes we keep a written record of every consultation—\"\n\"How confidential is that information kept?\"\n\"Ah — ah, please rest assured, all personal information will be kept strictly confidential.\"\n\"Confirmed. I will now transmit the requirements.\"\n\"Wonderful, go ahead.\"\n\"One: the outer layer must be a waterproof, cut-resistant fabric able to withstand standard bladed weapons and prevent liquid penetration, while retaining a silk-like texture suitable for passing close-range security screening. Two: the inner lining requires ultra-high-molecular-weight polyethylene fiber for protection against low-velocity impacts, reducing blunt trauma to the body. Three: the interior of the skirt must incorporate multiple concealed mounting points for standard-issue tactical equipment. Four: the headpiece must reserve space to simultaneously house a micro-communicator and a personal combat radar unit—\"\n\"Wait — wait wait wait! Ma'am! This is a custom MAID OUTFIT!\"\n\"Is there a technical limitation?\"\n\"None of what you just described falls within our services at all! We just wanted to ask whether you'd prefer cotton-satin or chiffon, a classic or modern silhouette, whether you'll need a hoop skirt, and your personal measurements!\"\n\"...Oh.\"",
+     Event = "FAVOR",
+     ID = 100102503,
+     Name = "",
+@@
+   [100102504] = {
+     Arg = 5,
+     BuddyID = 1001025,
+-    Desc = "Not every one of Balalaika's cleaning assignments ends in immeasurable destruction.\nOne day, Balalaika was assigned to clean the study, and Cosimo happened to be playing a record with an unsettling reputation \226\128\148 supposedly, the record always brings misfortune to whoever hears it. Perhaps because of that rumor, he made sure everyone else stayed well away from the study while he listened... except Balalaika.\nWhile the record played, Balalaika quietly listened from one side of the room. Once it finished, she offered no comment on its contents \226\128\148 but Cosimo asked her, unprompted, what should be done with it.\nBalalaika didn't offer any specific solution. She only told him the record could be sent to Delphi, Obed, or Qian \226\128\148 but wherever it ended up, it must never be allowed to return to Cyril.\n\"Return to Cyril, hm...\" Cosimo, ever considerate, didn't press her further on why she'd connected the record to Cyril, but he took her advice all the same.\nSo the record was sent to Delphi, and from there redirected to Obed...\nA few days later, Cosimo told Balalaika that a musician residing with the Cuneiform Society had accepted the record. Balalaika nodded and said nothing more.\nThat day, Balalaika's cleaning work caused no damage at all.",
++    Desc = "Not every one of Balalaika's cleaning assignments ends in immeasurable destruction.\nOne day, Balalaika was assigned to clean the study, and Cosimo happened to be playing a record with an unsettling reputation — supposedly, the record always brings misfortune to whoever hears it. Perhaps because of that rumor, he made sure everyone else stayed well away from the study while he listened... except Balalaika.\nWhile the record played, Balalaika quietly listened from one side of the room. Once it finished, she offered no comment on its contents — but Cosimo asked her, unprompted, what should be done with it.\nBalalaika didn't offer any specific solution. She only told him the record could be sent to Delphi, Obed, or Qian — but wherever it ended up, it must never be allowed to return to Cyril.\n\"Return to Cyril, hm...\" Cosimo, ever considerate, didn't press her further on why she'd connected the record to Cyril, but he took her advice all the same.\nSo the record was sent to Delphi, and from there redirected to Obed...\nA few days later, Cosimo told Balalaika that a musician residing with the Cuneiform Society had accepted the record. Balalaika nodded and said nothing more.\nThat day, Balalaika's cleaning work caused no damage at all.",
+     Event = "FAVOR",
+     ID = 100102504,
+     Name = "",
+@@
+   },
+   [100103001] = {
+     BuddyID = 1001030,
+-    Desc = LanguageMgr:get_text("8221"),
++    Desc = "\230\151\131\230\170\128\239\188\140\229\148\175\229\174\158\231\164\190\230\180\190\233\169\187\230\165\148\230\150\135\228\188\154\231\154\132\228\189\191\232\138\130\239\188\140\229\144\140\230\151\182\228\185\159\230\152\175\229\148\175\229\174\158\231\164\190\230\150\185\233\157\162\231\148\168\228\186\142\231\187\180\231\179\187\231\167\152\231\155\159\228\185\139\233\151\180\229\133\179\231\179\187\231\154\132\232\129\148\231\187\156\228\186\186\227\128\130\230\151\131\230\170\128\231\154\132\229\174\182\229\186\173\229\133\179\231\179\187\229\141\129\229\136\134\229\164\141\230\157\130\239\188\140\229\165\185\231\154\132\231\136\182\230\175\141\228\186\178\230\136\154\233\129\141\229\184\131\229\144\132\232\161\140\229\144\132\228\184\154\227\128\129\228\186\148\230\185\150\229\155\155\230\181\183\239\188\140\229\143\175\228\187\165\232\175\180\239\188\140\230\151\131\230\170\128\232\135\170\228\187\142\229\185\188\230\151\182\229\176\177\232\167\129\232\175\134\229\136\176\228\186\134\230\175\148\229\144\140\233\190\132\228\186\186\230\155\180\228\184\186\229\185\191\233\152\148\231\154\132\229\164\169\229\156\176\239\188\140\230\156\137\231\157\128\230\155\180\233\171\152\231\154\132\232\181\183\231\130\185\227\128\130\229\143\175\228\185\159\228\184\141\231\159\165\228\184\186\228\189\149\239\188\140\230\151\131\230\170\128\229\185\182\230\178\161\230\156\137\229\131\143\229\133\182\228\187\150\229\174\182\230\151\143\230\136\144\229\145\152\233\130\163\230\160\183\232\184\143\229\133\165\228\184\150\228\191\151\227\128\129\230\138\149\232\186\171\229\174\182\228\184\154\239\188\140\232\128\140\230\152\175\230\142\165\232\191\135\228\186\134\229\148\175\229\174\158\231\164\190\231\154\132\230\169\132\230\166\132\230\158\157\239\188\140\232\191\136\229\133\165\228\186\134\228\184\150\231\149\140\231\154\132\229\143\166\228\184\128\228\190\167\227\128\130\n\229\156\168\229\138\160\229\133\165\229\148\175\229\174\158\231\164\190\229\144\142\239\188\140\230\151\131\230\170\128\229\135\173\229\128\159\231\157\128\232\135\170\232\186\171\231\187\143\233\170\140\228\187\165\229\143\138\229\174\182\230\151\143\228\186\186\232\132\137\239\188\140\229\188\128\229\167\139\228\184\187\229\175\188\231\167\152\231\155\159\231\155\184\229\133\179\231\154\132\229\164\150\228\186\139\229\183\165\228\189\156\239\188\140\229\185\182\229\190\136\229\191\171\232\142\183\229\190\151\228\186\134\230\157\165\232\135\170\230\165\148\230\150\135\228\188\154\230\136\144\229\145\152\231\154\132\228\184\128\232\135\180\232\174\164\229\143\175\227\128\130\228\189\156\228\184\186\229\175\185\229\165\185\230\136\144\231\187\169\231\154\132\232\174\164\229\143\175\239\188\140\229\165\185\228\185\159\232\162\171\232\181\139\228\186\136\228\186\134\230\155\180\229\164\154\231\154\132\232\180\163\228\187\187\226\128\148\226\128\148\229\156\168\229\183\180\229\136\171\229\161\148\229\128\146\229\161\140\229\144\142\239\188\140\230\151\131\230\170\128\228\187\142\229\186\159\229\162\159\228\184\173\230\149\145\230\143\180\232\181\183\230\152\143\229\128\146\231\154\132\228\184\187\232\167\146\228\184\142\233\155\182\239\188\140\229\176\134\228\187\150\228\187\172\233\128\129\229\190\128\228\185\190\239\188\140\229\156\168\230\137\167\232\161\140\228\187\187\229\138\161\231\154\132\229\144\140\230\151\182\230\140\129\231\187\173\229\133\179\230\179\168\231\157\128\228\184\187\232\167\146\228\184\128\232\161\140\228\186\186\231\154\132\232\161\140\229\138\168\227\128\130",
+     Event = "ADD",
+     ID = 100103001,
+     Name = "\230\151\160\231\148\168",
+     Priority = 1,
+     SecondRightDay = 0,
+     SecondRightMonth = 0,
+-    SpineGroupID = 404,
++    SpineGroupID = 530,
+     Style = 1,
+-    TitleName = LanguageMgr:get_text("8172")
++    TitleName = "\233\128\154\231\148\168\230\161\163\230\161\136"
+   },
+   [100103002] = {
+     Arg = 2,
+     BuddyID = 1001030,
+-    Desc = LanguageMgr:get_text("8222"),
++    Desc = "\229\148\175\229\174\158\231\164\190\229\142\134\230\157\165\230\156\137\228\184\128\228\184\170\228\188\160\231\187\159\239\188\140\230\175\143\229\189\147\230\150\176\230\136\144\229\145\152\233\128\154\232\191\135\232\128\131\233\170\140\239\188\140\229\141\179\229\176\134\229\176\152\229\159\131\232\144\189\229\174\154\239\188\140\230\173\163\229\188\143\230\136\144\228\184\186\231\164\190\228\184\173\228\184\128\229\145\152\229\137\141\239\188\140\233\130\163\228\189\141\232\128\129\232\128\133\230\128\187\228\188\154\228\184\142\229\133\182\229\129\154\228\184\170\233\157\162\232\176\136\239\188\140\229\144\145\229\175\185\230\150\185\230\143\144\229\135\186\232\191\153\230\160\183\228\184\128\228\184\170\233\151\174\233\162\152\239\188\154\226\128\156\229\175\185\228\186\142\229\188\130\232\177\161\232\191\153\231\173\137\232\182\133\232\132\177\229\184\184\231\144\134\231\154\132\228\184\150\229\164\150\228\185\139\231\137\169\239\188\140\229\144\190\232\190\136\229\176\134\228\187\165\228\189\149\229\164\132\228\185\139\239\188\159\226\128\157\n\226\128\156\233\130\163\232\191\152\231\148\168\232\175\180\239\188\159\229\165\189\231\154\132\230\148\182\231\157\128\239\188\140\229\157\143\231\154\132\230\143\141\233\163\158\239\188\129\229\151\175\239\188\159\228\189\160\233\151\174\230\136\145\229\166\130\228\189\149\229\136\164\230\150\173\229\165\189\229\157\143\239\188\159\229\147\142\229\145\128\239\188\140\232\191\153\231\167\141\233\186\187\231\131\166\231\154\132\228\186\139\230\131\133\233\157\146\228\188\154\230\131\179\229\165\189\231\154\132\227\128\130\226\128\157\n\226\128\148\226\128\148\231\129\171\231\186\162\229\164\180\229\143\145\231\154\132\231\164\190\229\145\152\229\166\130\230\173\164\232\175\180\233\129\147\227\128\130\n\226\128\156\229\143\150\229\134\179\228\186\142\229\174\131\229\184\166\230\157\165\231\154\132\229\189\177\229\147\141\227\128\130\229\176\177\229\131\143\228\186\186\231\177\187\229\175\185\229\190\133\230\173\187\231\129\171\229\177\177\228\184\128\230\160\183\239\188\140\232\139\165\232\191\153\229\188\130\232\177\161\229\174\137\229\136\134\229\174\136\229\183\177\239\188\140\228\184\141\229\143\168\230\137\176\229\145\168\233\129\173\231\154\132\231\148\159\231\129\181\239\188\140\230\136\145\228\187\172\229\176\177\228\184\141\229\191\133\229\164\154\229\138\160\229\185\178\233\162\132\227\128\130\226\128\157\n\226\128\148\226\128\148\230\137\139\230\143\161\230\143\144\231\129\175\231\154\132\231\164\190\229\145\152\229\166\130\230\173\164\232\175\132\228\187\183\227\128\130\n\226\128\156\230\175\148\232\181\183\229\164\132\231\144\134\229\188\130\232\177\161\239\188\140\230\136\145\230\155\180\229\128\190\229\144\145\228\186\142\228\188\152\229\133\136\229\164\132\231\144\134\229\144\140\229\188\130\232\177\161\230\156\137\230\137\128\231\137\181\230\137\175\231\154\132\228\186\186\227\128\130\226\128\157\n\226\128\148\226\128\148\229\141\149\230\137\139\230\138\154\230\137\135\231\154\132\231\164\190\229\145\152\229\166\130\230\173\164\229\155\158\231\173\148\227\128\130\n\226\128\156\228\186\186\239\188\159\226\128\157\n\226\128\156\229\151\175\227\128\130\228\184\128\229\157\151\231\163\129\231\159\179\239\188\140\229\156\168\229\175\187\229\184\184\228\186\186\230\137\139\228\184\173\228\184\141\232\191\135\228\184\128\229\157\151\231\159\179\229\164\180\239\188\140\229\143\175\229\156\168\231\170\131\232\180\188\229\155\138\228\184\173\229\141\180\232\131\189\230\136\144\228\184\186\230\146\172\229\188\128\230\154\151\233\148\129\231\154\132\229\184\174\230\137\139\227\128\130\229\188\130\232\177\161\230\156\172\232\186\171\230\178\161\230\156\137\230\137\128\232\176\147\231\154\132\229\165\189\229\157\143\228\188\152\229\138\163\239\188\140\229\133\168\231\156\139\228\186\186\228\187\172\228\187\165\228\189\149\231\167\141\229\191\131\230\128\167\227\128\129\228\189\149\231\167\141\230\150\185\229\188\143\229\142\187\232\191\144\231\148\168\229\174\131\227\128\130\226\128\157\n\226\128\156\232\128\129\230\156\189\230\152\142\231\153\189\228\186\134\239\188\140\228\190\157\228\189\160\230\137\128\232\167\129\239\188\140\229\188\130\232\177\161\230\155\180\229\131\143\230\152\175\228\184\128\231\167\141\229\183\165\229\133\183\227\128\130\226\128\157\n\226\128\156\229\151\175\239\188\140\231\186\181\228\189\191\229\188\130\232\177\161\229\166\130\228\189\149\230\128\170\232\176\178\231\166\187\229\165\135\227\128\129\229\166\130\228\189\149\230\156\137\230\130\150\228\184\150\233\151\180\229\184\184\231\144\134\239\188\140\229\174\131\228\187\172\231\187\136\231\169\182\230\152\175\228\187\165\228\186\186\231\154\132\230\132\143\229\191\151\228\184\186\229\170\146\228\187\139\230\157\165\229\143\145\230\140\165\230\149\136\231\148\168\227\128\130\228\184\142\229\133\182\228\186\139\229\144\142\228\186\161\231\190\138\232\161\165\231\137\162\239\188\140\232\162\171\229\138\168\229\156\176\229\164\132\231\144\134\229\188\130\232\177\161\230\137\128\229\184\166\230\157\165\231\154\132\231\154\132\229\144\142\230\158\156\227\128\130\228\184\141\229\166\130\229\156\168\228\186\139\229\137\141\229\176\177\228\184\187\229\138\168\233\135\135\229\143\150\230\142\170\230\150\189\239\188\140\232\174\190\231\171\139\232\167\132\229\136\153\227\128\129\230\150\189\228\187\165\229\142\139\229\138\155\227\128\129\228\186\136\228\187\165\230\150\161\230\151\139\239\188\140\232\174\169\233\130\163\228\186\155\229\166\132\229\155\190\229\128\159\229\188\130\232\177\161\229\133\180\233\163\142\228\189\156\230\181\170\231\154\132\228\186\186\232\135\170\232\167\137\230\148\182\230\137\139\226\128\148\226\128\148\228\184\141\230\136\152\232\128\140\229\177\136\228\186\186\228\185\139\229\133\181\239\188\140\231\187\136\229\189\146\230\152\175\231\167\141\230\155\180\233\171\152\230\149\136\231\154\132\229\129\154\230\179\149\227\128\130\226\128\157\n\226\128\156\229\145\181\229\145\181\239\188\140\232\191\153\229\128\146\230\152\175\228\184\170\229\164\167\232\131\134\231\154\132\232\167\130\231\130\185\227\128\130\233\130\163\228\190\157\232\128\129\230\156\189\228\185\139\232\167\129\226\128\166\226\128\166\231\164\190\233\135\140\230\156\137\233\161\185\229\183\165\228\189\156\228\189\160\229\186\148\232\175\165\228\188\154\229\190\136\230\132\159\229\133\180\232\182\163\227\128\130\226\128\157\n\230\151\160\231\139\172\230\156\137\229\129\182\239\188\140\228\185\159\230\173\163\230\152\175\233\157\162\232\176\136\228\185\139\229\144\142\239\188\140\230\151\131\230\170\128\232\162\171\230\173\163\229\188\143\230\142\136\228\186\136\229\148\175\229\174\158\231\164\190\233\169\187\230\165\148\230\150\135\228\188\154\231\154\132\231\137\185\228\189\191\232\186\171\228\187\189\227\128\130\229\165\185\228\185\159\232\135\170\230\173\164\230\157\165\230\180\187\232\183\131\228\186\142\228\184\150\231\149\140\229\144\132\229\156\176\239\188\140\229\156\168\229\148\175\229\174\158\231\164\190\228\184\142\229\144\132\231\167\152\231\155\159\228\185\139\233\151\180\230\158\182\232\181\183\233\128\154\233\128\148\227\128\130",
+     Event = "FAVOR",
+     ID = 100103002,
+-    LefgBgIcon = "Char/CharFile_100100411",
+     Name = "",
+     Priority = 2,
+     SecondRightDay = 0,
+     SecondRightMonth = 0,
+-    Style = 3,
+-    TitleName = LanguageMgr:get_text("8173")
++    SpineGroupID = 530,
++    Style = 1,
++    TitleName = "\228\184\141\230\136\152\232\128\140\229\177\136\228\186\186\228\185\139\229\133\181"
+   },
+   [100103003] = {
+     Arg = 3,
+     BuddyID = 1001030,
+-    Desc = LanguageMgr:get_text("8223"),
++    Desc = "\229\176\177\229\146\140\229\164\167\229\164\154\230\149\176\229\164\150\228\186\139\228\186\186\229\145\152\228\184\128\230\160\183\239\188\140\230\151\131\230\170\128\231\154\132\229\144\141\229\173\151\232\153\189\229\156\168\229\148\175\229\174\158\231\164\190\231\154\132\229\144\141\229\134\140\228\184\138\239\188\140\228\189\134\229\156\168\231\164\190\229\134\133\233\156\178\233\157\162\231\154\132\230\131\133\229\134\181\229\141\180\229\177\136\230\140\135\229\143\175\230\149\176\227\128\130\229\164\167\229\164\154\230\149\176\230\151\182\229\128\153\239\188\140\229\165\185\228\184\141\230\152\175\229\156\168\229\135\186\229\183\174\239\188\140\229\176\177\230\152\175\229\156\168\229\135\186\229\183\174\231\154\132\232\183\175\228\184\138\227\128\130\n\230\152\159\230\156\159\228\184\128 09:00 AM | \228\185\190 \228\184\176\231\162\145\229\159\142 \229\148\175\229\174\158\231\164\190\229\136\134\233\131\168 \n\226\128\156\228\184\138\232\191\176\232\191\153\228\186\155\239\188\140\229\176\177\230\152\175\230\156\137\229\133\179\229\183\180\229\136\171\229\161\148\228\184\187\228\189\147\231\187\147\230\158\132\228\191\174\229\164\141\231\154\132\229\133\183\228\189\147\230\137\167\232\161\140\230\131\133\229\134\181\227\128\130\230\160\185\230\141\174\230\150\189\229\183\165\229\155\162\233\152\159\231\154\132\229\143\141\233\166\136\230\157\165\231\156\139\239\188\140\231\155\174\229\137\141\231\154\132\230\150\189\229\183\165\232\191\155\229\186\166\229\185\182\228\184\141\228\185\144\232\167\130\226\128\166\226\128\166\232\175\166\231\187\134\230\131\133\229\134\181\239\188\140\230\136\145\228\188\154\229\142\187\231\142\176\229\156\186\229\165\189\229\165\189\228\186\134\232\167\163\230\131\133\229\134\181\227\128\130\226\128\157\n\230\152\159\230\156\159\228\186\140  11:00 AM | \230\172\167\232\180\157\229\190\183  \229\183\180\229\136\171\229\155\190\228\185\166\233\166\134\233\129\151\229\157\128 \n\226\128\156\230\137\128\228\187\165\239\188\140\228\189\160\228\187\172\229\156\168\229\142\159\230\156\172\231\154\132\229\164\141\229\142\159\229\183\165\228\189\156\228\184\138\229\143\136\230\150\176\229\162\158\228\186\134\232\167\130\230\181\139\229\174\164\229\146\140\232\175\149\233\170\140\229\156\186\239\188\159\239\188\129\233\154\190\230\128\170\230\150\189\229\183\165\228\186\186\229\145\152\228\188\154\229\143\145\233\130\163\228\185\136\229\164\167\231\129\171\226\128\166\226\128\166\229\144\132\228\189\141\239\188\140\229\164\141\229\142\159\229\183\180\229\136\171\229\161\148\229\143\175\228\184\141\230\152\175\229\156\168\230\144\173\231\167\175\230\156\168\239\188\140\233\156\128\232\166\129\228\184\165\230\160\188\231\154\132\226\128\148\226\128\148\229\147\166\239\188\159\228\189\160\228\187\172\230\137\190\229\136\176\228\186\134\230\150\176\231\154\132\232\181\158\229\138\169\229\149\134\239\188\159\229\165\189\229\144\167\239\188\140\230\136\145\228\188\154\230\155\191\228\189\160\228\187\172\229\164\154\232\183\145\228\184\128\232\182\159\227\128\130\226\128\157\n\230\152\159\230\156\159\228\184\137  03:20 PM | \229\190\183\229\176\148\232\143\178 \229\165\165\229\133\139\232\175\186\231\177\179\228\186\154\229\140\186 \228\188\154\229\174\162\229\142\133\n\226\128\156\232\135\170\231\132\182\239\188\140\232\191\153\231\172\148\232\181\132\233\135\145\228\188\154\231\172\172\228\184\128\230\151\182\233\151\180\230\138\149\229\133\165\229\136\176\229\183\180\229\136\171\229\161\148\231\154\132\233\135\141\229\187\186\229\183\165\228\189\156\228\185\139\228\184\173\239\188\140\229\190\183\229\176\148\232\143\178\231\154\132\229\173\166\232\128\133\228\187\172\228\185\159\232\131\189\230\139\191\229\136\176\228\184\142\228\185\139\231\155\184\229\133\179\231\160\148\231\169\182\230\157\131\233\153\144\239\188\140\230\152\175\228\184\128\233\161\185\229\143\140\232\181\162\231\154\132\228\184\190\230\142\170\239\188\140\230\137\128\228\187\165\226\128\166\226\128\166\231\173\137\231\173\137\239\188\140\228\189\160\232\175\180\232\191\153\230\152\175\230\156\186\230\162\176\229\173\166\233\153\162\230\147\133\232\135\170\229\129\154\231\154\132\229\134\179\229\174\154\239\188\140\229\185\182\230\178\161\230\156\137\231\187\143\232\191\135\233\135\145\232\158\141\229\173\166\233\153\162\231\154\132\232\180\162\229\138\161\229\174\161\230\160\184\239\188\159\239\188\129\226\128\157\n\230\152\159\230\156\159\229\155\155  08:20 AM | \229\140\151\230\152\159 \229\136\169\229\190\183\228\191\161\231\148\168 \232\180\181\229\174\190\229\174\164\n\226\128\156\229\189\147\231\132\182\239\188\140\230\136\145\229\142\139\230\160\185\228\184\141\232\174\164\229\144\140\228\189\160\228\187\172\231\154\132\231\144\134\229\191\181\239\188\140\228\189\134\226\128\148\226\128\148\230\151\162\231\132\182\233\131\189\229\134\179\229\174\154\229\143\152\231\142\176\228\186\134\239\188\140\233\130\163\232\135\170\231\132\182\232\166\129\230\140\145\233\128\137\230\156\128\229\175\140\230\156\137\231\154\132\228\186\186\229\129\154\228\186\164\230\152\147\227\128\130\230\138\138\229\188\130\232\177\161\229\189\147\230\138\149\230\156\186\231\173\185\231\160\129\227\128\129\229\176\134\229\188\130\229\184\184\232\167\134\228\189\156\229\149\134\230\156\186\231\154\132\228\189\160\228\187\172\239\188\140\230\151\160\231\150\145\230\152\175\230\156\128\228\188\152\232\180\168\231\154\132\228\185\176\229\174\182\239\188\140\230\136\145\231\155\184\228\191\161\226\128\166\226\128\166\228\189\160\228\187\172\228\188\154\231\187\153\229\135\186\228\184\128\228\184\170\228\189\147\233\157\162\231\154\132\230\149\176\229\173\151\227\128\130\226\128\157\n\230\152\159\230\156\159\228\186\148 05:50 PM |  \232\165\191\233\135\140\229\176\148 \229\141\154\230\160\188\229\136\169\228\186\154 \233\135\141\229\183\165\233\131\168\229\138\158\229\133\172\229\174\164\n\226\128\156\228\184\141\239\188\140\230\136\145\231\155\184\228\191\161\228\189\160\228\187\172\228\188\154\232\128\131\232\153\145\239\188\140\229\155\160\228\184\186\226\128\148\226\128\148\229\166\130\230\158\156\228\189\160\228\187\172\228\184\141\229\143\130\228\184\142\232\191\155\230\157\165\239\188\140\229\140\151\230\152\159\231\154\132\233\130\163\228\186\155\232\180\162\229\155\162\229\176\134\230\136\144\228\184\186\232\191\153\228\184\128\228\191\174\231\188\174\229\183\165\231\168\139\231\154\132\230\156\128\229\164\167\232\130\161\228\184\156\227\128\130\229\177\138\230\151\182\239\188\140\230\137\128\230\156\137\228\184\142\229\183\180\229\136\171\229\161\148\231\155\184\229\133\179\231\154\132\228\186\139\229\138\161\239\188\140\228\187\150\228\187\172\233\131\189\229\176\134\228\186\171\230\156\137\231\139\172\231\171\139\231\154\132\231\159\165\230\131\133\230\157\131\227\128\130\232\191\153\229\175\185\228\186\142\228\189\160\228\187\172\232\128\140\232\168\128\239\188\140\230\152\190\231\132\182\230\152\175\228\184\141\229\143\175\230\142\165\229\143\151\231\154\132\229\144\167\239\188\159\226\128\157\n\226\128\166\226\128\166\n\226\128\156\229\190\136\229\165\189\239\188\140\233\130\163\229\166\130\230\173\164\228\184\128\230\157\165\239\188\140\230\136\145\228\187\172\229\176\177\231\174\151\232\190\190\230\136\144\229\133\177\232\175\134\228\186\134\227\128\130\226\128\157\n\230\150\161\230\151\139\239\188\140\232\176\131\229\129\156\239\188\140\230\157\131\232\161\161\239\188\140\229\141\154\229\188\136\239\188\140\229\156\168\229\144\132\230\150\185\228\185\139\233\151\180\232\176\139\229\143\150\228\184\128\228\184\170\230\137\128\230\156\137\228\186\186\233\131\189\232\131\189\230\142\165\229\143\151\231\154\132\229\185\179\232\161\161\231\130\185\239\188\140\232\191\153\230\151\162\230\152\175\230\151\131\230\170\128\230\151\165\229\164\141\228\184\128\230\151\165\231\154\132\231\148\159\230\180\187\239\188\140\228\186\166\230\152\175\229\165\185\230\137\128\232\131\140\232\180\159\231\154\132\232\180\163\228\187\187\227\128\130",
+     Event = "FAVOR",
+     ID = 100103003,
+-    LefgBgIcon = "Char/CharFile_100100421",
+     Name = "",
+     Priority = 3,
+     SecondRightDay = 0,
+     SecondRightMonth = 0,
+-    Style = 3,
+-    TitleName = LanguageMgr:get_text("8174")
++    SpineGroupID = 530,
++    Style = 1,
++    TitleName = "\230\188\171\233\149\191\231\154\132\229\183\174\230\151\133"
+   },
+   [100103004] = {
+     Arg = 5,
+     BuddyID = 1001030,
+-    Desc = LanguageMgr:get_text("8224"),
++    Desc = "\229\175\185\228\186\142\232\135\170\229\183\177\229\138\160\229\133\165\229\148\175\229\174\158\231\164\190\228\185\139\229\137\141\231\154\132\228\186\186\231\148\159\232\189\168\232\191\185\239\188\140\230\151\131\230\170\128\229\167\139\231\187\136\232\174\179\232\142\171\229\166\130\230\183\177\239\188\140\230\158\129\229\176\145\232\176\136\229\143\138\232\135\170\229\183\177\231\154\132\233\130\163\228\186\155\232\191\135\229\190\128\239\188\140\229\141\179\228\190\191\230\152\175\228\184\142\229\165\185\230\156\137\229\133\179\231\154\132\230\161\163\230\161\136\239\188\140\228\185\159\229\143\170\230\156\137\229\135\160\232\161\140\232\189\187\230\143\143\230\183\161\229\134\153\231\154\132\232\174\176\229\189\149\227\128\130\231\164\190\233\135\140\228\185\159\230\155\190\230\156\137\229\165\189\229\165\135\229\191\131\230\151\186\231\155\155\231\154\132\228\186\186\239\188\140\232\175\149\229\155\190\232\191\189\230\186\175\229\165\185\231\154\132\229\174\182\229\186\173\232\191\135\229\190\128\226\128\148\226\128\148\230\151\143\232\132\137\231\187\181\229\187\182\229\141\180\229\163\176\229\144\141\229\175\130\229\175\130\239\188\140\229\174\182\229\186\149\230\174\183\229\174\158\229\129\143\230\151\160\229\141\138\229\136\134\232\180\181\230\176\148\239\188\140\230\137\128\230\156\137\231\137\185\232\180\168\233\131\189\229\131\143\232\162\171\231\178\190\229\191\131\231\167\176\233\135\143\232\191\135\239\188\140\228\184\141\229\164\154\228\184\141\229\176\145\229\156\176\230\130\172\229\156\168\230\159\144\228\184\170\229\190\174\229\166\153\231\154\132\229\185\179\232\161\161\231\130\185\228\184\138\239\188\140\229\165\189\228\188\188\232\162\171\229\136\187\230\132\143\231\187\143\232\144\165\229\190\151\229\166\130\230\173\164\229\185\179\229\186\184\227\128\130\n\229\156\168\229\176\143\230\151\182\229\128\153\239\188\140\230\151\131\230\170\128\229\176\177\230\149\143\233\148\144\229\156\176\230\179\168\230\132\143\229\136\176\228\186\134\232\191\153\228\184\170\233\151\174\233\162\152\239\188\140\229\141\180\229\167\139\231\187\136\230\156\170\232\131\189\233\151\174\229\135\186\229\143\163\226\128\148\226\128\148\231\155\180\232\135\179\233\130\163\229\164\169\239\188\140\229\165\185\230\132\143\229\164\150\230\137\190\229\136\176\233\130\163\230\138\138\228\185\140\230\156\168\230\137\135\233\170\168\227\128\130\n\226\128\156\229\150\148\239\188\140\233\130\163\230\151\131\229\132\191\231\154\132\230\132\143\230\128\157\230\152\175\239\188\140\230\136\145\228\187\172\231\165\150\228\184\138\229\129\154\232\191\135\228\187\128\228\185\136\228\186\134\228\184\141\229\190\151\231\154\132\229\164\167\228\186\139\229\146\175\239\188\159\226\128\157\n\226\128\156\230\152\175\239\188\140\231\136\183\231\136\183\227\128\130\230\136\145\229\156\168\228\185\166\228\184\138\231\156\139\229\136\176\232\191\135\239\188\140\232\175\180\226\128\166\226\128\166\229\143\164\230\156\137\232\131\189\232\168\128\229\150\132\232\190\169\228\185\139\229\163\171\239\188\140\230\184\184\232\175\180\229\136\151\229\155\189\239\188\140\229\144\136\231\186\181\232\191\158\230\168\170\239\188\140\233\155\134\229\164\169\228\184\139\228\185\139\229\138\155\228\187\165\230\138\151\230\154\180\229\164\143\227\128\130\229\143\138\229\133\182\229\138\159\230\136\144\239\188\140\232\175\184\231\142\139\232\181\144\229\133\182\228\185\140\230\137\135\228\187\165\228\184\186\228\191\161\231\137\169\239\188\140\232\176\147\228\185\139\226\128\152\228\187\142\231\186\166\233\149\191\226\128\153\227\128\130\226\128\157\n\226\128\156\229\147\136\229\147\136\239\188\140\230\151\131\229\132\191\231\161\174\229\174\158\232\129\170\230\133\167\232\191\135\228\186\186\227\128\130\228\189\134\232\191\153\230\137\135\229\149\138\239\188\140\229\133\182\229\174\158\230\152\175\231\136\183\231\136\183\231\154\132\230\156\139\229\143\139\233\128\129\232\191\135\230\157\165\231\154\132\239\188\140\232\175\180\228\184\141\229\135\134\229\176\177\230\152\175\228\187\142\229\147\170\228\184\170\229\143\164\231\142\169\233\147\186\229\173\144\230\183\152\231\154\132\239\188\140\229\189\147\228\184\141\229\190\151\231\156\159\239\188\129\226\128\157\n\226\128\156\229\143\175\232\139\165\231\156\159\230\152\175\228\187\191\229\147\129\226\128\166\226\128\166\228\184\186\228\189\149\228\188\154\232\162\171\233\131\145\233\135\141\230\148\182\229\156\168\231\165\160\229\160\130\231\154\132\231\180\171\230\170\128\229\140\163\228\184\173\239\188\159\232\191\153\230\160\183\231\154\132\229\190\133\233\129\135\239\188\140\230\156\170\229\133\141\230\152\190\229\190\151\229\164\170\232\191\135\233\131\145\233\135\141\228\186\134\227\128\130\226\128\157\n\231\136\183\231\136\183\229\143\170\230\152\175\229\190\174\231\172\145\231\157\128\232\181\183\232\186\171\239\188\140\229\190\174\229\190\174\230\138\191\228\186\134\229\143\163\232\140\182\227\128\130\n\226\128\156\230\137\128\228\187\165\239\188\140\230\151\131\229\132\191\230\152\175\232\167\137\229\190\151\229\174\182\233\135\140\228\186\186\229\174\136\231\157\128\232\191\153\230\150\185\229\164\169\229\156\176\239\188\140\230\138\152\228\186\134\231\165\150\228\184\138\231\154\132\229\144\141\229\163\176\239\188\159\226\128\157\n\226\128\156\228\184\141\230\149\162\227\128\130\230\136\145\229\143\170\230\152\175\232\167\137\229\190\151\226\128\166\226\128\166\232\139\165\230\136\145\228\187\172\230\156\137\232\191\153\228\186\155\230\156\172\228\186\139\239\188\140\230\156\172\229\143\175\228\187\165\229\129\154\228\186\155\230\155\180\230\156\137\228\187\183\229\128\188\231\154\132\228\186\139\230\131\133\227\128\130\226\128\157\n\226\128\156\233\152\179\229\138\168\232\128\140\232\161\140\239\188\140\233\152\180\230\173\162\232\128\140\232\151\143\227\128\130\229\145\181\239\188\140\229\156\168\232\191\153\229\164\170\229\185\179\229\185\180\228\187\163\239\188\140\232\191\152\230\156\137\228\187\128\228\185\136\230\175\148\232\191\135\229\165\189\229\174\137\231\168\179\231\154\132\230\151\165\229\173\144\230\155\180\230\156\137\228\187\183\229\128\188\231\154\132\228\186\139\230\131\133\239\188\159\226\128\157\n\226\128\156\226\128\166\226\128\166\226\128\157\n\226\128\156\230\151\162\231\132\182\228\189\160\229\191\131\230\132\143\229\183\178\229\134\179\239\188\140\233\130\163\230\136\145\228\184\148\233\151\174\228\189\160\228\184\128\228\184\170\233\151\174\233\162\152\229\144\167\227\128\130\226\128\157\n\231\159\173\230\154\130\231\154\132\230\178\137\233\187\152\232\191\135\229\144\142\239\188\140\231\136\183\231\136\183\229\134\141\229\186\166\232\181\183\232\186\171\239\188\140\229\176\134\230\150\185\230\137\141\233\130\163\230\159\132\230\137\135\232\189\187\232\189\187\229\177\149\230\157\165\227\128\130\n\226\128\156\230\151\131\229\132\191\239\188\140\228\189\160\231\158\167\232\191\153\228\184\164\230\157\161\233\177\188\239\188\140\232\176\129\228\188\154\232\181\162\239\188\159\226\128\157\n\229\143\170\232\167\129\230\137\135\233\157\162\228\184\138\228\184\164\229\176\190\233\135\145\233\179\158\233\177\188\230\173\163\231\187\149\231\157\128\229\162\168\232\137\178\230\176\180\231\186\185\230\184\184\229\188\139 \226\128\148\226\128\148 \228\184\128\229\176\190\230\145\134\229\176\190\230\140\186\233\179\141\239\188\140\230\156\137\231\160\180\230\181\170\231\169\191\230\182\155\231\154\132\230\130\141\229\139\135\239\188\155\229\143\166\228\184\128\229\176\190\229\141\180\230\149\155\232\132\138\230\178\137\232\133\185\239\188\140\232\151\143\231\157\128\231\153\190\230\138\152\228\184\141\229\155\158\231\154\132\233\159\167\229\138\178\239\188\140\229\136\134\230\152\142\230\152\175\228\184\128\230\148\187\228\184\128\229\174\136\231\154\132\230\158\182\229\138\191\227\128\130\n\226\128\156\228\184\141\239\188\140\232\176\129\228\185\159\228\184\141\228\188\154\232\181\162\227\128\130\229\174\131\228\187\172\231\156\139\228\188\188\229\156\168\228\186\137\239\188\140\229\174\158\229\136\153\229\133\168\229\135\173\230\137\167\230\137\135\228\186\186\231\154\132\229\191\131\230\132\143\227\128\130\226\128\157\n\226\128\156\230\173\164\232\175\157\230\128\142\232\174\178\239\188\159\226\128\157\n\226\128\156\233\177\188\229\138\168\229\136\153\230\181\170\231\148\159\239\188\140\228\184\164\233\177\188\231\155\184\233\128\144\239\188\140\228\190\191\230\156\137\230\154\151\230\181\129\230\182\140\229\138\168\227\128\130\230\137\167\230\137\135\228\186\186\229\143\170\233\156\128\232\189\187\232\189\187\228\184\128\232\189\172\239\188\140\228\190\191\229\143\175\229\128\159\231\157\128\232\191\153\231\155\184\228\186\137\228\185\139\229\138\191\230\144\133\229\138\168\230\189\174\230\176\180 \226\128\148\226\128\148 \230\136\150\230\152\175\232\174\169\229\139\135\233\177\188\229\177\149\233\156\178\233\148\139\232\138\146\239\188\140\230\136\150\230\152\175\232\174\169\233\159\167\233\177\188\230\139\150\231\188\147\229\143\152\230\149\176\239\188\140\230\138\138\232\191\153\229\164\167\229\138\191\228\184\186\229\183\177\230\137\128\231\148\168\227\128\130\226\128\157\n\226\128\156\229\145\181\239\188\140\229\166\130\230\173\164\231\148\154\229\165\189\239\188\140\233\130\163\230\136\145\228\190\191\231\159\165\226\128\166\226\128\166\232\175\165\230\138\138\228\189\160\233\128\129\229\190\128\228\189\149\229\164\132\228\186\134\227\128\130\226\128\157",
+     Event = "FAVOR",
+     ID = 100103004,
+-    LefgBgIcon = "Char/CharFile_100100431",
+     Name = "",
+     Priority = 4,
+     SecondRightDay = 0,
+     SecondRightMonth = 0,
+-    Style = 3,
+-    TitleName = LanguageMgr:get_text("8175")
++    SpineGroupID = 530,
++    Style = 1,
++    TitleName = "\231\186\181\230\168\170\230\141\173\233\152\150"
+   }
+ }
+ 
+chunk: XLS/buddy/buddy_favorability_lv.lua
+targets: global
+@@
+       BuddyId = 1001030,
+       Exp = 50,
+       Lv = 1,
+-      Stage = LanguageMgr:get_text("8308")
++      Stage = "\233\153\140\231\148\159"
+     },
+     {
+       AwardGroupId = 39001,
+       BuddyId = 1001030,
+       Exp = 100,
+       Lv = 2,
+-      Stage = LanguageMgr:get_text("1109")
++      Stage = "\229\144\140\228\186\139"
+     },
+     {
+       AwardGroupId = 39127,
+       BuddyId = 1001030,
+       Exp = 180,
+       Lv = 3,
+-      Stage = LanguageMgr:get_text("8309")
++      Stage = "\230\156\139\229\143\139"
+     },
+     {
+       AwardGroupId = 39002,
+       BuddyId = 1001030,
+       Exp = 270,
+       Lv = 4,
+-      Stage = LanguageMgr:get_text("8310")
++      Stage = "\228\191\161\228\187\187"
+     },
+     {
+       AwardGroupId = 39003,
+       BuddyId = 1001030,
+       Exp = 0,
+       Lv = 5,
+-      Stage = LanguageMgr:get_text("8311")
++      Stage = "\228\186\178\229\175\134"
+     }
+   }
+ }
+chunk: XLS/buddy/buddy_puzzle_area_open.lua
+targets: global
+@@
+     Id = 1010000,
+     RecommendID = {},
+     RecommendSuitID = {}
++  },
++  [1001030] = {
++    Condition = {2100103002},
++    GraphID = {3},
++    Id = 1001030,
++    RecommendID = {23},
++    RecommendSuitID = {23}
+   }
+ }
+ 
+chunk: XLS/buddy/buddy_talent.lua
+targets: global
+@@
+     }
+   },
+   [1001030] = {
+     {
+       ConsumeList = {},
+-      Desc = LanguageMgr:get_text("11339"),
++      Desc = "\230\149\140\228\186\186\232\186\171\228\184\138\231\154\132<color=#476DBB>\227\128\144\233\135\145\233\179\158\230\181\180\231\129\171\227\128\145</color>\230\140\129\231\187\173\230\151\182\233\151\180\229\187\182\233\149\191<color=#D56D2E>3</color>\231\167\146",
+       GoldConsume = 0,
+       Icon = "Char_icon_jn_jzbh",
+       Id = 1001030,
+       ItemCount = {},
+       ItemId = {},
+       Keywords = {103},
+       Lv = 1,
+       Magic = 1001951,
+       NeedBreak = 2,
+-      Type = LanguageMgr:get_text("15019")
++      Type = "\229\164\169\232\181\1391"
+     },
+     {
+       ConsumeList = {},
+-      Desc = LanguageMgr:get_text("11340"),
++      Desc = "<color=#476DBB>\227\128\144\233\135\145\233\179\158\230\181\180\231\129\171\227\128\145</color>\230\143\144\228\190\155\231\154\132\230\138\164\231\155\190\230\140\129\231\187\173\230\151\182\233\151\180\229\187\182\233\149\191\239\188\140\231\155\190\229\143\175\230\138\181\230\182\136\228\188\164\229\174\179\229\164\167\229\185\133\230\143\144\229\141\135",
+       GoldConsume = 0,
+       Icon = "Char_icon_jn_jzbh",
+       Id = 1001030,
+       ItemCount = {},
+       ItemId = {},
+       Lv = 2,
+       Magic = 1001952,
+       NeedBreak = 3,
+-      Type = LanguageMgr:get_text("15020")
++      Type = "\229\164\169\232\181\1392"
+     },
+     {
+       ConsumeList = {},
+       Desc = "",
+       GoldConsume = 0,
+@@
+       ItemCount = {},
+       ItemId = {},
+       Lv = 3,
+       Magic = 0,
+       NeedBreak = 4,
+-      Type = LanguageMgr:get_text("15021")
++      Type = "\229\164\169\232\181\1393"
+     },
+     {
+       ConsumeList = {},
+-      Desc = LanguageMgr:get_text("11341"),
++      Desc = "<color=#476DBB>\227\128\144\233\135\145\233\179\158\230\181\180\231\129\171\227\128\145</color>\228\188\154\233\162\157\229\164\150\233\153\141\228\189\142\230\149\140\228\186\186<color=#D56D2E>10%</color>\231\154\132\230\148\187\229\135\187\229\138\155",
+       GoldConsume = 0,
+       Icon = "Char_icon_jn_jzbh",
+       Id = 1001030,
+       ItemCount = {},
+       ItemId = {},
+       Keywords = {102},
+       Lv = 4,
+       Magic = 1001954,
+       NeedBreak = 5,
+-      Type = LanguageMgr:get_text("15022")
++      Type = "\229\164\169\232\181\1394"
+     },
+     {
+       ConsumeList = {},
+       Desc = "",
+       GoldConsume = 0,
+@@
+       ItemCount = {},
+       ItemId = {},
+       Lv = 5,
+       Magic = 0,
+       NeedBreak = 6,
+-      Type = LanguageMgr:get_text("15023")
++      Type = "\229\164\169\232\181\1395"
+     }
+   }
+ }
+ 
+chunk: XLS/buddy/buddy_talent_new_attr.lua
+targets: global
+@@
+   },
+   [1001030] = {
+     [3] = {
+-      AttrId = 20,
+-      AttrType = 1,
+-      AttrValue = 800,
++      AttrId = 23,
++      AttrType = 0,
++      AttrValue = 65,
+       Id = 1001030,
+       Lv = 3
+     },
+     [5] = {
+-      AttrId = 76,
+-      AttrType = 0,
+-      AttrValue = 800,
++      AttrId = 20,
++      AttrType = 1,
++      AttrValue = 500,
+       Id = 1001030,
+       Lv = 5
+     }
+chunk: XLS/spine/spine.lua
+targets: global
+@@
+     },
+     SpineGroupID = 525,
+     SpineRes = "SP_1001025"
++  },
++  [1001030] = {
++    DefaultAnim = "idle",
++    Id = 1001030,
++    Pos = {
++      0,
++      0.3,
++      4.5,
++      1
++    },
++    SpineGroupID = 0,
++    SpineRes = "SP_1001030"
++  },
++  [3001030] = {
++    DefaultAnim = "idle",
++    Id = 3001030,
++    Pos = {
++      0.16,
++      0.4,
++      0,
++      1
++    },
++    SpineGroupID = 530,
++    SpineRes = "SP_1001030"
+   }
+ }
+ 
+chunk: XLS/time/time_scheme.lua
+targets: global
+@@
+     Abroad = 1760399999,
+     CN = 1760385599,
+     Id = 200003
++  },
++  [54001] = {
++    Abroad = 1765620000,
++    CN = 1767492000,
++    Id = 54001
+   }
+ }
+ 

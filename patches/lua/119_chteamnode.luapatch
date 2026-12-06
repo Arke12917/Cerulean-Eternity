@@ -1,0 +1,37 @@
+# Patch record #143: node-aware lineup lookup: gamelogic/chapter/chapter_mgr.lua get_chapter_team_config
+# Why: stages 1-7/1-8/1-9 all have `FloorId` 6, so one `chapter_team` row cannot give 1-7 a closed slot 3 and 1-8/1-9 a
+# locked Ninsar. `FloorId` also drives floor transitions / settlement, so it is not split.
+# Change: `get_chapter_team_config` first returns `chapter_team[point][1000 + node_id]` when that row exists (luaconfig
+# #122 adds one, key 1011 = 1-7); otherwise unchanged. `room_preload` still reads the floor row.
+patch: 119
+title: node-aware lineup lookup: gamelogic/chapter/chapter_mgr.lua get_chapter_team_config [chteamnode]
+chunk: gamelogic/chapter/chapter_mgr.lua
+@@ M:get_chapter_team_config
+ end
+ 
+ function M:get_chapter_team_config(point_id, node_id, floor_num)
++  if type(node_id) == "number" then
++    local rows = ShareRes.create("chapter.chapter_team", point_id)
++    local node_team_cfg = rows and rows[1000 + node_id]
++    if node_team_cfg then
++      return node_team_cfg
++    end
++  end
+   if node_id and not floor_num then
+     floor_num = self:get_floor_num(point_id, node_id)
+   end
+chunk: main.lua
+targets: global
+@@ game_world:init
+     _G.GAME_DEBUG = false
+   end
+   _G.BEACON_DEBUG = {
+-    debug_menu = true,
+-    profiler = true,
+-    log_writing = true
++    debug_menu = false,
++    profiler = false,
++    log_writing = false
+   }
+   if not BEACON_DEBUG.profiler then
+     pcall(function()

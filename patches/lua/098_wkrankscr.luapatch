@@ -1,0 +1,350 @@
+# Patch record #126: Core Area leaderboard screen: per-cycle board, six-character lineup, cycle dropdown
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 98
+title: Core Area leaderboard screen: per-cycle board, six-character lineup, cycle dropdown [wkrankscr]
+chunk: uimodule/weekly/weekly_pvp_detail_stage1.lua
+@@ ui:_add_rank_button
+     pcall(function()
+       Util.get_child_gameobj("Text", obj):GetComponent("UILanguage").enabled = false
+     end)
+-    Util.get_text("Text", obj).text = "Ranking"
++    Util.get_text("Text", obj).text = "Rank"
+     pcall(function()
+-      ResMgr:load_set_icon(Util.get_image("Image", obj), "UIWeekact1/Weekly_icon_no1")
++      Util.get_child_gameobj("Image", obj):SetActive(false)
++      Util.get_rect_transform("Text", obj).component:SetAnchoredPositionA(0, 0)
+     end)
+     pcall(function()
+       Util.get_child_gameobj("RedPoint", obj):SetActive(false)
+chunk: uimodule/weekly/weekly_pvp_top_rank.lua
+@@
+   "Weekly_icon_no2",
+   "Weekly_icon_no3"
+ }
++local WK_PATH = "SafeArea/Player/PlayerInfo_/"
++local WK_BTN_X = -121
++local WK_BTN_Y = -600
++local WK_DROP_COLS = 3
++local WK_DROP_ROW_H = 52
++local WK_DROP_W = 374
++local _wk_endless_pieces
++
++local function _wk_find_child(tf, name)
++  if tf.name == name then
++    return tf
++  end
++  for i = 0, tf.childCount - 1 do
++    local found = _wk_find_child(tf:GetChild(i), name)
++    if found then
++      return found
++    end
++  end
++end
++
++local function _wk_get_pieces()
++  if _wk_endless_pieces then
++    return _wk_endless_pieces
++  end
++  local rel = "prefab/endless/new/uiendlessrank.prefab"
++  local path = Path.get_full_prefab_path_with_language(rel, Global.curr_text_language)
++  if not path and Global.is_need_check_default then
++    path = Path.get_full_prefab_path_with_language(rel, Global.default_folder_name)
++  end
++  path = path or Path.get_full_prefab_path_with_language(rel, Global.default_language)
++  local prefab = ResMgr:load_res(Path.get_full_prefab_path(path), UnityGameObject)
++  local pieces = {}
++  for _, name in ipairs({
++    "BtnStage_",
++    "StageDropDown_"
++  }) do
++    local tf = _wk_find_child(prefab.transform, name)
++    pieces[name] = tf and tf.gameObject
++  end
++  _wk_endless_pieces = pieces
++  return pieces
++end
++
++function ui:_wk_set_text(path, text)
++  local ok, comp = pcall(function()
++    local c = Util.get_text(path, self.v_object)
++    pcall(function()
++      c.gameObject:GetComponent("UILanguage").enabled = false
++    end)
++    c.text = text
++    return c
++  end)
++  if ok then
++    return comp
++  end
++end
++
++function ui:_wk_cycle()
++  return self.v_wk_cycle or WeeklyMgr:get_cycle()
++end
++
++function ui:_wk_refresh_cycle_label()
++  if self.v_wk_cycle_txt then
++    self.v_wk_cycle_txt.text = self:_wk_cycle() .. "/" .. WeeklyMgr:get_cycle_count()
++  end
++end
++
++function ui:_wk_reload()
++  WeeklyMgr:reset_top_rank()
++  self.v_last_end_rank = false
++  self.v_is_request = false
++  self.v_last_rank_num = nil
++  self.v_rank_list = {}
++  WeeklyMgr:request_rank_list(self:_wk_cycle(), 1, WeeklyMgr.once_request_top_rank_count, true)
++end
++
++function ui:_wk_pick_cycle(cycle)
++  self.v_wk_drop:SetActive(false)
++  if cycle == self:_wk_cycle() then
++    return
++  end
++  self.v_wk_cycle = cycle
++  self:_wk_refresh_cycle_label()
++  self:_wk_reload()
++end
++
++function ui:_wk_make_dropdown()
++  local pieces = _wk_get_pieces()
++  local parent = Util.get_child_gameobj("SafeArea/Player/PlayerInfo_", self.v_object).transform
++  local count = WeeklyMgr:get_cycle_count()
++  local btn_obj = UnityGameObject.Instantiate(pieces.BtnStage_, parent)
++  btn_obj.name = "WkCycleBtn"
++  btn_obj:SetActive(true)
++  Util.get_rect_transform(nil, btn_obj).component:SetAnchoredPositionA(WK_BTN_X, WK_BTN_Y)
++  pcall(function()
++    Util.get_child_gameobj("ResetTime_", btn_obj):SetActive(false)
++  end)
++  local name_txt = Util.get_text("StageName_", btn_obj)
++  pcall(function()
++    name_txt.gameObject:GetComponent("UILanguage").enabled = false
++  end)
++  self.v_wk_cycle_txt = name_txt
++  local drop = UnityGameObject.Instantiate(pieces.StageDropDown_, parent)
++  drop.name = "WkCycleList"
++  pcall(function()
++    drop:GetComponent("VerticalLayoutGroup").enabled = false
++  end)
++  pcall(function()
++    drop:GetComponent("ContentSizeFitter").enabled = false
++  end)
++  local rows = math.ceil(count / WK_DROP_COLS)
++  local drop_rect = Util.get_rect_transform(nil, drop)
++  drop_rect.component:SetAnchoredPositionA(WK_BTN_X, WK_BTN_Y - 34)
++  drop_rect:SetSizeDeltaA(WK_DROP_W, rows * WK_DROP_ROW_H + 10)
++  local tem = drop.transform:Find("StageTem_").gameObject
++  tem:SetActive(false)
++  local col_w = (WK_DROP_W - 12) / WK_DROP_COLS
++  for k = 1, count do
++    local item = UnityGameObject.Instantiate(tem, drop.transform)
++    item.name = "WkCycle" .. k
++    item:SetActive(true)
++    local rect = Util.get_rect_transform(nil, item)
++    rect.component:SetAnchoredMinMax(0, 1, 0, 1)
++    rect.component:SetPivot(0.5, 0.5)
++    rect.component:SetAnchoredPositionA(6 + ((k - 1) % WK_DROP_COLS + 0.5) * col_w, -(5 + (math.floor((k - 1) / WK_DROP_COLS) + 0.5) * WK_DROP_ROW_H))
++    rect:SetSizeDeltaA(col_w - 4, WK_DROP_ROW_H - 4)
++    pcall(function()
++      item.transform:Find("Line").gameObject:SetActive(false)
++    end)
++    pcall(function()
++      item.transform:Find("Text").gameObject:GetComponent("UILanguage").enabled = false
++    end)
++    Util.get_text("Text", item).text = k .. "/" .. count
++    self:set_button_listener(Util.get_button(nil, item), function()
++      self:_wk_pick_cycle(k)
++    end)
++  end
++  drop:SetActive(false)
++  self.v_wk_drop = drop
++  self:set_button_listener(Util.get_button(nil, btn_obj), function()
++    drop:SetActive(not drop.activeSelf)
++  end)
++  self:_wk_refresh_cycle_label()
++end
++
++function ui:_wk_setup()
++  local ok, err = pcall(function()
++    self:_wk_set_text("SafeArea/Title/Rank", "Rank")
++    self:_wk_set_text("SafeArea/Title/Player", "Seer")
++    self:_wk_set_text("SafeArea/Title/RankName", "Lineup")
++    self:_wk_set_text("SafeArea/Title/Score", "Stars/Time")
++    self:_wk_set_text(WK_PATH .. "Title/Title", "Core Area")
++    self:_wk_set_text(WK_PATH .. "Score/Text", "Current Cycle")
++    self:_wk_set_text(WK_PATH .. "Score/Score", "Stars:")
++    self:_wk_set_text(WK_PATH .. "Score/Rank", "Time:")
++    pcall(function()
++      Util.get_child_gameobj(WK_PATH .. "Rank/Tips", self.v_object):SetActive(false)
++    end)
++    pcall(function()
++      Util.get_rect_transform(WK_PATH .. "Rank/NoRankNum_", self.v_object):SetSizeDeltaA(300, 100)
++    end)
++    self:_wk_set_text(WK_PATH .. "Rank/NoRankNum_", "Unranked")
++  end)
++  if not ok then
++    Log.Info("weekly rank setup error:", tostring(err))
++  end
++  local ok2, err2 = pcall(function()
++    self:_wk_make_dropdown()
++  end)
++  if not ok2 then
++    Log.Info("weekly rank dropdown error:", tostring(err2))
++  end
++end
++
++function ui:_wk_update_mine()
++  local ok, err = pcall(function()
++    local mine = WeeklyMgr:get_mine_rank()
++    local rank = mine.rank or -1
++    local stars = (mine.value or 0) > 0 and mine.value or 0
++    local seconds = mine.infinite_data and mine.infinite_data.fight_time or 0
++    local rank_txt = Util.get_text(WK_PATH .. "Rank/RankNum_", self.v_object)
++    rank_txt.text = tostring(rank)
++    rank_txt.gameObject:SetActive(rank > 0)
++    Util.get_child_gameobj(WK_PATH .. "Rank/NoRankNum_", self.v_object):SetActive(rank <= 0)
++    pcall(function()
++      Util.get_child_gameobj(WK_PATH .. "Rank/RankTop3_", self.v_object):SetActive(false)
++    end)
++    self:_wk_set_text(WK_PATH .. "PlayerName_", PlayerMgr:get_player_name())
++    self:_wk_set_text(WK_PATH .. "Score/ScoreBg/Score_", tostring(stars))
++    self:_wk_set_text(WK_PATH .. "Score/RankName_", seconds > 0 and string.format("%d:%02d", math.floor(seconds / 60), seconds % 60) or "--")
++    local avatar_cfg = ShareRes.create("player.player_avatar")
++    local avatar_id = PlayerMgr:get_player_head_id()
++    local icon_name = nil == avatar_cfg[avatar_id] and avatar_cfg[700051].Icon or avatar_cfg[avatar_id].Icon
++    ResMgr:load_set_icon(Util.get_image(WK_PATH .. "PlayerProfile/Mask/ProfileIcon_", self.v_object), string.format("Icon/Profile/%s", icon_name))
++  end)
++  if not ok then
++    Log.Info("weekly rank mine error:", tostring(err))
++  end
++end
+ 
+ function ui:ui_finish_load()
+   self:init_model(MODEL)
++  self:_wk_setup()
+   self:set_button("BtnRet1", function()
+     self:ui_hide()
+   end)
+@@ ui:ui_on_show
+ 
+ function ui:ui_on_show()
+   self.v_is_sequence = true
++  self.v_wk_cycle = WeeklyMgr:get_cycle()
++  pcall(function()
++    self:_wk_refresh_cycle_label()
++    self.v_wk_drop:SetActive(false)
++  end)
+   WeeklyMgr:reset_top_rank()
+-  WeeklyMgr:request_rank_list(WeeklyMgr:get_max_difficulty(), 1, WeeklyMgr.once_request_top_rank_count, true)
++  WeeklyMgr:request_rank_list(self:_wk_cycle(), 1, WeeklyMgr.once_request_top_rank_count, true)
+   self.v_last_end_rank = false
+   self.v_is_request = false
+   self.v_rank_list = {}
+@@ ui:msg_update_rank_data
+     index = self.v_last_rank_num
+   end
+   self:update_rank_item(index)
+-  self:update_mine_rank_data()
++  self:_wk_update_mine()
+ end
+ 
+ function ui:update_rank_item(select_idx)
+@@ ui:check_last_show_rank
+   local cur_num = self.v_last_rank_num
+   if self.v_rank_view:check_vertical_scoll_bottom() then
+     self.v_is_request = true
+-    WeeklyMgr:request_rank_list(WeeklyMgr:get_max_difficulty(), cur_num + 1, WeeklyMgr.once_request_top_rank_count)
++    WeeklyMgr:request_rank_list(self:_wk_cycle(), cur_num + 1, WeeklyMgr.once_request_top_rank_count)
+   end
+ end
+ 
+chunk: uimodule/weekly/weekly_pvp_top_rank_item.lua
+@@
+ local WEEKLY_CFG = require("gamelogic.weekly.weekly_config")
+ local WEEKLY_RES_PATH = WEEKLY_CFG.RANK_ICON_PATH
+ local UnionHelper = require("uimodule.union.union_helper")
++local WK_SLOT_COUNT = 6
++local WK_SLOT_SCALE = 0.6
++local WK_SLOT_STEP = 72
++local WK_LINEUP_ANCHOR_X = 0.55
++
++function ui.wk_score_text(text_comp, stars, seconds)
++  local star = "*"
++  pcall(function()
++    if text_comp.font:HasCharacter(9733) then
++      star = "\226\152\133"
++    end
++  end)
++  local text = tostring(stars) .. star
++  if seconds and seconds > 0 then
++    text = text .. "  " .. string.format("%d:%02d", math.floor(seconds / 60), seconds % 60)
++  end
++  return text
++end
++
++function ui:_wk_set_lineup(data)
++  local ok, err = pcall(function()
++    local occupy = self.v_uiobjects.OccupyObj
++    pcall(function()
++      self.v_uicompents.RankName_txt.gameObject:SetActive(false)
++    end)
++    if not self.v_wk_slots then
++      local template = occupy.transform:Find("PlayerProfile").gameObject
++      self.v_wk_slots = {}
++      for i = 1, WK_SLOT_COUNT do
++        local found = occupy.transform:Find("WkSlot" .. i)
++        local obj
++        if found then
++          obj = found.gameObject
++        else
++          obj = UnityGameObject.Instantiate(template, occupy.transform)
++          obj.name = "WkSlot" .. i
++          local rect = Util.get_rect_transform(nil, obj)
++          rect.component:SetAnchoredMinMax(WK_LINEUP_ANCHOR_X, 0.5, WK_LINEUP_ANCHOR_X, 0.5)
++          rect.component:SetPivot(0.5, 0.5)
++          rect.component:SetAnchoredPositionA((i - (WK_SLOT_COUNT + 1) / 2) * WK_SLOT_STEP, 0)
++          obj.transform.localScale = UnityVector3(WK_SLOT_SCALE, WK_SLOT_SCALE, WK_SLOT_SCALE)
++        end
++        self.v_wk_slots[i] = obj
++      end
++    end
++    local list = {}
++    local source = data.infinite_data and data.infinite_data.buddy_list or {}
++    for _, v in pairs(source) do
++      list[#list + 1] = v
++    end
++    table.sort(list, function(a, b)
++      return a.pos < b.pos
++    end)
++    for i, obj in ipairs(self.v_wk_slots) do
++      local buddy = list[i]
++      obj:SetActive(nil ~= buddy)
++      if buddy then
++        local img = Util.get_image("Bg/ProfileIcon_", obj)
++        ResMgr:load_set_icon(img, UtilUI.get_hero_images(buddy.buddy_id, 1, buddy.fashion))
++      end
++    end
++  end)
++  if not ok then
++    Log.Info("weekly rank lineup error:", tostring(err))
++  end
++end
+ 
+ function ui:ui_finish_load()
+   self:init_model(MODEL)
+@@ ui:update_rank_info
+   self.v_uiobjects.EmptyObj:SetActive(data.snapinfo == nil)
+   self.v_uicompents.RankNum_txt.text = data.rank
+   self.v_uicompents.PlayerName_txt.text = player_info.name
+-  self.v_uicompents.Score_txt.text = data.value
++  self.v_uicompents.Score_txt.text = ui.wk_score_text(self.v_uicompents.Score_txt, data.value, data.infinite_data and data.infinite_data.fight_time)
+   local icon_path = UnionHelper.get_player_icon_path(player_info.face_id)
+   ResMgr:load_set_icon(self.v_uicompents.ProfileIcon_img, icon_path)
+-  local segment_cfg = ShareRes.get_week_acty_segment_cfg(5)
+-  self.v_uicompents.RankName_txt.text = segment_cfg.SegmentName
++  self:_wk_set_lineup(data)
+   local rank_val = data.rank
+   local is_top_rank = rank_val <= 3
+   self.v_uiobjects.RankNum:SetActive(not is_top_rank)

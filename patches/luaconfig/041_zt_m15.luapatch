@@ -1,0 +1,15 @@
+# Step ZT_M15 of the build chain. The patch record has no entry for it yet.
+patch: 41
+title: zt_m15 (not described in the patch record yet)
+pack: luaconfig
+chunk: XLS/buddy/buddy_favorability_lv.lua
+targets: global
+@@
+       Stage = LanguageMgr:get_text("1109")
+     },
+     {
+-      AwardGroupId = 39127,
++      AwardGroupId = 39001,
+       BuddyId = 1001030,
+       Exp = 180,
+       Lv = 3,

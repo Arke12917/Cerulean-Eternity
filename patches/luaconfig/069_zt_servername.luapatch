@@ -1,0 +1,16 @@
+# Patch record #43: Global title-screen server name "GH_TEST" -> "Beacon"
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 69
+title: Global title-screen server name "GH_TEST" -> "Beacon" [zt_servername]
+pack: luaconfig
+chunk: XLS/common/server_list.lua
+targets: global
+@@
+     IP = "",
+     WWW = "https://192.168.0.115",
+     id = 39,
+-    name = "GH_TEST",
++    name = "Beacon",
+     port = 443,
+     tag = 1
+   },

@@ -1,0 +1,588 @@
+# Patch record #52: Chapter 8 achievements
+patch: 82
+title: Chapter 8 achievements [ch8ach]
+pack: luaconfig
+chunk: XLS/achievement/achievement.lua
+targets: global
+@@
+     TaskId = 4001064,
+     UnlockCondition = {0}
+   },
++  [1065] = {
++    GroupId = 1,
++    Id = 1065,
++    IsHide = 0,
++    Name = "A Step Away",
++    Priority = 32,
++    TaskId = 4001065,
++    UnlockCondition = {0}
++  },
++  [1066] = {
++    GroupId = 1,
++    Id = 1066,
++    IsHide = 0,
++    Name = "Night at the Museum",
++    Priority = 15,
++    TaskId = 4001066,
++    UnlockCondition = {0}
++  },
++  [1067] = {
++    GroupId = 1,
++    Id = 1067,
++    IsHide = 0,
++    Name = "Hall of Art",
++    Priority = 13,
++    TaskId = 4001067,
++    UnlockCondition = {0}
++  },
+   [2003] = {
+     GroupId = 2,
+     Id = 2003,
+@@
+     TaskId = 4001008010,
+     UnlockCondition = {0}
+   },
+-  [1001030001] = {
+-    GroupId = 1001030,
+-    Id = 1001030001,
+-    IsHide = 0,
+-    Name = "Cunning Schemes I",
+-    Priority = 0,
+-    TaskId = 1001030001,
+-    UnlockCondition = {
+-      [1] = 0
+-    }
+-  },
+-  [1001030002] = {
+-    GroupId = 1001030,
+-    Id = 1001030002,
+-    IsHide = 0,
+-    Name = "Cunning Schemes II",
+-    Priority = 0,
+-    TaskId = 1001030002,
+-    UnlockCondition = {
+-      [1] = 0
+-    }
+-  },
+-  [1001030003] = {
+-    GroupId = 1001030,
+-    Id = 1001030003,
+-    IsHide = 0,
+-    Name = "Cunning Schemes III",
+-    Priority = 0,
+-    TaskId = 1001030003,
+-    UnlockCondition = {
+-      [1] = 0
+-    }
+-  },
+-  [1001030004] = {
+-    GroupId = 1001030,
+-    Id = 1001030004,
+-    IsHide = 0,
+-    Name = "Planning for All Things",
+-    Priority = 0,
+-    TaskId = 1001030004,
+-    UnlockCondition = {
+-      [1] = 0
+-    }
+-  },
+-  [1001030005] = {
+-    GroupId = 1001030,
+-    Id = 1001030005,
+-    IsHide = 0,
+-    Name = "Forging Alliances I",
+-    Priority = 0,
+-    TaskId = 1001030005,
+-    UnlockCondition = {
+-      [1] = 0
+-    }
+-  },
+-  [1001030006] = {
+-    GroupId = 1001030,
+-    Id = 1001030006,
+-    IsHide = 0,
+-    Name = "Forging Alliances II",
+-    Priority = 0,
+-    TaskId = 1001030006,
+-    UnlockCondition = {
+-      [1] = 0
+-    }
+-  },
+-  [1001030007] = {
+-    GroupId = 1001030,
+-    Id = 1001030007,
+-    IsHide = 0,
+-    Name = "Blazing Bloom",
+-    Priority = 0,
+-    TaskId = 1001030007,
+-    UnlockCondition = {
+-      [1] = 0
+-    }
+-  },
+-  [1001030008] = {
+-    GroupId = 1001030,
+-    Id = 1001030008,
+-    IsHide = 0,
+-    Name = "Blazing Bloom: Sync",
+-    Priority = 0,
+-    TaskId = 1001030008,
+-    UnlockCondition = {
+-      [1] = 0
+-    }
+-  },
+-  [1001030009] = {
+-    GroupId = 1001030,
+-    Id = 1001030009,
+-    IsHide = 0,
+-    Name = "Blazing Bloom: Breakthrough",
+-    Priority = 0,
+-    TaskId = 1001030009,
+-    UnlockCondition = {
+-      [1] = 0
+-    }
+-  }
++  [1001030001] = {["GroupId"]=1001030,["Id"]=1001030001,["IsHide"]=0,["Name"]="Cunning Schemes I",["Priority"]=0,["TaskId"]=1001030001,["UnlockCondition"]={[1]=0}},
++  [1001030002] = {["GroupId"]=1001030,["Id"]=1001030002,["IsHide"]=0,["Name"]="Cunning Schemes II",["Priority"]=0,["TaskId"]=1001030002,["UnlockCondition"]={[1]=0}},
++  [1001030003] = {["GroupId"]=1001030,["Id"]=1001030003,["IsHide"]=0,["Name"]="Cunning Schemes III",["Priority"]=0,["TaskId"]=1001030003,["UnlockCondition"]={[1]=0}},
++  [1001030004] = {["GroupId"]=1001030,["Id"]=1001030004,["IsHide"]=0,["Name"]="Planning for All Things",["Priority"]=0,["TaskId"]=1001030004,["UnlockCondition"]={[1]=0}},
++  [1001030005] = {["GroupId"]=1001030,["Id"]=1001030005,["IsHide"]=0,["Name"]="Forging Alliances I",["Priority"]=0,["TaskId"]=1001030005,["UnlockCondition"]={[1]=0}},
++  [1001030006] = {["GroupId"]=1001030,["Id"]=1001030006,["IsHide"]=0,["Name"]="Forging Alliances II",["Priority"]=0,["TaskId"]=1001030006,["UnlockCondition"]={[1]=0}},
++  [1001030007] = {["GroupId"]=1001030,["Id"]=1001030007,["IsHide"]=0,["Name"]="Blazing Bloom",["Priority"]=0,["TaskId"]=1001030007,["UnlockCondition"]={[1]=0}},
++  [1001030008] = {["GroupId"]=1001030,["Id"]=1001030008,["IsHide"]=0,["Name"]="Blazing Bloom: Sync",["Priority"]=0,["TaskId"]=1001030008,["UnlockCondition"]={[1]=0}},
++  [1001030009] = {["GroupId"]=1001030,["Id"]=1001030009,["IsHide"]=0,["Name"]="Blazing Bloom: Breakthrough",["Priority"]=0,["TaskId"]=1001030009,["UnlockCondition"]={[1]=0}}
+ }
+ 
+chunk: XLS/achievement/achievement.lua
+targets: cn
+strip-names
+@@
+ L2_1.GroupId = 1
+ L3_1 = 1065
+ L2_1.Id = L3_1
+-L2_1.IsHide = 1
++L2_1.IsHide = 0
+ L3_1 = "\228\184\128\230\173\165\228\185\139\233\129\165"
+ L2_1.Name = L3_1
+ L3_1 = 32
+@@
+ L2_1.GroupId = 1
+ L3_1 = 1066
+ L2_1.Id = L3_1
+-L2_1.IsHide = 1
++L2_1.IsHide = 0
+ L3_1 = "\229\141\154\231\137\169\233\166\134\229\165\135\229\166\153\229\164\156"
+ L2_1.Name = L3_1
+ L3_1 = 15
+@@
+ L2_1.GroupId = 1
+ L3_1 = 1067
+ L2_1.Id = L3_1
+-L2_1.IsHide = 1
++L2_1.IsHide = 0
+ L3_1 = "\232\137\186\230\156\175\230\174\191\229\160\130"
+ L2_1.Name = L3_1
+ L3_1 = 13
+chunk: XLS/achievement/achievement_map.lua
+targets: global
+@@
+ return {
+-  GroupIdToAchievements = {
++  ["GroupIdToAchievements"] = {
+     [1] = {
+       [1] = 1022,
+       [2] = 1023,
+@@
+       [41] = 1062,
+       [42] = 1063,
+       [43] = 1064,
+-      [44] = 1002,
+-      [45] = 1003,
+-      [46] = 1005,
+-      [47] = 1006,
+-      [48] = 1007,
+-      [49] = 1008,
+-      [50] = 1009,
+-      [51] = 1010,
+-      [52] = 1011,
+-      [53] = 1012,
+-      [54] = 1013,
+-      [55] = 1014,
+-      [56] = 1015,
+-      [57] = 1016,
+-      [58] = 1017,
+-      [59] = 1018,
+-      [60] = 1019,
+-      [61] = 1020,
+-      [62] = 1021
++      [44] = 1065,
++      [45] = 1066,
++      [46] = 1067,
++      [47] = 1002,
++      [48] = 1003,
++      [49] = 1005,
++      [50] = 1006,
++      [51] = 1007,
++      [52] = 1008,
++      [53] = 1009,
++      [54] = 1010,
++      [55] = 1011,
++      [56] = 1012,
++      [57] = 1013,
++      [58] = 1014,
++      [59] = 1015,
++      [60] = 1016,
++      [61] = 1017,
++      [62] = 1018,
++      [63] = 1019,
++      [64] = 1020,
++      [65] = 1021
+     },
+     [2] = {
+       [1] = 2013,
+@@
+       [9] = 1001030001
+     }
+   },
+-  TaskIdToGroupId = {
++  ["TaskIdToGroupId"] = {
+     [4001002] = 1,
+     [4001003] = 1,
+     [4001005] = 1,
+@@
+     [4001062] = 1,
+     [4001063] = 1,
+     [4001064] = 1,
++    [4001065] = 1,
++    [4001066] = 1,
++    [4001067] = 1,
+     [4002003] = 2,
+     [4002004] = 2,
+     [4002005] = 2,
+chunk: XLS/condition/condition.lua
+targets: global
+@@
+     Type = 1083,
+     Value = 1
+   },
++  [4001065] = {
++    Desc = "Clear Chapter 8: Masquerade",
++    Id = 4001065,
++    Param = {
++      800015,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0
++    },
++    Type = 1083,
++    Value = 1
++  },
++  [4001066] = {
++    Desc = "Clear Hard Chapter 8",
++    Id = 4001066,
++    Param = {
++      3008106,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0
++    },
++    Type = 1024,
++    Value = 1
++  },
++  [4001067] = {
++    Desc = "Obtain all stage treasure in Chapter 8",
++    Id = 4001067,
++    Param = {
++      10080100,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0,
++      0
++    },
++    Type = 1143,
++    Value = 4
++  },
+   [4002001] = {
+     Desc = LanguageMgr:get_text("4337"),
+     Id = 4002001,
+chunk: XLS/condition/condition.lua
+targets: cn
+strip-names
+@@
+ L0_1[L25_1] = L26_1
+ L25_1 = 4001065
+ L26_1 = {}
+-L27_1 = "\233\128\154\229\133\179\228\184\187\231\186\191\231\172\172\229\133\171\231\171\160-\230\154\130\230\156\170\229\140\133\232\163\133"
++L27_1 = "\233\128\154\229\133\179\228\184\187\231\186\191\231\172\172\229\133\171\231\171\160-\229\129\135\233\157\162\232\136\158\228\188\154"
+ L26_1.Desc = L27_1
+ L27_1 = 4001065
+ L26_1.Id = L27_1
+@@
+ L27_1 = 4001066
+ L26_1.Id = L27_1
+ L27_1 = {}
+-L28_1 = 3008101
++L28_1 = 3008106
+ L29_1 = 0
+ L30_1 = 0
+ L31_1 = 0
+@@
+ L26_1.Param = L27_1
+ L27_1 = 1143
+ L26_1.Type = L27_1
+-L26_1.Value = 7
++L26_1.Value = 4
+ L0_1[L25_1] = L26_1
+ L25_1 = 4002001
+ L26_1 = {}
+chunk: XLS/condition/task.lua
+targets: global
+@@
+     Priority = 0,
+     RestTime = ""
+   },
++  [4001065] = {
++    Award = 34000,
++    Condition = {
++      4001065,
++      0,
++      0
++    },
++    Desc = "Clear Chapter 8: Masquerade",
++    Duration = 0,
++    Id = 4001065,
++    Jump = 0,
++    Name = LanguageMgr:get_text("4"),
++    Priority = 0,
++    RestTime = ""
++  },
++  [4001066] = {
++    Award = 34000,
++    Condition = {
++      4001066,
++      0,
++      0
++    },
++    Desc = "Clear Hard Chapter 8",
++    Duration = 0,
++    Id = 4001066,
++    Jump = 0,
++    Name = LanguageMgr:get_text("4"),
++    Priority = 0,
++    RestTime = ""
++  },
++  [4001067] = {
++    Award = 34000,
++    Condition = {
++      4001067,
++      0,
++      0
++    },
++    Desc = "Obtain all stage treasure in Chapter 8",
++    Duration = 0,
++    Id = 4001067,
++    Jump = 0,
++    Name = LanguageMgr:get_text("4"),
++    Priority = 0,
++    RestTime = ""
++  },
+   [4002001] = {
+     Award = 34001,
+     Condition = {
+@@
+     Priority = 0,
+     RestTime = ""
+   },
+-  [1001030001] = {
+-    Award = 34000,
+-    Condition = {
+-      [1] = 1001030001,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Zhantan's power reaches 3,000",
+-    Duration = 0,
+-    Id = 1001030001,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030002] = {
+-    Award = 34001,
+-    Condition = {
+-      [1] = 1001030002,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Zhantan's power reaches 7,000",
+-    Duration = 0,
+-    Id = 1001030002,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030003] = {
+-    Award = 34127,
+-    Condition = {
+-      [1] = 1001030003,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Zhantan's power reaches 12,000",
+-    Duration = 0,
+-    Id = 1001030003,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030004] = {
+-    Award = 34000,
+-    Condition = {
+-      [1] = 1001030004,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "All of Zhantan's skills are at the highest level",
+-    Duration = 0,
+-    Id = 1001030004,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030005] = {
+-    Award = 34001,
+-    Condition = {
+-      [1] = 1001030005,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Zhantan's potential: Level 3",
+-    Duration = 0,
+-    Id = 1001030005,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030006] = {
+-    Award = 34002,
+-    Condition = {
+-      [1] = 1001030006,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Zhantan's potential: Highest level",
+-    Duration = 0,
+-    Id = 1001030006,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030007] = {
+-    Award = 34000,
+-    Condition = {
+-      [1] = 1001030007,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Get Zhantan's 5-Star weapon",
+-    Duration = 0,
+-    Id = 1001030007,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030008] = {
+-    Award = 34002,
+-    Condition = {
+-      [1] = 1001030008,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Zhantan's 5-Star weapon synchronization: Level 5",
+-    Duration = 0,
+-    Id = 1001030008,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030009] = {
+-    Award = 34001,
+-    Condition = {
+-      [1] = 1001030009,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Zhantan's 5-Star weapon: Level 90",
+-    Duration = 0,
+-    Id = 1001030009,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
++  [1001030001] = {["Award"]=34000,["Condition"]={[1]=1001030001,[2]=0,[3]=0},["Desc"]="Zhantan's power reaches 3,000",["Duration"]=0,["Id"]=1001030001,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030002] = {["Award"]=34001,["Condition"]={[1]=1001030002,[2]=0,[3]=0},["Desc"]="Zhantan's power reaches 7,000",["Duration"]=0,["Id"]=1001030002,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030003] = {["Award"]=34127,["Condition"]={[1]=1001030003,[2]=0,[3]=0},["Desc"]="Zhantan's power reaches 12,000",["Duration"]=0,["Id"]=1001030003,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030004] = {["Award"]=34000,["Condition"]={[1]=1001030004,[2]=0,[3]=0},["Desc"]="All of Zhantan's skills are at the highest level",["Duration"]=0,["Id"]=1001030004,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030005] = {["Award"]=34001,["Condition"]={[1]=1001030005,[2]=0,[3]=0},["Desc"]="Zhantan's potential: Level 3",["Duration"]=0,["Id"]=1001030005,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030006] = {["Award"]=34002,["Condition"]={[1]=1001030006,[2]=0,[3]=0},["Desc"]="Zhantan's potential: Highest level",["Duration"]=0,["Id"]=1001030006,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030007] = {["Award"]=34000,["Condition"]={[1]=1001030007,[2]=0,[3]=0},["Desc"]="Get Zhantan's 5-Star weapon",["Duration"]=0,["Id"]=1001030007,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030008] = {["Award"]=34002,["Condition"]={[1]=1001030008,[2]=0,[3]=0},["Desc"]="Zhantan's 5-Star weapon synchronization: Level 5",["Duration"]=0,["Id"]=1001030008,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030009] = {["Award"]=34001,["Condition"]={[1]=1001030009,[2]=0,[3]=0},["Desc"]="Zhantan's 5-Star weapon: Level 90",["Duration"]=0,["Id"]=1001030009,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
+   [100800] = {
+     Award = 10831,
+     Condition = {
+chunk: XLS/condition/task.lua
+targets: cn
+strip-names
+@@
+ L33_1[2] = L35_1
+ L33_1[3] = L36_1
+ L32_1.Condition = L33_1
+-L33_1 = "\233\128\154\229\133\179\228\184\187\231\186\191\231\172\172\229\133\171\231\171\160-\230\154\130\230\156\170\229\140\133\232\163\133"
++L33_1 = "\233\128\154\229\133\179\228\184\187\231\186\191\231\172\172\229\133\171\231\171\160-\229\129\135\233\157\162\232\136\158\228\188\154"
+ L32_1.Desc = L33_1
+ L32_1.Duration = 0
+ L33_1 = 4001065

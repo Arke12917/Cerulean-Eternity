@@ -1,0 +1,166 @@
+# Patch record #34: Gift Shop pack windows that already ended are reopened
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Symptom: Chrono Chest - Supreme (gift 3004, EndTime scheme 70013 = 2025-08-30) showed "under preparation" and never
+# reached the server.
+# Fix: Global 70013 + 70015, CN 70015, iOS via #35. No StartTime was in the future.
+patch: 6
+title: Gift Shop pack windows that already ended are reopened
+pack: luaconfig
+chunk: XLS/time/time_scheme.lua
+@@
+     Id = 7
+   },
+   {
+-    Abroad = 1752623999,
++    Abroad = 1902009600,
+     CN = 1752609599,
+     Id = 8
+   },
+@@
+     Id = 11
+   },
+   {
+-    Abroad = 1756511999,
++    Abroad = 1902009600,
+     CN = 1756497599,
+     Id = 12
+   },
+@@
+     Id = 10013
+   },
+   [10014] = {
+-    Abroad = 1754524799,
++    Abroad = 1902009600,
+     CN = 1754531999,
+     Id = 10014
+   },
+@@
+     Id = 10015
+   },
+   [10016] = {
+-    Abroad = 1756511999,
++    Abroad = 1902009600,
+     CN = 1756497599,
+     Id = 10016
+   },
+@@
+     Id = 30010
+   },
+   [30011] = {
+-    Abroad = 1748563199,
++    Abroad = 1902009600,
+     CN = 1748548799,
+     Id = 30011
+   },
+   [30012] = {
+-    Abroad = 1748563199,
++    Abroad = 1902009600,
+     CN = 1748548799,
+     Id = 30012
+   },
+@@
+     Id = 30013
+   },
+   [30014] = {
+-    Abroad = 1752623999,
++    Abroad = 1902009600,
+     CN = 1752609599,
+     Id = 30014
+   },
+   [30015] = {
+-    Abroad = 1752623999,
++    Abroad = 1902009600,
+     CN = 1752609599,
+     Id = 30015
+   },
+@@
+     Id = 30016
+   },
+   [30017] = {
+-    Abroad = 1752623999,
++    Abroad = 1902009600,
+     CN = 1752609599,
+     Id = 30017
+   },
+   [30018] = {
+-    Abroad = 1752623999,
++    Abroad = 1902009600,
+     CN = 1752609599,
+     Id = 30018
+   },
+@@
+     Id = 31001
+   },
+   [31002] = {
+-    Abroad = 1747007999,
++    Abroad = 1902009600,
+     CN = 1748548799,
+     Id = 31002
+   },
+   [31003] = {
+-    Abroad = 1747007999,
++    Abroad = 1902009600,
+     CN = 1748548799,
+     Id = 31003
+   },
+@@
+     Id = 31004
+   },
+   [31005] = {
+-    Abroad = 1747180799,
++    Abroad = 1902009600,
+     CN = 1747166399,
+     Id = 31005
+   },
+   [31006] = {
+-    Abroad = 1747180799,
++    Abroad = 1902009600,
+     CN = 1747166399,
+     Id = 31006
+   },
+@@
+     Id = 33005
+   },
+   [33006] = {
+-    Abroad = 1752623999,
++    Abroad = 1902009600,
+     CN = 1752609599,
+     Id = 33006
+   },
+   [33007] = {
+-    Abroad = 1752623999,
++    Abroad = 1902009600,
+     CN = 1752609599,
+     Id = 33007
+   },
+@@
+     Id = 90013
+   },
+   [90014] = {
+-    Abroad = 1748563199,
++    Abroad = 1902009600,
+     CN = 1748548799,
+     Id = 90014
+   },
+   [90015] = {
+-    Abroad = 1748563199,
++    Abroad = 1902009600,
+     CN = 1748548799,
+     Id = 90015
+   },
+@@
+     Id = 92016
+   },
+   [92017] = {
+-    Abroad = 1756511999,
++    Abroad = 1902009600,
+     CN = 1756497599,
+     Id = 92017
+   },
+   [92018] = {
+-    Abroad = 1756511999,
++    Abroad = 1902009600,
+     CN = 1756497599,
+     Id = 92018
+   },

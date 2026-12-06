@@ -1,0 +1,69 @@
+# Patch record #122: Training Room live damage meter
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Mechanism: Damage from sources the server cannot attribute to a hero (summons) is in the total and shown as an "Other"
+# line.
+patch: 39
+title: Training Room live damage meter
+chunk: uimodule/fight/fight.lua
+targets: global ios
+@@ ui:ui_on_show
+   self:update_team_skill_energy()
+   self:init_ult_skill_enabled()
+   self:reset_active_button_effect()
+-  if SDKManager:is_google_play_games() or UNITY_EDITOR or UNITY_STANDALONE_WIN then
++  if SDKManager:is_google_play_games() or UNITY_EDITOR or UNITY_STANDALONE_WIN or InputMgr:is_pad_mode() then
+     self:update_input_setting_view()
+   end
+ end
+@@ ui:init_event
+   self:bind_auto_mq(Const.MSG_ON_STORY_START, self.reset_task_guid_time, self)
+   self:bind_auto_mq(Const.MSG_ENERGY_BALL_HAS_BEEN_PICKED, self.play_pick_ball_effect, self)
+   self:bind_auto_mq(Const.MSG_QUANTUM_CAPTURE_SYSTEM, self._response_quantum_capture_system, self)
+-  if SDKManager:is_google_play_games() or UNITY_EDITOR or UNITY_STANDALONE_WIN then
++  if SDKManager:is_google_play_games() or UNITY_EDITOR or UNITY_STANDALONE_WIN or InputMgr:is_pad_mode() then
+     self:bind_auto_mq(Const.MSG_UPDATE_INPUT_SETTING, self.update_input_setting_view, self)
+   end
+ end
+@@ ui:update_input_setting_view
+       self:set_up_pctouch(btn_obj, key)
+     end
+   end
+-  self.v_uiobjects.PCTouchPanel:SetActiveEx(show)
+-  if show then
++  self.v_uiobjects.PCTouchPanel:SetActiveEx(show and not InputMgr:is_pad_mode())
++  if show and not InputMgr:is_pad_mode() then
+     for btn_name, key in pairs(ARROW_KEY_MAP) do
+       local btn_obj = self.v_uiobjects[btn_name]
+       self:set_up_pctouch(btn_obj, key)
+chunk: uimodule/fight/fight.lua
+targets: cn
+@@ ui:ui_on_show
+   self:update_team_skill_energy()
+   self:init_ult_skill_enabled()
+   self:reset_active_button_effect()
+-  if SDKManager:is_google_play_games() or UNITY_EDITOR or UNITY_STANDALONE_WIN then
++  if SDKManager:is_google_play_games() or UNITY_EDITOR or UNITY_STANDALONE_WIN or InputMgr:is_pad_mode() then
+     self:update_input_setting_view()
+   end
+ end
+@@ ui:init_event
+   self:bind_auto_mq(Const.MSG_ENERGY_BALL_HAS_BEEN_PICKED, self.play_pick_ball_effect, self)
+   self:bind_auto_mq(Const.MSG_QUANTUM_CAPTURE_SYSTEM, self._response_quantum_capture_system, self)
+   self:bind_auto_mq(Const.MSG_CAMERA_CAPTURE_SYSTEM, self._response_camera_capture_system, self)
+-  if SDKManager:is_google_play_games() or UNITY_EDITOR or UNITY_STANDALONE_WIN then
++  if SDKManager:is_google_play_games() or UNITY_EDITOR or UNITY_STANDALONE_WIN or InputMgr:is_pad_mode() then
+     self:bind_auto_mq(Const.MSG_UPDATE_INPUT_SETTING, self.update_input_setting_view, self)
+   end
+ end
+@@ ui:update_input_setting_view
+       self:set_up_pctouch(btn_obj, key)
+     end
+   end
+-  self.v_uiobjects.PCTouchPanel:SetActiveEx(show)
+-  if show then
++  self.v_uiobjects.PCTouchPanel:SetActiveEx(show and not InputMgr:is_pad_mode())
++  if show and not InputMgr:is_pad_mode() then
+     for btn_name, key in pairs(ARROW_KEY_MAP) do
+       local btn_obj = self.v_uiobjects[btn_name]
+       self:set_up_pctouch(btn_obj, key)

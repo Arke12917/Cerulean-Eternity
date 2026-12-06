@@ -1,0 +1,26 @@
+# Patch record #83: Profile "Today's Co-op Attempts" shows today_assist_cnt
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 48
+title: Profile "Today's Co-op Attempts" shows today_assist_cnt [coop4]
+chunk: uimodule/character/Assist/assist_info.lua
+targets: global ios
+@@ ui:ui_on_show
+   local yesterday_item_num = AssistMgr:get_yesterday_friend_point()
+   ResMgr:load_set_icon(self.v_asset_icon, UtilUI.get_item_icon(FRIEND_POINT_ITEM_ID))
+   self.v_asset_amount.text = item_num
+-  local str = yesterday_item_num > 0 and Util.format_str("{1}*{2}", item_config.Name, yesterday_item_num) or Util.format_str(LanguageMgr:get_code_text("199"))
++  local str = yesterday_item_num > 0 and tostring(yesterday_item_num) or Util.format_str(LanguageMgr:get_code_text("199"))
+   self.v_award_num.text = str
+ end
+ 
+chunk: uimodule/character/Assist/assist_info.lua
+targets: cn
+@@ ui:ui_on_show
+   local yesterday_item_num = AssistMgr:get_yesterday_friend_point()
+   ResMgr:load_set_icon(self.v_asset_icon, UtilUI.get_item_icon(FRIEND_POINT_ITEM_ID))
+   self.v_asset_amount.text = item_num
+-  local str = yesterday_item_num > 0 and Util.format_str("{1}*{2}", item_config.Name, yesterday_item_num) or Util.format_str("\230\154\130\230\151\160")
++  local str = yesterday_item_num > 0 and tostring(yesterday_item_num) or Util.format_str("\230\154\130\230\151\160")
+   self.v_award_num.text = str
+ end
+ 

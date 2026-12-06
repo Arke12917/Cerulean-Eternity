@@ -1,0 +1,30 @@
+# Patch record #33: uimodule/tip/item_tips.lua : ui_on_show
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Why: user-reported, building-system testing: an item tooltip opened from inside the Babel Tower hub either doesn't
+# show at all, or shows behind other content, until navigating away from the hub (at which point it displays correctly).
+# NOT the "Get Way" source-list code (`_refresh_ source_view`) — a live persistent hook on that function, confirmed
+# still installed and attached to the live `itemTip` instance, never fired across two separate reproductions, ruling it
+# out definitively. Root cause, confirmed via a live Canvas dump taken while the bug was showing: `ItemTips(Clone)`'s
+# own `Canvas.sortingOrder` was 0 instead of its configured `Config.UI_SORT_ORDER.Tip` (50), while the Babel Tower hub's
+# own 2D UI (`UIHomeMain(Clone)`) sits at `sortingOrder=10` -- both share the same camera (`UIRootCamera`, depth 11), so
+# Unity draws by `sortingOrder` within it, and 0 < 10 put the tooltip behind the h
+# Fix: `ui_on_show` (called on every tooltip open/refresh for a new item, unconditionally, unlike the gated
+# `set_panel_order` path) now explicitly re-asserts `self:get_canvas().sortingOrder = Config. UI_SORT_ORDER.Tip` before
+# delegating to `refresh_panel`. Minimal, isolated to this one screen class, self-correcting regardless of whatever
+# upstream state left the Canvas order wrong -- doesn't touch the shared `uibase.lua`/`uimanager.lua` sort-order
+# framework at all.
+patch: 15
+title: uimodule/tip/item_tips.lua : ui_on_show
+chunk: uimodule/tip/item_tips.lua
+@@ ui:ui_on_show
+ end
+ 
+ function ui:ui_on_show(data, ...)
++  local canvas = self:get_canvas()
++  if canvas then
++    canvas.sortingOrder = Config.UI_SORT_ORDER.Tip
++  end
+   self:refresh_panel(data, ...)
+ end
+ 

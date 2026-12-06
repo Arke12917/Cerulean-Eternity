@@ -1,0 +1,15 @@
+# Patch record #75: Pure Energy Bonus: buy buttons use the client's own purchase instruct
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+patch: 25
+title: Pure Energy Bonus: buy buttons use the client's own purchase instruct
+chunk: uimodule/monthtask/ui_monthtask_buy.lua
+@@ ui:on_click_buy_passport
+       cfg = self.v_battle_passport_key_cfg[PassPortMgr.PASSPORT_KEY_TYPE.SENIOR]
+     end
+   end
+-  RechargeMgr:request_buy_product(cfg, function(is_success)
++  PassPortMgr:request_buy_passport(cfg.sdkkey[1], function()
+   end)
+ end
+ 

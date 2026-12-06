@@ -1,0 +1,237 @@
+# Patch record #104: Camera-puzzle HUD layout
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Why: in the chapter 8 camera stages (8-11 onward) Global 1.2.100 anchors the folder / last-photo button
+# (`QuantumCameraBtn`) at a fixed spot, on top of the objective list (`StarCondition`: "Location / Observation Camera"),
+# and the Tip box overlaps the list too. CN's newer file lays them out below the list (CN reference footage, device
+# 2026-11-09, 8-13).
+# Change: `ui_on_show` calls a new pcall-guarded `layout_below_list` (force-rebuild the list layout, button at list
+# bottom - 52 px, fight-tips `TipsFight8` pushed below list + button; `ui_on_hide` restores the tip box). Ported from
+# CN's block; CN's `CaptureMgr` / `Type` / `MSG_CAMERA_CAPTURE` parts are not (8-13 uses `VisualGameManager`). Tip panel
+# reached via `.v_uicompents` (Global has no `get_uicompents`).
+# Why: user report, chapter 8 indoor scenes near unplayable: the camera no longer clamps. #4 (`set_target` nil-guard)
+# was built for the Mist-clearing Lamp II infinite loading, which was later root-caused elsewhere (server
+# `gs2c_create_battle_team` ordering), so it was never needed. Diffing the served pack against the APK original (`GLOBAL
+# Orignal Files/pristine_from_zip`) showed three camera chunks that are NOT the APK's: `obj/camera.lua` (nil-guard plus
+# an older follow-target clamp: `v_char_to_target_max_distance`, no `v_char_to_focal_max_distance` /
+# `v_move_correct_Lerp_y` init), `obj/CameraEffect/CameraFocus.lua` and `obj/CameraEffect/CameraCollision.lua` (they
+# call `GetClosestCollidedDistance(Vec3, Vec3, ...)`, but the client C#
+# `Game.CameraCollision.GetClosestCollidedDistance` takes nine scalars `(x,y,z,dx,dy,dz,dist,bool,bool)`, i.e. the
+# originals are the ones that match the DLL).
+# Change: those three chunks restored byte-for-byte from the APK original (pristine bytecode, no recompile). CN Android:
+# nothing to do (its three chunks equal its pristine device capture).
+patch: 38
+title: Camera-puzzle HUD layout
+chunk: manager/role_mgr/role_move_ctrl.lua
+targets: global ios
+@@ M:_check_skill_stop_by_break_config
+   if Dist_type == DISTANCE_TYPE.LINE then
+     dist = vec3.DistanceA(cur_x, 0, cur_z, tx, 0, tz)
+   else
+-    dist = vec3.SignedProjectLen(face_x, 0, face_z, tp_dir_x, 0, tp_dir_z)
++    dist = vec3.ProjectLen(face_x, 0, face_z, tp_dir_x, 0, tp_dir_z)
+   end
+   is_range = dist - self_radius <= BreakDist + target_radius
+   if Direction == DIRECTION_TYPE.CLOSE then
+@@ M:_check_skill_stop_by_break_config
+     can_shift = CAN_SHIFT_TYPE.CONTINUE
+     return can_shift
+   end
+-  local role_face_vec = self.v_char:get_dir_vec()
+-  local rota_x, rota_z = Mathx.rotate_vec2(role_face_vec.x, role_face_vec.y, ReferAngle)
++  local rota_x, rota_z = Mathx.rotate_vec2(face_x, face_z, ReferAngle)
+   local angle = Mathx.get_positibe_angle(Mathx.get_vec2_angle(cur_x, cur_z, tx, tz, cur_x + rota_x, cur_z + rota_z))
+   if AngleRange >= angle then
+     can_shift = ContinueMove and CAN_SHIFT_TYPE.PAUSE or CAN_SHIFT_TYPE.END_SETP
+     end_step = 1
+-    return can_shift, end_step, 0, 0
++    local foot_x, _, foot_z = Util.get_point_nearest_vector_pos_and_len(tx, 0, tz, cur_x, 0, cur_z, cur_x + rota_x, 0, cur_z + rota_z)
++    local f_dist = vec3.DistanceA(foot_x, 0, foot_z, tx, 0, tz)
++    if ReferAngle > 0 then
++      rota_x, rota_z = Mathx.rotate_vec2(face_x, face_z, AngleRange)
++    elseif ReferAngle < 0 then
++      rota_x, rota_z = Mathx.rotate_vec2(face_x, face_z, -AngleRange)
++    end
++    angle = Mathx.get_positibe_angle(Mathx.get_vec2_angle(cur_x, cur_z, cur_x + face_x, cur_z + face_z, cur_x + rota_x, cur_z + rota_z))
++    move_step = f_dist / math.sin(angle * Mathx.Deg2Rad) * move_step
++    local nx, nz = face_x * move_step, face_z * move_step
++    return can_shift, end_step, nx, nz
+   else
+-    return CAN_SHIFT_TYPE.CONTINUE
++    return true
+   end
+ end
+ 
+@@ M:_update_skill_shift
+   end
+   local shift_type, end_step, nx, nz = self:_before_update_skill_shift(skill, face_vec)
+   if shift_type == CAN_SHIFT_TYPE.PAUSE then
+-    skill:pause_skill_shift(true)
+     return
+   elseif shift_type == CAN_SHIFT_TYPE.STOP then
+     skill:stop_skill_shift()
+     return
+   end
+-  skill:pause_skill_shift(false)
+   local move_step = self.v_skill_move_speed * self.v_char.time_mgr:get_dt_time()
+   if 0 == move_step then
+     return
+chunk: obj/CameraEffect/CameraCollision.lua
+targets: global ios
+@@ M:get_camera_hit_distance
+   local norm_dir = camera_dir:SetNormalize()
+   local max_distance = 99999
+   local need_check_obstacle = SceneMgr:check_obstacle_missile()
+-  local hit_distance = self.v_cs_camera_collsion:GetClosestCollidedDistance(start_pos.x, start_pos.y, start_pos.z, norm_dir.x, norm_dir.y, norm_dir.z, distance, need_check_obstacle or false, self.v_camera.v_camera_mode == config.CAMERA_VIEW_TYPE.SHOULDER)
++  local hit_distance = self.v_cs_camera_collsion:GetClosestCollidedDistance(start_pos, norm_dir, distance, need_check_obstacle or false, self.v_camera.v_camera_mode == config.CAMERA_VIEW_TYPE.SHOULDER)
+   return hit_distance > 0 and max_distance > hit_distance and hit_distance or 0
+ end
+ 
+chunk: obj/CameraEffect/CameraFocus.lua
+targets: global ios
+@@ M:update_camer_focal_pos
+     local dir = camera_pos:Sub(char_pos):SetNormalize()
+     local collision_effect = self.v_camera:get_camera_collision_effect()
+     local collision_component = collision_effect:get_camera_collision_component()
+-    local hit_distance = collision_component:GetClosestCollidedDistance(char_pos.x, char_pos.y, char_pos.z, dir.x, dir.y, dir.z, len, SceneMgr:check_obstacle_missile() or false, self.v_camera.v_camera_mode == Config.CAMERA_VIEW_TYPE.SHOULDER)
++    local hit_distance = collision_component:GetClosestCollidedDistance(char_pos, dir, len, SceneMgr:check_obstacle_missile() or false, self.v_camera.v_camera_mode == Config.CAMERA_VIEW_TYPE.SHOULDER)
+     if len > hit_distance then
+       dir:Mul(hit_distance)
+       char_pos:Add(dir)
+chunk: obj/camera.lua
+targets: global ios
+@@ M:_init
+   self.v_dbm_timestamp = math.mininteger
+   self.v_temp_focal_pos_vec3 = Vec3.New()
+   self.v_temp_camera_pos_vec3 = Vec3.New()
+-  self.v_move_correct_Lerp_y = 2
+   self:_apply_rotation_and_distance()
+   self.v_allow_rotation = false
+   self.v_allow_zoom = false
+@@ M:set_ui_rt
+   local screen_width, screen_height = UnityEngine.Screen.width, UnityEngine.Screen.height
+   local height = math.min(screen_height, resolution_height)
+   local org_down_rate = screen_height / height
+-  local width = _floor(screen_width / org_down_rate)
++  local width = math.floor(screen_width / org_down_rate)
+   self.v_rt_img = CompExtensions.GetUIRT(width, height, "CameraRawRT")
+   local raw_img = UIMgr:get_game_raw_img()
+   UIMgr:set_game_raw_img_active(true)
+@@ M:init_camera_info
+   MsgGame:mq_publish2(Const.MSG_ON_CHANGE_CAMERA)
+   self:reset_attach_point(Global.hero)
+   self.v_move_correct_Lerp_y = self.v_camera_cfg.MoveCorrectYLerp or 2
+-  if self.v_follow_target_param then
+-    local default_distance = self.v_camera_cfg.DefaultDistance
+-    local max_add_val = _min(self.v_follow_target_param[2], self.v_gear_distance_max_val - default_distance)
+-    local add_val = _floor(max_add_val / self.v_follow_target_param[5])
+-    self.v_char_to_focal_max_distance = (self.v_follow_target_param[1] + add_val * self.v_follow_target_param[4]) / 2
+-  end
+   self:init_camera_effect_lua_cfg()
+ end
+ 
+@@ M:set_target
+   if not self.v_char then
+     self.v_char_init_euler_y = tar:get_enter_point_dir()
+     local bind_target = tar:get_camera_focal_transform()
++    if not bind_target then
++      return
++    end
+     self.v_last_target_pos:Set(bind_target:GetPositionA())
+   end
+   self.v_char = tar
+@@ M:change_follow_target
+   self.v_is_in_change_follow_target = true
+   self.v_correct_state = CORRECT_TYPE.CHANGE_FOCUS
+   self.v_is_change_follow_target_new = false
++  self.v_char_to_target_max_distance = nil
+   self.v_lerp_correct_val = self.v_pinch_distance
+   if 4 ~= self.v_follow_target_type then
+     self.v_follow_target = npc
+     self.v_follow_target_param = param
+   end
+-  local default_distance = self.v_camera_cfg.DefaultDistance
+-  local max_add_val = _min(self.v_follow_target_param[2], self.v_gear_distance_max_val - default_distance)
+-  local add_val = _floor(max_add_val / self.v_follow_target_param[5])
+-  self.v_char_to_focal_max_distance = (self.v_follow_target_param[1] + add_val * self.v_follow_target_param[4]) / 2
+   self:_follow_target()
+ end
+ 
+@@ M:change_follow_target_new
+   self.v_correct_state = CORRECT_TYPE.CHANGE_FOCUS
+   self.v_lerp_correct_val = self.v_pinch_distance
+   self.v_is_in_change_follow_target = true
++  self.v_char_to_target_max_distance = nil
+   self.v_is_change_follow_target_new = true
+   if 4 ~= self.v_follow_target_type then
+     self.v_follow_target = npc
+     self.v_follow_target_param = param
+   end
+-  local default_distance = self.v_camera_cfg.DefaultDistance
+-  local max_add_val = _min(self.v_follow_target_param[2], self.v_gear_distance_max_val - default_distance)
+-  local add_val = _floor(max_add_val / self.v_follow_target_param[5])
+-  self.v_char_to_focal_max_distance = (self.v_follow_target_param[1] + add_val * self.v_follow_target_param[4]) / 2
+   self:_follow_target()
+ end
+ 
+@@ M:_follow_target_by_target_pos
+   local target_pos = self.v_focal_target_pos
+   local char_pos = Global.hero:get_pos_vec3()
+   temp_vec3_01:SetA(target_pos)
+-  temp_vec3_00:SetA(char_pos)
++  temp_vec3_00:SetA(Global.hero:get_pos_vec3())
+   temp_vec3_01:Sub(temp_vec3_00)
+   local follow_type
+   if not self.camera_style or 0 == self.camera_style then
+     if type(focus_type) == "number" then
+       if 0 == focus_type then
+         temp_vec3_01:Mul(0.5)
+-        temp_vec3_00:Add(temp_vec3_01)
+         follow_type = FOLLOW_TYPE.MIDDLE
+       elseif 1 == focus_type then
+         temp_vec3_00:SetA(target_pos)
+@@ M:_follow_target_by_target_pos
+       end
+     else
+       temp_vec3_01:Mul(0.5)
+-      temp_vec3_00:Add(temp_vec3_01)
+       follow_type = FOLLOW_TYPE.MIDDLE
+     end
+   else
+@@ M:_follow_target_by_target_pos
+   local max_distance = defaule_distance + max_add_val
+   local max_height = defaule_height + max_add_val
+   if check_distance < distance then
+-    local val = _floor((distance - check_distance) / calculate_val)
++    local val = math.floor((distance - check_distance) / calculate_val)
+     local add_val = _min(val * param_add_val, max_add_val)
+     self.v_target_val = _min(max_distance, defaule_distance + add_val)
+     self.v_target_height = _min(max_height, defaule_height + add_val)
+@@ M:_follow_target_by_target_pos
+   if self.v_gear_distance_max_val then
+     self.v_target_val = Math.Clamp(self.v_target_val, self.v_gear_distance_min_val, self.v_gear_distance_max_val)
+   end
+-  if follow_type == FOLLOW_TYPE.MIDDLE and self.v_gear_distance_max_val and self.v_target_val >= math.min(max_distance, self.v_gear_distance_max_val) then
+-    temp_vec3_00:SetA(char_pos)
+-    temp_vec3_00:Add(temp_vec3_01:ClampMagnitude(self.v_char_to_focal_max_distance or 100))
++  if follow_type == FOLLOW_TYPE.MIDDLE then
++    if self.v_gear_distance_max_val and self.v_target_val >= math.min(max_distance, self.v_gear_distance_max_val) and not self.v_char_to_target_max_distance then
++      self.v_char_to_target_max_distance = temp_vec3_01:Magnitude()
++    end
++    temp_vec3_00:Add(temp_vec3_01:ClampMagnitude(self.v_char_to_target_max_distance or 100))
+   end
+   if not self.v_camera_cfg.DontAddDefaultOffset then
+     temp_vec3_00.x = temp_vec3_00.x + (self.v_camera_cfg.DefaultXPOs or 0)
+@@ M:on_pinch
+   if 0 == delta then
+     delta = 0
+   elseif delta < self.v_pinch_limit_min and delta > -self.v_pinch_limit_min then
+-    delta = delta / _abs(delta) * self.v_pinch_limit_min
++    delta = delta / math.abs(delta) * self.v_pinch_limit_min
+   elseif delta < self.v_pinch_limit_max and delta > -self.v_pinch_limit_max then
+   else
+-    delta = delta / _abs(delta) * self.v_pinch_limit_max
++    delta = delta / math.abs(delta) * self.v_pinch_limit_max
+   end
+   self.v_delta = self.v_delta + delta * self.v_pinch_distance
+   self.v_delta = _clamp(self.v_delta, self.v_min_delta, self.v_max_delta)

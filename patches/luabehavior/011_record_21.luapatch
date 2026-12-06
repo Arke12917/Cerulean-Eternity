@@ -1,0 +1,33 @@
+# Patch record #21: spell/equip/61708011.lua : the 10th Counter refreshes the shield
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Why: the Lv2 text (14098/14116) says every 10 Counters "the barrier Shield immediately refreshes and deals AoE
+# damage"; the shipped script only cast the AoE. `61708012` is a permanent shield (`Duration = -1`, type 25, 100%
+# Defense) that lists itself under `Immunitions`, so a plain re-cast on an ally who still has it is ignored; the refresh
+# has to remove it first.
+# Change: after the AoE cast, `tool:abortMagicToTeam(61708012)` then `tool:castMagicToTeam(61708012)`.
+patch: 11
+title: spell/equip/61708011.lua : the 10th Counter refreshes the shield
+pack: luabehavior
+chunk: spell/equip/61708011.lua
+@@ M:after_damage_target_B2
+     print(rogueMgr.fanji_time)
+     if rogueMgr.fanji_time >= 10 and self.npc == get_come_on_hero() then
+       local level = self:calculate_Value(get_fate_book_coin_count())
+-      cast_missile3(self.npc, self.npc, nil, nil, aoe_damage, level)
++      local pos = get_npc_pos(self.npc)
++      cast_missile3(self.npc, self.npc, pos.x, pos.z, aoe_damage, level)
++      tool:abortMagicToTeam(61708012)
++      tool:castMagicToTeam(61708012)
+       rogueMgr.fanji_time = 0
+     end
+   end
+@@ M:calculate_Value
+   elseif num >= 500 then
+     return 6
+   else
+-    local diff = num
++    local diff = num - 100
+     local increment = math.ceil(diff / 100)
+     return 1 + increment
+   end

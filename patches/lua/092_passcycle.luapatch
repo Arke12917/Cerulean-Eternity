@@ -1,0 +1,39 @@
+# Patch record #120: the pass "Remaining Time" counts down to the end of the current cycle
+# Symptom (user screenshot, pure energy bonus screen): "Remaining Time: 0h 1m", never changing. Cause: both `Time_txt`
+# writers (`ui_on_update`, once a second, and `refresh_user_data`) show `get_time_formate_2(max(end_time - server_time,
+# 0))` with `end_time` = the scheme of `battle_passport.EndTime`; season 9 ends on scheme 120018 = 2026-04-11 (past), so
+# the value is 0 and `get_time_formate_2` prints its minimum "0h 1m". The 9 real seasons ran 44-50 days, so no monthly
+# boundary exists in the data.
+patch: 92
+title: the pass "Remaining Time" counts down to the end of the current cycle [passcycle]
+chunk: uimodule/monthtask/ui_monthtask.lua
+@@ ui:ui_on_update
+   self:bind_auto_mq(Const.MSG_UPDATE_PASSPORT_TASK, self.on_update_random_task, self)
+ end
+ 
++local PASS_CYCLE_ANCHOR = 1792386000
++local PASS_CYCLE_SEC = 3628800
++
++local function pass_cycle_end(now)
++  local cycles = math.floor((now - PASS_CYCLE_ANCHOR) / PASS_CYCLE_SEC)
++  return PASS_CYCLE_ANCHOR + (cycles + 1) * PASS_CYCLE_SEC
++end
++
+ function ui:ui_on_update(delta_time)
+   self:refresh_key_award_data()
+   self:update_rolling_image(delta_time)
+   if Global.time - self.v_last_text_update_time > 1 then
+-    local end_time = self.v_battle_passport_cfg.EndTime and Date.get_time_stamp_by_scheme_id(self.v_battle_passport_cfg.EndTime) or 0
++    local end_time = pass_cycle_end(Global.date.server_time())
+     self.v_uicompents.Time_txt.text = Global.date.get_time_formate_2(math.max(end_time - Global.date.server_time(), 0))
+     self.v_last_text_update_time = Global.time
+   end
+@@ ui:refresh_level_exp_panel
+   local should_show_buy_btn = self.v_user_data.lv < self.v_battle_passport_cfg.BuyMaxGrade
+   self.v_uiobjects.BtnBuyLv:SetActive(should_show_buy_btn)
+   self.v_uiobjects.LvMax:SetActive(not should_show_buy_btn)
+-  local end_time = self.v_battle_passport_cfg.EndTime and Date.get_time_stamp_by_scheme_id(self.v_battle_passport_cfg.EndTime) or 0
++  local end_time = pass_cycle_end(Global.date.server_time())
+   self.v_uicompents.Time_txt.text = Global.date.get_time_formate_2(math.max(end_time - Global.date.server_time(), 0))
+   self.v_uicompents.ExpBar_sld.value = exp / self.v_battle_passport_cfg.GradeExp
+ end

@@ -1,0 +1,81 @@
+# Patch record #111: Title screen "Log out" really logs out
+# Symptom (user, all platforms): tapping Log out and confirming only re-opened the account popup; the saved account name
+# and password hash stayed in PlayerPrefs (`TMP_ACCOUNT_<dataPath>`, `TMP_PWHASH_<dataPath>`, lua #99), so Start logged
+# straight back in; the only way out was logging in as another / a new account.
+# Fix: `Account:clear_tourist_account()` (both keys set to "", which `get_account` / `get_tourist_password_hash` already
+# treat as nothing saved; `PlayerPrefs.Save()` so the clear survives a kill). The logout confirm callback (Global / iOS:
+# in `_onclick_out_btn`; CN: in `show_logout_popup`) calls it, empties both input boxes, refreshes the "ID" label
+# (hidden without an account) and closes the popup instead of re-opening it. Start with no saved account raises the
+# account popup itself (lua #107), so the next login asks for name + password.
+# Symptom (user, hybrid ipad, 8-13 -> 8-14 transition run): after the server fix that stopped 8-14 showing 8-13's
+# snapshot, the Files icon listed no photos, even straight after saving a new one; a fresh run was fine.
+# Cause (source-confirmed): `uimodule/quantum/ui_quantum_capture_list.lua` reads
+# `VisualGameManager:get_capture_system_data()` only in `ui_finish_load` and keeps it with the items and index built
+# from it. The UI object stays loaded across a continuous run, so 8-14 still held 8-13's capture system
+# (`quantum_camera_cfg` 108100201, `PovID {1}`) while its own photo is taken for 108110101 (`PovID {2}`):
+# `get_capture_rt(PovID[idx])` found nothing (before the server fix it found the stale 8-13 texture - the "snapshot from
+# the previous stage"). CN's copy is identical.
+# Fix: `ui_on_show` calls a new `_reload_capture_system_data()` first: when the capture system is another table than the
+# cached one it rebuilds the cached data, the items (extra created, surplus hidden, names / listeners for new ones) and
+# the index. 35 added lines, nothing removed.
+patch: 83
+title: Title screen "Log out" really logs out [logout]
+chunk: gamelogic/account/account.lua
+@@ M:get_tourist_password_hash
+     end
+   end
+   return nil
++end
++
++function M:clear_tourist_account()
++  UnityPlayerPrefs.SetString(KEY, "")
++  UnityPlayerPrefs.SetString(PW_KEY, "")
++  pcall(function()
++    UnityPlayerPrefs.Save()
++  end)
+ end
+ 
+ function M:_init_device_type()
+chunk: uimodule/login/login.lua
+targets: global ios
+@@ sure_callback
+     SDKManager:logout()
+   else
+     local function sure_callback()
+-      self.v_uiobjects.LoginPopup:SetActive(true)
++      Account:clear_tourist_account()
+       
+-      self.v_uiobjects.SetServer:SetActive(false)
+-      self.v_uiobjects.SetPlayerId:SetActive(true)
++      pcall(function()
++        self.v_uicompents.SetId_txt.text = ""
++        if self.v_pw_input then
++          self.v_pw_input.text = ""
++        end
++      end)
++      self:_refresh_player_id_txt()
++      self.v_uiobjects.LoginPopup:SetActive(false)
+     end
+     
+     UIMgr:get_ui("uinotice_tips"):ui_show(sure_callback, nil, tip, sure_btn, cancel_btn)
+chunk: uimodule/login/login.lua
+targets: cn
+@@ sure_callback
+   local sure_btn = Util.format_str("\231\161\174\232\174\164")
+   
+   local function sure_callback()
+-    self.v_uiobjects.LoginPopup:SetActive(true)
+-    self.v_uiobjects.SetServer:SetActive(false)
+-    self.v_uiobjects.SetPlayerId:SetActive(true)
++    Account:clear_tourist_account()
++    pcall(function()
++      self.v_uicompents.SetId_txt.text = ""
++      if self.v_pw_input then
++        self.v_pw_input.text = ""
++      end
++    end)
++    self:_refresh_player_id_txt()
++    self.v_uiobjects.LoginPopup:SetActive(false)
+   end
+   
+   UIMgr:get_ui("uinotice_tips"):ui_show(sure_callback, nil, tip, sure_btn, cancel_btn)

@@ -1,0 +1,26 @@
+# systemd unit for the game server (gate on 8888, fight on 8889). Copy it to /etc/systemd/system/, adjust the three paths and the user, then:
+#   systemctl daemon-reload && systemctl enable --now cerulean-eternity
+# "systemctl stop" sends SIGTERM, on which the server writes every changed account and exits (server.py), so no account changes are lost.
+[Unit]
+Description=Cerulean Eternity game server
+After=network.target
+
+[Service]
+# A user that owns the install folder and nothing else.
+User=beacon
+WorkingDirectory=/opt/cerulean-eternity
+# -u: unbuffered output, so that the journal shows the log as it is written. -B: no bytecode files next to the code.
+ExecStart=/opt/cerulean-eternity/venv/bin/python -B -u server.py
+# SIGTERM is the signal the server flushes on (it is the default, written out because the saving depends on it).
+KillSignal=SIGTERM
+# The flush takes well under a second; this only bounds a stuck stop before systemd kills the process.
+TimeoutStopSec=30
+Restart=on-failure
+RestartSec=5
+# One file per connection and per account being written; the default of 1024 is already far above the 30 players the server allows.
+LimitNOFILE=4096
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

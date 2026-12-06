@@ -1,0 +1,63 @@
+# Patch record #54: XLS/battle/battle_task.lua row 1080404: chapter 8 pause screen on CN Android
+# Symptom (cn android, 8-6): the pause menu's "Stage info" tab kept its prefab placeholders (关卡名称, the repeated 目标文本)
+# and a "network failed" error followed.
+# Cause: CN 1.2.221's own `battle.battle_task` has no row 1080404 (its node 800006 list is 1080401, 1080405, 1080406,
+# 1080407), but the server sends the node's task list from `gate/data/storychapters/chapters.json`, built from the older
+# Global data that still has task 1080404 "Head to the East Hall." (key 14360). Global's chunk has that row, so Global's
+# pause screen works. It is the only server-sent task id without a CN row (checked over all 260 ids of chapters.json).
+# Not the lua #85 star-condition guard: CN already has that function.
+# Fix: the Global row added to CN's chunk with literal Chinese, `前往东厅` (Global's multilingual_cn 14360), RoomContace
+# 1080403, PreTaskId 1080401, Sort 2. No server change.
+patch: 84
+title: XLS/battle/battle_task.lua row 1080404: chapter 8 pause screen on CN Android [btask]
+pack: luaconfig
+chunk: XLS/battle/battle_task.lua
+targets: cn
+strip-names
+@@
+ L2_1.Sort = 6
+ L2_1.Type = 1
+ L0_1[L1_1] = L2_1
++L1_1 = 1080404
++L2_1 = {}
++L2_1.Award = 0
++L2_1.BornMagic = 0
++L3_1 = {}
++L4_1 = 0
++L5_1 = 0
++L6_1 = 0
++L7_1 = 0
++L8_1 = 0
++L3_1[1] = L4_1
++L3_1[2] = L5_1
++L3_1[3] = L6_1
++L3_1[4] = L7_1
++L3_1[5] = L8_1
++L2_1.Condition = L3_1
++L2_1.ConditionType = 0
++L3_1 = "\229\137\141\229\190\128\228\184\156\229\142\133"
++L2_1.Desc = L3_1
++L2_1.DurationType = 0
++L2_1.DurationValue = 0
++L2_1.FailedRemove = false
++L3_1 = 10804
++L2_1.Group = L3_1
++L3_1 = 1080404
++L2_1.Id = L3_1
++L2_1.Magic = 0
++L3_1 = "\229\137\141\229\190\128\228\184\156\229\142\133"
++L2_1.Name = L3_1
++L3_1 = 1080401
++L2_1.PreTaskId = L3_1
++L2_1.RefreshNavigator = true
++L3_1 = {}
++L4_1 = "1080403"
++L3_1[1] = L4_1
++L2_1.RoomContace = L3_1
++L2_1.ShowAwardId = 0
++L2_1.Sort = 2
++L2_1.Type = 1
++L0_1[L1_1] = L2_1
+ L1_1 = 1080405
+ L2_1 = {}
+ L2_1.Award = 0

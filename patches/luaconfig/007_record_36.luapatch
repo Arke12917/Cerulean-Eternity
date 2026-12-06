@@ -1,0 +1,50 @@
+# Patch record #36: Zhantan's stage intro releases the HUD and the enemies too early
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Symptom (device screenshot, cn has it too): the HUD, the stage clock and the enemies appear / act while the intro
+# close-up is still playing.
+# Cause: `behavior.hero_born_finish` releases the HUD and the enemies `CastTime + 0.5` s after the born skill starts
+# (`MSG_ON_HERO_BORN_ANIM_END`); the hero stays in the born skill until `CastTime + AfterTime`. Her born skill 100103008
+# has CastTime 3 / AfterTime 3.5, but her born timeline (`cam_h1001030_born`, Camera and Animation tracks) runs 6.5 s:
+# HUD at 3.5 s, control at 6.5 s. Every other character's born skill ends with its timeline (`CastTime + AfterTime` ~
+# timeline end, e.g. 1001025: 7.5 + 0.5 = 8.0 = timeline 8.0; 1001021, 1001022, 1001023 match to 0.01 s).
+# Fix: CastTime 3 -> 6.4, AfterTime 3.5 -> 0.5 (HUD / enemies and control both at 6.9 s). The first cut was 6 / 0.5 (=
+# 6.5 s, the end of the camera and animation tracks); the device wanted it 0.3-0.5 s later, device-confirmed at 6.4.
+# Artifacts: CN `D549633BA814DC9B0F1F52ECA52B970B`, iOS `7DC61D268930837FF43C912CC0E0149D`.
+patch: 7
+title: Zhantan's stage intro releases the HUD and the enemies too early
+pack: luaconfig
+chunk: XLS/skill/skill.lua
+targets: global ios
+@@
+     AfterTime = 2.15,
+     Animation = "skill2_1",
+     AutoDeriveSkills = nil,
++    BattleResCost = 100,
+     BattleResCostType = 1,
+     BeforeTime = 0.1,
+     CastMagicIds = {10250042},
+@@
+     AfterTime = 2.733,
+     Animation = "skill2_2",
+     AutoDeriveSkills = nil,
++    BattleResCost = 100,
+     BattleResCostType = 1,
+     BeforeTime = 0.1,
+     CastMagicIds = {10250042, 10250063},
+@@
+     AfterTime = 2.1,
+     Animation = "skill3_1",
+     AutoDeriveSkills = nil,
++    BattleResCost = 100,
+     BattleResCostType = 1,
+     BeforeTime = 0.1,
+     CastMagicIds = {1999197},
+@@
+     AfterTime = 1.533,
+     Animation = "skill3_2",
+     AutoDeriveSkills = nil,
++    BattleResCost = 100,
+     BattleResCostType = 1,
+     BeforeTime = 0.1,
+     CastMagicIds = {1999400, 10250045},

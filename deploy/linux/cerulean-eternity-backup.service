@@ -1,0 +1,12 @@
+# systemd unit that runs one account backup (started by cerulean-eternity-backup.timer, or by hand with: systemctl start cerulean-eternity-backup).
+[Unit]
+Description=Cerulean Eternity account backup
+
+[Service]
+Type=oneshot
+# The user that owns the install folder: it writes the flush request file there and the copies under /var/lib.
+User=beacon
+ExecStart=/opt/cerulean-eternity/deploy/linux/cerulean-eternity-backup.sh
+# The copies live here (created and owned by the service itself).
+StateDirectory=cerulean-eternity/backups
+Environment=DEST=/var/lib/cerulean-eternity/backups

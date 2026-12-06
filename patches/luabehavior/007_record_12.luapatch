@@ -1,0 +1,116 @@
+# Patch record #12: character/trap/6170896.lua + spell/equip/61709331.lua + 61709333.lua : Eternal Summer
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Changes (diff `12_...diff`): 1. 1302 Lv1 Stasis (`6170896`, `before_damage_target_B1`): the shipped code only did
+# `change_abnormal_flag_count(target, 2, 1)` (an element-abnormal FLAG magic count, decompiled
+# `element_abnormal_mgr:change_abnormal_flag_count`; not an anomaly). The branch text promises "directly inflicts
+# Stasis" and the Lv2 handler already casts the real Stasis magic `61706251` on the same condition, so Lv1 now does the
+# same: `cast_magic(monster.summoner, target, 61706251)`. SUPERSEDED by section 13: that magic is only a flag stack, not
+# Stasis. 2. Level-3 Flowstream in the water listeners (`61709331` / `61709333`): the stage skill at level 3 casts
+# `61709910301`; the enemy / friend in-water listeners only knew `910101` (and, since patch 11, `910201`) plus `920301`,
+# which nothing casts. Added the same catch / release listeners for `910301`. 3. Crane collision (`6170896`, `on_m
+patch: 7
+title: character/trap/6170896.lua + spell/equip/61709331.lua + 61709333.lua : Eternal Summer
+pack: luabehavior
+chunk: character/trap/6170896.lua
+@@ monster._init
+ local monster = Util.create_child_mt(monstBase)
+ local rogueMgr = import("common.rogueManager")
+ 
++local function inflict_stasis(monster, target)
++  local hero = monster.summoner
++  local mgr = target.element_abnormal_mgr
++  if hero and mgr and not mgr:check_abnormal_on_timer(2) then
++    local left = mgr:get_abnormal_value(2)
++    if left and left > 0 then
++      mgr:cache_abnor_magic(hero, 0, 2)
++      mgr:set_element_value(hero, 2, -left, 3)
++    end
++  end
++end
++
+ function monster._init(monster, npc)
+   monster.npc = npc
+   monster.wander = {
+@@ monster.on_missile_collide_A2
+ end
+ 
+ function monster.on_missile_collide_A2(monster, m1_owner, m2_owner, m1, m2, m1_cfg, m2_cfg)
+-  if m1_cfg.Id == 61708960101 and m2_cfg.Id == 61709910101 or m2_cfg.Id == 61708960101 and m1_cfg.Id == 61709910103 then
+-    print("114514")
++  local function is_flowstream(id)
++    return 61709910101 == id or 61709910201 == id or 61709910301 == id or id >= 61709920201 and id <= 61709920204 or id >= 61709920401 and id <= 61709920404
++  end
++  
++  local flow_missile, wave_missile
++  if m1_cfg.Id == 61708960101 and is_flowstream(m2_cfg.Id) then
++    flow_missile = m2
++    wave_missile = m1
++  elseif m2_cfg.Id == 61708960101 and is_flowstream(m1_cfg.Id) then
++    flow_missile = m1
++    wave_missile = m2
++  end
++  if flow_missile then
++    monster.burst_last = monster.burst_last or setmetatable({}, {__mode = "k"})
++    local now = get_npc_time(monster.npc)
++    local last = monster.burst_last[wave_missile]
++    monster.burst_last[wave_missile] = now
++    if last and now - last < 0.3 then
++      return
++    end
+     local pos = {}
+-    pos = get_missile_pos(m2)
++    pos = get_missile_pos(flow_missile)
+     local hero = get_come_on_hero()
+     cast_missile3(hero, nil, pos.x, pos.z, 61708960202)
+     cast_missile3(hero, nil, pos.x, pos.z, 61708960203)
+@@ monster.on_self_missile_begin_pos_B1
+   end
+ end
+ 
++function monster.on_self_missile_begin_pos_A(monster, pos_x, pos_z, missile_cfg, missile)
++  if monster.base and monster.base.on_self_missile_begin_pos then
++    monster.base.on_self_missile_begin_pos(monster, pos_x, pos_z, missile_cfg, missile)
++  end
++  if missile_cfg.Id == 61708960101 then
++    monster.burst_last = nil
++  end
++end
++
+ function monster.on_self_missile_begin_pos_B1(monster, pos_x, pos_z, missile_cfg, missile)
+   if missile_cfg.Id == 61708960101 then
++    monster.dust_paid = false
+     local magic_list = {
+       617089611,
+       617089612,
+@@ monster.before_damage_target_B1
+     for i = 2, 6 do
+       if check_element_ab_state(target, i) then
+         cast_magic(monster.npc, monster.npc, 617089618)
+-        change_abnormal_flag_count(target, 2, 1)
++        inflict_stasis(monster, target)
+       end
+     end
+   end
+@@ monster.before_damage_target_B2
+     for i = 2, 6 do
+       if check_element_ab_state(target, i) then
+         cast_magic(monster.npc, monster.npc, 617089618)
+-        cast_magic(monster.summoner, target, 61706251)
++        inflict_stasis(monster, target)
+       end
+     end
+-    if check_magic(target, rogueMgr.baojin) then
++    if not monster.dust_paid and check_magic(target, rogueMgr.baojin) then
++      monster.dust_paid = true
+       cast_magic(monster.npc, monster.npc, rogueMgr.jiaguangchen10)
+     end
+   end
+@@ monster.update_fangcheng_jindu
+     monster.on_self_skill_hit = monster.on_self_skill_hit_A1
+   elseif 1301 == branch_id and 2 == branch_level then
+     monster.on_missile_collide = monster.on_missile_collide_A2
++    monster.on_self_missile_begin_pos = monster.on_self_missile_begin_pos_A
+     monster.on_self_skill_hit = monster.on_self_skill_hit_A1
+   elseif 1302 == branch_id and 1 == branch_level then
+     monster.on_self_missile_begin_pos = monster.on_self_missile_begin_pos_B1

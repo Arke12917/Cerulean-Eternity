@@ -1,0 +1,197 @@
+# Step CH8CHEST of the build chain. The patch record has no entry for it yet.
+patch: 83
+title: ch8chest (not described in the patch record yet)
+pack: luaconfig
+chunk: XLS/chapter/chapter_node.lua
+targets: cn
+strip-names
+@@
+ L2_1.AwardId = L3_1
+ L3_1 = 800007
+ L2_1.BehindNodeId = L3_1
++L3_1 = 10804
++L2_1.BoxGroupId = L3_1
+ L2_1.Column = 3
+ L2_1.Cost = 5
+ L3_1 = 10080100
+@@
+ L2_1.AwardId = L3_1
+ L3_1 = 800009
+ L2_1.BehindNodeId = L3_1
++L3_1 = 10805
++L2_1.BoxGroupId = L3_1
+ L2_1.Column = 3
+ L2_1.Cost = 5
+ L3_1 = 10080100
+@@
+ L2_1.AwardId = L3_1
+ L3_1 = 800013
+ L2_1.BehindNodeId = L3_1
++L3_1 = 10809
++L2_1.BoxGroupId = L3_1
+ L2_1.Column = 3
+ L2_1.Cost = 5
+ L3_1 = 10080100
+@@
+ L2_1.AwardId = L3_1
+ L3_1 = 800018
+ L2_1.BehindNodeId = L3_1
++L3_1 = 10812
++L2_1.BoxGroupId = L3_1
+ L2_1.Column = 3
+ L2_1.Cost = 5
+ L3_1 = 10080100
+chunk: XLS/chapter/chapter_node_relation.lua
+targets: cn
+strip-names
+@@
+ L5_1 = 1080401
+ L4_1.FirstRoomId = L5_1
+ L4_1.FloorId = 4
++L5_1 = 10804
++L4_1.BoxGroupId = L5_1
+ L5_1 = 800006
+ L4_1.Id = L5_1
+ L5_1 = 1080402
+@@
+ L5_1 = 1080501
+ L4_1.FirstRoomId = L5_1
+ L4_1.FloorId = 5
++L5_1 = 10805
++L4_1.BoxGroupId = L5_1
+ L5_1 = 800008
+ L4_1.Id = L5_1
+ L5_1 = 1080502
+@@
+ L5_1 = 1080901
+ L4_1.FirstRoomId = L5_1
+ L4_1.FloorId = 9
++L5_1 = 10809
++L4_1.BoxGroupId = L5_1
+ L5_1 = 800012
+ L4_1.Id = L5_1
+ L5_1 = 1080901
+@@
+ L5_1 = 1081201
+ L4_1.FirstRoomId = L5_1
+ L4_1.FloorId = 12
++L5_1 = 10812
++L4_1.BoxGroupId = L5_1
+ L5_1 = 800017
+ L4_1.Id = L5_1
+ L5_1 = 1081203
+chunk: XLS/episode_box/episode_box.lua
+targets: cn
+strip-names
+@@
+ L2_1.IsPlayInteractAnima = 1
+ L3_1 = "T3001040"
+ L2_1.ModelId = L3_1
++L3_1 = "UIChapter/BoxCodex/BoxCodex_8_1"
++L2_1.Texture = L3_1
+ L3_1 = {}
+ L4_1 = "10801"
+ L3_1[1] = L4_1
+@@
+ L2_1.IsPlayInteractAnima = 1
+ L3_1 = "T3001040"
+ L2_1.ModelId = L3_1
++L3_1 = "UIChapter/BoxCodex/BoxCodex_8_2"
++L2_1.Texture = L3_1
+ L3_1 = {}
+ L4_1 = "10802"
+ L3_1[1] = L4_1
+@@
+ L2_1.IsPlayInteractAnima = 1
+ L3_1 = "T3001040"
+ L2_1.ModelId = L3_1
++L3_1 = "UIChapter/BoxCodex/BoxCodex_8_3"
++L2_1.Texture = L3_1
+ L3_1 = {}
+ L4_1 = "10803"
+ L3_1[1] = L4_1
+@@
+ L2_1.IsPlayInteractAnima = 1
+ L3_1 = "T3001040"
+ L2_1.ModelId = L3_1
++L3_1 = "UIChapter/BoxCodex/BoxCodex_8_4"
++L2_1.Texture = L3_1
+ L3_1 = {}
+ L4_1 = "10804"
+ L3_1[1] = L4_1
+chunk: XLS/npc/functional_npc.lua
+targets: cn
+strip-names
+@@
+ L1_1 = "Type_8"
+ L2_1 = {}
+ L0_1[L1_1] = L2_1
++L1_1 = 10805901
++L2_1 = {}
++L3_1 = {}
++L4_1 = ""
++L3_1[1] = L4_1
++L2_1.Arg = L3_1
++L3_1 = 0.5
++L2_1.BodyRadius = L3_1
++L2_1.ButtonIcon = "zjm_img_20"
++L2_1.ButtonText = ""
++L3_1 = {}
++L4_1 = ""
++L5_1 = ""
++L3_1[1] = L4_1
++L3_1[2] = L5_1
++L2_1.ChatActionList = L3_1
++L3_1 = {}
++L4_1 = ""
++L5_1 = ""
++L3_1[1] = L4_1
++L3_1[2] = L5_1
++L2_1.ChatContent = L3_1
++L3_1 = {}
++L4_1 = ""
++L5_1 = ""
++L6_1 = ""
++L7_1 = ""
++L3_1[1] = L4_1
++L3_1[2] = L5_1
++L3_1[3] = L6_1
++L3_1[4] = L7_1
++L2_1.EventOptions = L3_1
++L3_1 = {}
++L4_1 = ""
++L5_1 = ""
++L6_1 = ""
++L7_1 = ""
++L3_1[1] = L4_1
++L3_1[2] = L5_1
++L3_1[3] = L6_1
++L3_1[4] = L7_1
++L2_1.EventResult = L3_1
++L2_1.EventTitleText = ""
++L2_1.HaveDialogue = 0
++L2_1.Icon = "bb_icon_dj"
++L3_1 = 10805901
++L2_1.Id = L3_1
++L2_1.InteractRange = 0
++L2_1.IsForeverRemove = 0
++L2_1.IsPlayInteractAnima = 0
++L2_1.IsRemove = 0
++L3_1 = "T3001040"
++L2_1.ModelId = L3_1
++L2_1.ModelScale = 1
++L3_1 = "Chapter 8 Node 8 - Decoy chest (visual only)"
++L2_1.Name = L3_1
++L2_1.PlayInteractSoundName = ""
++L3_1 = "RemoveBubble"
++L2_1[L3_1] = 1
++L2_1.ServerEventPath = ""
++L2_1.Shadow = 1
++L2_1.ShowEndMsg = false
++L2_1.ShowType = 4
++L3_1 = 16
++L2_1.Type = L3_1
++L0_1[L1_1] = L2_1
+ L1_1 = "Type_1"
+ L1_1 = L0_1[L1_1]
+ L1_1 = L1_1[1]

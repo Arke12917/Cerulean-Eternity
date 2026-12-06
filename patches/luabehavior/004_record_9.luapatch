@@ -1,0 +1,36 @@
+# Patch record #9: spell/equip/6171022.lua : Penetration Shot fires at level 1 with [Contract]
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Symptom (device, 2026-10-09): on a level 1 instance of track 1502 (`jindu=B1`), 39 crits with [Barrage] up, 5 stacks
+# of [Contract] and the shot cooldown clear cast no Penetration Shot and landed no `61710224`; the plain Barrage shots
+# (`61710222`) kept firing. No Lua errors.
+# Why: `holyBladeB1Atk` has two branches: `check_magic(hero, baojun) and "B2" == fangcheng_jindu` (the Contract-enhanced
+# shot, level 2 only) and `elseif not check_magic(hero, baojun)` (the plain shot). At level 1 with [Contract] on,
+# neither matches, so nothing is cast. The level 1 text ("each crit while Barrage is active triggers a Penetration Shot,
+# every 4 s") has no Contract condition; Contract only enhances the shot at level 2.
+# Change (diff: `09_spell_equip_6171022.level1_contract_shot.diff`, one line): `elseif not check_magic(hero,
+# rogueMgr.baojun) then` -> `else`. Behaviour table afterwards: no Contract -> plain shot `61710910415`, 4 s cooldown
+# (any level); Contract + level 2 -> enhanced `61710910416`, 2 s cooldown (unchanged, device-confirmed); Contract +
+# level 1 -> plain shot, 4 s cooldown (the fix). The chunk is 30 bytes smaller; the container and outSize header are
+# recomputed (2138 chunks, exactly one differs).
+patch: 4
+title: spell/equip/6171022.lua : Penetration Shot fires at level 1 with [Contract]
+pack: luabehavior
+chunk: spell/equip/6171022.lua
+@@ M:update_fangcheng_jindu
+     fangcheng_jindu = "B2"
+     self.after_damage = self.after_damage_B2
+   end
++  BehaviorMgr:_add_event_listener(self)
+ end
+ 
+ function M:castholyBlade()
+@@ M:holyBladeB1Atk
+   if check_magic(hero, rogueMgr.baojun) and "B2" == fangcheng_jindu then
+     cast_missile3(hero, hero, nil, nil, 61710910416, 1)
+     self.atkB1Time = get_npc_time(hero) + self.atkB1CD - self.atkB2_ResetCD
+-  elseif not check_magic(hero, rogueMgr.baojun) then
++  else
+     cast_missile3(hero, hero, nil, nil, 61710910415, 1)
+     self.atkB1Time = get_npc_time(hero) + self.atkB1CD
+   end

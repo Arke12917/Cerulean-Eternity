@@ -1,0 +1,22 @@
+# Patch record #29: XLS/activity/time_limited_activity_detail.lua: the Forsaken Eternity hub's "String of
+# Why: hub row Id 7 (activity 25, node 7, Type 1 = main-line chapter link) held `Param {"9910075"}`, the PRE-OPEN copy
+# of EX 7.5 (`IsPreOpen = 1`, `OriginalChapter = 10075`; window 2025-06-22 .. 2025-07-15 23:59:59 UTC, time schemes
+# 50005 / 50006). Once that window is over `TimeLimitedActMgr.is_activity_open` is false for good and the node only
+# shows the month/day popup. The real chapter 10075 (same name key 15287) opens from 2025-07-16 (scheme 50008, no end)
+# with condition 110802 = key 15558 "Clear Chapter 7 EX.".
+# Fix: the chunk's string constant `"9910075"` becomes `"10075"` (compiled Lua, short string: type byte + size byte +
+# bytes). The node now shows the real chapter's condition (lock label + toast) and opens the chapter once it is met.
+# Checked by loading the old and new chunk: 19 rows, exactly row 7 differs, on each root.
+patch: 22
+title: XLS/activity/time_limited_activity_detail.lua: the Forsaken Eternity hub's "String of [hubchapter]
+pack: luaconfig
+chunk: XLS/activity/time_limited_activity_detail.lua
+@@
+     ActivityId = 25,
+     Id = 7,
+     Node = 7,
+-    Param = {"9910075"},
++    Param = {"10075"},
+     Type = 1
+   },
+   {

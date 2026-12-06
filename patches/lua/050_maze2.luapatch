@@ -1,0 +1,38 @@
+# Patch record #84: Time and Thoughts
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 50
+title: Time and Thoughts [maze2]
+chunk: uimodule/activity/maze_game/ui_maze_game_event.lua
+targets: global ios
+@@ ui:ui_on_show
+ function ui:ui_on_show(activity_id, point_id, node_id, event_id, option_id, battle_return)
+   if battle_return and option_id then
+     local option_cfg = ShareRes.get_ponder_maze_node_option_cfg(option_id)
+-    event_id = NoviceMgr.ponder_maze_mgr:is_battle_pass() and option_cfg.Param[2] or option_cfg.Param[1]
++    if NoviceMgr.ponder_maze_mgr:is_battle_pass() then
++      event_id = option_cfg.Param[2]
++      if not event_id then
++        NoviceMgr.ponder_maze_mgr:try_comp_node(node_id)
++      end
++    end
+     NoviceMgr.ponder_maze_mgr:clear_battle_node_param()
+   end
+   if not event_id then
+     self:ui_hide()
++    return
+   end
+   self:refresh_view(activity_id, point_id, node_id, event_id, option_id)
+ end
+@@ ui:create_option
+     if self.v_particle_timer then
+       return
+     end
+-    if select_effect then
+-      select_effect:SetActive(false)
+-      select_effect:SetActive(true)
++    if uiparticle then
++      uiparticle:SetActive(false)
++      uiparticle:SetActive(true)
+     end
+     self.v_particle_timer = Timer:add_timer(nil, 0.7, self.on_click_option, self, option_id)
+   end)

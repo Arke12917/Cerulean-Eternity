@@ -1,0 +1,20 @@
+# Decompiler fixes: places where unluac writes Lua that does not compile, rewritten to Lua that does.
+# Every patch in this folder is written against the decompiled source with these fixes applied, and `decompile` prints it that way.
+# A fix only changes the text that patches are written against. The game's own bytes are kept for every function a patch does not touch.
+# A fix that finds nothing to change is skipped, because a patch may have rewritten the place already.
+#
+# uimodule/player/player_new.lua, ui:refresh_spine_view: the game's compiler wrote `px = px or cfg and cfg.PosX or DEFAULT_POS.x`
+# (and the same for py) with jumps that unluac reads as two `if` blocks that are never closed, so the rest of the chunk is lost.
+# The two lines below say the same thing and compile. The game's own function has other jump targets than these lines would give.
+patch: 0
+title: decompiler fixes
+chunk: uimodule/player/player_new.lua
+@@ ui:refresh_spine_view
+   local fashion_spine_cfg = ShareRes.create("player.player_spine", fashion_id)
+-  if not px and fashion_spine_cfg then
+-    px = fashion_spine_cfg.PosX
+-  if not py and fashion_spine_cfg then
+-    py = fashion_spine_cfg.PosY
++  px = px or fashion_spine_cfg and fashion_spine_cfg.PosX or DEFAULT_POS.x
++  py = py or fashion_spine_cfg and fashion_spine_cfg.PosY or DEFAULT_POS.y
+   scale = scale or DEFAULT_POS.scale

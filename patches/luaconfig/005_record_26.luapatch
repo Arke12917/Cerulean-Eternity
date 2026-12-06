@@ -1,0 +1,586 @@
+# Patch record #26: Retrieval: free draw, Balalaika banners, banner dependency rows, banner rules
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+patch: 5
+title: Retrieval: free draw, Balalaika banners, banner dependency rows, banner rules
+pack: luaconfig
+chunk: XLS/draw/draw_base_rule.lua
+targets: global ios
+strip-names
+@@
+ L3_1[11] = L14_1
+ L2_1.Title = L3_1
+ L0_1[L1_1] = L2_1
++L1_1 = 1006
++L2_1 = {}
++L3_1 = {}
++L4_1 = {}
++L5_1 = 446
++L6_1 = 447
++L4_1[1] = L5_1
++L4_1[2] = L6_1
++L5_1 = {}
++L6_1 = 448
++L7_1 = 404
++L8_1 = 405
++L9_1 = 406
++L10_1 = 407
++L11_1 = 408
++L12_1 = 1
++L13_1 = 2
++L14_1 = 3
++L5_1[1] = L6_1
++L5_1[2] = L7_1
++L5_1[3] = L8_1
++L5_1[4] = L9_1
++L5_1[5] = L10_1
++L5_1[6] = L11_1
++L5_1[7] = L12_1
++L5_1[8] = L13_1
++L5_1[9] = L14_1
++L3_1[1] = L4_1
++L3_1[2] = L5_1
++L2_1.ContentID = L3_1
++L2_1.Id = 1006
++L3_1 = LanguageMgr
++L4_1 = L3_1
++L3_1 = L3_1.get_text
++L5_1 = "6534"
++L3_1 = L3_1(L4_1, L5_1)
++L2_1.RecordTxt = L3_1
++L3_1 = {}
++L4_1 = LanguageMgr
++L5_1 = L4_1
++L4_1 = L4_1.get_text
++L6_1 = "14993"
++L4_1 = L4_1(L5_1, L6_1)
++L5_1 = LanguageMgr
++L6_1 = L5_1
++L5_1 = L5_1.get_text
++L7_1 = "14992"
++L5_1, L6_1, L7_1, L8_1, L9_1, L10_1, L11_1, L12_1, L13_1, L14_1 = L5_1(L6_1, L7_1)
++L3_1[1] = L4_1
++L3_1[2] = L5_1
++L3_1[3] = L6_1
++L3_1[4] = L7_1
++L3_1[5] = L8_1
++L3_1[6] = L9_1
++L3_1[7] = L10_1
++L3_1[8] = L11_1
++L3_1[9] = L12_1
++L3_1[10] = L13_1
++L3_1[11] = L14_1
++L2_1.Title = L3_1
++L0_1[L1_1] = L2_1
++L1_1 = 3007
++L2_1 = {}
++L3_1 = {}
++L4_1 = {}
++L5_1 = 314
++L6_1 = 302
++L7_1 = 308
++L8_1 = 304
++L9_1 = 305
++L10_1 = 306
++L11_1 = 1
++L4_1[1] = L5_1
++L4_1[2] = L6_1
++L4_1[3] = L7_1
++L4_1[4] = L8_1
++L4_1[5] = L9_1
++L4_1[6] = L10_1
++L4_1[7] = L11_1
++L3_1[1] = L4_1
++L2_1.ContentID = L3_1
++L2_1.Id = 3007
++L3_1 = LanguageMgr
++L4_1 = L3_1
++L3_1 = L3_1.get_text
++L5_1 = "6535"
++L3_1 = L3_1(L4_1, L5_1)
++L2_1.RecordTxt = L3_1
++L3_1 = {}
++L4_1 = LanguageMgr
++L5_1 = L4_1
++L4_1 = L4_1.get_text
++L6_1 = "14992"
++L4_1, L5_1, L6_1, L7_1, L8_1, L9_1, L10_1, L11_1, L12_1, L13_1, L14_1 = L4_1(L5_1, L6_1)
++L3_1[1] = L4_1
++L3_1[2] = L5_1
++L3_1[3] = L6_1
++L3_1[4] = L7_1
++L3_1[5] = L8_1
++L3_1[6] = L9_1
++L3_1[7] = L10_1
++L3_1[8] = L11_1
++L3_1[9] = L12_1
++L3_1[10] = L13_1
++L3_1[11] = L14_1
++L2_1.Title = L3_1
++L0_1[L1_1] = L2_1
+ return L0_1
+ 
+chunk: XLS/draw/draw_base_rule_content.lua
+targets: global ios
+strip-names
+@@
+ L5_1.Title = L6_1
+ L5_1.Type = 1
+ L0_1[L4_1] = L5_1
++L4_1 = 446
++L5_1 = {}
++L6_1 = {}
++L7_1 = 1001025
++L6_1[1] = L7_1
++L5_1.Buddys = L6_1
++L5_1.Id = 446
++L5_1.Quality = 5
++L6_1 = LanguageMgr
++L7_1 = L6_1
++L6_1 = L6_1.get_text
++L8_1 = "6501"
++L6_1 = L6_1(L7_1, L8_1)
++L5_1.Title = L6_1
++L5_1.Type = 2
++L0_1[L4_1] = L5_1
++L4_1 = 447
++L5_1 = {}
++L6_1 = {}
++L7_1 = 1001011
++L8_1 = 1001020
++L9_1 = 1001013
++L6_1[1] = L7_1
++L6_1[2] = L8_1
++L6_1[3] = L9_1
++L5_1.Buddys = L6_1
++L5_1.Id = 447
++L5_1.Quality = 4
++L6_1 = LanguageMgr
++L7_1 = L6_1
++L6_1 = L6_1.get_text
++L8_1 = "6502"
++L6_1 = L6_1(L7_1, L8_1)
++L5_1.Title = L6_1
++L5_1.Type = 2
++L0_1[L4_1] = L5_1
++L4_1 = 448
++L5_1 = {}
++L5_1.ContentText = "During the pool open period, Seers can use [Time-Seeking Keys] for Retrieval in <color=#ec7f00><b>[Housekeeping Terminator]</b></color>."
++L5_1.Id = 448
++L6_1 = LanguageMgr
++L7_1 = L6_1
++L6_1 = L6_1.get_text
++L8_1 = "6499"
++L6_1 = L6_1(L7_1, L8_1)
++L5_1.Title = L6_1
++L5_1.Type = 1
++L0_1[L4_1] = L5_1
++L4_1 = 314
++L5_1 = {}
++L5_1.ContentText = "During the pool open period, Seers can use [Time-Seeking Keys] for Retrieval in <color=#ec7f00><b>[Sweep and Annihilate]</b></color>."
++L5_1.Id = 314
++L6_1 = LanguageMgr
++L7_1 = L6_1
++L6_1 = L6_1.get_text
++L8_1 = "6499"
++L6_1 = L6_1(L7_1, L8_1)
++L5_1.Title = L6_1
++L5_1.Type = 1
++L0_1[L4_1] = L5_1
+ L0_1[1] = L1_1
+ L0_1[2] = L2_1
+ L0_1[3] = L3_1
+chunk: XLS/draw/draw_pool.lua
+targets: global ios
+@@
+     Title = LanguageMgr:get_text("17347"),
+     Type = 2,
+     UI = "UIDrawCard_Weapon_1001027"
++  },
++  [1006] = {
++    Arg = {0},
++    Bg = "Draw/1001027/Draw_db_xdkc_jinlv",
++    BuddyId = {
++      0,
++      0,
++      0
++    },
++    CostCnt = 1,
++    CostId = 22,
++    Discount = 1,
++    DrawCnt = {1, 10},
++    DropList = {
++      {cnt = 1, id = 1006}
++    },
++    FreeCount = {0, 0},
++    Group = 4,
++    Guarantee = {
++      3,
++      0,
++      0
++    },
++    Id = 1006,
++    MajorBuddy = 1001025,
++    MajorBuddyIcon = "Hero/1001025",
++    MajorBuddyIconOffset = {
++      -163.3,
++      -67.8,
++      0,
++      0.8
++    },
++    MajorBuddyInfoOffset = {
++      100,
++      -77,
++      0
++    },
++    MaxGuarantee = 0,
++    MaxUnhitCnt = 0,
++    MaxWatchId = 0,
++    Name = "Housekeeping Terminator",
++    Sort = 300,
++    TagIcon = "Draw_yq_Nvpu",
++    TagTipsName = "TagSpecific",
++    Tips = {
++      LanguageMgr:get_text("567"),
++      LanguageMgr:get_text("568")
++    },
++    Title = "Housekeeping Terminator",
++    Type = 2,
++    UI = "UIDrawCard_Char_1001025"
++  },
++  [3007] = {
++    Arg = {0},
++    Bg = "Draw/Draw_db_wqzx_di",
++    BuddyId = {
++      0,
++      0,
++      0
++    },
++    CostCnt = 1,
++    CostId = 22,
++    Discount = 1,
++    DrawCnt = {1, 10},
++    DropList = {
++      {cnt = 1, id = 127}
++    },
++    FreeCount = {0, 0},
++    Group = 5,
++    Guarantee = {
++      6,
++      0,
++      0
++    },
++    Id = 3007,
++    MajorBuddy = 2010252,
++    MajorBuddyIcon = "Weapon/2010252",
++    MajorBuddyIconOffset = {
++      373,
++      23,
++      0,
++      0.8
++    },
++    MaxGuarantee = 0,
++    MaxUnhitCnt = 0,
++    MaxWatchId = 0,
++    MoreTips = LanguageMgr:get_text("553"),
++    Name = "Sweep and Annihilate",
++    Sort = 200,
++    TagIcon = "Draw_yq_xdwq_Nvpu",
++    TagTipsName = "TagSpecific",
++    Tips = {
++      LanguageMgr:get_text("584"),
++      LanguageMgr:get_text("6543")
++    },
++    Title = "Sweep and Annihilate",
++    Type = 2,
++    UI = "UIDrawCard_Weapon_1001025"
+   }
+ }
+ 
+chunk: XLS/draw/draw_preview.lua
+targets: global ios
+strip-names
+@@
+ L2_1 = L0_1[2]
+ L2_1 = L2_1.UpItems
+ L1_1.UpItems = L2_1
++L1_1 = 1006
++L2_1 = {}
++L2_1.Id = 1006
++L3_1 = {}
++L4_1 = 1001025
++L5_1 = 1001008
++L6_1 = 1001014
++L7_1 = 1001016
++L8_1 = 1001017
++L9_1 = 1001022
++L10_1 = 1001011
++L11_1 = 1001020
++L12_1 = 1001013
++L13_1 = 1001004
++L14_1 = 1001010
++L15_1 = 1001015
++L16_1 = 1001018
++L17_1 = 1001019
++L18_1 = 1001021
++L19_1 = 2010250
++L20_1 = 2010010
++L21_1 = 2010040
++L22_1 = 2010080
++L23_1 = 2010100
++L24_1 = 2010110
++L25_1 = 2010130
++L26_1 = 2010140
++L27_1 = 2010150
++L28_1 = 2010160
++L29_1 = 2010170
++L30_1 = 2010180
++L31_1 = 2010190
++L32_1 = 2010200
++L33_1 = 2010210
++L34_1 = 2010220
++L3_1[1] = L4_1
++L3_1[2] = L5_1
++L3_1[3] = L6_1
++L3_1[4] = L7_1
++L3_1[5] = L8_1
++L3_1[6] = L9_1
++L3_1[7] = L10_1
++L3_1[8] = L11_1
++L3_1[9] = L12_1
++L3_1[10] = L13_1
++L3_1[11] = L14_1
++L3_1[12] = L15_1
++L3_1[13] = L16_1
++L3_1[14] = L17_1
++L3_1[15] = L18_1
++L3_1[16] = L19_1
++L3_1[17] = L20_1
++L3_1[18] = L21_1
++L3_1[19] = L22_1
++L3_1[20] = L23_1
++L3_1[21] = L24_1
++L3_1[22] = L25_1
++L3_1[23] = L26_1
++L3_1[24] = L27_1
++L3_1[25] = L28_1
++L3_1[26] = L29_1
++L3_1[27] = L30_1
++L3_1[28] = L31_1
++L3_1[29] = L32_1
++L3_1[30] = L33_1
++L3_1[31] = L34_1
++L2_1.OtherItems = L3_1
++L3_1 = {}
++L4_1 = 1001025
++L5_1 = 1001011
++L6_1 = 1001020
++L7_1 = 1001013
++L3_1[1] = L4_1
++L3_1[2] = L5_1
++L3_1[3] = L6_1
++L3_1[4] = L7_1
++L2_1.UpItems = L3_1
++L0_1[L1_1] = L2_1
++L1_1 = 3007
++L2_1 = {}
++L2_1.Id = 3007
++L3_1 = {}
++L4_1 = 2010252
++L5_1 = 2010251
++L6_1 = 2010011
++L7_1 = 2010041
++L8_1 = 2010081
++L9_1 = 2010101
++L10_1 = 2010111
++L11_1 = 2010131
++L12_1 = 2010141
++L13_1 = 2010151
++L14_1 = 2010161
++L15_1 = 2010171
++L16_1 = 2010181
++L17_1 = 2010191
++L18_1 = 2010201
++L19_1 = 2010211
++L20_1 = 2010221
++L21_1 = 2010250
++L22_1 = 2010010
++L23_1 = 2010040
++L24_1 = 2010080
++L25_1 = 2010100
++L26_1 = 2010110
++L27_1 = 2010130
++L28_1 = 2010140
++L29_1 = 2010150
++L30_1 = 2010160
++L31_1 = 2010170
++L32_1 = 2010180
++L33_1 = 2010190
++L34_1 = 2010200
++L35_1 = 2010210
++L36_1 = 2010220
++L3_1[1] = L4_1
++L3_1[2] = L5_1
++L3_1[3] = L6_1
++L3_1[4] = L7_1
++L3_1[5] = L8_1
++L3_1[6] = L9_1
++L3_1[7] = L10_1
++L3_1[8] = L11_1
++L3_1[9] = L12_1
++L3_1[10] = L13_1
++L3_1[11] = L14_1
++L3_1[12] = L15_1
++L3_1[13] = L16_1
++L3_1[14] = L17_1
++L3_1[15] = L18_1
++L3_1[16] = L19_1
++L3_1[17] = L20_1
++L3_1[18] = L21_1
++L3_1[19] = L22_1
++L3_1[20] = L23_1
++L3_1[21] = L24_1
++L3_1[22] = L25_1
++L3_1[23] = L26_1
++L3_1[24] = L27_1
++L3_1[25] = L28_1
++L3_1[26] = L29_1
++L3_1[27] = L30_1
++L3_1[28] = L31_1
++L3_1[29] = L32_1
++L3_1[30] = L33_1
++L3_1[31] = L34_1
++L3_1[32] = L35_1
++L3_1[33] = L36_1
++L2_1.OtherItems = L3_1
++L3_1 = {}
++L4_1 = 2010252
++L5_1 = 2010251
++L3_1[1] = L4_1
++L3_1[2] = L5_1
++L2_1.UpItems = L3_1
++L0_1[L1_1] = L2_1
+ return L0_1
+ 
+chunk: XLS/draw/draw_rate_desc.lua
+targets: global ios
+strip-names
+@@
+ L10_1.Name = L11_1
+ L10_1.PoolID = 40102
+ L10_1.RateStr = "87.7%"
++L11_1 = {}
++L11_1.Id = 161
++L11_1.IsUp = false
++L12_1 = LanguageMgr
++L13_1 = L12_1
++L12_1 = L12_1.get_text
++L14_1 = "6527"
++L12_1 = L12_1(L13_1, L14_1)
++L11_1.Name = L12_1
++L11_1.PoolID = 1006
++L11_1.RateStr = "2.18%"
++L12_1 = {}
++L12_1.Id = 162
++L12_1.IsUp = false
++L13_1 = LanguageMgr
++L14_1 = L13_1
++L13_1 = L13_1.get_text
++L15_1 = "6528"
++L13_1 = L13_1(L14_1, L15_1)
++L12_1.Name = L13_1
++L12_1.PoolID = 1006
++L12_1.RateStr = "1%"
++L13_1 = {}
++L13_1.Id = 163
++L13_1.IsUp = false
++L14_1 = LanguageMgr
++L15_1 = L14_1
++L14_1 = L14_1.get_text
++L16_1 = "6529"
++L14_1 = L14_1(L15_1, L16_1)
++L13_1.Name = L14_1
++L13_1.PoolID = 1006
++L13_1.RateStr = "10.8%"
++L14_1 = {}
++L14_1.Id = 164
++L14_1.IsUp = false
++L15_1 = LanguageMgr
++L16_1 = L15_1
++L15_1 = L15_1.get_text
++L17_1 = "6530"
++L15_1 = L15_1(L16_1, L17_1)
++L14_1.Name = L15_1
++L14_1.PoolID = 1006
++L14_1.RateStr = "88.2%"
++L15_1 = {}
++L15_1.Id = 169
++L15_1.IsUp = false
++L16_1 = LanguageMgr
++L17_1 = L16_1
++L16_1 = L16_1.get_text
++L18_1 = "6531"
++L16_1 = L16_1(L17_1, L18_1)
++L15_1.Name = L16_1
++L15_1.PoolID = 3007
++L15_1.RateStr = "3.18%"
++L16_1 = {}
++L16_1.Id = 170
++L16_1.IsUp = false
++L17_1 = LanguageMgr
++L18_1 = L17_1
++L17_1 = L17_1.get_text
++L19_1 = "6532"
++L17_1 = L17_1(L18_1, L19_1)
++L16_1.Name = L17_1
++L16_1.PoolID = 3007
++L16_1.RateStr = "1.5%"
++L17_1 = {}
++L17_1.Id = 171
++L17_1.IsUp = false
++L18_1 = LanguageMgr
++L19_1 = L18_1
++L18_1 = L18_1.get_text
++L20_1 = "6533"
++L18_1 = L18_1(L19_1, L20_1)
++L17_1.Name = L18_1
++L17_1.PoolID = 3007
++L17_1.RateStr = "10.8%"
++L18_1 = {}
++L18_1.Id = 172
++L18_1.IsUp = false
++L19_1 = LanguageMgr
++L20_1 = L19_1
++L19_1 = L19_1.get_text
++L21_1 = "6530"
++L19_1 = L19_1(L20_1, L21_1)
++L18_1.Name = L19_1
++L18_1.PoolID = 3007
++L18_1.RateStr = "87.7%"
+ L0_1[151] = L1_1
+ L0_1[152] = L2_1
+ L0_1[153] = L3_1
+@@
+ L0_1[158] = L8_1
+ L0_1[159] = L9_1
+ L0_1[160] = L10_1
++L0_1[161] = L11_1
++L0_1[162] = L12_1
++L0_1[163] = L13_1
++L0_1[164] = L14_1
++L0_1[165] = L15_1
++L0_1[166] = L16_1
++L0_1[167] = L17_1
++L0_1[168] = L18_1
+ return L0_1
+ 
+chunk: XLS/draw/limit_time_free_draw.lua
+@@
+   },
+   {
+     DailyRefresh = true,
+-    EndTime = 188006,
++    EndTime = 997,
+     FreeCount = {1, 0},
+     Id = 4,
+     RuleId = 7,

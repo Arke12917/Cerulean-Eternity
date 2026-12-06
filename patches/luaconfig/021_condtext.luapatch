@@ -1,0 +1,24 @@
+# Patch record #28: XLS/condition/condition.lua: the unlock text of the version-activity hubs' side-story
+# Why: the hub nodes "An Old Friend Returns" (Forsaken Eternity, activity 25 node 4, chapter 92061) and "The Blade's
+# Oath" (Whispers of the Stars, activity 42 node 1, chapter 92071) are Type 1 links to side-story chapters whose
+# `Condition` is `{100702, 0}`. The hub's lock label (`TimeLimitedActMgr` -> `ChapterMgr:check_chapter_is_unlock`) and
+# the toast shown when the locked node is tapped (`Util.show_message_tip(con_cfg.Desc)`) both print
+# `condition.condition[100702].Desc`, a literal `完成主线【7-19】` in every build (the hubs' other chapter nodes use text
+# keys, e.g. 4836 "Clear Chapter 1 EX").
+# Fix: the literal becomes `Clear Main Story 7-19 to unlock` (the wording of the existing keys 13264 / 13265). The
+# luaconfig chunks are Lua source text (non-ASCII bytes as decimal escapes), so it is a plain text swap of that one
+# `Desc`. Checked by loading the old and new chunk and comparing all 2261 condition rows: exactly row 100702 differs.
+patch: 21
+title: XLS/condition/condition.lua: the unlock text of the version-activity hubs' side-story [condtext]
+pack: luaconfig
+chunk: XLS/condition/condition.lua
+targets: global ios
+@@
+     Value = 1
+   },
+   [100702] = {
+-    Desc = "\229\174\140\230\136\144\228\184\187\231\186\191\227\128\1447-19\227\128\145",
++    Desc = "Clear Main Story 7-19 to unlock",
+     Id = 100702,
+     Param = {
+       700019,

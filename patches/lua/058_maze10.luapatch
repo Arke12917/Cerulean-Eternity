@@ -1,0 +1,60 @@
+# Patch record #84: Time and Thoughts
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 58
+title: Time and Thoughts [maze10]
+chunk: uimodule/activity/maze_game/ui_maze_game_view.lua
+targets: global ios
+@@ ui:create_line
+ function ui:create_line(node_id, pre_node_id, is_active)
+   local temp_key = node_id .. pre_node_id
+   if self.v_line_obj_temp[temp_key] then
+-    Log.Errorf("\229\173\152\229\156\168\233\135\141\229\164\141\232\191\158\231\186\191\232\138\130\231\130\185\239\188\140\232\175\183\230\163\128\230\159\165\232\167\163\233\148\129\229\133\179\231\179\187\230\152\175\229\144\166\230\173\163\231\161\174 \229\189\147\229\137\141\232\138\130\231\130\185\239\188\154%s \229\144\142\231\189\174\232\138\130\231\130\185\239\188\154 %s", node_id, pre_node_id, debug.traceback())
++    if is_active then
++      self.v_line_obj_temp[temp_key]:SetActive(is_active)
++      local active_obj = self:get_child_gameobj("Active", self.v_line_obj_temp[temp_key])
++      if active_obj then
++        active_obj:SetActive(true == is_active)
++      end
++    end
+     return
+   end
+-  self.v_line_obj_temp[temp_key] = true
+-  self.v_line_obj_temp[pre_node_id .. node_id] = true
+   local node_cfg = ShareRes.get_ponder_maze_node_cfg(node_id)
+   local pre_node_cfg = ShareRes.get_ponder_maze_node_cfg(pre_node_id)
+   local node_pos = node_cfg.Position
+@@ ui:create_line
+   if active_obj then
+     active_obj:SetActive(true == is_active)
+   end
++  self.v_line_obj_temp[temp_key] = line_obj
++  self.v_line_obj_temp[pre_node_id .. node_id] = line_obj
+ end
+ 
+ function ui:create_node(node_id)
+@@ ui:create_node
+   local event_cfg = ShareRes.get_ponder_maze_node_event_cfg(node_cfg.Event)
+   local icon_path, event_icon_path
+   local is_active = NoviceMgr.ponder_maze_mgr:get_node_active_state(node_id)
++  local is_comp = NoviceMgr.ponder_maze_mgr:get_node_comp_state(node_id)
+   if 1 == node_cfg.NodeType then
+     node_obj = self.v_uiobjects.Start
+   elseif 2 == node_cfg.NodeType then
+@@ ui:create_node
+     local name_txt = self:get_text("ClueName_", node_obj)
+     local clue_cfg = ShareRes.get_ponder_maze_clue_cfg(node_cfg.RelevantClue)
+     name_txt.text = clue_cfg.Name
++    local color_str = is_active and "EDDA84" or "AE9577"
++    Util.set_color(name_txt, color_str)
+     local active = self:get_child_gameobj("Active", node_obj)
+     active:SetActive(is_active)
+   end
+@@ ui:create_node
+     end)
+   end
+   if mask then
+-    mask:SetActive(not is_active)
++    mask:SetActive(not is_comp)
+   end
+ end
+ 

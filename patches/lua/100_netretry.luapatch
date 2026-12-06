@@ -1,0 +1,24 @@
+# Patch record #128: Reconnect: retry for ~90 s instead of ~5 s
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 100
+title: Reconnect: retry for ~90 s instead of ~5 s [netretry]
+chunk: network/sconn/sconn.lua
+@@ fill_cfg
+   cfg.STREAM_CACHE_MAX_SIZE = cfg.STREAM_CACHE_MAX_SIZE or 300
+   cfg.NEWCONNECT_RETRY_INTERVAL = cfg.NEWCONNECT_RETRY_INTERVAL or 5
+   cfg.MAX_NEWCONNECT_TIME = cfg.MAX_NEWCONNECT_TIME or 2
+-  cfg.MAX_RECONNECT_TIME = cfg.MAX_RECONNECT_TIME or 2
++  cfg.MAX_RECONNECT_TIME = cfg.MAX_RECONNECT_TIME or 30
+   cfg.RECONNECT_INTERVAL = cfg.RECONNECT_INTERVAL or {
+     2,
+     2,
+chunk: uimodule/tip/reconnecting.lua
+@@ ui:_show_wait
+   end
+   self.sequence = Util.create_sequence()
+   self.sequence:Append(self.v_wait_rect:DOLocalRotate(Vec3.New(0, 0, -252000), 600))
+-  self.v_timer_2 = Timer:add_timer("waiting", 50, self._timer_out, self)
++  self.v_timer_2 = Timer:add_timer("waiting", 87, self._timer_out, self)
+ end
+ 
+ function ui:ui_on_hide()

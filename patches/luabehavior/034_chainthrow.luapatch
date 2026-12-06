@@ -1,0 +1,2043 @@
+# Patch record #30: character/role/1001029.lua
+patch: 34
+title: character/role/1001029.lua [chainthrow]
+pack: luabehavior
+chunk: character/role/1001029.lua
+targets: global
+strip-names
+@@
+-local L0_1, L1_1, L2_1, L3_1, L4_1, L5_1, L6_1, L7_1, L8_1, L9_1, L10_1, L11_1, L12_1
++local L0_1, L1_1, L2_1, L3_1, L4_1, L5_1, L6_1, L7_1, L8_1, L9_1, L10_1, L11_1, L12_1, L13_1, L14_1, L15_1, L16_1, L17_1, L18_1, L19_1, L20_1, L21_1, L22_1, L23_1, L24_1, L25_1, L26_1, L27_1, L28_1, L29_1, L30_1, L31_1, L32_1, L33_1, L34_1, L35_1, L36_1, L37_1, L38_1, L39_1, L40_1, L41_1, L42_1, L43_1, L44_1, L45_1, L46_1, L47_1, L48_1
+ L0_1 = import
+ L1_1 = "character.base.role_base"
+ L0_1 = L0_1(L1_1)
+@@
+ L2_1 = L0_1
+ L1_1 = L1_1(L2_1)
+ L2_1 = 10010294106
+-L3_1 = nil
+-L4_1 = 1029012
+-L5_1 = 10290122
+-L6_1 = 2010571
+-L7_1 = 1029008
+-L8_1 = 1029009
+-L9_1 = 0
+-L10_1 = nil
+-L11_1 = 0
++L3_1 = 10010294120
++L4_1 = 10010294122
++L5_1 = 0.3
++L6_1 = 10
++L7_1 = 20
++L8_1 = 0.25
++L9_1 = 0.25
++L10_1 = 0.1
++L11_1 = 1.6
++L12_1 = nil
++L13_1 = 0.03
++L14_1 = 10010294107
++L15_1 = 2.5
++L16_1 = 0.01
++L17_1 = 16
++L18_1 = 0.1
++L19_1 = 0.1
+ 
+-function L12_1(A0_2, A1_2)
++function L20_1()
++  local L0_2, L1_2
++end
++
++L21_1 = 12
++L22_1 = {}
++L23_1 = nil
++L24_1 = 1029012
++L25_1 = 10290122
++L26_1 = 2010571
++L27_1 = 1029008
++L28_1 = 1029009
++L29_1 = 0
++L30_1 = nil
++L31_1 = 0
++L32_1 = {}
++L33_1 = {}
++L34_1 = {}
++L35_1 = 0.02
++L36_1 = 10010298111
++L37_1 = 0
++L38_1 = true
++L34_1[1] = L35_1
++L34_1[2] = L36_1
++L34_1[3] = L37_1
++L34_1[4] = L38_1
++L35_1 = {}
++L36_1 = 0.1
++L37_1 = 10010298112
++L38_1 = 0
++L39_1 = true
++L35_1[1] = L36_1
++L35_1[2] = L37_1
++L35_1[3] = L38_1
++L35_1[4] = L39_1
++L36_1 = {}
++L37_1 = 0.17
++L38_1 = 10010298101
++L39_1 = 0
++L36_1[1] = L37_1
++L36_1[2] = L38_1
++L36_1[3] = L39_1
++L37_1 = {}
++L38_1 = 0.17
++L39_1 = 10010293106
++L40_1 = 0
++L37_1[1] = L38_1
++L37_1[2] = L39_1
++L37_1[3] = L40_1
++L38_1 = {}
++L39_1 = 0.87
++L40_1 = 10010293107
++L41_1 = 0
++L38_1[1] = L39_1
++L38_1[2] = L40_1
++L38_1[3] = L41_1
++L39_1 = {}
++L40_1 = 0.9
++L41_1 = 10010298102
++L42_1 = 2.25
++L39_1[1] = L40_1
++L39_1[2] = L41_1
++L39_1[3] = L42_1
++L40_1 = {}
++L41_1 = 0.93
++L42_1 = 10010293108
++L43_1 = 0
++L40_1[1] = L41_1
++L40_1[2] = L42_1
++L40_1[3] = L43_1
++L41_1 = {}
++L42_1 = 1.2
++L43_1 = 10010298103
++L44_1 = 2.25
++L41_1[1] = L42_1
++L41_1[2] = L43_1
++L41_1[3] = L44_1
++L42_1 = {}
++L43_1 = 1.23
++L44_1 = 10010293109
++L45_1 = 2
++L42_1[1] = L43_1
++L42_1[2] = L44_1
++L42_1[3] = L45_1
++L43_1 = {}
++L44_1 = 1.6
++L45_1 = 10010298104
++L46_1 = 1.5
++L43_1[1] = L44_1
++L43_1[2] = L45_1
++L43_1[3] = L46_1
++L44_1 = {}
++L45_1 = 1.6
++L46_1 = 10010293110
++L47_1 = 1.5
++L44_1[1] = L45_1
++L44_1[2] = L46_1
++L44_1[3] = L47_1
++L45_1 = {}
++L46_1 = 2.13
++L47_1 = 10010298105
++L48_1 = 1.5
++L45_1[1] = L46_1
++L45_1[2] = L47_1
++L45_1[3] = L48_1
++L33_1[1] = L34_1
++L33_1[2] = L35_1
++L33_1[3] = L36_1
++L33_1[4] = L37_1
++L33_1[5] = L38_1
++L33_1[6] = L39_1
++L33_1[7] = L40_1
++L33_1[8] = L41_1
++L33_1[9] = L42_1
++L33_1[10] = L43_1
++L33_1[11] = L44_1
++L33_1[12] = L45_1
++
++function L34_1(A0_2, A1_2)
+   local L2_2, L3_2, L4_2, L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2, L12_2, L13_2, L14_2, L15_2, L16_2, L17_2, L18_2
+   A0_2.npc = A1_2
+   L2_2 = {}
+   L2_2.skill2_focusMis = 10010293117
++  L3_2 = up1_0
++  L2_2.chainLink = L3_2
+   L3_2 = {}
+-  L4_2 = up1_0._init
++  L4_2 = up1_1._init
+   L5_2 = A0_2
+   L6_2 = L2_2
+   L7_2 = L3_2
+@@ L12_1
+   end
+   A0_2.heavyPro_num = 0
+   L10_2 = A0_2.spWeapon
++  
++  function L11_2(A0_3, A1_3, A2_3, A3_3, A4_3, A5_3, A6_3, A7_3)
++    local L8_3, L9_3, L10_3, L11_3, L12_3, L13_3
++    L8_3 = get_develop_level
++    L9_3 = A0_3.npc
++    L10_3 = 4
++    L8_3 = L8_3(L9_3, L10_3)
++    if L8_3 then
++      L9_3 = 10299621
++      if L8_3 >= L9_3 then
++        L9_3 = 10299625
++        if L8_3 <= L9_3 then
++          A0_3.sin_absolver = true
++          L9_3 = cast_magic
++          L10_3 = A0_3.npc
++          L11_3 = A0_3.npc
++          L12_3 = 10299701
++          L13_3 = 1
++          L9_3(L10_3, L11_3, L12_3, L13_3)
++        end
++      end
++    end
++  end
++  
++  L10_2.fun = L11_2
++  L11_2 = L8_2.chainLink
++  
++  function L12_2(A0_3, A1_3, A2_3, A3_3, A4_3)
++    local L5_3, L6_3, L7_3, L8_3, L9_3, L10_3, L11_3
++    L5_3 = 1
++    L6_3 = up1_3
++    L6_3 = #L6_3
++    L7_3 = 1
++    for L8_3 = L5_3, L6_3, L7_3 do
++      L9_3 = up1_3
++      L9_3 = L9_3[L8_3]
++      L10_3 = L9_3.head
++      if nil ~= L10_3 then
++        L10_3 = L9_3.head
++        L11_3 = A1_3.v_parent
++        if L10_3 == L11_3 then
++          L10_3 = L9_3.links
++          L11_3 = L9_3.links
++          L11_3 = #L11_3
++          L11_3 = L11_3 + 1
++          L10_3[L11_3] = A1_3
++          break
++        end
++      end
++    end
++  end
++  
++  L11_2.onBegin = L12_2
++  L11_2 = L5_2.chain
++  L11_2 = L11_2.trans
++  L11_2 = L11_2.enable
++  L12_2 = L5_2.justiceSword
++  L12_2 = L12_2.name
++  L11_2[L12_2] = true
++  L11_2 = L5_2.chain
++  L11_2 = L11_2.trans
++  L11_2 = L11_2.enable
++  L12_2 = L5_2.chainStun
++  L12_2 = L12_2.name
++  L11_2[L12_2] = true
++  L11_2 = L5_2.justiceSword
++  
++  function L12_2(A0_3)
++    local L1_3, L2_3, L3_3
++    L1_3 = up1_4
++    if nil ~= L1_3 then
++      L2_3 = L1_3.done
++      if not L2_3 then
++        L2_3 = L1_3.opened
++        if not L2_3 then
++          L1_3.done = true
++          L2_3 = up2_1
++          L3_3 = L2_3
++          L2_3 = L2_3.chain_mistime
++          L2_3(L3_3)
++          L2_3 = false
++          return L2_3
++        end
++      end
++    end
++    L2_3 = A0_3.base
++    L2_3 = L2_3.isReady
++    L3_3 = A0_3
++    return L2_3(L3_3)
++  end
++  
++  L11_2.isReady = L12_2
++  L11_2 = L5_2.trialTime1
++  
++  function L12_2(A0_3)
++    local L1_3, L2_3, L3_3, L4_3, L5_3, L6_3, L7_3, L8_3, L9_3, L10_3, L11_3, L12_3, L13_3, L14_3, L15_3
++    up2_0.steleAimed = false
++    up2_0.steleDirX = nil
++    L1_3 = A0_3.v_tarPos
++    if L1_3 then
++      L2_3 = L1_3.x
++      if L2_3 then
++        L2_3 = L1_3.z
++        if L2_3 then
++          L2_3 = get_npc_pos
++          L3_3 = up2_0.npc
++          L2_3 = L2_3(L3_3)
++          L3_3 = L1_3.x
++          L4_3 = L2_3.x
++          L3_3 = L3_3 - L4_3
++          L4_3 = L1_3.z
++          L5_3 = L2_3.z
++          L4_3 = L4_3 - L5_3
++          L5_3 = math
++          L5_3 = L5_3.sqrt
++          L6_3 = L3_3 * L3_3
++          L7_3 = L4_3 * L4_3
++          L6_3 = L6_3 + L7_3
++          L5_3 = L5_3(L6_3)
++          L6_3 = up1_5
++          L7_3 = "STELEDBG begin aim"
++          L8_3 = L1_3.x
++          L9_3 = L1_3.z
++          L10_3 = "hero"
++          L11_3 = L2_3.x
++          L12_3 = L2_3.z
++          L13_3 = "dist"
++          L14_3 = L5_3
++          L6_3(L7_3, L8_3, L9_3, L10_3, L11_3, L12_3, L13_3, L14_3)
++          L6_3 = up1_5
++          L7_3 = "STELEDBG begin indiState"
++          L8_3 = tostring
++          L9_3 = A0_3.event
++          if L9_3 then
++            L9_3 = A0_3.event
++            L9_3 = L9_3.indiState
++          end
++          L8_3 = L8_3(L9_3)
++          L9_3 = "aimSet"
++          L10_3 = tostring
++          L11_3 = A0_3.icon
++          if L11_3 then
++            L11_3 = A0_3.icon
++            L11_3 = L11_3.indi
++            if L11_3 then
++              L11_3 = A0_3.icon
++              L11_3 = L11_3.indi
++              L11_3 = L11_3.aimSet
++              if L11_3 then
++                L11_3 = A0_3.icon
++                L11_3 = L11_3.indi
++                L11_3 = L11_3.aimSet
++                L12_3 = A0_3.name
++                L11_3 = L11_3[L12_3]
++              end
++            end
++          end
++          L10_3 = L10_3(L11_3)
++          L11_3 = "isActive"
++          L12_3 = tostring
++          L13_3 = A0_3.icon
++          if L13_3 then
++            L13_3 = A0_3.icon
++            L13_3 = L13_3.indi
++            if L13_3 then
++              L13_3 = A0_3.icon
++              L13_3 = L13_3.indi
++              L14_3 = L13_3
++              L13_3 = L13_3.isActive
++              L13_3 = L13_3(L14_3)
++            end
++          end
++          L12_3, L13_3, L14_3, L15_3 = L12_3(L13_3)
++          L6_3(L7_3, L8_3, L9_3, L10_3, L11_3, L12_3, L13_3, L14_3, L15_3)
++          L6_3 = A0_3.icon
++          L7_3 = L6_3 or L7_3
++          if L6_3 then
++            L7_3 = A0_3.event
++            L7_3 = nil ~= L7_3
++          end
++          L8_3 = up1_5
++          L9_3 = "STELEDBG begin event"
++          L10_3 = "isHoldUp"
++          L11_3 = tostring
++          L12_3 = L7_3
++          L11_3 = L11_3(L12_3)
++          L12_3 = "isHitUp"
++          L13_3 = tostring
++          L14_3 = L6_3 or L14_3
++          if L6_3 then
++            L14_3 = A0_3.event
++            L15_3 = L6_3.hitUp
++            L14_3 = L14_3 == L15_3
++          end
++          L13_3 = L13_3(L14_3)
++          L14_3 = "dist"
++          L15_3 = L5_3
++          L8_3(L9_3, L10_3, L11_3, L12_3, L13_3, L14_3, L15_3)
++          L8_3 = 0.05
++          if L5_3 > L8_3 then
++            up2_0.steleAimed = L7_3
++            if L7_3 then
++              L8_3 = 7
++              if L8_3 then
++                goto lbl_128
++              end
++            end
++            L8_3 = 3.5
++            ::lbl_128::
++            up2_0.steleDist = L8_3
++            L8_3 = L3_3 / L5_3
++            up2_0.steleDirX = L8_3
++            L8_3 = L4_3 / L5_3
++            up2_0.steleDirZ = L8_3
++            L8_3 = L2_3.x
++            up2_0.steleBeginX = L8_3
++            L8_3 = L2_3.z
++            up2_0.steleBeginZ = L8_3
++          end
++        end
++      end
++    end
++    L2_3 = A0_3.base
++    L2_3 = L2_3.onBegin
++    L3_3 = A0_3
++    L2_3(L3_3)
++    L2_3 = up2_0
++    L3_3 = L2_3
++    L2_3 = L2_3.isRampage
++    L2_3 = L2_3(L3_3)
++    if L2_3 then
++      L2_3 = up2_0.skills
++      L2_3 = L2_3.trialTime1
++      L3_3 = L2_3
++      L2_3 = L2_3.clearCd
++      L2_3(L3_3)
++      L2_3 = up2_0
++      L3_3 = L2_3
++      L2_3 = L2_3.doAfter
++      
++      function L4_3(A0_4)
++        local L1_4, L2_4
++        L1_4 = A0_4.skills
++        L1_4 = L1_4.trialTime1
++        L2_4 = L1_4
++        L1_4 = L1_4.clearCd
++        L1_4(L2_4)
++      end
++      
++      L5_3 = 0.2
++      L2_3(L3_3, L4_3, L5_3)
++    end
++  end
++  
++  L11_2.onBegin = L12_2
++  L11_2 = L6_2.trialTime1
++  
++  function L12_2(A0_3)
++    local L1_3, L2_3, L3_3, L4_3
++    L1_3 = up2_0
++    L2_3 = L1_3
++    L1_3 = L1_3.isRampage
++    L1_3 = L1_3(L2_3)
++    A0_3.isEnhance = L1_3
++    if L1_3 then
++      L2_3 = get_npc_cd_charge
++      L3_3 = up2_0.npc
++      L4_3 = A0_3.skill
++      L4_3 = L4_3.id
++      L2_3 = L2_3(L3_3, L4_3)
++      L3_3 = A0_3.cost
++      L3_3 = L3_3.cd
++      if L2_3 < L3_3 then
++        L2_3 = A0_3.skill
++        L3_3 = L2_3
++        L2_3 = L2_3.clearCd
++        L2_3(L3_3)
++      end
++    end
++  end
++  
++  L11_2.updateEnhance = L12_2
++  L11_2 = L5_2.rampSk2
++  if L11_2 then
++    L11_2 = L5_2.rampSk2
++    
++    function L12_2(A0_3, ...)
++      local L1_3, L2_3, L3_3
++      L1_3 = up1_6
++      L1_3 = A0_3.base
++      L1_3 = L1_3.isReady
++      L2_3 = A0_3
++      L3_3 = ...
++      L1_3 = L1_3 >= 2 and L1_3
++      return L1_3
++    end
++    
++    L11_2.isReady = L12_2
++    L11_2 = L5_2.rampSk2
++    
++    function L12_2(A0_3)
++      local L1_3, L2_3, L3_3
++      L1_3 = up2_0.spBarStatus
++      L2_3 = false
++      L3_3 = 2
++      L1_3(L2_3, L3_3)
++      L1_3 = 0
++      up1_6 = L1_3
++      L1_3 = up2_0
++      L2_3 = L1_3
++      L1_3 = L1_3.ramp_spread
++      L1_3(L2_3)
++      L1_3 = A0_3.base
++      L1_3 = L1_3.onBegin
++      L2_3 = A0_3
++      L1_3(L2_3)
++    end
++    
++    L11_2.onBegin = L12_2
++  end
++  L11_2 = L6_2.rampSk2
++  if L11_2 then
++    L11_2 = L6_2.rampSk2
++    
++    function L12_2(A0_3)
++      local L1_3
++      L1_3 = up1_6
++      L1_3 = L1_3 >= 2
++      A0_3.isEnable = L1_3
++    end
++    
++    L11_2.updateEnable = L12_2
++  end
+   L11_2 = L5_2.chain
+   
+   function L12_2(A0_3)
+     local L1_3, L2_3, L3_3, L4_3, L5_3
++    L1_3 = up2_0.spBarStatus
++    L2_3 = true
++    L3_3 = 1
++    L1_3(L2_3, L3_3)
++    L1_3 = up1_6
++    L1_3 = L1_3 + 1
++    up1_6 = L1_3
++    L1_3 = up2_0
++    L2_3 = L1_3
++    L1_3 = L1_3.sk2_refresh_icon
++    L1_3(L2_3)
+     L1_3 = up2_0.btns
+     L1_3 = L1_3.atk
+     L2_3 = up2_0.icons
+@@ L12_2
+   
+   function L12_2(A0_3)
+     local L1_3, L2_3, L3_3, L4_3, L5_3
+-    L1_3 = up2_0.spBarStatus
++    L1_3 = up1_4
++    if nil ~= L1_3 then
++      up1_4.done = true
++    end
++    L1_3 = up2_1.spBarStatus
+     L2_3 = true
+     L3_3 = 1
+     L1_3(L2_3, L3_3)
+-    L1_3 = up1_1
++    L1_3 = up1_6
+     L1_3 = L1_3 + 1
+-    up1_1 = L1_3
+-    L1_3 = up1_1
+-    if 2 == L1_3 then
+-      L1_3 = up2_0.btns
+-      L1_3 = L1_3.sk2
+-      L2_3 = up2_0.icons
+-      L2_3 = L2_3.spreadCrime
+-      L4_3 = L1_3
+-      L3_3 = L1_3.setIcon
+-      L5_3 = L2_3
+-      L3_3(L4_3, L5_3)
+-    end
+-    L1_3 = up2_0.btns
++    up1_6 = L1_3
++    L1_3 = up2_1
++    L2_3 = L1_3
++    L1_3 = L1_3.sk2_refresh_icon
++    L1_3(L2_3)
++    L1_3 = up2_1.btns
+     L1_3 = L1_3.atk
+-    L2_3 = up2_0.icons
++    L2_3 = up2_1.icons
+     L2_3 = L2_3.atk
+     L4_3 = L1_3
+     L3_3 = L1_3.setIcon
+@@ L12_2
+   
+   function L12_2(A0_3)
+     local L1_3, L2_3, L3_3
+-    L1_3 = up1_2
++    L1_3 = up1_7
+     if nil ~= L1_3 then
+       L1_3 = remove_missile
+-      L2_3 = up1_2
++      L2_3 = up1_7
+       L1_3(L2_3)
+     end
+     L1_3 = abort_magic_by_id
+     L2_3 = up2_2
+-    L3_3 = up1_4
++    L3_3 = up1_8
+     L1_3(L2_3, L3_3)
+     L1_3 = A0_3.base
+     L1_3 = L1_3.onBefTime
+@@ L12_2
+   L11_2 = L5_2.spreadCrime
+   
+   function L12_2(A0_3)
+-    local L1_3, L2_3, L3_3, L4_3, L5_3
++    local L1_3, L2_3, L3_3
+     L1_3 = up2_0.spBarStatus
+     L2_3 = false
+     L3_3 = 2
+     L1_3(L2_3, L3_3)
+     L1_3 = 0
+-    up1_1 = L1_3
+-    L1_3 = up2_0.btns
+-    L1_3 = L1_3.sk2
+-    L2_3 = up2_0.icons
+-    L2_3 = L2_3.trialTime2
+-    L4_3 = L1_3
+-    L3_3 = L1_3.setIcon
+-    L5_3 = L2_3
+-    L3_3(L4_3, L5_3)
+-    L3_3 = A0_3.base
+-    L3_3 = L3_3.onBegin
+-    L4_3 = A0_3
+-    L3_3(L4_3)
++    up1_6 = L1_3
++    L1_3 = up2_0
++    L2_3 = L1_3
++    L1_3 = L1_3.sk2_refresh_icon
++    L1_3(L2_3)
++    L1_3 = A0_3.base
++    L1_3 = L1_3.onBegin
++    L2_3 = A0_3
++    L1_3(L2_3)
+   end
+   
+   L11_2.onBegin = L12_2
+@@ L11_2
+     end
+   end
+   
+-  up1_5.spBarStatus = L11_2
++  up1_9.spBarStatus = L11_2
+ end
+ 
+-L1_1._init = L12_1
++L1_1._init = L34_1
++L34_1 = {}
++L35_1 = 10090631
++L34_1[L35_1] = true
++L35_1 = 1009063
++L34_1[L35_1] = true
++L35_1 = 10090632
++L34_1[L35_1] = true
++L1_1.sin_annihilation_magics = L34_1
+ 
+-function L12_1(A0_2, A1_2, A2_2)
++function L34_1(A0_2, A1_2, A2_2, A3_2, A4_2, A5_2, A6_2, A7_2, A8_2, A9_2)
++  local L10_2, L11_2, L12_2, L13_2, L14_2
++  L10_2 = A0_2.sin_absolver
++  if L10_2 then
++    L10_2 = up1_0.sin_annihilation_magics
++    L10_2 = L10_2[A2_2]
++    if L10_2 then
++      L10_2 = cast_magic
++      L11_2 = A0_2.npc
++      L12_2 = A0_2.npc
++      L13_2 = 10299702
++      L14_2 = 1
++      L10_2(L11_2, L12_2, L13_2, L14_2)
++    end
++  end
++end
++
++L1_1.before_damage_target = L34_1
++
++function L34_1(A0_2, A1_2, A2_2)
++  local L3_2, L4_2, L5_2, L6_2
++  L3_2 = A0_2.sin_absolver
++  if L3_2 then
++    L3_2 = up1_0.sin_annihilation_magics
++    L3_2 = L3_2[A2_2]
++    if L3_2 then
++      L3_2 = abort_magic_by_id
++      L4_2 = A0_2.npc
++      L5_2 = 10299702
++      L6_2 = 1
++      L3_2(L4_2, L5_2, L6_2)
++    end
++  end
++end
++
++L1_1.after_damage_target = L34_1
++
++function L34_1(A0_2, A1_2, A2_2)
+   local L3_2, L4_2, L5_2, L6_2, L7_2
+   L3_2 = up1_0
+   if A2_2 == L3_2 then
+@@ L12_1
+   end
+ end
+ 
+-L1_1.on_self_magic_begin = L12_1
++L1_1.on_self_magic_begin = L34_1
+ 
+-function L12_1(A0_2, A1_2, A2_2, A3_2)
++function L34_1(A0_2, A1_2, A2_2, A3_2)
+   local L4_2, L5_2, L6_2, L7_2, L8_2
+   L4_2 = A0_2.base
+   L4_2 = L4_2.on_magic_end
+@@ L12_1
+   end
+ end
+ 
+-L1_1.on_magic_end = L12_1
++L1_1.on_magic_end = L34_1
+ 
+-function L12_1(A0_2, A1_2)
++function L34_1(A0_2, A1_2)
+   local L2_2, L3_2, L4_2, L5_2
+   L2_2 = A0_2.base
+   L2_2 = L2_2.on_npc_born
+@@ L12_1
+   L2_2(L3_2)
+ end
+ 
+-L1_1.on_npc_born = L12_1
++L1_1.on_npc_born = L34_1
+ 
+-function L12_1(A0_2, A1_2)
++function L34_1(A0_2, A1_2)
+ end
+ 
+-L1_1.on_npc_removed = L12_1
++L1_1.on_npc_removed = L34_1
+ 
+-function L12_1(A0_2, A1_2, A2_2, A3_2, A4_2)
+-  local L5_2, L6_2, L7_2, L8_2, L9_2
++function L34_1(A0_2, A1_2, A2_2, A3_2, A4_2)
++  local L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2, L12_2
+   L5_2 = print
+   L6_2 = "missile.id = "
+   L7_2 = A3_2.Id
+   L5_2(L6_2, L7_2)
++  L5_2 = print
++  L6_2 = "JSDBG t"
++  L7_2 = tostring
++  L8_2 = get_npc_time
++  L9_2 = A0_2.npc
++  L8_2, L9_2, L10_2, L11_2, L12_2 = L8_2(L9_2)
++  L7_2 = L7_2(L8_2, L9_2, L10_2, L11_2, L12_2)
++  L8_2 = "self missile begin"
++  L9_2 = tostring
++  L10_2 = A3_2.Id
++  L9_2, L10_2, L11_2, L12_2 = L9_2(L10_2)
++  L5_2(L6_2, L7_2, L8_2, L9_2, L10_2, L11_2, L12_2)
+   L5_2 = A3_2.Id
+   L6_2 = up1_1
+   if L5_2 == L6_2 then
+-    up1_2 = A4_2
++    L5_2 = 1
++    L6_2 = up1_2
++    L6_2 = #L6_2
++    L7_2 = 1
++    for L8_2 = L5_2, L6_2, L7_2 do
++      L9_2 = up1_2
++      L9_2 = L9_2[L8_2]
++      L10_2 = L9_2.head
++      if nil == L10_2 then
++        L9_2.head = A4_2
++        L11_2 = A0_2
++        L10_2 = A0_2.chain_watch
++        L12_2 = L9_2
++        L10_2(L11_2, L12_2)
++        break
++      end
++    end
++    return
++  end
++  L5_2 = A3_2.Id
++  L6_2 = up1_3
++  if L5_2 == L6_2 then
++    L5_2 = up1_4
++    if nil ~= L5_2 then
++      L5_2 = up1_4.slash
++      if nil == L5_2 then
++        up1_4.slash = A4_2
++        L6_2 = A0_2
++        L5_2 = A0_2.chain_track
++        L7_2 = up1_4
++        L8_2 = A4_2
++        L5_2(L6_2, L7_2, L8_2)
++      end
++    end
++  end
++  L5_2 = A3_2.Id
++  L6_2 = up1_5
++  if L5_2 == L6_2 then
++    up1_6 = A4_2
+     L6_2 = A0_2
+     L5_2 = A0_2.stele_manager
+     L7_2 = 0
+@@ L12_1
+   end
+ end
+ 
+-L1_1.on_self_missile_begin_pos = L12_1
++L1_1.on_self_missile_begin_pos = L34_1
+ 
+-function L12_1(A0_2, A1_2, A2_2, A3_2, A4_2, A5_2)
++function L34_1(A0_2, A1_2, A2_2, A3_2, A4_2, A5_2)
+   local L6_2, L7_2, L8_2, L9_2, L10_2, L11_2, L12_2, L13_2, L14_2
+   L6_2 = A3_2.Id
+   L7_2 = up1_0
+@@ L12_1
+       L14_2 = A4_2.v_target
+       L13_2, L14_2 = L13_2(L14_2)
+       L8_2(L9_2, L10_2, L11_2, L12_2, L13_2, L14_2)
++      L8_2 = abort_magic_by_id
++      L9_2 = A4_2.v_target
++      L10_2 = up1_3
++      L8_2(L9_2, L10_2)
+     end
+   end
+ end
+ 
+-L1_1.on_self_missile_end_pos = L12_1
++L1_1.on_self_missile_end_pos = L34_1
+ 
+-function L12_1(A0_2)
++function L34_1(A0_2)
+   local L1_2, L2_2, L3_2, L4_2, L5_2
+   L1_2 = check_magic
+   L2_2 = A0_2.npc
+@@ L12_1
+   ::lbl_43::
+ end
+ 
+-L1_1.chain_dashTry = L12_1
++L1_1.chain_dashTry = L34_1
+ 
+-function L12_1(A0_2, A1_2, A2_2, A3_2)
++function L34_1(A0_2)
++  local L1_2, L2_2, L3_2
++  L1_2 = A0_2.btns
++  L1_2 = L1_2.atk
++  L2_2 = L1_2
++  L1_2 = L1_2.setIcon
++  L3_2 = A0_2.icons
++  L3_2 = L3_2.justiceSword
++  L1_2(L2_2, L3_2)
++end
++
++L1_1.chain_dashTry = L34_1
++
++function L34_1(A0_2, A1_2)
++  local L2_2, L3_2, L4_2, L5_2, L6_2
++  L2_2 = A1_2.was_dash
++  L3_2 = get_npc_time
++  L4_2 = A0_2.npc
++  L3_2 = L3_2(L4_2)
++  
++  function L4_2(A0_3)
++    local L1_3, L2_3, L3_3, L4_3, L5_3, L6_3, L7_3, L8_3
++    L1_3 = up1_1
++    if nil ~= L1_3 then
++      L1_3 = up1_1.done
++      if L1_3 then
++        return
++      end
++    end
++    L1_3 = check_magic
++    L2_3 = A0_3.npc
++    L3_3 = up1_2
++    L1_3 = L1_3(L2_3, L3_3)
++    if not L1_3 then
++      L1_3 = check_magic
++      L2_3 = A0_3.npc
++      L3_3 = up1_3
++      L1_3 = L1_3(L2_3, L3_3)
++    end
++    if L1_3 then
++      L2_3 = up2_4
++      if not L2_3 then
++        L2_3 = up1_4
++        L3_3 = "JSDBG t"
++        L4_3 = tostring
++        L5_3 = get_npc_time
++        L6_3 = A0_3.npc
++        L5_3, L6_3, L7_3, L8_3 = L5_3(L6_3)
++        L4_3 = L4_3(L5_3, L6_3, L7_3, L8_3)
++        L5_3 = "late dodge counted, after arrival"
++        L6_3 = tostring
++        L7_3 = get_npc_time
++        L8_3 = A0_3.npc
++        L7_3 = L7_3(L8_3)
++        L8_3 = up2_6
++        L7_3 = L7_3 - L8_3
++        L6_3, L7_3, L8_3 = L6_3(L7_3)
++        L2_3(L3_3, L4_3, L5_3, L6_3, L7_3, L8_3)
++        L2_3 = A0_3.skActs
++        L2_3 = L2_3.chain
++        L3_3 = L2_3
++        L2_3 = L2_3.try
++        L2_3(L3_3)
++        return
++      end
++    end
++    up2_4 = L1_3
++    L2_3 = get_npc_time
++    L3_3 = A0_3.npc
++    L2_3 = L2_3(L3_3)
++    L3_3 = up2_6
++    L2_3 = L2_3 - L3_3
++    L3_3 = up1_5
++    if L2_3 < L3_3 then
++      L3_3 = A0_3
++      L2_3 = A0_3.doAfter
++      L4_3 = up2_8
++      L5_3 = up1_6
++      L2_3(L3_3, L4_3, L5_3)
++    end
++  end
++  
++  L5_2 = L4_2
++  L6_2 = A0_2
++  L5_2(L6_2)
++end
++
++L1_1.chain_late_dodge = L34_1
++
++function L34_1(A0_2, A1_2)
++  local L2_2, L3_2, L4_2, L5_2, L6_2, L7_2
++  L2_2 = A1_2.closed
++  if L2_2 then
++    return
++  end
++  A1_2.closed = true
++  L2_2 = up1_0
++  L3_2 = "JSDBG t"
++  L4_2 = tostring
++  L5_2 = get_npc_time
++  L6_2 = A0_2.npc
++  L5_2, L6_2, L7_2 = L5_2(L6_2)
++  L4_2 = L4_2(L5_2, L6_2, L7_2)
++  L5_2 = "parry window closed, done"
++  L6_2 = tostring
++  L7_2 = A1_2.done
++  L6_2, L7_2 = L6_2(L7_2)
++  L2_2(L3_2, L4_2, L5_2, L6_2, L7_2)
++  L2_2 = A1_2.done
++  if not L2_2 then
++    A1_2.done = true
++    L3_2 = A0_2
++    L2_2 = A0_2.chain_mistime
++    L2_2(L3_2)
++  end
++  L2_2 = up1_2
++  if nil ~= L2_2 then
++    L2_2 = up1_2.v_target
++    L3_2 = A1_2.target
++    if L2_2 == L3_2 then
++      L2_2 = pcall
++      L3_2 = remove_missile
++      L4_2 = up1_2
++      L2_2(L3_2, L4_2)
++    end
++  end
++end
++
++L1_1.chain_close = L34_1
++
++function L34_1(A0_2, A1_2, A2_2)
++  local L3_2, L4_2, L5_2, L6_2, L7_2, L8_2, L9_2, L10_2
++  L3_2 = get_npc_time
++  L4_2 = A0_2.npc
++  L3_2 = L3_2(L4_2)
++  L4_2 = nil
++  L5_2 = nil
++  L6_2 = nil
++  L7_2 = nil
++  
++  function L8_2(A0_3)
++    local L1_3, L2_3, L3_3, L4_3, L5_3, L6_3, L7_3, L8_3, L9_3, L10_3, L11_3, L12_3, L13_3, L14_3, L15_3, L16_3, L17_3, L18_3, L19_3, L20_3
++    L1_3 = up2_0.closed
++    if L1_3 then
++      return
++    end
++    L1_3 = get_npc_time
++    L2_3 = A0_3.npc
++    L1_3 = L1_3(L2_3)
++    L2_3 = pcall
++    L3_3 = get_missile_pos
++    L4_3 = up2_2
++    L2_3, L3_3 = L2_3(L3_3, L4_3)
++    if not L2_3 or nil == L3_3 then
++      up2_0.opened = true
++      L4_3 = up1_1
++      L5_3 = "JSDBG t"
++      L6_3 = tostring
++      L7_3 = L1_3
++      L6_3 = L6_3(L7_3)
++      L7_3 = "slash gone before passing, age"
++      L8_3 = tostring
++      L9_3 = up2_4
++      L9_3 = L1_3 - L9_3
++      L8_3, L9_3, L10_3, L11_3, L12_3, L13_3, L14_3, L15_3, L16_3, L17_3, L18_3, L19_3, L20_3 = L8_3(L9_3)
++      L4_3(L5_3, L6_3, L7_3, L8_3, L9_3, L10_3, L11_3, L12_3, L13_3, L14_3, L15_3, L16_3, L17_3, L18_3, L19_3, L20_3)
++      L5_3 = A0_3
++      L4_3 = A0_3.doAfter
++      
++      function L6_3(A0_4)
++        local L1_4, L2_4, L3_4
++        L2_4 = A0_4
++        L1_4 = A0_4.chain_close
++        L3_4 = up2_0
++        L1_4(L2_4, L3_4)
++      end
++      
++      L7_3 = up1_2
++      L4_3(L5_3, L6_3, L7_3)
++      return
++    end
++    L4_3 = get_npc_pos
++    L5_3 = A0_3.npc
++    L4_3 = L4_3(L5_3)
++    L5_3 = up2_6
++    if nil ~= L5_3 then
++      L5_3 = up2_6
++      if L1_3 > L5_3 then
++        L5_3 = up2_6
++        L5_3 = L1_3 - L5_3
++        L6_3 = L3_3.x
++        L7_3 = up2_7
++        L6_3 = L6_3 - L7_3
++        L6_3 = L6_3 / L5_3
++        L7_3 = L3_3.z
++        L8_3 = up2_8
++        L7_3 = L7_3 - L8_3
++        L7_3 = L7_3 / L5_3
++        L8_3 = math
++        L8_3 = L8_3.sqrt
++        L9_3 = L6_3 * L6_3
++        L10_3 = L7_3 * L7_3
++        L9_3 = L9_3 + L10_3
++        L8_3 = L8_3(L9_3)
++        L9_3 = 0.5
++        if L8_3 > L9_3 then
++          L9_3 = L4_3.x
++          L10_3 = L3_3.x
++          L9_3 = L9_3 - L10_3
++          L9_3 = L9_3 * L6_3
++          L9_3 = L9_3 / L8_3
++          L10_3 = L4_3.z
++          L11_3 = L3_3.z
++          L10_3 = L10_3 - L11_3
++          L10_3 = L10_3 * L7_3
++          L10_3 = L10_3 / L8_3
++          L9_3 = L9_3 + L10_3
++          L10_3 = up1_3
++          L9_3 = L9_3 - L10_3
++          if L9_3 <= 0 then
++            L10_3 = L1_3
++            L11_3 = up2_10
++            if nil ~= L11_3 then
++              L11_3 = up2_10
++              if L9_3 < L11_3 then
++                L11_3 = up2_6
++                L12_3 = up2_10
++                L12_3 = L5_3 * L12_3
++                L13_3 = up2_10
++                L13_3 = L13_3 - L9_3
++                L12_3 = L12_3 / L13_3
++                L10_3 = L11_3 + L12_3
++              end
++            end
++            up2_0.opened = true
++            L11_3 = up1_1
++            L12_3 = "JSDBG t"
++            L13_3 = tostring
++            L14_3 = L1_3
++            L13_3 = L13_3(L14_3)
++            L14_3 = "slash tip passed the hero at"
++            L15_3 = tostring
++            L16_3 = L10_3
++            L15_3 = L15_3(L16_3)
++            L16_3 = "age"
++            L17_3 = tostring
++            L18_3 = up2_4
++            L18_3 = L10_3 - L18_3
++            L17_3, L18_3, L19_3, L20_3 = L17_3(L18_3)
++            L11_3(L12_3, L13_3, L14_3, L15_3, L16_3, L17_3, L18_3, L19_3, L20_3)
++            L12_3 = A0_3
++            L11_3 = A0_3.doAfter
++            
++            function L13_3(A0_4)
++              local L1_4, L2_4, L3_4
++              L2_4 = A0_4
++              L1_4 = A0_4.chain_close
++              L3_4 = up2_0
++              L1_4(L2_4, L3_4)
++            end
++            
++            L14_3 = math
++            L14_3 = L14_3.max
++            L15_3 = 0
++            L16_3 = up1_2
++            L16_3 = L10_3 + L16_3
++            L16_3 = L16_3 - L1_3
++            L14_3, L15_3, L16_3, L17_3, L18_3, L19_3, L20_3 = L14_3(L15_3, L16_3)
++            L11_3(L12_3, L13_3, L14_3, L15_3, L16_3, L17_3, L18_3, L19_3, L20_3)
++            return
++          end
++          L10_3 = math
++          L10_3 = L10_3.sqrt
++          L11_3 = L8_3 * L8_3
++          L12_3 = up1_4
++          L12_3 = 2 * L12_3
++          L12_3 = L12_3 * L9_3
++          L11_3 = L11_3 + L12_3
++          L10_3 = L10_3(L11_3)
++          L10_3 = L10_3 - L8_3
++          L11_3 = up1_4
++          L10_3 = L10_3 / L11_3
++          L11_3 = up1_5
++          L11_3 = L10_3 <= L11_3
++          L12_3 = up2_0.opened
++          if L11_3 ~= L12_3 then
++            L12_3 = up1_1
++            L13_3 = "JSDBG t"
++            L14_3 = tostring
++            L15_3 = L1_3
++            L14_3 = L14_3(L15_3)
++            if L11_3 then
++              L15_3 = "parry window OPEN"
++              if L15_3 then
++                goto lbl_177
++              end
++            end
++            L15_3 = "parry window PAUSED"
++            ::lbl_177::
++            L16_3 = "age"
++            L17_3 = tostring
++            L18_3 = up2_4
++            L18_3 = L1_3 - L18_3
++            L17_3 = L17_3(L18_3)
++            L18_3 = "eta"
++            L19_3 = tostring
++            L20_3 = L10_3
++            L19_3, L20_3 = L19_3(L20_3)
++            L12_3(L13_3, L14_3, L15_3, L16_3, L17_3, L18_3, L19_3, L20_3)
++          end
++          up2_0.opened = L11_3
++          up2_10 = L9_3
++        end
++      end
++    end
++    up2_6 = L1_3
++    L5_3 = L3_3.x
++    up2_7 = L5_3
++    L5_3 = L3_3.z
++    up2_8 = L5_3
++    L5_3 = up2_4
++    L5_3 = L1_3 - L5_3
++    L6_3 = up1_6
++    if L5_3 > L6_3 then
++      L6_3 = A0_3
++      L5_3 = A0_3.chain_close
++      L7_3 = up2_0
++      L5_3(L6_3, L7_3)
++      return
++    end
++    L6_3 = A0_3
++    L5_3 = A0_3.doAfter
++    L7_3 = up2_14
++    L8_3 = up1_7
++    L5_3(L6_3, L7_3, L8_3)
++  end
++  
++  L9_2 = L8_2
++  L10_2 = A0_2
++  L9_2(L10_2)
++end
++
++L1_1.chain_track = L34_1
++
++function L34_1(A0_2)
++  local L1_2, L2_2, L3_2, L4_2
++  L1_2 = A0_2.skActs
++  L1_2 = L1_2.chainStun
++  L2_2 = L1_2
++  L1_2 = L1_2.try
++  L1_2(L2_2)
++  L2_2 = A0_2
++  L1_2 = A0_2.doAfter
++  
++  function L3_2(A0_3)
++    local L1_3, L2_3
++    L1_3 = A0_3.inputor
++    L2_3 = L1_3
++    L1_3 = L1_3.clear
++    L1_3(L2_3)
++  end
++  
++  L4_2 = 0.02
++  L1_2(L2_2, L3_2, L4_2)
++end
++
++L1_1.chain_mistime = L34_1
++
++function L34_1(A0_2)
++  local L1_2, L2_2, L3_2, L4_2, L5_2
++  L1_2 = A0_2.icons
++  L2_2 = L1_2.trialTime2
++  L4_2 = A0_2
++  L3_2 = A0_2.isRampage
++  L3_2 = L3_2(L4_2)
++  if L3_2 then
++    L3_2 = L1_2.rampSk2
++    if L3_2 then
++      L2_2 = L1_2.rampSk2
++  end
++  else
++    L3_2 = up1_0
++    if L3_2 >= 2 then
++      L2_2 = L1_2.spreadCrime
++    end
++  end
++  L3_2 = A0_2.btns
++  L3_2 = L3_2.sk2
++  L4_2 = L3_2
++  L3_2 = L3_2.setIcon
++  L5_2 = L2_2
++  L3_2(L4_2, L5_2)
++end
++
++L1_1.sk2_refresh_icon = L34_1
++
++function L34_1(A0_2, A1_2)
++  local L2_2, L3_2, L4_2
++  L2_2 = up1_0
++  L3_2 = "RAMPDBG rampage start, stage"
++  L4_2 = A1_2
++  L2_2(L3_2, L4_2)
++  L3_2 = A0_2
++  L2_2 = A0_2.sk2_refresh_icon
++  L2_2(L3_2)
++end
++
++L1_1.onRampageStart = L34_1
++
++function L34_1(A0_2, A1_2)
++  local L2_2, L3_2, L4_2
++  L2_2 = up1_0
++  L3_2 = "RAMPDBG rampage end, stage"
++  L4_2 = A1_2
++  L2_2(L3_2, L4_2)
++  L3_2 = A0_2
++  L2_2 = A0_2.sk2_refresh_icon
++  L2_2(L3_2)
++end
++
++L1_1.onRampageEnd = L34_1
++
++function L34_1(A0_2, A1_2)
++  local L2_2, L3_2, L4_2, L5_2
++  L2_2 = up1_0
++  L2_2[A1_2] = true
++  L2_2 = up1_1
++  L3_2 = "RAMPDBG stele born in rampage: expires in 1 s"
++  L2_2(L3_2)
++  L3_2 = A0_2
++  L2_2 = A0_2.doAfter
++  
++  function L4_2(A0_3)
++    local L1_3, L2_3, L3_3
++    L2_3 = up2_1
++    L1_3 = up1_0
++    L1_3 = L1_3[L2_3]
++    if L1_3 then
++      L1_3 = Util
++      L1_3 = L1_3.is_destroy
++      L2_3 = up2_1
++      L1_3 = L1_3(L2_3)
++      if not L1_3 then
++        L1_3 = abort_magic_by_id
++        L2_3 = up2_1
++        L3_3 = up1_3
++        L1_3(L2_3, L3_3)
++      end
++    end
++  end
++  
++  L5_2 = 1
++  L2_2(L3_2, L4_2, L5_2)
++end
++
++L1_1.ramp_stele = L34_1
++
++function L34_1(A0_2)
++  local L1_2, L2_2, L3_2, L4_2, L5_2
++  L1_2 = A0_2.target
++  if nil ~= L1_2 then
++    L2_2 = Util
++    L2_2 = L2_2.is_destroy
++    L3_2 = L1_2
++    L2_2 = L2_2(L3_2)
++    if not L2_2 then
++      L2_2 = check_npc_die
++      if not L2_2 then
++        goto lbl_30
++      end
++      L2_2 = check_npc_die
++      L3_2 = L1_2
++      L2_2 = L2_2(L3_2)
++      if not L2_2 then
++        goto lbl_30
++      end
++    end
++  end
++  L2_2 = pcall
++  L3_2 = A0_2.searchTarget
++  L4_2 = A0_2
++  L5_2 = A0_2.skActs
++  L5_2 = L5_2.rampSk2
++  L5_2 = L5_2.search
++  L2_2, L3_2, L4_2 = L2_2(L3_2, L4_2, L5_2)
++  L1_2 = L4_2 or L1_2
++  if not L2_2 or not L4_2 then
++    L1_2 = nil
++  end
++  ::lbl_30::
++  if nil ~= L1_2 then
++    L2_2 = Util
++    L2_2 = L2_2.is_destroy
++    L3_2 = L1_2
++    L2_2 = L2_2(L3_2)
++    if L2_2 then
++      L1_2 = nil
++    end
++  end
++  return L1_2
++end
++
++L1_1.ramp_target = L34_1
++
++function L34_1(A0_2)
++  local L1_2, L2_2, L3_2, L4_2, L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2, L12_2
++  L1_2 = get_npc_pos
++  L2_2 = A0_2.npc
++  L1_2 = L1_2(L2_2)
++  L2_2 = get_npc_offset_position
++  L3_2 = A0_2.npc
++  L4_2 = nil
++  L5_2 = 0
++  L6_2 = 5
++  L2_2 = L2_2(L3_2, L4_2, L5_2, L6_2)
++  L3_2 = 0
++  L4_2 = pcall
++  
++  function L5_2()
++    local L0_3, L1_3, L2_3
++    L0_3 = up2_1.npc
++    L0_3 = L0_3.skill_mgr
++    L1_3 = L0_3
++    L0_3 = L0_3.get_skill
++    L2_3 = 100102931
++    L0_3 = L0_3(L1_3, L2_3)
++    L0_3 = L0_3.v_level
++    if not L0_3 then
++      L0_3 = 0
++    end
++    up2_0 = L0_3
++  end
++  
++  L4_2(L5_2)
++  L4_2 = up1_1
++  L5_2 = "RAMPDBG skill 2 in rampage: Spread Crime hits from"
++  L6_2 = L1_2.x
++  L7_2 = L1_2.z
++  L8_2 = "towards"
++  L9_2 = L2_2.x
++  L10_2 = L2_2.z
++  L4_2(L5_2, L6_2, L7_2, L8_2, L9_2, L10_2)
++  L4_2 = 1
++  L5_2 = up1_2
++  L5_2 = #L5_2
++  L6_2 = 1
++  for L7_2 = L4_2, L5_2, L6_2 do
++    L8_2 = up1_2
++    L8_2 = L8_2[L7_2]
++    L10_2 = A0_2
++    L9_2 = A0_2.doAfter
++    
++    function L11_2(A0_3)
++      local L1_3, L2_3, L3_3, L4_3, L5_3, L6_3, L7_3, L8_3, L9_3, L10_3, L11_3, L12_3, L13_3, L14_3, L15_3, L16_3, L17_3
++      L1_3 = up2_0.x
++      L2_3 = up2_0.z
++      L3_3 = up2_1.x
++      L4_3 = up2_1.z
++      L5_3 = up2_2
++      L5_3 = L5_3[4]
++      if not L5_3 then
++        L6_3 = A0_3
++        L5_3 = A0_3.ramp_target
++        L5_3 = L5_3(L6_3)
++        if L5_3 then
++          L6_3 = get_npc_pos
++          L7_3 = L5_3
++          L6_3 = L6_3(L7_3)
++          L7_3 = get_npc_pos
++          L8_3 = A0_3.npc
++          L7_3 = L7_3(L8_3)
++          L8_3 = L6_3.x
++          L9_3 = L7_3.x
++          L8_3 = L8_3 - L9_3
++          L9_3 = L6_3.z
++          L10_3 = L7_3.z
++          L9_3 = L9_3 - L10_3
++          L10_3 = math
++          L10_3 = L10_3.sqrt
++          L11_3 = L8_3 * L8_3
++          L12_3 = L9_3 * L9_3
++          L11_3 = L11_3 + L12_3
++          L10_3 = L10_3(L11_3)
++          L11_3 = 0.1
++          if L10_3 < L11_3 then
++            L11_3 = get_npc_offset_position
++            L12_3 = A0_3.npc
++            L13_3 = nil
++            L14_3 = 0
++            L15_3 = 1
++            L11_3 = L11_3(L12_3, L13_3, L14_3, L15_3)
++            L12_3 = L11_3.x
++            L13_3 = L7_3.x
++            L8_3 = L12_3 - L13_3
++            L12_3 = L11_3.z
++            L13_3 = L7_3.z
++            L9_3 = L12_3 - L13_3
++            L12_3 = math
++            L12_3 = L12_3.sqrt
++            L13_3 = L8_3 * L8_3
++            L14_3 = L9_3 * L9_3
++            L13_3 = L13_3 + L14_3
++            L12_3 = L12_3(L13_3)
++            L10_3 = L12_3
++          end
++          L11_3 = 0.001
++          if L10_3 > L11_3 then
++            L8_3 = L8_3 / L10_3
++            L9_3 = L9_3 / L10_3
++            L11_3 = L6_3.x
++            L12_3 = up2_2
++            L12_3 = L12_3[3]
++            L12_3 = L8_3 * L12_3
++            L1_3 = L11_3 - L12_3
++            L11_3 = L6_3.z
++            L12_3 = up2_2
++            L12_3 = L12_3[3]
++            L12_3 = L9_3 * L12_3
++            L2_3 = L11_3 - L12_3
++            L11_3 = L6_3.x
++            L12_3 = L8_3 * 5
++            L3_3 = L11_3 + L12_3
++            L11_3 = L6_3.z
++            L12_3 = L9_3 * 5
++            L4_3 = L11_3 + L12_3
++          end
++        end
++      end
++      L5_3 = cast_missile3
++      L6_3 = A0_3.npc
++      L7_3 = nil
++      L8_3 = nil
++      L9_3 = nil
++      L10_3 = up2_2
++      L10_3 = L10_3[2]
++      L11_3 = up2_4
++      L12_3 = L3_3
++      L13_3 = L4_3
++      L14_3 = nil
++      L15_3 = nil
++      L16_3 = L1_3
++      L17_3 = L2_3
++      L5_3(L6_3, L7_3, L8_3, L9_3, L10_3, L11_3, L12_3, L13_3, L14_3, L15_3, L16_3, L17_3)
++    end
++    
++    L12_2 = L8_2[1]
++    L9_2(L10_2, L11_2, L12_2)
++  end
++end
++
++L1_1.ramp_spread = L34_1
++
++function L34_1(A0_2, A1_2, A2_2, A3_2)
+   local L4_2, L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2, L12_2, L13_2, L14_2
+   if 0 == A1_2 then
+     if nil ~= A2_2 and nil == A3_2 then
+@@ L12_1
+           L8_2 = L8_2[L7_2]
+           L8_2[1] = A2_2
+           L9_2 = A0_2
+-          L8_2 = A0_2.chain_bind
+-          L10_2 = A2_2
+-          L11_2 = 1.5
+-          L8_2(L9_2, L10_2, L11_2)
++          L8_2 = A0_2.isRampage
++          L8_2 = L8_2(L9_2)
++          if L8_2 then
++            L9_2 = A0_2
++            L8_2 = A0_2.ramp_stele
++            L10_2 = A2_2
++            L8_2(L9_2, L10_2)
++          else
++            L9_2 = A0_2
++            L8_2 = A0_2.chain_bind
++            L10_2 = A2_2
++            L11_2 = 1.5
++            L8_2(L9_2, L10_2, L11_2)
++          end
+           L8_2 = up1_0
+           L8_2 = L8_2 + 1
+           up1_0 = L8_2
+@@ L12_1
+         L9_2 = A0_2.npc
+         L10_2 = 1029004
+         L8_2(L9_2, L10_2)
++        L8_2 = up1_2
++        L8_2 = L8_2[A2_2]
++        if L8_2 then
++          L8_2 = up1_2
++          L8_2[A2_2] = nil
++          L8_2 = A0_2.spBarStatus
++          L9_2 = true
++          L10_2 = 1
++          L8_2(L9_2, L10_2)
++          L8_2 = up1_3
++          L8_2 = L8_2 + 1
++          up1_3 = L8_2
++          L9_2 = A0_2
++          L8_2 = A0_2.sk2_refresh_icon
++          L8_2(L9_2)
++          L8_2 = up1_4
++          L9_2 = "RAMPDBG stele expired in rampage: gauge +1, coreSkill_num"
++          L10_2 = up1_3
++          L8_2(L9_2, L10_2)
++        end
+         break
+       end
+     end
+@@ L12_1
+   end
+ end
+ 
+-L1_1.stele_manager = L12_1
++L1_1.stele_manager = L34_1
+ 
+-function L12_1(A0_2, A1_2, A2_2, A3_2)
++function L34_1(A0_2, A1_2, A2_2, A3_2)
+   local L4_2, L5_2, L6_2, L7_2, L8_2
+   L4_2 = up1_0
+   if L4_2 >= 2 then
+@@ L4_2
+   end
+   if 1 == A3_2 then
+     function L4_2()
+-      local L0_3, L1_3, L2_3, L3_3, L4_3, L5_3, L6_3, L7_3, L8_3, L9_3, L10_3, L11_3
++      local L0_3, L1_3, L2_3, L3_3, L4_3, L5_3, L6_3, L7_3, L8_3, L9_3, L10_3, L11_3, L12_3, L13_3, L14_3, L15_3
+       
+       L0_3 = get_npc_pos
+       L1_3 = up2_1.npc
+@@ L4_2
+       L2_3 = up2_1.npc
+       L3_3 = nil
+       L4_3 = 0
+-      L5_3 = 1
++      L5_3 = 1.5
+       L1_3 = L1_3(L2_3, L3_3, L4_3, L5_3)
++      L2_3 = up2_1.steleDirX
++      if L2_3 then
++        L2_3 = up2_1.steleDist
++        L2_3 = 2 + L2_3
++        L3_3 = {}
++        L4_3 = up2_1.steleBeginX
++        L5_3 = up2_1.steleDirX
++        L5_3 = L5_3 * L2_3
++        L4_3 = L4_3 + L5_3
++        L3_3.x = L4_3
++        L4_3 = L0_3.y
++        if not L4_3 then
++          L4_3 = 0
++        end
++        L3_3.y = L4_3
++        L4_3 = up2_1.steleBeginZ
++        L5_3 = up2_1.steleDirZ
++        L5_3 = L5_3 * L2_3
++        L4_3 = L4_3 + L5_3
++        L3_3.z = L4_3
++        L1_3 = L3_3
++      end
++      L2_3 = up1_2
++      L3_3 = "STELEDBG final hero"
++      L4_3 = L0_3.x
++      L5_3 = L0_3.z
++      L6_3 = "->"
++      L7_3 = L1_3.x
++      L8_3 = L1_3.z
++      L9_3 = "aimed"
++      L10_3 = tostring
++      L11_3 = up2_1.steleAimed
++      L10_3 = L10_3(L11_3)
++      L11_3 = "from start"
++      L12_3 = up2_1.steleBeginX
++      if L12_3 then
++        L12_3 = math
++        L12_3 = L12_3.sqrt
++        L13_3 = L1_3.x
++        L14_3 = up2_1.steleBeginX
++        L13_3 = L13_3 - L14_3
++        L13_3 = L13_3 ^ 2
++        L14_3 = L1_3.z
++        L15_3 = up2_1.steleBeginZ
++        L14_3 = L14_3 - L15_3
++        L14_3 = L14_3 ^ 2
++        L13_3 = L13_3 + L14_3
++        L12_3 = L12_3(L13_3)
++      end
++      L2_3(L3_3, L4_3, L5_3, L6_3, L7_3, L8_3, L9_3, L10_3, L11_3, L12_3)
+       L2_3 = get_position_offset_position
+       L3_3 = L0_3
+       L4_3 = L1_3
+@@ L4_2
+       L2_3 = L2_3(L3_3, L4_3, L5_3, L6_3)
+       L3_3 = add_npc2
+       L4_3 = 1
+-      L5_3 = up1_2
++      L5_3 = up1_3
+       L6_3 = L1_3.x
+       L7_3 = L1_3.z
+       L8_3 = L0_3.x
+@@ L4_2
+       L3_3 = L3_3(L4_3, L5_3, L6_3, L7_3)
+       L4_3 = add_npc2
+       L5_3 = 1
+-      L6_3 = up1_2
++      L6_3 = up1_3
+       L7_3 = L2_3.x
+       L8_3 = L2_3.z
+       L9_3 = L1_3.x
+@@ L4_2
+   end
+ end
+ 
+-L1_1.stele_born = L12_1
++L1_1.stele_born = L34_1
+ 
+-function L12_1(A0_2, A1_2, A2_2, A3_2, A4_2)
++function L34_1(A0_2, A1_2, A2_2, A3_2, A4_2)
+   local L5_2, L6_2, L7_2, L8_2, L9_2, L10_2
+   if not A2_2 then
+     A2_2 = 0
+@@ L6_2
+   up1_0 = L6_2
+   if 1 == A3_2 then
+     function L6_2()
+-      local L0_3, L1_3, L2_3, L3_3, L4_3, L5_3, L6_3, L7_3, L8_3, L9_3, L10_3, L11_3, L12_3, L13_3
++      local L0_3, L1_3, L2_3, L3_3, L4_3, L5_3
+       
+       L0_3 = get_npc_pos
+       L1_3 = up2_1.npc
+       L0_3 = L0_3(L1_3)
+-      L1_3 = cast_missile3
+-      L2_3 = up2_1.npc
+-      L3_3 = nil
+-      L4_3 = nil
+-      L5_3 = nil
+-      L6_3 = 10010294107
+-      L7_3 = 0
+-      L8_3 = L0_3.x
+-      L9_3 = L0_3.z
+-      L10_3 = nil
+-      L11_3 = nil
+-      L12_3 = up1_0.x
+-      L13_3 = up1_0.z
+-      L1_3(L2_3, L3_3, L4_3, L5_3, L6_3, L7_3, L8_3, L9_3, L10_3, L11_3, L12_3, L13_3)
+       L1_3 = up1_2
+       if 0 == L1_3 then
+         L1_3 = cast_magic
+@@ L6_2
+   end
+ end
+ 
+-L1_1.stele_explosion = L12_1
++L1_1.stele_explosion = L34_1
+ 
+-function L12_1(A0_2, A1_2, A2_2)
++function L34_1(A0_2, A1_2, A2_2)
+   local L3_2, L4_2, L5_2, L6_2, L7_2
+   
+   function L3_2(A0_3)
+-    local L1_3, L2_3, L3_3, L4_3, L5_3, L6_3, L7_3
+-    L1_3 = cast_missile3
+-    L2_3 = A0_3.npc
++    local L1_3, L2_3, L3_3, L4_3, L5_3, L6_3, L7_3, L8_3, L9_3, L10_3, L11_3, L12_3, L13_3, L14_3, L15_3
++    L1_3 = Util
++    L1_3 = L1_3.is_destroy
++    L2_3 = up2_1
++    L1_3 = L1_3(L2_3)
++    if L1_3 then
++      return
++    end
++    L1_3 = get_npc_pos
++    L2_3 = up2_1
++    L1_3 = L1_3(L2_3)
++    L2_3 = {}
+     L3_3 = up2_1
+-    L4_3 = nil
+-    L5_3 = nil
+-    L6_3 = up1_1
+-    L7_3 = 0
+-    L1_3(L2_3, L3_3, L4_3, L5_3, L6_3, L7_3)
+-    L1_3 = cast_magic
+-    L2_3 = A0_3.npc
+-    L3_3 = A0_3.npc
+-    L4_3 = 1029004
+-    L5_3 = 0
+-    L1_3(L2_3, L3_3, L4_3, L5_3)
+-    L2_3 = A0_3
+-    L1_3 = A0_3.chain_dashTry
+-    L1_3(L2_3)
++    L2_3.stele = L3_3
++    L2_3.elapsed = 0
++    L3_3 = {}
++    L2_3.links = L3_3
++    L3_3 = up1_1
++    L3_3 = #L3_3
++    L4_3 = L3_3 + 1
++    L3_3 = up1_1
++    L3_3[L4_3] = L2_3
++    L3_3 = cast_missile3
++    L4_3 = A0_3.npc
++    L5_3 = A0_3.npc
++    L6_3 = nil
++    L7_3 = nil
++    L8_3 = up1_2
++    L9_3 = 0
++    L10_3 = nil
++    L11_3 = nil
++    L12_3 = nil
++    L13_3 = nil
++    L14_3 = L1_3.x
++    L15_3 = L1_3.z
++    L3_3(L4_3, L5_3, L6_3, L7_3, L8_3, L9_3, L10_3, L11_3, L12_3, L13_3, L14_3, L15_3)
+   end
+   
+   L5_2 = A0_2
+@@ L3_2
+   L4_2(L5_2, L6_2, L7_2)
+ end
+ 
+-L1_1.chain_bind = L12_1
++L1_1.chain_bind = L34_1
++
++function L34_1(A0_2)
++  local L1_2, L2_2, L3_2, L4_2, L5_2, L6_2, L7_2
++  L1_2 = 1
++  L2_2 = up1_0
++  L2_2 = #L2_2
++  L3_2 = 1
++  for L4_2 = L1_2, L2_2, L3_2 do
++    L5_2 = up1_0
++    L5_2 = L5_2[L4_2]
++    if L5_2 == A0_2 then
++      L5_2 = table
++      L5_2 = L5_2.remove
++      L6_2 = up1_0
++      L7_2 = L4_2
++      L5_2(L6_2, L7_2)
++      return
++    end
++  end
++end
++
++L1_1.chain_forget = L34_1
++
++function L34_1(A0_2, A1_2)
++  local L2_2, L3_2, L4_2, L5_2, L6_2, L7_2, L8_2
++  A1_2.done = true
++  L2_2 = 1
++  L3_2 = A1_2.links
++  L3_2 = #L3_2
++  L4_2 = 1
++  for L5_2 = L2_2, L3_2, L4_2 do
++    L6_2 = pcall
++    L7_2 = remove_missile
++    L8_2 = A1_2.links
++    L8_2 = L8_2[L5_2]
++    L6_2(L7_2, L8_2)
++  end
++  L2_2 = A1_2.head
++  if nil ~= L2_2 then
++    L2_2 = pcall
++    L3_2 = remove_missile
++    L4_2 = A1_2.head
++    L2_2(L3_2, L4_2)
++  end
++  L2_2 = up1_1.chain_forget
++  L3_2 = A1_2
++  L2_2(L3_2)
++end
++
++L1_1.chain_cleanup = L34_1
++
++function L34_1(A0_2, A1_2)
++  local L2_2, L3_2, L4_2, L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2, L12_2, L13_2, L14_2, L15_2, L16_2, L17_2, L18_2
++  L2_2 = A1_2.stele
++  L4_2 = A0_2
++  L3_2 = A0_2.chain_cleanup
++  L5_2 = A1_2
++  L3_2(L4_2, L5_2)
++  L3_2 = cast_missile3
++  L4_2 = A0_2.npc
++  L5_2 = L2_2
++  L6_2 = nil
++  L7_2 = nil
++  L8_2 = up1_1
++  L9_2 = 0
++  L3_2(L4_2, L5_2, L6_2, L7_2, L8_2, L9_2)
++  L3_2 = get_npc_pos
++  L4_2 = L2_2
++  L3_2 = L3_2(L4_2)
++  L4_2 = get_npc_pos
++  L5_2 = A0_2.npc
++  L4_2 = L4_2(L5_2)
++  L5_2 = {}
++  L5_2.done = false
++  L5_2.opened = false
++  L5_2.closed = false
++  L5_2.target = L2_2
++  up1_2 = L5_2
++  L6_2 = cast_missile3
++  L7_2 = A0_2.npc
++  L8_2 = A0_2.npc
++  L9_2 = nil
++  L10_2 = nil
++  L11_2 = 10010294107
++  L12_2 = 0
++  L13_2 = L4_2.x
++  L14_2 = L4_2.z
++  L15_2 = nil
++  L16_2 = nil
++  L17_2 = L3_2.x
++  L18_2 = L3_2.z
++  L6_2(L7_2, L8_2, L9_2, L10_2, L11_2, L12_2, L13_2, L14_2, L15_2, L16_2, L17_2, L18_2)
++  L6_2 = L4_2.x
++  L7_2 = L3_2.x
++  L6_2 = L6_2 - L7_2
++  L7_2 = L4_2.z
++  L8_2 = L3_2.z
++  L7_2 = L7_2 - L8_2
++  L8_2 = math
++  L8_2 = L8_2.sqrt
++  L9_2 = L6_2 * L6_2
++  L10_2 = L7_2 * L7_2
++  L9_2 = L9_2 + L10_2
++  L8_2 = L8_2(L9_2)
++  L9_2 = math
++  L9_2 = L9_2.sqrt
++  L10_2 = up1_3
++  L11_2 = up1_3
++  L10_2 = L10_2 * L11_2
++  L11_2 = up1_4
++  L11_2 = 2 * L11_2
++  L11_2 = L11_2 * L8_2
++  L10_2 = L10_2 + L11_2
++  L9_2 = L9_2(L10_2)
++  L10_2 = up1_3
++  L9_2 = L9_2 - L10_2
++  L10_2 = up1_4
++  L9_2 = L9_2 / L10_2
++  L11_2 = A0_2
++  L10_2 = A0_2.doAfter
++  
++  function L12_2(A0_3)
++    local L1_3, L2_3, L3_3
++    L2_3 = A0_3
++    L1_3 = A0_3.chain_close
++    L3_3 = up2_0
++    L1_3(L2_3, L3_3)
++  end
++  
++  L13_2 = up1_5
++  L13_2 = L9_2 + L13_2
++  L13_2 = L13_2 + 1
++  L10_2(L11_2, L12_2, L13_2)
++  L10_2 = cast_magic
++  L11_2 = A0_2.npc
++  L12_2 = A0_2.npc
++  L13_2 = 1029004
++  L14_2 = 0
++  L10_2(L11_2, L12_2, L13_2, L14_2)
++  L10_2 = A1_2.dodged
++  if L10_2 then
++    L10_2 = A0_2.skActs
++    L10_2 = L10_2.chain
++    L11_2 = L10_2
++    L10_2 = L10_2.try
++    L10_2(L11_2)
++  else
++    L11_2 = A0_2
++    L10_2 = A0_2.chain_late_dodge
++    L12_2 = A1_2
++    L10_2(L11_2, L12_2)
++  end
++  L11_2 = A0_2
++  L10_2 = A0_2.chain_dashTry
++  L10_2(L11_2)
++end
++
++L1_1.chain_arrive = L34_1
++
++function L34_1(A0_2, A1_2)
++  local L2_2, L3_2, L4_2, L5_2, L6_2
++  
++  function L2_2(A0_3)
++    local L1_3, L2_3, L3_3, L4_3, L5_3, L6_3, L7_3, L8_3, L9_3, L10_3, L11_3, L12_3, L13_3, L14_3
++    L1_3 = up2_0.done
++    if L1_3 then
++      return
++    end
++    L1_3 = up2_0.elapsed
++    L2_3 = up1_0
++    L1_3 = L1_3 + L2_3
++    up2_0.elapsed = L1_3
++    L1_3 = pcall
++    L2_3 = get_missile_pos
++    L3_3 = up2_0.head
++    L1_3, L2_3 = L1_3(L2_3, L3_3)
++    L3_3 = Util
++    L3_3 = L3_3.is_destroy
++    L4_3 = up2_0.stele
++    L3_3 = L3_3(L4_3)
++    if not L3_3 and L1_3 and nil ~= L2_3 then
++      L3_3 = up2_0.elapsed
++      L4_3 = up1_2
++      if not (L3_3 > L4_3) then
++        goto lbl_42
++      end
++    end
++    L4_3 = A0_3
++    L3_3 = A0_3.chain_cleanup
++    L5_3 = up2_0
++    L3_3(L4_3, L5_3)
++    L3_3 = Util
++    L3_3 = L3_3.is_destroy
++    L4_3 = up2_0.stele
++    L3_3 = L3_3(L4_3)
++    if not L3_3 then
++      L3_3 = abort_magic_by_id
++      L4_3 = up2_0.stele
++      L5_3 = up1_3
++      L3_3(L4_3, L5_3)
++    end
++    do return end
++    ::lbl_42::
++    L3_3 = get_npc_pos
++    L4_3 = A0_3.npc
++    L3_3 = L3_3(L4_3)
++    L4_3 = L2_3.x
++    L5_3 = L3_3.x
++    L4_3 = L4_3 - L5_3
++    L5_3 = L2_3.z
++    L6_3 = L3_3.z
++    L5_3 = L5_3 - L6_3
++    L6_3 = check_magic
++    L7_3 = A0_3.npc
++    L8_3 = up1_4
++    L6_3 = L6_3(L7_3, L8_3)
++    if not L6_3 then
++      L6_3 = check_magic
++      L7_3 = A0_3.npc
++      L8_3 = up1_5
++      L6_3 = L6_3(L7_3, L8_3)
++    end
++    if L6_3 then
++      L7_3 = up2_0.was_dash
++      if not L7_3 then
++        L7_3 = math
++        L7_3 = L7_3.sqrt
++        L8_3 = L4_3 * L4_3
++        L9_3 = L5_3 * L5_3
++        L8_3 = L8_3 + L9_3
++        L7_3 = L7_3(L8_3)
++        L8_3 = up1_6
++        L7_3 = L7_3 / L8_3
++        L8_3 = up1_7
++        if L7_3 <= L8_3 then
++          up2_0.dodged = true
++          L7_3 = up1_8
++          L8_3 = "JSDBG t"
++          L9_3 = tostring
++          L10_3 = get_npc_time
++          L11_3 = A0_3.npc
++          L10_3, L11_3, L12_3, L13_3, L14_3 = L10_3(L11_3)
++          L9_3 = L9_3(L10_3, L11_3, L12_3, L13_3, L14_3)
++          L10_3 = "dodge counted (dash started, head eta"
++          L11_3 = tostring
++          L12_3 = math
++          L12_3 = L12_3.sqrt
++          L13_3 = L4_3 * L4_3
++          L14_3 = L5_3 * L5_3
++          L13_3 = L13_3 + L14_3
++          L12_3 = L12_3(L13_3)
++          L13_3 = up1_6
++          L12_3 = L12_3 / L13_3
++          L11_3 = L11_3(L12_3)
++          L12_3 = ")"
++          L11_3 = L11_3 .. L12_3
++          L7_3(L8_3, L9_3, L10_3, L11_3)
++        end
++      end
++    end
++    up2_0.was_dash = L6_3
++    L7_3 = L4_3 * L4_3
++    L8_3 = L5_3 * L5_3
++    L7_3 = L7_3 + L8_3
++    L8_3 = up1_9
++    L9_3 = up1_9
++    L8_3 = L8_3 * L9_3
++    if L7_3 <= L8_3 then
++      L8_3 = A0_3
++      L7_3 = A0_3.chain_arrive
++      L9_3 = up2_0
++      L7_3(L8_3, L9_3)
++      return
++    end
++    L8_3 = A0_3
++    L7_3 = A0_3.doAfter
++    L9_3 = up2_11
++    L10_3 = up1_0
++    L7_3(L8_3, L9_3, L10_3)
++  end
++  
++  L4_2 = A0_2
++  L3_2 = A0_2.doAfter
++  L5_2 = L2_2
++  L6_2 = up1_0
++  L3_2(L4_2, L5_2, L6_2)
++end
++
++L1_1.chain_watch = L34_1
+ return L1_1
+ 

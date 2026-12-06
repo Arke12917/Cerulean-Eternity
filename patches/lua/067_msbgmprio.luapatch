@@ -1,0 +1,20 @@
+# Patch record #93: The BGM priority table lets Petteia's Deduction switch to the chapter-select music
+# Why: `sound_mgr` keeps `UI_BGM_PRIORITY = {storybgm_076 = 2, bgm_chapter_mainline = 1}` and the screen-BGM switch
+# returns early when the new track's priority is lower than the playing one's. The hub screens play `storybgm_076` (2),
+# so after luaconfig #31 (`ui_act_minesweeper` -> `bgm_chapter_mainline`, 1) the hub's track would keep playing when the
+# activity opens.
+# Fix: the early return is skipped for that one screen (`and cur_ui_name ~= "ui_act_minesweeper"`); the priority it sets
+# afterwards (1) still lets the hub's track return when the player leaves. Bytecode check: only the screen-BGM switch
+# function changed (+2 instructions) on all three roots.
+patch: 67
+title: The BGM priority table lets Petteia's Deduction switch to the chapter-select music [msbgmprio]
+chunk: manager/sound/sound_mgr.lua
+@@ M:switch_ui
+         self.v_ui_switch_priority = UI_BGM_SOUND_PRIORITY[cur_ui_name]
+       end
+       self.v_ui_bgm_priority = self.v_ui_bgm_priority or 0
+-      if UI_BGM_PRIORITY[cfg.SoundName] ~= nil and UI_BGM_PRIORITY[cfg.SoundName] < self.v_ui_bgm_priority then
++      if UI_BGM_PRIORITY[cfg.SoundName] ~= nil and UI_BGM_PRIORITY[cfg.SoundName] < self.v_ui_bgm_priority and "ui_act_minesweeper" ~= cur_ui_name then
+         return
+       end
+       self.v_ui_bgm_priority = UI_BGM_PRIORITY[cfg.SoundName] or 0

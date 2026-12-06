@@ -1,0 +1,52 @@
+# Patch record #104: Camera-puzzle HUD layout
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 78
+title: Camera-puzzle HUD layout [qview]
+chunk: uimodule/fight/fight_quantum_view.lua
+targets: global ios
+@@ ui:ui_on_show
+   if dirty then
+     self:set_data()
+   end
++  pcall(self.layout_below_list, self)
+   self:refresh()
+ end
+ 
++function ui:layout_below_list()
++  local list_rect = self.v_uicompents.StarCondition_rect
++  UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(list_rect)
++  local _, y = list_rect:GetAnchoredPositionA()
++  local _, height = list_rect:GetRectWH()
++  self.v_uicompents.QuantumCameraBtn_rect:SetAnchoredPositionY(y - height - 52)
++  local fight_ui = UIMgr:try_get_visible_ui(UIMgr.FIGHT_UI_NAME)
++  if fight_ui then
++    local tips_rect = fight_ui:get_panel("fight_tips").v_uicompents.TipsFight8_rect
++    self.v_tips_fight_8 = tips_rect
++    if not self.v_origin_pos_y then
++      _, self.v_origin_pos_y = tips_rect:GetAnchoredPositionA()
++    end
++    local view_rect = Util.get_rect_transform(nil, self.v_object)
++    local _, view_y = view_rect:GetAnchoredPositionA()
++    local new_y = self.v_uiobjects.StarCondition.activeSelf and view_y - height - 104 - 114 or view_y - 114
++    tips_rect:SetAnchoredPositionY(new_y)
++    local fight_tips = fight_ui:get_panel("fight_tips")
++    local unfold_rect = Util.get_rect_transform(nil, fight_tips.v_uiobjects.BtnUnfoldTips8.transform.parent.gameObject)
++    self.v_unfold_tip_rect = unfold_rect
++    local _, unfold_y = unfold_rect:GetAnchoredPositionA()
++    if not self.v_origin_unfold_y then
++      self.v_origin_unfold_y = unfold_y
++    end
++    unfold_rect:SetAnchoredPositionY(self.v_origin_unfold_y + new_y - self.v_origin_pos_y)
++  end
++end
++
+ function ui:ui_on_hide()
++  if self.v_tips_fight_8 and self.v_origin_pos_y then
++    pcall(self.v_tips_fight_8.SetAnchoredPositionY, self.v_tips_fight_8, self.v_origin_pos_y)
++  end
++  if self.v_unfold_tip_rect and self.v_origin_unfold_y then
++    pcall(self.v_unfold_tip_rect.SetAnchoredPositionY, self.v_unfold_tip_rect, self.v_origin_unfold_y)
++  end
+ end
+ 
+ function ui:ui_on_destroy()

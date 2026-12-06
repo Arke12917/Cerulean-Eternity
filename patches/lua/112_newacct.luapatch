@@ -1,0 +1,85 @@
+# Patch record #145: the new-account question has its own errcode, 90012: gamemode/login_mode.lua
+# Why (user 2026-12-11): #136 opened "Account not found. Create a new account with this name?" for errcode 90010, but
+# 90010 is also the server's "this address already made its accounts" refusal (CE `ADDRESS_ACCOUNT_LIMIT`, texted by
+# luaconfig #120). A player over the address limit would have been asked to create an account. 90010 stays the address
+# limit; the unknown-name refusal moved to a new number.
+# Change: The client tests `rep.errcode == 90012` (the decompiled source spells it that way). The popup returns before
+# any `err_code` text lookup, so 90012 needs no err_code row. Client and server must go out together: an older client
+# against the new server shows the generic failure for 90012, a new client against an older server never opens the
+# question.
+patch: 112
+title: the new-account question has its own errcode, 90012: gamemode/login_mode.lua [newacct]
+chunk: gamemode/login_mode.lua
+targets: global ios
+@@ _on_login_callbck
+   CSErrorUpLoad.Instance:SetIsPostError(1 == cur_is_upload)
+ end
+ 
++local function _ask_create_account(self)
++  UIMgr:try_hide_ui("ui_login_wait")
++  Util.show_notify_popup_message(function()
++    Global.create_account_confirmed = Account:get_account()
++    Network:close()
++    UIMgr:get_ui("ui_login_wait"):to_login_stage()
++    self.v_retry_login_cnt = 0
++    self:_do_login()
++  end, "Account not found. Create a new account with this name?", nil, LanguageMgr:get_code_text("3"), nil, _to_check_update_mode)
++end
++
+ local function _on_login_callbck(self, ok, rep, is_reconnect)
+   Log.Info("is_reconnect = ", is_reconnect, " is_in_login = ", Global.gamemode:gmode_is_login(), "player_uuid = ", rep.uuid, "rep.fpid = ", rep.fpid, "ok = ", ok, "errcode = ", rep.errcode)
+   if false == ok and true == is_reconnect then
+@@ _on_login_callbck
+     return
+   end
+   if false == is_reconnect and not Global.gamemode:gmode_is_login() then
++    return
++  end
++  if rep.errcode == 90010 and not is_reconnect then
++    _ask_create_account(self)
+     return
+   end
+   if 0 ~= rep.errcode then
+chunk: gamemode/login_mode.lua
+targets: cn
+@@ _on_login_callbck
+   CSErrorUpLoad.Instance:SetIsPostError(1 == cur_is_upload)
+ end
+ 
++local function _ask_create_account(self)
++  UIMgr:try_hide_ui("ui_login_wait")
++  Util.show_notify_popup_message(function()
++    Global.create_account_confirmed = Account:get_account()
++    Network:close()
++    UIMgr:get_ui("ui_login_wait"):to_login_stage()
++    self.v_retry_login_cnt = 0
++    self:_do_login()
++  end, "\230\156\170\230\137\190\229\136\176\232\175\165\232\180\166\229\143\183\239\188\140\230\152\175\229\144\166\229\136\155\229\187\186\230\150\176\232\180\166\229\143\183\239\188\159", nil, LanguageMgr:get_code_text("3"), nil, _to_check_update_mode)
++end
++
+ local function _on_login_callbck(self, ok, rep, is_reconnect)
+   Log.Info("is_reconnect = ", is_reconnect, " is_in_login = ", Global.gamemode:gmode_is_login(), "player_uuid = ", rep.uuid, "rep.fpid = ", rep.fpid, "ok = ", ok, "errcode = ", rep.errcode)
+   if false == ok and true == is_reconnect then
+@@ _on_login_callbck
+     return
+   end
+   if false == is_reconnect and not Global.gamemode:gmode_is_login() then
++    return
++  end
++  if rep.errcode == 90010 and not is_reconnect then
++    _ask_create_account(self)
+     return
+   end
+   if 0 ~= rep.errcode then
+chunk: network/zs_conn.lua
+@@ conn_mt:get_login_request
+   }
+   if SDKManager:is_use_sdk() then
+     SDKManager:add_login_request_params(body)
++  end
++  if Global.create_account_confirmed == account then
++    body.xign_cookie = "create-account-confirmed"
++    Global.create_account_confirmed = nil
+   end
+   local pw_hash = Account:get_tourist_password_hash()
+   if pw_hash and not SDKManager:is_use_sdk() then

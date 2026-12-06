@@ -1,0 +1,116 @@
+# Patch record #123: Ancient Mark stat badges on the blue-tier cards
+patch: 95
+title: Ancient Mark stat badges on the blue-tier cards [ambadge]
+chunk: uimodule/character/puzzle/puzzle_bag_item.lua
+@@ M:update_attr_preview
+       Util.load_attr_icon(self.v_uicompents["AttrIcon" .. i .. "_img"], ShareRes.get_attr_icon(attr_id))
+     end
+     self.v_uiobjects["AttrTem" .. i]:SetActiveEx(nil ~= id)
++    require("uimodule.character.puzzle.puzzle_helper").attr_badge(self, i, id, self.v_data.quality)
+   end
+ end
+ 
+chunk: uimodule/character/puzzle/puzzle_decompose_item.lua
+@@ M:update_attr_preview
+       Util.load_attr_icon(self.v_uicompents["AttrIcon" .. i .. "_img"], ShareRes.get_attr_icon(attr_id))
+     end
+     self.v_uiobjects["AttrTem" .. i]:SetActiveEx(nil ~= id)
++    require("uimodule.character.puzzle.puzzle_helper").attr_badge(self, i, id, self.v_data.quality)
+   end
+ end
+ 
+chunk: uimodule/character/puzzle/puzzle_helper.lua
+@@ helper.rotate_hex
+   return newX, newY, newZ
+ end
+ 
++local _BADGE_LETTER = {
++  [30] = "W",
++  [31] = "F",
++  [32] = "T",
++  [33] = "L",
++  [34] = "D"
++}
++local _BADGE_WORD = {
++  [21] = "PIERCE",
++  [76] = "C-RATE",
++  [78] = "C-DMG"
++}
++
++function helper.attr_badge(card, i, attr_cfg_id, quality)
++  pcall(function()
++    local tem = card.v_uiobjects["AttrTem" .. i]
++    if not tem then
++      return
++    end
++    local parent_tf = tem.transform.parent
++    local found = parent_tf:Find("AttrBadge" .. i)
++    local letter, word
++    if attr_cfg_id and 3 == quality then
++      local attr_id = ShareRes.get_buddy_puzzle_attr_cfg(attr_cfg_id).AttrId
++      letter = _BADGE_LETTER[attr_id]
++      word = _BADGE_WORD[attr_id]
++    end
++    if not letter and not word then
++      if found then
++        found.gameObject:SetActive(false)
++      end
++      return
++    end
++    local obj
++    if found then
++      obj = found.gameObject
++    else
++      obj = UnityGameObject.Instantiate(tem, parent_tf)
++      obj.name = "AttrBadge" .. i
++      obj.transform:GetChild(0).gameObject:SetActive(false)
++      local txt_obj = UnityGameObject.Instantiate(card.v_uicompents.Name_txt.gameObject, obj.transform)
++      txt_obj.name = "AttrBadgeText"
++      txt_obj:SetActive(true)
++      local rect = Util.get_rect_transform(nil, txt_obj)
++      rect.component:SetAnchoredMinMax(0, 0, 1, 1)
++      rect.component:SetPivot(0.5, 0.5)
++      rect.component:SetAnchoredPositionA(0, 0)
++      rect:SetSizeDeltaA(12, 16)
++      local txt = Util.get_text(nil, txt_obj)
++      txt.alignment = UnityEngine.TextAnchor.MiddleCenter
++      txt.raycastTarget = false
++      txt.color = card.v_uicompents["AttrIcon" .. i .. "_img"].color
++      Util.get_image(nil, obj).raycastTarget = false
++    end
++    obj:SetActive(true)
++    local txt = Util.get_text("AttrBadgeText", obj)
++    local img = Util.get_image(nil, obj)
++    local rect = Util.get_rect_transform(nil, obj)
++    if letter then
++      txt.fontSize = 18
++      txt.text = letter
++      local tem_img = Util.get_image(nil, tem)
++      img.sprite = tem_img.sprite
++      img.color = tem_img.color
++      rect:SetSizeDeltaA(27, 27)
++    else
++      txt.fontSize = 16
++      txt.text = word
++      img.sprite = nil
++      img.color = UnityEngine.Color(0, 0, 0, 1)
++      local width = 64
++      pcall(function()
++        width = math.min(math.ceil(txt.preferredWidth) + 10, 77)
++      end)
++      rect:SetSizeDeltaA(width, 27)
++    end
++  end)
++end
++
+ return helper
+ 
+chunk: uimodule/character/puzzle/puzzle_item.lua
+@@ M:update_attr_preview
+       Util.load_attr_icon(self.v_uicompents["AttrIcon" .. i .. "_img"], ShareRes.get_attr_icon(attr_id))
+     end
+     self.v_uiobjects["AttrTem" .. i]:SetActiveEx(nil ~= id)
++    require("uimodule.character.puzzle.puzzle_helper").attr_badge(self, i, id, self.v_data.quality)
+   end
+ end
+ 

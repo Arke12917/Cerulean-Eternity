@@ -1,0 +1,44 @@
+# Patch record #138: no hub login / stand-by close-up while a guide runs, and a close-up already on is taken
+patch: 113
+title: no hub login / stand-by close-up while a guide runs, and a close-up already on is taken [nostandby]
+chunk: gamelogic/signboard_girl/signboard_girl_mgr.lua
+@@ M:check_stand_by
+ end
+ 
+ function M:check_stand_by(delta_time)
++  if GuideMgr:get_cur_guider() ~= nil or nil ~= GuideMgr.v_break_guide and not GuideMgr.v_disable_guide then
++    self:reset_stand_by_time()
++    local main_ui = UIMgr:try_get_visible_ui("uimain")
++    if main_ui and main_ui.v_long_standby_trigger then
++      main_ui:lerp_to_far_camera()
++    end
++    return
++  end
+   if self.v_is_check_stand_by then
+     self.v_stand_by_time = self.v_stand_by_time + delta_time
+     if self.v_stand_by_time > self.v_next_stand_time and self.v_stand_by_action then
+chunk: main.lua
+targets: global
+@@ game_world:init
+     _G.GAME_DEBUG = false
+   end
+   _G.BEACON_DEBUG = {
+-    debug_menu = false,
+-    profiler = false,
+-    log_writing = false
++    debug_menu = true,
++    profiler = true,
++    log_writing = true
+   }
+   if not BEACON_DEBUG.profiler then
+     pcall(function()
+chunk: uimodule/uimain/uimain.lua
+@@ ui:response_signboard_girl_action
+ end
+ 
+ function ui:response_signboard_girl_action(msg)
+-  if self.v_is_guide_pause then
++  if self.v_is_guide_pause or GuideMgr:get_cur_guider() ~= nil or nil ~= GuideMgr.v_break_guide and not GuideMgr.v_disable_guide then
+     return
+   end
+   if nil == msg or nil == msg.mm_obj then

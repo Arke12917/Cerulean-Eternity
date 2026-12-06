@@ -1,0 +1,1388 @@
+# Patch record #4: spell/equip/6170601.lua : register segment 11's hooks
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 33
+title: spell/equip/6170601.lua : register segment 11's hooks [noatk]
+pack: luabehavior
+chunk: character/monster/20106401.lua
+targets: global
+strip-names
+@@ L3_1
+ L2_1 = L2_1.huge
+ 
+ function L3_1(A0_2, A1_2)
+-  local L2_2, L3_2, L4_2, L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2, L12_2, L13_2, L14_2, L15_2, L16_2, L17_2, L18_2, L19_2, L20_2, L21_2, L22_2, L23_2, L24_2, L25_2, L26_2, L27_2
+-  L2_2 = nil
+-  L3_2 = nil
+-  L4_2 = nil
+-  L5_2 = nil
+-  L6_2 = nil
+-  L7_2 = nil
+-  L8_2 = nil
+-  L9_2 = nil
+-  L10_2 = nil
+-  L11_2 = nil
+-  L12_2 = nil
+-  L13_2 = nil
+-  L14_2 = nil
+-  L15_2 = nil
+-  L16_2 = nil
+-  L17_2 = nil
++  local L2_2, L3_2, L4_2, L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2, L12_2, L13_2, L14_2, L15_2, L16_2, L17_2
+   A0_2.npc = A1_2
+-  L18_2 = {}
+-  L2_2 = L18_2
++  L2_2 = {}
+   L2_2.minDis = 1
+   L2_2.maxDis = 3
+   L2_2.minTime = 1
+@@ L3_1
+   L2_2.type = "walk"
+   A0_2.wander = L2_2
+   L2_2 = A0_2.create_skill_node_cfg
+-  L18_2 = {}
+-  L3_2 = L18_2
++  L3_2 = {}
+   L4_2 = L2_2
+   L5_2 = 2010640101
+   L6_2 = 15
+@@ L3_1
+   L9_2 = 4
+   L10_2 = -60
+   L11_2 = 60
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L20_2 = L6_2
+-  L21_2 = L7_2
+-  L22_2 = L8_2
+-  L23_2 = L9_2
+-  L24_2 = L10_2
+-  L25_2 = L11_2
+-  L18_2 = L18_2(L19_2, L20_2, L21_2, L22_2, L23_2, L24_2, L25_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2)
+   L3_2.atk_1 = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640102
+@@ L3_1
+   L9_2 = 4
+   L10_2 = -60
+   L11_2 = 60
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L20_2 = L6_2
+-  L21_2 = L7_2
+-  L22_2 = L8_2
+-  L23_2 = L9_2
+-  L24_2 = L10_2
+-  L25_2 = L11_2
+-  L18_2 = L18_2(L19_2, L20_2, L21_2, L22_2, L23_2, L24_2, L25_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2)
+   L3_2.atk_2 = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640104
+@@ L3_1
+   L9_2 = 4
+   L10_2 = -60
+   L11_2 = 60
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L20_2 = L6_2
+-  L21_2 = L7_2
+-  L22_2 = L8_2
+-  L23_2 = L9_2
+-  L24_2 = L10_2
+-  L25_2 = L11_2
+-  L18_2 = L18_2(L19_2, L20_2, L21_2, L22_2, L23_2, L24_2, L25_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2)
+   L3_2.atk_3 = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640103
+@@ L3_1
+   L9_2 = 20
+   L10_2 = -60
+   L11_2 = 60
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L20_2 = L6_2
+-  L21_2 = L7_2
+-  L22_2 = L8_2
+-  L23_2 = L9_2
+-  L24_2 = L10_2
+-  L25_2 = L11_2
+-  L18_2 = L18_2(L19_2, L20_2, L21_2, L22_2, L23_2, L24_2, L25_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2)
+   L3_2.exatk_jump = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640111
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L18_2 = L18_2(L19_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2)
+   L3_2.MeleeStrike_1 = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640112
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L18_2 = L18_2(L19_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2)
+   L3_2.MeleeStrike_2 = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640113
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L18_2 = L18_2(L19_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2)
+   L3_2.MeleeStrike_3 = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640114
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L18_2 = L18_2(L19_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2)
+   L3_2.MeleeStrike_4 = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640121
+   L6_2 = 15
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L20_2 = L6_2
+-  L18_2 = L18_2(L19_2, L20_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2, L6_2)
+   L3_2.Darkstate_throwstaff = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640141
+@@ L3_1
+   L9_2 = 6
+   L10_2 = -60
+   L11_2 = 60
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L20_2 = L6_2
+-  L21_2 = L7_2
+-  L22_2 = L8_2
+-  L23_2 = L9_2
+-  L24_2 = L10_2
+-  L25_2 = L11_2
+-  L18_2 = L18_2(L19_2, L20_2, L21_2, L22_2, L23_2, L24_2, L25_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2)
+   L3_2.Quadruped_stab = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640142
+@@ L3_1
+   L9_2 = 6
+   L10_2 = -60
+   L11_2 = 60
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L20_2 = L6_2
+-  L21_2 = L7_2
+-  L22_2 = L8_2
+-  L23_2 = L9_2
+-  L24_2 = L10_2
+-  L25_2 = L11_2
+-  L18_2 = L18_2(L19_2, L20_2, L21_2, L22_2, L23_2, L24_2, L25_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2)
+   L3_2.Quadruped_stab2 = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640151
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L18_2 = L18_2(L19_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2)
+   L3_2.Leftlegparalysis1 = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640152
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L18_2 = L18_2(L19_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2)
+   L3_2.Righttlegparalysis1 = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640153
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L18_2 = L18_2(L19_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2)
+   L3_2.Righttlegparalysis2 = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640154
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L18_2 = L18_2(L19_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2)
+   L3_2.Leftlegparalysis2 = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640155
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L18_2 = L18_2(L19_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2)
+   L3_2.Leftlegparalysis1_end = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640156
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L18_2 = L18_2(L19_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2)
+   L3_2.Righttlegparalysis1_end = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640157
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L18_2 = L18_2(L19_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2)
+   L3_2.Righttlegparalysis2_end = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640158
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L18_2 = L18_2(L19_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2)
+   L3_2.Leftlegparalysis2_end = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640122
+   L6_2 = 15
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L20_2 = L6_2
+-  L18_2 = L18_2(L19_2, L20_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2, L6_2)
+   L3_2.Lightstate_reclaimstaff = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640123
+@@ L3_1
+   L9_2 = 6
+   L10_2 = -60
+   L11_2 = 60
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L20_2 = L6_2
+-  L21_2 = L7_2
+-  L22_2 = L8_2
+-  L23_2 = L9_2
+-  L24_2 = L10_2
+-  L25_2 = L11_2
+-  L18_2 = L18_2(L19_2, L20_2, L21_2, L22_2, L23_2, L24_2, L25_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2)
+   L3_2.jumphit_hit = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640196
+@@ L3_1
+   L7_2 = 20
+   L8_2 = 0
+   L9_2 = 12
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L20_2 = L6_2
+-  L21_2 = L7_2
+-  L22_2 = L8_2
+-  L23_2 = L9_2
+-  L18_2 = L18_2(L19_2, L20_2, L21_2, L22_2, L23_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2, L6_2, L7_2, L8_2, L9_2)
+   L3_2.fireball = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640197
+@@ L3_1
+   L9_2 = 25
+   L10_2 = -60
+   L11_2 = 60
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L20_2 = L6_2
+-  L21_2 = L7_2
+-  L22_2 = L8_2
+-  L23_2 = L9_2
+-  L24_2 = L10_2
+-  L25_2 = L11_2
+-  L18_2 = L18_2(L19_2, L20_2, L21_2, L22_2, L23_2, L24_2, L25_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2)
+   L3_2.Chargedbeams = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640181
+@@ L3_1
+   L9_2 = 8
+   L10_2 = -60
+   L11_2 = 60
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L20_2 = L6_2
+-  L21_2 = L7_2
+-  L22_2 = L8_2
+-  L23_2 = L9_2
+-  L24_2 = L10_2
+-  L25_2 = L11_2
+-  L18_2 = L18_2(L19_2, L20_2, L21_2, L22_2, L23_2, L24_2, L25_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2)
+   L3_2.Weakatk_1 = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640182
+@@ L3_1
+   L9_2 = 8
+   L10_2 = -60
+   L11_2 = 60
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L20_2 = L6_2
+-  L21_2 = L7_2
+-  L22_2 = L8_2
+-  L23_2 = L9_2
+-  L24_2 = L10_2
+-  L25_2 = L11_2
+-  L18_2 = L18_2(L19_2, L20_2, L21_2, L22_2, L23_2, L24_2, L25_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2)
+   L3_2.Weakatk_2 = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640192
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L18_2 = L18_2(L19_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2)
+   L3_2.Brokenlimbs_l1 = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640192
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L18_2 = L18_2(L19_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2)
+   L3_2.Brokenlimbs_r1 = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640192
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L18_2 = L18_2(L19_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2)
+   L3_2.Brokenlimbs_l2 = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640192
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L18_2 = L18_2(L19_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2)
+   L3_2.Brokenlimbs_r2 = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640171
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L18_2 = L18_2(L19_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2)
+   L3_2.Limb_l1 = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640172
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L18_2 = L18_2(L19_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2)
+   L3_2.Limb_r1 = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640173
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L18_2 = L18_2(L19_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2)
+   L3_2.Limb_l2 = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010640174
+-  L18_2 = L4_2
+-  L19_2 = L5_2
+-  L18_2 = L18_2(L19_2)
+-  L4_2 = L18_2
++  L4_2 = L4_2(L5_2)
+   L3_2.Limb_r2 = L4_2
+   A0_2.TurnDarktimer = 5
+   A0_2.TurnLighttimer = 9999
+-  L18_2 = {}
+-  L4_2 = L18_2
++  L4_2 = {}
+   L5_2 = "nmatk"
+   L6_2 = "Strike"
+   L7_2 = "Dark"
+@@ L3_1
+   L4_2[4] = L8_2
+   L4_2[5] = L9_2
+   L4_2[6] = L10_2
+-  L18_2 = up1_0
+-  L5_2 = L18_2._init
++  L5_2 = up1_0._init
+   L6_2 = A0_2
+   L7_2 = L3_2
+   L8_2 = nil
+   L9_2 = L4_2
+-  L18_2 = L5_2
+-  L19_2 = L6_2
+-  L20_2 = L7_2
+-  L21_2 = L8_2
+-  L22_2 = L9_2
+-  L18_2(L19_2, L20_2, L21_2, L22_2)
+-  L5_2 = 1
++  L5_2(L6_2, L7_2, L8_2, L9_2)
++  L5_2 = 60000
+   L6_2 = get_tower_id
+-  L18_2 = L6_2
+-  L18_2 = L18_2()
+-  L6_2 = L18_2
++  L6_2 = L6_2()
+   if 220903 == L6_2 then
+     L5_2 = 0.8
+   elseif 220904 == L6_2 then
+@@ L3_1
+   L11_2 = L7_2.Dark
+   L12_2 = L7_2.Lightstate_reclaimstaff
+   L13_2 = L7_2.jumphit_hit
+-  L18_2 = L12_2
+-  L19_2 = L13_2
+-  L18_2, L19_2, L20_2, L21_2, L22_2, L23_2 = L18_2(L19_2)
+-  L17_2 = L23_2
+-  L16_2 = L22_2
+-  L15_2 = L21_2
+-  L14_2 = L20_2
+-  L13_2 = L19_2
+-  L12_2 = L18_2
+-  L18_2 = L8_2
+-  L19_2 = L9_2
+-  L20_2 = L10_2
+-  L21_2 = L11_2
+-  L22_2 = L12_2
+-  L23_2 = L13_2
+-  L24_2 = L14_2
+-  L25_2 = L15_2
+-  L26_2 = L16_2
+-  L27_2 = L17_2
+-  L18_2(L19_2, L20_2, L21_2, L22_2, L23_2, L24_2, L25_2, L26_2, L27_2)
++  L12_2, L13_2, L14_2, L15_2, L16_2, L17_2 = L12_2(L13_2)
++  L8_2(L9_2, L10_2, L11_2, L12_2, L13_2, L14_2, L15_2, L16_2, L17_2)
+   L8_2 = L7_2.LongATK
+   L9_2 = L7_2.Chargedbeams
+   L10_2 = L7_2.fireball
+   L11_2 = L7_2.exatk_jump
+-  L18_2 = L8_2
+-  L19_2 = L9_2
+-  L20_2 = L10_2
+-  L21_2 = L11_2
+-  L18_2(L19_2, L20_2, L21_2)
++  L8_2(L9_2, L10_2, L11_2)
+   L8_2 = L7_2.Dark
+   L9_2 = L7_2.Quadruped_stab
+   L10_2 = L7_2.Leftlegparalysis1
+   L11_2 = L7_2.Leftlegparalysis1_end
+-  L18_2 = L10_2
+-  L19_2 = L11_2
+-  L18_2, L19_2, L20_2, L21_2, L22_2, L23_2, L24_2, L25_2 = L18_2(L19_2)
+-  L17_2 = L25_2
+-  L16_2 = L24_2
+-  L15_2 = L23_2
+-  L14_2 = L22_2
+-  L13_2 = L21_2
+-  L12_2 = L20_2
+-  L11_2 = L19_2
+-  L10_2 = L18_2
+-  L18_2 = L9_2
+-  L19_2 = L10_2
+-  L20_2 = L11_2
+-  L21_2 = L12_2
+-  L22_2 = L13_2
+-  L23_2 = L14_2
+-  L24_2 = L15_2
+-  L25_2 = L16_2
+-  L26_2 = L17_2
+-  L18_2 = L18_2(L19_2, L20_2, L21_2, L22_2, L23_2, L24_2, L25_2, L26_2)
+-  L9_2 = L18_2
++  L10_2, L11_2, L12_2, L13_2, L14_2, L15_2, L16_2, L17_2 = L10_2(L11_2)
++  L9_2 = L9_2(L10_2, L11_2, L12_2, L13_2, L14_2, L15_2, L16_2, L17_2)
+   L10_2 = L7_2.Quadruped_stab2
+   L11_2 = L7_2.Righttlegparalysis2
+   L12_2 = L7_2.Righttlegparalysis2_end
+-  L18_2 = L11_2
+-  L19_2 = L12_2
+-  L18_2, L19_2, L20_2, L21_2, L22_2, L23_2, L24_2 = L18_2(L19_2)
+-  L17_2 = L24_2
+-  L16_2 = L23_2
+-  L15_2 = L22_2
+-  L14_2 = L21_2
+-  L13_2 = L20_2
+-  L12_2 = L19_2
+-  L11_2 = L18_2
+-  L18_2 = L10_2
+-  L19_2 = L11_2
+-  L20_2 = L12_2
+-  L21_2 = L13_2
+-  L22_2 = L14_2
+-  L23_2 = L15_2
+-  L24_2 = L16_2
+-  L25_2 = L17_2
+-  L18_2, L19_2, L20_2, L21_2, L22_2, L23_2, L24_2, L25_2 = L18_2(L19_2, L20_2, L21_2, L22_2, L23_2, L24_2, L25_2)
+-  L17_2 = L25_2
+-  L16_2 = L24_2
+-  L15_2 = L23_2
+-  L14_2 = L22_2
+-  L13_2 = L21_2
+-  L12_2 = L20_2
+-  L11_2 = L19_2
+-  L10_2 = L18_2
+-  L18_2 = L8_2
+-  L19_2 = L9_2
+-  L20_2 = L10_2
+-  L21_2 = L11_2
+-  L22_2 = L12_2
+-  L23_2 = L13_2
+-  L24_2 = L14_2
+-  L25_2 = L15_2
+-  L26_2 = L16_2
+-  L27_2 = L17_2
+-  L18_2(L19_2, L20_2, L21_2, L22_2, L23_2, L24_2, L25_2, L26_2, L27_2)
++  L11_2, L12_2, L13_2, L14_2, L15_2, L16_2, L17_2 = L11_2(L12_2)
++  L10_2, L11_2, L12_2, L13_2, L14_2, L15_2, L16_2, L17_2 = L10_2(L11_2, L12_2, L13_2, L14_2, L15_2, L16_2, L17_2)
++  L8_2(L9_2, L10_2, L11_2, L12_2, L13_2, L14_2, L15_2, L16_2, L17_2)
+   L8_2 = L7_2.Light
+   L9_2 = L7_2.LongATK
+   L10_2 = L7_2.Chargedbeams
+   L11_2 = L7_2.fireball
+   L12_2 = L7_2.exatk_jump
+-  L18_2 = L9_2
+-  L19_2 = L10_2
+-  L20_2 = L11_2
+-  L21_2 = L12_2
+-  L18_2 = L18_2(L19_2, L20_2, L21_2)
+-  L9_2 = L18_2
++  L9_2 = L9_2(L10_2, L11_2, L12_2)
+   L10_2 = L7_2.nmatk
+   L11_2 = L7_2.atk_1
+   L12_2 = L7_2.atk_2
+@@ L3_1
+   L15_2 = L7_2.MeleeStrike_2
+   L16_2 = L7_2.MeleeStrike_3
+   L17_2 = L7_2.MeleeStrike_4
+-  L18_2 = L16_2
+-  L19_2 = L17_2
+-  L18_2, L19_2 = L18_2(L19_2)
+-  L17_2 = L19_2
+-  L16_2 = L18_2
+-  L18_2 = L15_2
+-  L19_2 = L16_2
+-  L20_2 = L17_2
+-  L18_2, L19_2, L20_2 = L18_2(L19_2, L20_2)
+-  L17_2 = L20_2
+-  L16_2 = L19_2
+-  L15_2 = L18_2
+-  L18_2 = L14_2
+-  L19_2 = L15_2
+-  L20_2 = L16_2
+-  L21_2 = L17_2
+-  L18_2, L19_2, L20_2, L21_2 = L18_2(L19_2, L20_2, L21_2)
+-  L17_2 = L21_2
+-  L16_2 = L20_2
+-  L15_2 = L19_2
+-  L14_2 = L18_2
+-  L18_2 = L13_2
+-  L19_2 = L14_2
+-  L20_2 = L15_2
+-  L21_2 = L16_2
+-  L22_2 = L17_2
+-  L18_2 = L18_2(L19_2, L20_2, L21_2, L22_2)
+-  L13_2 = L18_2
++  L16_2, L17_2 = L16_2(L17_2)
++  L15_2, L16_2, L17_2 = L15_2(L16_2, L17_2)
++  L14_2, L15_2, L16_2, L17_2 = L14_2(L15_2, L16_2, L17_2)
++  L13_2 = L13_2(L14_2, L15_2, L16_2, L17_2)
+   L14_2 = L7_2.atk_3
+-  L18_2 = L10_2
+-  L19_2 = L11_2
+-  L20_2 = L12_2
+-  L21_2 = L13_2
+-  L22_2 = L14_2
+-  L18_2, L19_2, L20_2, L21_2, L22_2, L23_2, L24_2, L25_2 = L18_2(L19_2, L20_2, L21_2, L22_2)
+-  L17_2 = L25_2
+-  L16_2 = L24_2
+-  L15_2 = L23_2
+-  L14_2 = L22_2
+-  L13_2 = L21_2
+-  L12_2 = L20_2
+-  L11_2 = L19_2
+-  L10_2 = L18_2
+-  L18_2 = L8_2
+-  L19_2 = L9_2
+-  L20_2 = L10_2
+-  L21_2 = L11_2
+-  L22_2 = L12_2
+-  L23_2 = L13_2
+-  L24_2 = L14_2
+-  L25_2 = L15_2
+-  L26_2 = L16_2
+-  L27_2 = L17_2
+-  L18_2(L19_2, L20_2, L21_2, L22_2, L23_2, L24_2, L25_2, L26_2, L27_2)
++  L10_2, L11_2, L12_2, L13_2, L14_2, L15_2, L16_2, L17_2 = L10_2(L11_2, L12_2, L13_2, L14_2)
++  L8_2(L9_2, L10_2, L11_2, L12_2, L13_2, L14_2, L15_2, L16_2, L17_2)
+   L7_2 = A0_2.states
+   L8_2 = L7_2.nmatk
+   L9_2 = 2 * L5_2
+@@ L3_1
+   L9_2 = 2 * L5_2
+   L8_2.intervalOffset = L9_2
+   Change = true
+-  L18_2 = {}
+-  L7_2 = L18_2
++  L7_2 = {}
+   L8_2 = 0
+   L9_2 = 0
+   L10_2 = 0
+@@ L18_2
+   LightReady = true
+   L10_2 = TurnDark
+   
+-  function L18_2(A0_3)
++  function L11_2(A0_3)
+     local L1_3, L2_3, L3_3, L4_3
+-    L1_3 = up2_0.get_npc_time
++    L1_3 = get_npc_time
+     L2_3 = up2_1.npc
+     L1_3 = L1_3(L2_3)
+     L2_3 = up2_1.TurnDarktimer
+     if L1_3 > L2_3 then
+-      L1_3 = up2_0.Change
++      L1_3 = Change
+       if false == L1_3 then
+-        up2_0.LightReady = false
+-        L1_3 = up2_0.cast_magic
++        LightReady = false
++        L1_3 = cast_magic
+         L2_3 = up2_1.npc
+         L3_3 = up2_1.npc
+         L4_3 = 201064010101
+         L1_3(L2_3, L3_3, L4_3)
+-        L1_3 = up2_0.cast_magic
++        L1_3 = cast_magic
+         L2_3 = up2_1.npc
+         L3_3 = up2_1.npc
+         L4_3 = 201064010106
+@@ L18_2
+     end
+   end
+   
+-  L11_2 = L18_2
+   L10_2.isReady = L11_2
+   L10_2 = TurnDark
+   
+-  function L18_2(A0_3)
++  function L11_2(A0_3)
+     local L1_3, L2_3, L3_3, L4_3, L5_3, L6_3, L7_3, L8_3, L9_3, L10_3, L11_3, L12_3
+     L1_3 = {}
+     L2_3 = {}
+-    L3_3 = up2_0.X1
++    L3_3 = X1
+     L2_3.x = L3_3
+-    L3_3 = up2_0.Z1
++    L3_3 = Z1
+     L2_3.z = L3_3
+     L3_3 = {}
+-    L4_3 = up2_0.X2
++    L4_3 = X2
+     L3_3.x = L4_3
+-    L4_3 = up2_0.Z2
++    L4_3 = Z2
+     L3_3.z = L4_3
+     L4_3 = {}
+-    L5_3 = up2_0.X3
++    L5_3 = X3
+     L4_3.x = L5_3
+-    L5_3 = up2_0.Z3
++    L5_3 = Z3
+     L4_3.z = L5_3
+     L5_3 = {}
+-    L6_3 = up2_0.X4
++    L6_3 = X4
+     L5_3.x = L6_3
+-    L6_3 = up2_0.Z4
++    L6_3 = Z4
+     L5_3.z = L6_3
+     L1_3[1] = L2_3
+     L1_3[2] = L3_3
+@@ L18_2
+     L3_3 = 4
+     L4_3 = 1
+     for L5_3 = L2_3, L3_3, L4_3 do
+-      L6_3 = up2_0.Ballet
++      L6_3 = Ballet
+       L6_3 = L6_3[L5_3]
+       if 1 == L6_3 then
+-        L6_3 = up2_0.cast_missile3
++        L6_3 = cast_missile3
+         L7_3 = up2_1.npc
+         L8_3 = nil
+         L9_3 = L1_3[L5_3]
+@@ L18_2
+     L2_3(L3_3)
+   end
+   
+-  L11_2 = L18_2
+   L10_2.start = L11_2
+   L10_2 = TurnDark
+   
+-  function L18_2(A0_3)
++  function L11_2(A0_3)
+     local L1_3, L2_3
+-    L1_3 = up2_1.get_npc_time
++    L1_3 = get_npc_time
+     L2_3 = up2_0.npc
+     L1_3 = L1_3(L2_3)
+     L1_3 = L1_3 + 999999
+     up2_0.TurnDarktimer = L1_3
+-    up2_1.DarkReady = true
++    DarkReady = true
+     L1_3 = A0_3.base
+     L1_3 = L1_3.finish
+     L2_3 = A0_3
+     L1_3(L2_3)
+   end
+   
+-  L11_2 = L18_2
+   L10_2.finish = L11_2
+   
+-  function L18_2(A0_3)
++  function L10_2(A0_3)
+     local L1_3
+-    L1_3 = up2_0.DarkReady
++    L1_3 = DarkReady
+     if true == L1_3 then
+       L1_3 = true
+       return L1_3
+@@ L18_2
+     return L1_3
+   end
+   
+-  L10_2 = L18_2
+   L7_2.isReady = L10_2
+   
+-  function L18_2(A0_3)
++  function L10_2(A0_3)
+     local L1_3, L2_3
+-    L1_3 = up2_0.Change
++    L1_3 = Change
+     if true == L1_3 then
+-      L1_3 = up2_0.get_npc_time
++      L1_3 = get_npc_time
+       L2_3 = up2_1.npc
+       L1_3 = L1_3(L2_3)
+       L2_3 = up2_1.TurnLighttimer
+@@ L18_2
+     return L1_3
+   end
+   
+-  L10_2 = L18_2
+   L9_2.isReady = L10_2
+   
+-  function L18_2(A0_3)
++  function L10_2(A0_3)
+     local L1_3, L2_3, L3_3, L4_3, L5_3, L6_3
+     L1_3 = A0_3.monster
+-    L2_3 = up2_0.cast_magic
++    L2_3 = cast_magic
+     L3_3 = L1_3.npc
+     L4_3 = L1_3.npc
+     L5_3 = 201064010104
+     L2_3(L3_3, L4_3, L5_3)
+-    L2_3 = up2_0.abort_magic_by_id
++    L2_3 = abort_magic_by_id
+     L3_3 = L1_3.npc
+     L4_3 = 201064010106
+     L5_3 = 1
+     L2_3(L3_3, L4_3, L5_3)
+-    L2_3 = up2_0.lookat_position
++    L2_3 = lookat_position
+     L3_3 = L1_3.npc
+-    L4_3 = up2_0.X
+-    L5_3 = up2_0.Z
++    L4_3 = X
++    L5_3 = Z
+     L6_3 = false
+     L2_3(L3_3, L4_3, L5_3, L6_3)
+-    L2_3 = up2_0.get_npc_time
++    L2_3 = get_npc_time
+     L3_3 = L1_3.npc
+     L2_3 = L2_3(L3_3)
+     L2_3 = L2_3 + 3
+@@ L18_2
+     L2_3(L3_3)
+   end
+   
+-  L10_2 = L18_2
+   L9_2.start = L10_2
+   
+-  function L18_2(A0_3)
++  function L10_2(A0_3)
+     local L1_3, L2_3, L3_3, L4_3
+-    L1_3 = up2_0.abort_magic_by_id
++    L1_3 = abort_magic_by_id
+     L2_3 = up2_1.npc
+     L3_3 = 201064010104
+     L4_3 = 1
+     L1_3(L2_3, L3_3, L4_3)
+-    L1_3 = up2_0.get_npc_time
++    L1_3 = get_npc_time
+     L2_3 = up2_1.npc
+     L1_3 = L1_3(L2_3)
+     L1_3 = L1_3 + 999999
+     up2_1.TurnLighttimer = L1_3
+-    up2_0.Change = true
+-    up2_0.LightReady = true
++    Change = true
++    LightReady = true
+     L1_3 = A0_3.base
+     L1_3 = L1_3.finish
+     L2_3 = A0_3
+     L1_3(L2_3)
+   end
+   
+-  L10_2 = L18_2
+   L9_2.finish = L10_2
+   L10_2 = A0_2.states
+   L10_2 = L10_2.jumphit_hit
+   
+-  function L18_2(A0_3)
++  function L11_2(A0_3)
+     local L1_3
+   end
+   
+-  L11_2 = L18_2
+   L10_2.start = L11_2
+   
+-  function L18_2(A0_3)
++  function L11_2(A0_3)
+     local L1_3
+-    L1_3 = up2_0.LightReady
++    L1_3 = LightReady
+     if true == L1_3 then
+       L1_3 = true
+       return L1_3
+@@ L18_2
+     return L1_3
+   end
+   
+-  L11_2 = L18_2
+   L8_2.isReady = L11_2
+   Paralysis1 = false
+   Paralysis2 = false
+@@ L18_2
+   L8_2 = A0_2.states
+   L8_2 = L8_2.Quadruped_stab
+   
+-  function L18_2(A0_3)
++  function L9_2(A0_3)
+     local L1_3, L2_3, L3_3, L4_3, L5_3
+-    L1_3 = up2_0.cast_magic
++    L1_3 = cast_magic
+     L2_3 = up2_1.npc
+     L3_3 = up2_1.npc
+     L4_3 = 1999241
+@@ L18_2
+     L1_3(L2_3)
+   end
+   
+-  L9_2 = L18_2
+   L8_2.start = L9_2
+   
+-  function L18_2(A0_3)
++  function L9_2(A0_3)
+     local L1_3
+-    L1_3 = up2_0.Paralysis1
++    L1_3 = Paralysis1
+     if true == L1_3 then
+       function L1_3(A0_4)
+         local L1_4
+@@ L1_3
+     end
+   end
+   
+-  L9_2 = L18_2
+   L8_2.tick = L9_2
+   
+-  function L18_2(A0_3)
++  function L9_2(A0_3)
+     local L1_3, L2_3
+-    L1_3 = up2_0.get_npc_time
++    L1_3 = get_npc_time
+     L2_3 = up2_1.npc
+     L1_3 = L1_3(L2_3)
+     L2_3 = A0_3.timer
+@@ L18_2
+     return L1_3
+   end
+   
+-  L9_2 = L18_2
+   L7_2.isReady = L9_2
+   
+-  function L18_2(A0_3)
++  function L9_2(A0_3)
+     local L1_3, L2_3, L3_3, L4_3, L5_3
+-    L1_3 = up2_0.cast_magic
++    L1_3 = cast_magic
+     L2_3 = up2_1.npc
+     L3_3 = up2_1.npc
+     L4_3 = 1999241
+@@ L18_2
+     L1_3(L2_3)
+   end
+   
+-  L9_2 = L18_2
+   L7_2.start = L9_2
+   
+-  function L18_2(A0_3)
++  function L9_2(A0_3)
+     local L1_3
+-    L1_3 = up2_0.Paralysis2
++    L1_3 = Paralysis2
+     if true == L1_3 then
+       function L1_3(A0_4)
+         local L1_4
+@@ L1_3
+     end
+   end
+   
+-  L9_2 = L18_2
+   L7_2.tick = L9_2
+   
+-  function L18_2(A0_3)
++  function L9_2(A0_3)
+     local L1_3, L2_3
+-    L1_3 = up2_0.get_npc_time
++    L1_3 = get_npc_time
+     L2_3 = up2_1.npc
+     L1_3 = L1_3(L2_3)
+     L2_3 = A0_3.cd
+     L1_3 = L1_3 + L2_3
+     A0_3.timer = L1_3
+-    up2_0.DarkReady = false
+-    up2_0.Change = true
+-    L1_3 = up2_0.get_npc_time
++    DarkReady = false
++    Change = true
++    L1_3 = get_npc_time
+     L2_3 = up2_1.npc
+     L1_3 = L1_3(L2_3)
+     L1_3 = L1_3 + 2
+@@ L18_2
+     L1_3(L2_3)
+   end
+   
+-  L9_2 = L18_2
+   L7_2.finish = L9_2
+   L9_2 = A0_2.states
+   L9_2 = L9_2.Leftlegparalysis1
+   L10_2 = A0_2.states
+   L10_2 = L10_2.Leftlegparalysis1_end
+   
+-  function L18_2(A0_3)
++  function L11_2(A0_3)
+     local L1_3
+-    L1_3 = up2_0.Paralysis1
++    L1_3 = Paralysis1
+     if true == L1_3 then
+       A0_3.timer = 0
+       L1_3 = true
+@@ L18_2
+     return L1_3
+   end
+   
+-  L11_2 = L18_2
+   L9_2.isReady = L11_2
+   
+-  function L18_2(A0_3)
++  function L11_2(A0_3)
+     local L1_3, L2_3
+-    up2_0.Paralysis2 = false
++    Paralysis2 = false
+     L1_3 = A0_3.base
+     L1_3 = L1_3.finish
+     L2_3 = A0_3
+     L1_3(L2_3)
+   end
+   
+-  L11_2 = L18_2
+   L10_2.finish = L11_2
+   
+-  function L18_2(A0_3)
++  function L11_2(A0_3)
+     local L1_3
+     L1_3 = up2_0.states
+     L1_3 = L1_3.Quadruped_stab2
+     return L1_3
+   end
+   
+-  L11_2 = L18_2
+   L10_2.finTrans = L11_2
+   L11_2 = A0_2.states
+   L11_2 = L11_2.Righttlegparalysis2
+   L12_2 = A0_2.states
+   L12_2 = L12_2.Righttlegparalysis2_end
+   
+-  function L18_2(A0_3)
++  function L13_2(A0_3)
+     local L1_3
+-    L1_3 = up2_0.Paralysis2
++    L1_3 = Paralysis2
+     if true == L1_3 then
+       A0_3.timer = 0
+       L1_3 = true
+@@ L18_2
+     return L1_3
+   end
+   
+-  L13_2 = L18_2
+   L11_2.isReady = L13_2
+   
+-  function L18_2(A0_3)
++  function L13_2(A0_3)
+     local L1_3, L2_3
+-    up2_0.Paralysis2 = false
++    Paralysis2 = false
+     L1_3 = A0_3.base
+     L1_3 = L1_3.finish
+     L2_3 = A0_3
+     L1_3(L2_3)
+   end
+   
+-  L13_2 = L18_2
+   L12_2.finish = L13_2
+   
+-  function L18_2(A0_3)
++  function L13_2(A0_3)
+     local L1_3
+     L1_3 = up2_0.states
+     L1_3 = L1_3.Quadruped_stab2
+     return L1_3
+   end
+   
+-  L13_2 = L18_2
+   L12_2.finTrans = L13_2
+   L7_2 = A0_2.states
+   L7_2 = L7_2.atk_3
+   
+-  function L18_2(A0_3)
++  function L8_2(A0_3)
+     local L1_3, L2_3
+-    L1_3 = up2_0.get_npc_time
++    L1_3 = get_npc_time
+     L2_3 = up2_1.npc
+     L1_3 = L1_3(L2_3)
+     L2_3 = A0_3.cd
+@@ L18_2
+     L1_3(L2_3)
+   end
+   
+-  L8_2 = L18_2
+   L7_2.finish = L8_2
+   
+-  function L18_2(A0_3)
++  function L8_2(A0_3)
+     local L1_3
+     L1_3 = up2_0.states
+     L1_3 = L1_3.wander
+     return L1_3
+   end
+   
+-  L8_2 = L18_2
+   L7_2.finTrans = L8_2
+   L7_2 = A0_2.states
+   L7_2 = L7_2.Strike
+@@ L18_2
+   L9_2 = L9_2.Strike
+   L9_2.intcd = 10
+   
+-  function L18_2(A0_3)
++  function L9_2(A0_3)
+     local L1_3, L2_3, L3_3, L4_3, L5_3
+-    L1_3 = up2_0.get_npc_distance
++    L1_3 = get_npc_distance
+     L2_3 = up2_1.npc
+     L3_3 = 1
+     L4_3 = up2_1.target
+     L5_3 = false
+     L1_3 = L1_3(L2_3, L3_3, L4_3, L5_3)
+     if L1_3 < 6 then
+-      L1_3 = up2_0.get_npc_time
++      L1_3 = get_npc_time
+       L2_3 = up2_1.npc
+       L1_3 = L1_3(L2_3)
+       L2_3 = A0_3.timer
+@@ L18_2
+     end
+   end
+   
+-  L9_2 = L18_2
+   L7_2.isReady = L9_2
+   
+-  function L18_2(A0_3)
++  function L9_2(A0_3)
+     local L1_3, L2_3
+-    L1_3 = up2_0.get_npc_time
++    L1_3 = get_npc_time
+     L2_3 = up2_1.npc
+     L1_3 = L1_3(L2_3)
+     L2_3 = A0_3.cd
+@@ L18_2
+     A0_3.timer = L1_3
+   end
+   
+-  L9_2 = L18_2
+   L7_2.finish = L9_2
+   L9_2 = 0
+   
+-  function L18_2(A0_3)
++  function L10_2(A0_3)
+     local L1_3, L2_3
+-    L1_3 = up2_0.math
++    L1_3 = math
+     L1_3 = L1_3.random
+     L1_3 = L1_3()
+     L2_3 = 0.4
+@@ L18_2
+     end
+     L1_3 = 0
+     up2_1 = L1_3
+-    L1_3 = up2_0.get_npc_time
++    L1_3 = get_npc_time
+     L2_3 = up2_2.npc
+     L1_3 = L1_3(L2_3)
+     L2_3 = A0_3.timer
+@@ L18_2
+     do return L1_3 end
+     goto lbl_32
+     ::lbl_22::
+-    L1_3 = up2_0.math
++    L1_3 = math
+     L1_3 = L1_3.random
+     L1_3 = L1_3()
+     L2_3 = 0.4
+@@ L18_2
+     return L1_3
+   end
+   
+-  L10_2 = L18_2
+   L8_2.isReady = L10_2
+   
+-  function L18_2(A0_3)
++  function L10_2(A0_3)
+     local L1_3, L2_3
+-    L1_3 = up2_0.get_npc_time
++    L1_3 = get_npc_time
+     L2_3 = up2_1.npc
+     L1_3 = L1_3(L2_3)
+     L2_3 = up2_2.cd
+@@ L18_2
+     A0_3.timer = L1_3
+   end
+   
+-  L10_2 = L18_2
+   L8_2.finish = L10_2
+   L10_2 = A0_2.states
+   L10_2 = L10_2.MeleeStrike_4
+   
+-  function L18_2(A0_3)
++  function L11_2(A0_3)
+     local L1_3
+     L1_3 = up2_0.states
+     L1_3 = L1_3.wander
+     return L1_3
+   end
+   
+-  L11_2 = L18_2
+   L10_2.finTrans = L11_2
+   L7_2 = 0
+   L8_2 = A0_2.states
+   L8_2 = L8_2.nmatk
+   L9_2 = nil
+   
+-  function L18_2()
++  function L10_2()
+     local L0_3, L1_3
+     L0_3 = up2_0
+     if L0_3 < 6 then
+@@ L18_2
+     return L0_3
+   end
+   
+-  L10_2 = L18_2
+   L8_2.isReady = L10_2
+   
+-  function L18_2(A0_3)
++  function L10_2(A0_3)
+     local L1_3, L2_3
+     L1_3 = up2_0
+     L1_3 = L1_3 + 1
+     up2_0 = L1_3
+-    L1_3 = up2_1.print
++    L1_3 = print
+     L2_3 = up2_0
+     L1_3(L2_3)
+     L1_3 = A0_3.base
+@@ L18_2
+     L1_3(L2_3)
+   end
+   
+-  L10_2 = L18_2
+   L8_2.finish = L10_2
+   L8_2 = A0_2.states
+   L8_2 = L8_2.LongATK
+@@ L18_2
+   L10_2 = A0_2.states
+   L10_2 = L10_2.fireball
+   
+-  function L18_2(A0_3)
++  function L11_2(A0_3)
+     local L1_3, L2_3, L3_3, L4_3, L5_3
+-    L1_3 = up2_0.get_npc_distance
++    L1_3 = get_npc_distance
+     L2_3 = up2_1.npc
+     L3_3 = 1
+     L4_3 = up2_1.target
+@@ L18_2
+     return L1_3
+   end
+   
+-  L11_2 = L18_2
+   L8_2.isReady = L11_2
+   
+-  function L18_2(A0_3)
++  function L11_2(A0_3)
+     local L1_3, L2_3, L3_3, L4_3, L5_3
+-    L1_3 = up2_0.get_npc_distance
++    L1_3 = get_npc_distance
+     L2_3 = up2_1.npc
+     L3_3 = 1
+     L4_3 = up2_1.target
+@@ L18_2
+         goto lbl_27
+       end
+     end
+-    L1_3 = up2_0.math
++    L1_3 = math
+     L1_3 = L1_3.random
+     L1_3 = L1_3()
+     L2_3 = 0.5
+     if L1_3 < L2_3 then
+-      L1_3 = up2_0.get_npc_time
++      L1_3 = get_npc_time
+       L2_3 = up2_1.npc
+       L1_3 = L1_3(L2_3)
+       L2_3 = A0_3.timer
+@@ L18_2
+     return L1_3
+   end
+   
+-  L11_2 = L18_2
+   L9_2.isReady = L11_2
+   
+-  function L18_2(A0_3)
++  function L11_2(A0_3)
+     local L1_3, L2_3
+     L1_3 = 0
+     up2_0 = L1_3
+-    L1_3 = up2_1.get_npc_time
++    L1_3 = get_npc_time
+     L2_3 = up2_2.npc
+     L1_3 = L1_3(L2_3)
+     L2_3 = A0_3.cd
+@@ L18_2
+     L1_3(L2_3)
+   end
+   
+-  L11_2 = L18_2
+   L9_2.finish = L11_2
+   
+-  function L18_2(A0_3)
++  function L11_2(A0_3)
+     local L1_3, L2_3, L3_3, L4_3, L5_3
+-    L1_3 = up2_0.get_npc_distance
++    L1_3 = get_npc_distance
+     L2_3 = up2_1.npc
+     L3_3 = 1
+     L4_3 = up2_1.target
+@@ L18_2
+         goto lbl_27
+       end
+     end
+-    L1_3 = up2_0.math
++    L1_3 = math
+     L1_3 = L1_3.random
+     L1_3 = L1_3()
+     L2_3 = 0.5
+     if L1_3 > L2_3 then
+-      L1_3 = up2_0.get_npc_time
++      L1_3 = get_npc_time
+       L2_3 = up2_1.npc
+       L1_3 = L1_3(L2_3)
+       L2_3 = A0_3.timer
+@@ L18_2
+     return L1_3
+   end
+   
+-  L11_2 = L18_2
+   L10_2.isReady = L11_2
+   
+-  function L18_2(A0_3)
++  function L11_2(A0_3)
+     local L1_3, L2_3
+     L1_3 = 0
+     up2_0 = L1_3
+-    L1_3 = up2_1.get_npc_time
++    L1_3 = get_npc_time
+     L2_3 = up2_2.npc
+     L1_3 = L1_3(L2_3)
+     L2_3 = A0_3.cd
+@@ L18_2
+     L1_3(L2_3)
+   end
+   
+-  L11_2 = L18_2
+   L10_2.finish = L11_2
+   L8_2 = A0_2.states
+   L8_2 = L8_2.exatk_jump
+   
+-  function L18_2(A0_3)
++  function L9_2(A0_3)
+     local L1_3, L2_3, L3_3, L4_3, L5_3
+     L1_3 = A0_3.monster
+     L2_3 = L1_3.target
+     if L2_3 then
+-      L2_3 = up2_0.lookat_npc
++      L2_3 = lookat_npc
+       L3_3 = L1_3.npc
+       L4_3 = L1_3.target
+       L5_3 = false
+@@ L18_2
+     L2_3(L3_3)
+   end
+   
+-  L9_2 = L18_2
+   L8_2.start = L9_2
+   L8_2 = true
+   L9_2 = false

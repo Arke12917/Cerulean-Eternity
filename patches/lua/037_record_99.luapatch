@@ -1,0 +1,16 @@
+# Patch record #99: Tourist-login password
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+patch: 37
+title: Tourist-login password
+chunk: gamelogic/account/account.lua
+targets: global ios
+@@ M:_init_device_type
+     device_type = 1
+   elseif UNITY_ANDROID then
+     device_type = 2
+-  elseif UNITY_STANDALONE_WIN then
+-    device_type = 3
+   end
+   return device_type
+ end

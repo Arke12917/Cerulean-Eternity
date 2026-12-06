@@ -1,0 +1,48 @@
+# What the installer changes in your own CN app (the 1.2.221 APK from your phone), apart from the code and data that have their own edit packs.
+# This file lists the differences between that app and the one the installer builds, as the phone reads them (decoded manifest, resource table, file list).
+# `apk-check` (patching/apkdiff.py, needs aapt2) compares your original and a built app against this list and reports any difference the list leaves out.
+#
+# The package name changes from the original to the installer's own (`rename:`), so the app installs next to a CN app you already have and is signed with your key.
+# The new name is applied to every place the manifest names the package: permissions, content provider authorities, the task affinity and the sdk's link scheme.
+# One place keeps the old name on purpose: the name of the WeChat login activity (`...wxapi.WXEntryActivity`) is the name of a class inside the game's code, not the package.
+#
+# manifest:  `networkSecurityConfig` makes the app trust the certificate of your own server (res/xml/network_security_config.xml, res/raw/beacon_cert.pem, written by the installer
+#            from the certificate your server shows); `MANAGE_EXTERNAL_STORAGE` is the All files access that the folder chooser and the update copy need.
+# resources: the two resource entries above, and the same file names with the `-v4` qualifier that the build tool adds (ignored in the comparison).
+# files:     `~` lines are files whose bytes change and that are described elsewhere:
+#              classes.dex                      patches/smali/004 (folder chooser hook) and the server address strings (installer/urlfix.py)
+#              classes3.dex (new)               patches/apk/picker/BBPicker.java, compiled
+#              libil2cpp.so, libuwa.so          patches/native/
+#              the two assetbundles/*.ab        patches/dll/ (the address bundle and the updater bundle: GameUpdate.dll)
+#              AndroidManifest.xml, resources.arsc   this file
+# The files under res/mipmap-*-v4 and res/drawable-*-v4 are the app icons (the installer's own art, made from one logo, installer/assets/) and copies of two progress-bar images
+# under the `-v4` folder names the build tool writes. They are not listed: the comparison treats `-v4` names as the same file, and the icon art is not code.
+patch: 1
+title: CN app rebuild (package name, own-server trust, All files access)
+targets: cn
+rename: com.tencent.tmgp.tiancity.blackbeacon -> com.arke12917.blackbeacon.cn
+manifest:
++         A: http://schemas.android.com/apk/res/android:networkSecurityConfig(0x01010527)=@0x7f0c0002
++             A: http://schemas.android.com/apk/res/android:name(0x01010003)=com.tencent.tmgp.tiancity.blackbeacon.wxapi.WXEntryActivity
++       E: uses-permission
++         A: http://schemas.android.com/apk/res/android:name(0x01010003)=android.permission.MANAGE_EXTERNAL_STORAGE
+-             A: http://schemas.android.com/apk/res/android:name(0x01010003)=com.arke12917.blackbeacon.cn.wxapi.WXEntryActivity
+resources:
++   type xml id=0c entryCount=3
++     resource 0x7f0c0002 xml/network_security_config
++       () (file) res/xml/network_security_config.xml type=XML
++   type raw id=0d entryCount=1
++     resource 0x7f0d0000 raw/beacon_cert
++       () (file) res/raw/beacon_cert.pem
+-   type xml id=0c entryCount=2
+files:
++ classes3.dex
++ res/raw/beacon_cert.pem
++ res/xml/network_security_config.xml
+~ AndroidManifest.xml
+~ assets/assetbundles/6712a05740da999dbb9427c4fbb05d64.ab
+~ assets/assetbundles/b0f3320fb81556f2c9d6fbb8b7f17f30.ab
+~ classes.dex
+~ lib/arm64-v8a/libil2cpp.so
+~ lib/arm64-v8a/libuwa.so
+~ resources.arsc

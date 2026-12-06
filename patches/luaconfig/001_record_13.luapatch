@@ -1,0 +1,47 @@
+# Patch record #13: XLS/condition/condition.lua : 3 untranslated Chinese Desc strings → English
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Why: The "Sub Story" recap group's own lock-reason description (`archive_story.lua:set_item_data`, `condition_des.text
+# = con_cfg.Desc`) rendered raw, untranslated Chinese for 3 specific chapter-7-and-beyond unlock conditions -- confirmed
+# this is a genuine GLOBAL localization gap, not a lookup-key failure: unlike most conditions (which resolve `Desc` via
+# `LanguageMgr:get_text(key)`, e.g. `102410010750`'s `Desc = LanguageMgr:get_text("15814")`), these 3 rows have the
+# literal CN string hardcoded directly in the table with no key indirection at all -- there is no separate English
+# string anywhere to fetch; GLOBAL's localizers simply never replaced these 3 specific rows the way they did every
+# sibling chapter-clear condition. User explicitly requested a hand-translated patch after confirming the underlying Sub
+# Story chapter (`chapter_cfg[11001]`, "Eons Reverberations"/`ClientNum="Delphi"`) is r
+# Change: 3 `Desc` field literals only, translated to match this table's own existing English conventions (`"Clear Main
+# Story 2-3"`-style for node-level conditions, `"Clear Side Story: X"`-style for whole- chapter conditions): -
+# `[102410010704].Desc`: `"完成主线【7-4】节点"` → `"Clear Main Story 7-4"` - `[102410010720].Desc`: `"完成主线【7-20】节点"` → `"Clear
+# Main Story 7-20"` - `[102410010900].Desc`: `"完成外篇德尔菲"` → `"Clear Sub Story:
+patch: 1
+title: XLS/condition/condition.lua : 3 untranslated Chinese Desc strings → English
+pack: luaconfig
+chunk: XLS/condition/condition.lua
+targets: global ios
+@@
+     Value = 1
+   },
+   [102410010704] = {
+-    Desc = "\229\174\140\230\136\144\228\184\187\231\186\191\227\128\1447-4\227\128\145\232\138\130\231\130\185",
++    Desc = "Clear Main Story 7-4",
+     Id = 102410010704,
+     Param = {
+       700004,
+@@
+     Value = 1
+   },
+   [102410010720] = {
+-    Desc = "\229\174\140\230\136\144\228\184\187\231\186\191\227\128\1447-20\227\128\145\232\138\130\231\130\185",
++    Desc = "Clear Main Story 7-20",
+     Id = 102410010720,
+     Param = {
+       700020,
+@@
+     Value = 1
+   },
+   [102410010900] = {
+-    Desc = "\229\174\140\230\136\144\229\164\150\231\175\135\229\190\183\229\176\148\232\143\178",
++    Desc = "Clear Sub Story: Eons Reverberations",
+     Id = 102410010900,
+     Param = {
+       910017,

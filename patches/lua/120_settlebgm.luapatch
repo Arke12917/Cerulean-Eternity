@@ -1,0 +1,22 @@
+# Patch record #144: menu music inside a stage after the clear screen: manager/sound/sound_mgr.lua
+# Why (user 2026-12-11, reproduced on the ipad; the original game did not do this): after clearing 1-8 the menu track
+# (`bgm_chapter_mainline`) played inside 1-9 until a story step asked for music. `switch_ui` lets that UI change the
+# music outside the main scene, so it plays `bgm_chapter_mainline` and `play_sound_by_id` stores it as `v_last_bgm_id`
+# (music lock `v_ui_bgm_priority` = 1). 1-9 is the same scene, so `try_enter_scene` returns early and no `stop_main_bgm`
+# / `clear_bgm_setting` runs. When the settle screen closes, `on_close_settle_ui` replays `v_last_bgm_id` (now the menu
+# track) instead of the stage's track (`SceneMgr:get_tower_sound()`).
+# Change: outside the main scene `on_close_settle_ui` replays `v_last_bgm_id` only when it is not a track of the game's
+# own `UI_BGM_PRIORITY` table (`bgm_chapter_mainline`, `storybgm_076`); otherwise it takes the existing else branch and
+# plays the stage's track. The chapter-map music itself (shown over the stage) is unchanged.
+patch: 120
+title: menu music inside a stage after the clear screen: manager/sound/sound_mgr.lua [settlebgm]
+chunk: manager/sound/sound_mgr.lua
+@@ M:on_close_settle_ui
+ function M:on_close_settle_ui()
+   local time = ShareRes.get_comm_value("StartPlayBgmTime") or 0.5
+   if not SceneMgr:check_main_scene() then
+-    if self.v_last_bgm_id and self.v_last_bgm_id ~= self.v_cur_bgm_id then
++    if self.v_last_bgm_id and self.v_last_bgm_id ~= self.v_cur_bgm_id and UI_BGM_PRIORITY[self.v_last_bgm_id] == nil then
+       self:play_sound_by_id(self.v_last_bgm_id)
+     else
+       local play_bgm_id = SceneMgr:get_tower_sound()

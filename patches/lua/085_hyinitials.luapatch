@@ -1,0 +1,16 @@
+# The login screen shows the client's version string next to the build name.
+# On the hybrid iOS build that string starts with CNiOS, the name of the app the build is made on, so it is rewritten to
+# HY-iOS.
+patch: 85
+title: hybrid iOS version label reads HY-iOS
+chunk: uimodule/login/login.lua
+targets: ios
+@@ ui:ui_finish_load
+   self.v_uiobjects.Info_Server:SetActive(false)
+   self.v_server_name_text = self.v_uicompents.Info_ServerId_txt
+   self.v_server_name_text_1 = self.v_uicompents.ServerId_txt
+-  local Version = Util.get_i18n("Cerulean Eternity") .. " " .. Util.get_version_str()
++  local Version = Util.get_i18n("Cerulean Eternity") .. " " .. string.gsub(Util.get_version_str(), "CNiOS", "HY-iOS")
+   self.v_uicompents.EditionID_txt.text = Version
+   self.v_uiobjects.MacInput:SetActiveEx(false)
+   Log.Info("login view finish load -------------")

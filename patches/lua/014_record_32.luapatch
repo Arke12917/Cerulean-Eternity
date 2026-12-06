@@ -1,0 +1,69 @@
+# Patch record #32: uimodule/time_limited_activity/ui_time_limited_activity_main.lua : ui_on_show +
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Why: user report — Forsaken Eternity's own hub screen was showing and dispatching Whispers of the Stars' child nodes
+# instead of its own. NOT an id clash. This is the SAME single-global-scalar limitation already found and partially
+# worked around in patch #12's gotcha 4 (`uimain.lua`'s home-screen frame/caption/click-target), one layer deeper:
+# `ui_on_show (activity_id)` correctly stores the explicit id passed in as `self.v_activity_id` (used correctly for the
+# clock/title), but then populates `self.v_activity_detail_cfg` — the actual 6-8 child-node list `on_click_btn`
+# dispatches from — via `TimeLimitedActMgr:get_version_activity_detail_cfg()`, a bare zero-argument getter that returns
+# whichever ONE `VERSION_ACTIVITY` won `TimeLimitedActMgr:on_novice_activity_update()`'s `next(version_activitys)` pick
+# (undefined order the moment 2+ `VERSION_ACTIVITY` rows are open simultaneously — source-conf
+# Fix: both call sites changed from `TimeLimitedActMgr: get_version_activity_detail_cfg()` to
+# `ShareRes.get_time_limited_activity _detail(self.v_activity_id)` — the same generic, already-parameterized function
+# the manager itself already calls internally (e.g. its own `refresh_redpoint`/`on_novice_activity_update`), just
+# resolved against this specific landing-screen instance's own already-correct `self.v_activity_id` instead of the
+# manager's single arbitrary-pick scalar. Same bypass-the-scalar pattern already proven for the home screen in patch #12
+# — no new mechanism, no invented API.
+patch: 14
+title: uimodule/time_limited_activity/ui_time_limited_activity_main.lua : ui_on_show +
+chunk: uimodule/time_limited_activity/ui_time_limited_activity_main.lua
+targets: global ios
+@@ ui:ui_on_show
+   self.v_activity_id = activity_id
+   local is_active = NoviceMgr:get_novice_activity_active(activity_id)
+   if is_active then
+-    self.v_activity_detail_cfg = TimeLimitedActMgr:get_version_activity_detail_cfg()
++    self.v_activity_detail_cfg = ShareRes.get_time_limited_activity_detail(self.v_activity_id)
+     if self.v_activity_detail_cfg then
+       self:refresh()
+     end
+@@ ui:on_click_btn
+ 
+ function ui:on_click_btn(node_index)
+   local cfg = self.v_activity_detail_cfg[node_index]
+-  if cfg and cfg.Type == TimeLimitedActMgr.Type.MineSweeper and not Util.get_res_is_integrity() then
+-    return
+-  end
+   local is_open, tips, is_time_check_fail, open_time_tip = TimeLimitedActMgr:is_activity_open(cfg.Id)
+   if is_open then
+     self:get_jump_table(cfg.Type)(cfg.Param)
+@@ ui:on_version_activity_update
+ end
+ 
+ function ui:on_version_activity_update()
+-  self.v_activity_detail_cfg = TimeLimitedActMgr:get_version_activity_detail_cfg()
++  self.v_activity_detail_cfg = ShareRes.get_time_limited_activity_detail(self.v_activity_id)
+   if self.v_activity_detail_cfg then
+     self:refresh()
+   end
+chunk: uimodule/time_limited_activity/ui_time_limited_activity_main.lua
+targets: cn
+@@ ui:ui_on_show
+   self.v_activity_id = activity_id
+   local is_active = NoviceMgr:get_novice_activity_active(activity_id)
+   if is_active then
+-    self.v_activity_detail_cfg = TimeLimitedActMgr:get_version_activity_detail_cfg()
++    self.v_activity_detail_cfg = ShareRes.get_time_limited_activity_detail(self.v_activity_id)
+     if self.v_activity_detail_cfg then
+       self:refresh()
+     end
+@@ ui:on_version_activity_update
+ end
+ 
+ function ui:on_version_activity_update()
+-  self.v_activity_detail_cfg = TimeLimitedActMgr:get_version_activity_detail_cfg()
++  self.v_activity_detail_cfg = ShareRes.get_time_limited_activity_detail(self.v_activity_id)
+   if self.v_activity_detail_cfg then
+     self:refresh()
+   end

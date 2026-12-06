@@ -1,0 +1,11 @@
+# systemd timer for cerulean-eternity-backup.service: every day at 04:00 UTC (the quiet hours of the players' time zones), and once after a boot that missed it.
+#   systemctl enable --now cerulean-eternity-backup.timer
+[Unit]
+Description=Daily Cerulean Eternity account backup
+
+[Timer]
+OnCalendar=*-*-* 04:00:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target

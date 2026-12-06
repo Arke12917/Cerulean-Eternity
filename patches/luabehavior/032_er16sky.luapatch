@@ -1,0 +1,1163 @@
+# Patch record #29: character/monster/20106501.lua: keep the night sky after the phase transition
+# Why: ER-16 (Eons Reverberations, Phaenomena) shows flickering blocky tiles as its background after the phase-change
+# timeline on iOS (black void on Android). Switching `SkyBox_Night` (then the cloud dome) back on live gave the intended
+# starry night sky (user-confirmed). Full story and the ~20 ruled-out probes: (see the project docs) section 12.
+patch: 32
+title: character/monster/20106501.lua: keep the night sky after the phase transition [er16sky]
+pack: luabehavior
+chunk: character/monster/20106501.lua
+strip-names
+@@ L10_1
+ L9_1.z = 489.67
+ 
+ function L10_1(A0_2, A1_2)
+-  local L2_2, L3_2, L4_2, L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2, L12_2, L13_2, L14_2, L15_2, L16_2, L17_2, L18_2, L19_2, L20_2, L21_2, L22_2
+-  L2_2 = nil
+-  L3_2 = nil
+-  L4_2 = nil
+-  L5_2 = nil
+-  L6_2 = nil
+-  L7_2 = nil
+-  L8_2 = nil
+-  L9_2 = nil
+-  L10_2 = nil
+-  L11_2 = nil
+-  L12_2 = nil
+-  L13_2 = nil
+-  L14_2 = nil
++  local L2_2, L3_2, L4_2, L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2, L12_2, L13_2, L14_2
+   A0_2.npc = A1_2
+-  L15_2 = {}
+-  L2_2 = L15_2
++  L2_2 = {}
+   L2_2.minDis = 1
+   L2_2.maxDis = 3
+   L2_2.minTime = 1
+@@ L10_1
+   L2_2.type = "walk"
+   A0_2.wander = L2_2
+   L2_2 = A0_2.create_skill_node_cfg
+-  L15_2 = {}
+-  L3_2 = L15_2
++  L3_2 = {}
+   L4_2 = L2_2
+   L5_2 = 2010650101
+-  L15_2 = L4_2
+-  L16_2 = L5_2
+-  L15_2 = L15_2(L16_2)
+-  L4_2 = L15_2
++  L4_2 = L4_2(L5_2)
+   L3_2.Double_hit1 = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010650102
+-  L15_2 = L4_2
+-  L16_2 = L5_2
+-  L15_2 = L15_2(L16_2)
+-  L4_2 = L15_2
++  L4_2 = L4_2(L5_2)
+   L3_2.Double_hit2 = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010650103
+@@ L10_1
+   L9_2 = 6
+   L10_2 = -60
+   L11_2 = 60
+-  L15_2 = L4_2
+-  L16_2 = L5_2
+-  L17_2 = L6_2
+-  L18_2 = L7_2
+-  L19_2 = L8_2
+-  L20_2 = L9_2
+-  L21_2 = L10_2
+-  L22_2 = L11_2
+-  L15_2 = L15_2(L16_2, L17_2, L18_2, L19_2, L20_2, L21_2, L22_2)
+-  L4_2 = L15_2
++  L4_2 = L4_2(L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2)
+   L3_2.Spin_hit = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010650105
+@@ L10_1
+   L9_2 = 15
+   L10_2 = -60
+   L11_2 = 60
+-  L15_2 = L4_2
+-  L16_2 = L5_2
+-  L17_2 = L6_2
+-  L18_2 = L7_2
+-  L19_2 = L8_2
+-  L20_2 = L9_2
+-  L21_2 = L10_2
+-  L22_2 = L11_2
+-  L15_2 = L15_2(L16_2, L17_2, L18_2, L19_2, L20_2, L21_2, L22_2)
+-  L4_2 = L15_2
++  L4_2 = L4_2(L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2)
+   L3_2.jumphit_hit = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010650106
+   L6_2 = 10
+   L7_2 = 5
+-  L15_2 = L4_2
+-  L16_2 = L5_2
+-  L17_2 = L6_2
+-  L18_2 = L7_2
+-  L15_2 = L15_2(L16_2, L17_2, L18_2)
+-  L4_2 = L15_2
++  L4_2 = L4_2(L5_2, L6_2, L7_2)
+   L3_2.Breakout = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010650106
+   L6_2 = nil
+   L7_2 = 5
+-  L15_2 = L4_2
+-  L16_2 = L5_2
+-  L17_2 = L6_2
+-  L18_2 = L7_2
+-  L15_2 = L15_2(L16_2, L17_2, L18_2)
+-  L4_2 = L15_2
++  L4_2 = L4_2(L5_2, L6_2, L7_2)
+   L3_2.Breakout2 = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010650107
+   L6_2 = 20
+   L7_2 = 20
+-  L15_2 = L4_2
+-  L16_2 = L5_2
+-  L17_2 = L6_2
+-  L18_2 = L7_2
+-  L15_2 = L15_2(L16_2, L17_2, L18_2)
+-  L4_2 = L15_2
++  L4_2 = L4_2(L5_2, L6_2, L7_2)
+   L3_2.ReturnPos = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010650108
+@@ L10_1
+   L9_2 = 4
+   L10_2 = -45
+   L11_2 = 45
+-  L15_2 = L4_2
+-  L16_2 = L5_2
+-  L17_2 = L6_2
+-  L18_2 = L7_2
+-  L19_2 = L8_2
+-  L20_2 = L9_2
+-  L21_2 = L10_2
+-  L22_2 = L11_2
+-  L15_2 = L15_2(L16_2, L17_2, L18_2, L19_2, L20_2, L21_2, L22_2)
+-  L4_2 = L15_2
++  L4_2 = L4_2(L5_2, L6_2, L7_2, L8_2, L9_2, L10_2, L11_2)
+   L3_2.Dash_out = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010650109
+-  L15_2 = L4_2
+-  L16_2 = L5_2
+-  L15_2 = L15_2(L16_2)
+-  L4_2 = L15_2
++  L4_2 = L4_2(L5_2)
+   L3_2.Dash_in = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010650110
+-  L15_2 = L4_2
+-  L16_2 = L5_2
+-  L15_2 = L15_2(L16_2)
+-  L4_2 = L15_2
++  L4_2 = L4_2(L5_2)
+   L3_2.slicing_in = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010650111
+-  L15_2 = L4_2
+-  L16_2 = L5_2
+-  L15_2 = L15_2(L16_2)
+-  L4_2 = L15_2
++  L4_2 = L4_2(L5_2)
+   L3_2.slicing_out = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010650115
+-  L15_2 = L4_2
+-  L16_2 = L5_2
+-  L15_2 = L15_2(L16_2)
+-  L4_2 = L15_2
++  L4_2 = L4_2(L5_2)
+   L3_2.mis = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010650116
+-  L15_2 = L4_2
+-  L16_2 = L5_2
+-  L15_2 = L15_2(L16_2)
+-  L4_2 = L15_2
++  L4_2 = L4_2(L5_2)
+   L3_2.Henshin_loop = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010650117
+-  L15_2 = L4_2
+-  L16_2 = L5_2
+-  L15_2 = L15_2(L16_2)
+-  L4_2 = L15_2
++  L4_2 = L4_2(L5_2)
+   L3_2.Henshin_end = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010650118
+-  L15_2 = L4_2
+-  L16_2 = L5_2
+-  L15_2 = L15_2(L16_2)
+-  L4_2 = L15_2
++  L4_2 = L4_2(L5_2)
+   L3_2.Henshin_start = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010650119
+-  L15_2 = L4_2
+-  L16_2 = L5_2
+-  L15_2 = L15_2(L16_2)
+-  L4_2 = L15_2
++  L4_2 = L4_2(L5_2)
+   L3_2.Hide = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010650123
+   L6_2 = 15
+   L7_2 = 5
+-  L15_2 = L4_2
+-  L16_2 = L5_2
+-  L17_2 = L6_2
+-  L18_2 = L7_2
+-  L15_2 = L15_2(L16_2, L17_2, L18_2)
+-  L4_2 = L15_2
++  L4_2 = L4_2(L5_2, L6_2, L7_2)
+   L3_2.HideToCounter = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010650107
+-  L15_2 = L4_2
+-  L16_2 = L5_2
+-  L15_2 = L15_2(L16_2)
+-  L4_2 = L15_2
++  L4_2 = L4_2(L5_2)
+   L3_2.ReturnCenter = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010650120
+-  L15_2 = L4_2
+-  L16_2 = L5_2
+-  L15_2 = L15_2(L16_2)
+-  L4_2 = L15_2
++  L4_2 = L4_2(L5_2)
+   L3_2.charge_start = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010650121
+-  L15_2 = L4_2
+-  L16_2 = L5_2
+-  L15_2 = L15_2(L16_2)
+-  L4_2 = L15_2
++  L4_2 = L4_2(L5_2)
+   L3_2.charge_loop = L4_2
+   L4_2 = L2_2
+   L5_2 = 2010650122
+-  L15_2 = L4_2
+-  L16_2 = L5_2
+-  L15_2 = L15_2(L16_2)
+-  L4_2 = L15_2
++  L4_2 = L4_2(L5_2)
+   L3_2.charge_end = L4_2
+-  L15_2 = {}
+-  L4_2 = L15_2
++  L4_2 = {}
+   L5_2 = "HenshinA"
+   L6_2 = "slicing"
+   L7_2 = "statesA"
+@@ L10_1
+   L4_2[4] = L8_2
+   L4_2[5] = L9_2
+   L4_2[6] = L10_2
+-  L15_2 = {}
+-  L5_2 = L15_2
+-  L15_2 = up1_0
+-  L6_2 = L15_2._init
++  L5_2 = {}
++  L6_2 = up1_0._init
+   L7_2 = A0_2
+   L8_2 = L3_2
+   L9_2 = L5_2
+   L10_2 = L4_2
+-  L15_2 = L6_2
+-  L16_2 = L7_2
+-  L17_2 = L8_2
+-  L18_2 = L9_2
+-  L19_2 = L10_2
+-  L15_2(L16_2, L17_2, L18_2, L19_2)
++  L6_2(L7_2, L8_2, L9_2, L10_2)
+   A0_2.ai_state = 1
+   A0_2.TimelineEnd = false
+   A0_2.Stone_timeA = 0
+@@ L10_1
+   A0_2.Def_cam = 0
+   L6_2 = 1
+   L7_2 = get_tower_id
+-  L15_2 = L7_2
+-  L15_2 = L15_2()
+-  L7_2 = L15_2
++  L7_2 = L7_2()
+   if 220803 == L7_2 then
+     L6_2 = 0.8
+   elseif 220804 == L7_2 then
+@@ L10_1
+   L8_2 = L8_2.random
+   L9_2 = 1
+   L10_2 = 3
+-  L15_2 = L8_2
+-  L16_2 = L9_2
+-  L17_2 = L10_2
+-  L15_2 = L15_2(L16_2, L17_2)
+-  L8_2 = L15_2
++  L8_2 = L8_2(L9_2, L10_2)
+   A0_2.Hiderandom = L8_2
+   L8_2 = A0_2.evade_config
+   L8_2.threshold = 300
+@@ L10_1
+   L11_2 = L8_2.ReturnPos
+   L12_2 = L8_2.attack
+   L13_2 = L8_2.wander
+-  L15_2 = L9_2
+-  L16_2 = L10_2
+-  L17_2 = L11_2
+-  L18_2 = L12_2
+-  L19_2 = L13_2
+-  L15_2(L16_2, L17_2, L18_2, L19_2)
++  L9_2(L10_2, L11_2, L12_2, L13_2)
+   L9_2 = L8_2.freeAtk
+   L10_2 = L8_2.statesA
+-  L15_2 = L9_2
+-  L16_2 = L10_2
+-  L15_2(L16_2)
++  L9_2(L10_2)
+   L9_2 = L8_2.evade
+   L10_2 = L8_2.HideToCounter
+   L11_2 = L8_2.Double_hit1
+   L12_2 = L8_2.Hide
+   L13_2 = L8_2.Double_hit2
+-  L15_2 = L12_2
+-  L16_2 = L13_2
+-  L15_2, L16_2, L17_2 = L15_2(L16_2)
+-  L14_2 = L17_2
+-  L13_2 = L16_2
+-  L12_2 = L15_2
+-  L15_2 = L11_2
+-  L16_2 = L12_2
+-  L17_2 = L13_2
+-  L18_2 = L14_2
+-  L15_2, L16_2, L17_2, L18_2 = L15_2(L16_2, L17_2, L18_2)
+-  L14_2 = L18_2
+-  L13_2 = L17_2
+-  L12_2 = L16_2
+-  L11_2 = L15_2
+-  L15_2 = L10_2
+-  L16_2 = L11_2
+-  L17_2 = L12_2
+-  L18_2 = L13_2
+-  L19_2 = L14_2
+-  L15_2, L16_2, L17_2, L18_2, L19_2 = L15_2(L16_2, L17_2, L18_2, L19_2)
+-  L14_2 = L19_2
+-  L13_2 = L18_2
+-  L12_2 = L17_2
+-  L11_2 = L16_2
+-  L10_2 = L15_2
+-  L15_2 = L9_2
+-  L16_2 = L10_2
+-  L17_2 = L11_2
+-  L18_2 = L12_2
+-  L19_2 = L13_2
+-  L20_2 = L14_2
+-  L15_2(L16_2, L17_2, L18_2, L19_2, L20_2)
++  L12_2, L13_2, L14_2 = L12_2(L13_2)
++  L11_2, L12_2, L13_2, L14_2 = L11_2(L12_2, L13_2, L14_2)
++  L10_2, L11_2, L12_2, L13_2, L14_2 = L10_2(L11_2, L12_2, L13_2, L14_2)
++  L9_2(L10_2, L11_2, L12_2, L13_2, L14_2)
+   L9_2 = L8_2.statesA
+   L10_2 = L8_2.jumphit_hit
+   L11_2 = L8_2.Dash_out
+   L12_2 = L8_2.slicing
+   L13_2 = L8_2.Spin_hit
+   L14_2 = L8_2.Breakout
+-  L15_2 = L9_2
+-  L16_2 = L10_2
+-  L17_2 = L11_2
+-  L18_2 = L12_2
+-  L19_2 = L13_2
+-  L20_2 = L14_2
+-  L15_2(L16_2, L17_2, L18_2, L19_2, L20_2)
++  L9_2(L10_2, L11_2, L12_2, L13_2, L14_2)
+   L9_2 = L8_2.Planet
+   L10_2 = L8_2.ReturnCenter
+   L11_2 = L8_2.charge_start
+   L12_2 = L8_2.charge_loop
+   L13_2 = L8_2.charge_end
+-  L15_2 = L12_2
+-  L16_2 = L13_2
+-  L15_2, L16_2, L17_2 = L15_2(L16_2)
+-  L14_2 = L17_2
+-  L13_2 = L16_2
+-  L12_2 = L15_2
+-  L15_2 = L11_2
+-  L16_2 = L12_2
+-  L17_2 = L13_2
+-  L18_2 = L14_2
+-  L15_2, L16_2, L17_2, L18_2 = L15_2(L16_2, L17_2, L18_2)
+-  L14_2 = L18_2
+-  L13_2 = L17_2
+-  L12_2 = L16_2
+-  L11_2 = L15_2
+-  L15_2 = L10_2
+-  L16_2 = L11_2
+-  L17_2 = L12_2
+-  L18_2 = L13_2
+-  L19_2 = L14_2
+-  L15_2, L16_2, L17_2, L18_2, L19_2 = L15_2(L16_2, L17_2, L18_2, L19_2)
+-  L14_2 = L19_2
+-  L13_2 = L18_2
+-  L12_2 = L17_2
+-  L11_2 = L16_2
+-  L10_2 = L15_2
+-  L15_2 = L9_2
+-  L16_2 = L10_2
+-  L17_2 = L11_2
+-  L18_2 = L12_2
+-  L19_2 = L13_2
+-  L20_2 = L14_2
+-  L15_2(L16_2, L17_2, L18_2, L19_2, L20_2)
++  L12_2, L13_2, L14_2 = L12_2(L13_2)
++  L11_2, L12_2, L13_2, L14_2 = L11_2(L12_2, L13_2, L14_2)
++  L10_2, L11_2, L12_2, L13_2, L14_2 = L10_2(L11_2, L12_2, L13_2, L14_2)
++  L9_2(L10_2, L11_2, L12_2, L13_2, L14_2)
+   L9_2 = L8_2.ReturnPos
+   L10_2 = L8_2.Breakout2
+-  L15_2 = L9_2
+-  L16_2 = L10_2
+-  L15_2(L16_2)
++  L9_2(L10_2)
+   L9_2 = L8_2.HenshinA
+   L10_2 = L8_2.Henshin_start
+   L11_2 = L8_2.Henshin_loop
+   L12_2 = L8_2.Henshin_end
+-  L15_2 = L11_2
+-  L16_2 = L12_2
+-  L15_2, L16_2, L17_2, L18_2 = L15_2(L16_2)
+-  L14_2 = L18_2
+-  L13_2 = L17_2
+-  L12_2 = L16_2
+-  L11_2 = L15_2
+-  L15_2 = L10_2
+-  L16_2 = L11_2
+-  L17_2 = L12_2
+-  L18_2 = L13_2
+-  L19_2 = L14_2
+-  L15_2, L16_2, L17_2, L18_2, L19_2 = L15_2(L16_2, L17_2, L18_2, L19_2)
+-  L14_2 = L19_2
+-  L13_2 = L18_2
+-  L12_2 = L17_2
+-  L11_2 = L16_2
+-  L10_2 = L15_2
+-  L15_2 = L9_2
+-  L16_2 = L10_2
+-  L17_2 = L11_2
+-  L18_2 = L12_2
+-  L19_2 = L13_2
+-  L20_2 = L14_2
+-  L15_2(L16_2, L17_2, L18_2, L19_2, L20_2)
++  L11_2, L12_2, L13_2, L14_2 = L11_2(L12_2)
++  L10_2, L11_2, L12_2, L13_2, L14_2 = L10_2(L11_2, L12_2, L13_2, L14_2)
++  L9_2(L10_2, L11_2, L12_2, L13_2, L14_2)
+   L9_2 = L8_2.slicing
+   L10_2 = L8_2.slicing_in
+   L11_2 = L8_2.slicing_out
+-  L15_2 = L9_2
+-  L16_2 = L10_2
+-  L17_2 = L11_2
+-  L15_2(L16_2, L17_2)
++  L9_2(L10_2, L11_2)
+   L9_2 = L8_2.Dash_out
+   L10_2 = L8_2.Dash_in
+-  L15_2 = L9_2
+-  L16_2 = L10_2
+-  L15_2(L16_2)
++  L9_2(L10_2)
+   L8_2 = A0_2.states
+   L9_2 = L8_2.Spin_hit
+   L10_2 = 1 * L6_2
+@@ L15_2
+   L8_2 = A0_2.states
+   L8_2 = L8_2.jumphit_hit
+   
+-  function L15_2()
++  function L9_2()
+     local L0_3, L1_3, L2_3, L3_3, L4_3, L5_3, L6_3, L7_3, L8_3
+     L0_3 = {}
+     L1_3 = 1
+@@ L15_2
+     return L0_3
+   end
+   
+-  L9_2 = L15_2
+   L8_2.moveScale = L9_2
+   L8_2 = A0_2.states
+   L8_2 = L8_2.slicing
+@@ L15_2
+   L11_2 = L11_2.random
+   L12_2 = 0
+   L13_2 = 1
+-  L15_2 = L11_2
+-  L16_2 = L12_2
+-  L17_2 = L13_2
+-  L15_2 = L15_2(L16_2, L17_2)
+-  L11_2 = L15_2
++  L11_2 = L11_2(L12_2, L13_2)
+   L8_2.random = L11_2
+   
+-  function L15_2(A0_3)
++  function L11_2(A0_3)
+     local L1_3, L2_3, L3_3, L4_3, L5_3
+-    L1_3 = up2_0.get_npc_distance
++    L1_3 = get_npc_distance
+     L2_3 = up2_1.npc
+     L3_3 = 1
+     L4_3 = up2_1.target
+     L5_3 = false
+     L1_3 = L1_3(L2_3, L3_3, L4_3, L5_3)
+     if L1_3 < 5 then
+-      L1_3 = up2_0.get_npc_time
++      L1_3 = get_npc_time
+       L2_3 = up2_1.npc
+       L1_3 = L1_3(L2_3)
+       L2_3 = A0_3.timer
+@@ L15_2
+     end
+   end
+   
+-  L11_2 = L15_2
+   L8_2.isReady = L11_2
+   
+-  function L15_2(A0_3)
++  function L11_2(A0_3)
+     local L1_3, L2_3, L3_3
+-    L1_3 = up2_0.math
++    L1_3 = math
+     L1_3 = L1_3.random
+     L2_3 = 0
+     L3_3 = 1
+     L1_3 = L1_3(L2_3, L3_3)
+     A0_3.random = L1_3
+-    L1_3 = up2_0.get_npc_time
++    L1_3 = get_npc_time
+     L2_3 = up2_1.npc
+     L1_3 = L1_3(L2_3)
+     L2_3 = A0_3.cd
+@@ L15_2
+     A0_3.timer = L1_3
+   end
+   
+-  L11_2 = L15_2
+   L8_2.finish = L11_2
+   
+-  function L15_2()
++  function L11_2()
+     local L0_3, L1_3
+     L0_3 = up2_0.random
+     if 0 == L0_3 then
+@@ L15_2
+     return L0_3
+   end
+   
+-  L11_2 = L15_2
+   L9_2.isReady = L11_2
+   
+-  function L15_2()
++  function L11_2()
+     local L0_3, L1_3
+     L0_3 = up2_0.random
+     if 1 == L0_3 then
+@@ L15_2
+     return L0_3
+   end
+   
+-  L11_2 = L15_2
+   L10_2.isReady = L11_2
+   L8_2 = A0_2.skills
+   L8_2 = L8_2.ReturnPos
+@@ L15_2
+   L10_2 = L10_2.ReturnPos
+   L10_2.timer = 20
+   
+-  function L15_2(A0_3)
++  function L11_2(A0_3)
+     local L1_3, L2_3, L3_3, L4_3, L5_3, L6_3, L7_3
+     L1_3 = A0_3.monster
+     L2_3 = L1_3.states
+@@ L15_2
+     end
+   end
+   
+-  L11_2 = L15_2
+   L9_2.tickTrans = L11_2
+   
+-  function L15_2(A0_3)
++  function L11_2(A0_3)
+     local L1_3, L2_3, L3_3, L4_3, L5_3, L6_3
+-    L1_3 = up2_0.check_npc_distance_to_pos
++    L1_3 = check_npc_distance_to_pos
+     L2_3 = up2_1.npc
+-    L3_3 = up2_2.x
+-    L4_3 = up2_2.z
++    L3_3 = up1_2.x
++    L4_3 = up1_2.z
+     L5_3 = 12
+     L6_3 = false
+     L1_3 = L1_3(L2_3, L3_3, L4_3, L5_3, L6_3)
+     if not L1_3 then
+       L1_3 = A0_3.timer
+-      L2_3 = up2_0.get_npc_time
++      L2_3 = get_npc_time
+       L3_3 = up2_1.npc
+       L2_3 = L2_3(L3_3)
+       if L1_3 < L2_3 then
+@@ L15_2
+     return L1_3
+   end
+   
+-  L11_2 = L15_2
+   L10_2.isReady = L11_2
+   
+-  function L15_2(A0_3)
++  function L11_2(A0_3)
+     local L1_3, L2_3
+-    L1_3 = up2_0.get_npc_time
++    L1_3 = get_npc_time
+     L2_3 = up2_1.npc
+     L1_3 = L1_3(L2_3)
+     L1_3 = L1_3 + 20
+@@ L15_2
+     L1_3(L2_3)
+   end
+   
+-  L11_2 = L15_2
+   L10_2.start = L11_2
+   
+-  function L15_2()
++  function L11_2()
+     local L0_3, L1_3
+     L0_3 = up2_0
+     return L0_3
+   end
+   
+-  L11_2 = L15_2
+   L10_2.finTrans = L11_2
+   
+-  function L15_2(A0_3)
++  function L11_2(A0_3)
+     local L1_3
+   end
+   
+-  L11_2 = L15_2
+   L8_2.target = L11_2
+   
+-  function L15_2(A0_3)
++  function L11_2(A0_3)
+     local L1_3, L2_3, L3_3, L4_3, L5_3, L6_3
+-    L1_3 = up2_0.get_npc_distance
++    L1_3 = get_npc_distance
+     L2_3 = up2_1.npc
+     L3_3 = 2
+-    L4_3 = up2_2.x
+-    L5_3 = up2_2.z
++    L4_3 = up1_2.x
++    L5_3 = up1_2.z
+     L6_3 = false
+     L1_3 = L1_3(L2_3, L3_3, L4_3, L5_3, L6_3)
+-    L2_3 = up2_0.get_position_offset_position
+-    L3_3 = up2_2
+-    L4_3 = up2_0.get_npc_pos
++    L2_3 = get_position_offset_position
++    L3_3 = up1_2
++    L4_3 = get_npc_pos
+     L5_3 = up2_1.npc
+     L4_3 = L4_3(L5_3)
+     L5_3 = 0
+@@ L15_2
+     return L2_3
+   end
+   
+-  L11_2 = L15_2
+   L8_2.tarPos = L11_2
+   
+-  function L15_2(A0_3)
++  function L11_2(A0_3)
+     local L1_3, L2_3, L3_3, L4_3, L5_3
+     L1_3 = up2_0
+     L2_3 = L1_3
+     L1_3 = L1_3.Calculate_scale
+     L3_3 = 10.5
+     L4_3 = 1.1
+-    L5_3 = up2_1
++    L5_3 = up1_2
+     L1_3 = L1_3(L2_3, L3_3, L4_3, L5_3)
+     return L1_3
+   end
+   
+-  L11_2 = L15_2
+   L8_2.moveScale = L11_2
+   L11_2 = A0_2.states
+   L11_2 = L11_2.Breakout2
+   
+-  function L15_2(A0_3)
++  function L12_2(A0_3)
+     local L1_3
+     L1_3 = up2_0.states
+     L1_3 = L1_3.wander
+     return L1_3
+   end
+   
+-  L12_2 = L15_2
+   L11_2.finTrans = L12_2
+   L8_2 = A0_2.states
+   L8_2 = L8_2.Dash_in
+   
+-  function L15_2(A0_3)
++  function L9_2(A0_3)
+     local L1_3, L2_3, L3_3, L4_3
+-    L1_3 = up2_0.lookat_npc
++    L1_3 = lookat_npc
+     L2_3 = up2_1.npc
+     L3_3 = up2_1.target
+     L4_3 = true
+@@ L15_2
+     L1_3(L2_3)
+   end
+   
+-  L9_2 = L15_2
+   L8_2.start = L9_2
+-  L15_2 = {}
+-  L8_2 = L15_2
++  L8_2 = {}
+   A0_2.black_hole_missiles = L8_2
+   L8_2 = get_npc_time
+   L9_2 = A0_2.npc
+-  L15_2 = L8_2
+-  L16_2 = L9_2
+-  L15_2 = L15_2(L16_2)
+-  L8_2 = L15_2
++  L8_2 = L8_2(L9_2)
+   A0_2.henshin_time = L8_2
+   L8_2 = A0_2.states
+   L8_2 = L8_2.HenshinA
+@@ L15_2
+   L11_2 = A0_2.states
+   L11_2 = L11_2.Henshin_end
+   
+-  function L15_2()
++  function L12_2()
+     local L0_3, L1_3
+     L0_3 = false
+     return L0_3
+   end
+   
+-  L12_2 = L15_2
+   L8_2.isReady = L12_2
+   
+-  function L15_2(A0_3)
++  function L12_2(A0_3)
+     local L1_3, L2_3, L3_3, L4_3, L5_3
+-    L1_3 = up2_0.cast_magic
++    L1_3 = cast_magic
+     L2_3 = up2_1.npc
+     L3_3 = up2_1.npc
+     L4_3 = 1999241
+     L5_3 = 1
+     L1_3(L2_3, L3_3, L4_3, L5_3)
+-    L1_3 = up2_0.cast_magic
++    L1_3 = cast_magic
+     L2_3 = up2_1.npc
+     L3_3 = up2_1.npc
+     L4_3 = 1999260
+@@ L15_2
+     L1_3(L2_3, L3_3, L4_3, L5_3)
+   end
+   
+-  L12_2 = L15_2
+   L8_2.start = L12_2
+   
+-  function L15_2(A0_3)
++  function L12_2(A0_3)
+     local L1_3
+     L1_3 = up2_0.states
+     L1_3 = L1_3.wander
+     return L1_3
+   end
+   
+-  L12_2 = L15_2
+   L8_2.finTrans = L12_2
+   
+-  function L15_2(A0_3)
++  function L12_2(A0_3)
+     local L1_3, L2_3, L3_3, L4_3
+-    L1_3 = up2_0.get_come_on_hero
++    L1_3 = get_come_on_hero
+     L1_3 = L1_3()
+     L2_3 = L1_3 or L2_3
+     if L1_3 then
+@@ L15_2
+     end
+   end
+   
+-  L12_2 = L15_2
+   L9_2.tick = L12_2
+   
+-  function L15_2(A0_3)
++  function L12_2(A0_3)
+     local L1_3, L2_3, L3_3, L4_3, L5_3, L6_3, L7_3, L8_3, L9_3
+-    L1_3 = up2_0.flash_to_pos
++    L1_3 = flash_to_pos
+     L2_3 = up2_1.npc
+-    L3_3 = up2_2.x
+-    L4_3 = up2_2.z
+-    L5_3 = up2_2.y
++    L3_3 = up1_3.x
++    L4_3 = up1_3.z
++    L5_3 = up1_3.y
+     L6_3 = false
+     L1_3(L2_3, L3_3, L4_3, L5_3, L6_3)
+-    L1_3 = up2_0.lookat_position
++    L1_3 = lookat_position
+     L2_3 = up2_1.npc
+-    L3_3 = up2_3.x
+-    L4_3 = up2_3.z
++    L3_3 = up1_2.x
++    L4_3 = up1_2.z
+     L5_3 = true
+     L1_3(L2_3, L3_3, L4_3, L5_3)
+-    L1_3 = up2_0.cast_magic
++    L1_3 = cast_magic
+     L2_3 = up2_1.npc
+     L3_3 = up2_1.npc
+-    L4_3 = up2_4.HenShin_HP
++    L4_3 = up1_4.HenShin_HP
+     L5_3 = 1
+     L1_3(L2_3, L3_3, L4_3, L5_3)
+-    L1_3 = up2_0.change_follow_target_new
++    L1_3 = change_follow_target_new
+     L2_3 = 0
+     L1_3(L2_3)
+-    L1_3 = up2_0.get_tough_record_state
++    L1_3 = get_tough_record_state
+     L2_3 = up2_1.npc
+     L1_3 = L1_3(L2_3)
+     if L1_3 then
+-      L1_3 = up2_0.cast_magic
++      L1_3 = cast_magic
+       L2_3 = up2_1.npc
+       L3_3 = up2_1.npc
+-      L4_3 = up2_4.HenShin_Toughness
++      L4_3 = up1_4.HenShin_Toughness
+       L5_3 = 1
+       L1_3(L2_3, L3_3, L4_3, L5_3)
+     end
+-    L1_3 = up2_0.char_visible
++    L1_3 = char_visible
+     L2_3 = true
+     L1_3(L2_3)
+-    L1_3 = up2_0.cast_magic
++    L1_3 = cast_magic
+     L2_3 = up2_1.npc
+     L3_3 = up2_1.npc
+-    L4_3 = up2_4.HenShin_Invisible
++    L4_3 = up1_4.HenShin_Invisible
+     L5_3 = 1
+     L1_3(L2_3, L3_3, L4_3, L5_3)
+-    L1_3 = up2_0.play_timeline
++    L1_3 = play_timeline
+     L2_3 = "TIMELINE9_1_1_0"
+     L3_3 = 0
+     L4_3 = 0
+@@ L15_2
+     L8_3 = true
+     L9_3 = false
+     L1_3(L2_3, L3_3, L4_3, L5_3, L6_3, L7_3, L8_3, L9_3)
+-    L1_3 = up2_0.switch_bgm_block
++    L1_3 = switch_bgm_block
+     L2_3 = "bgm_chapter_ex1_boss"
+     L3_3 = 2
+     L1_3(L2_3, L3_3)
+-    L1_3 = up2_0.set_camera
++    L1_3 = set_camera
+     L2_3 = 1
+     L3_3 = false
+     L4_3 = true
+@@ L5_3
+     end
+     
+     L1_3(L2_3, L3_3, L4_3, L5_3)
+-    L1_3 = up2_0.set_camera_focal_by_pos
+-    L2_3 = up2_3.x
+-    L3_3 = up2_3.y
+-    L4_3 = up2_3.z
++    L1_3 = set_camera_focal_by_pos
++    L2_3 = up1_2.x
++    L3_3 = up1_2.y
++    L4_3 = up1_2.z
+     L1_3(L2_3, L3_3, L4_3)
+-    L1_3 = up2_0.set_scene_tips
++    L1_3 = set_scene_tips
+     L2_3 = 20106501
+     L3_3 = true
+     L4_3 = {}
+     L1_3(L2_3, L3_3, L4_3)
+-    L1_3 = up2_0.get_npc_time
++    L1_3 = get_npc_time
+     L2_3 = up2_1.npc
+     L1_3 = L1_3(L2_3)
+     L1_3 = L1_3 + 10
+@@ L5_3
+     L1_3(L2_3)
+   end
+   
+-  L12_2 = L15_2
+   L10_2.start = L12_2
+   
+-  function L15_2(A0_3)
++  function L12_2(A0_3)
+     local L1_3, L2_3, L3_3, L4_3, L5_3, L6_3, L7_3, L8_3, L9_3, L10_3, L11_3, L12_3, L13_3, L14_3, L15_3, L16_3, L17_3
+     L1_3 = up2_0.TimelineEnd
+     if L1_3 then
+@@ L15_2
+     L3_3[2] = 201065011562
+     L3_3[3] = 201065011563
+     L3_3[4] = 201065011564
+-    L4_3 = up2_1.get_npc_time
++    L4_3 = get_npc_time
+     L5_3 = up2_0.npc
+     L4_3 = L4_3(L5_3)
+     up2_0.now_time = L4_3
+@@ L15_2
+             L8_3 = L10_3
+           end
+           L10_3 = up2_0.black_hole_missiles
+-          L11_3 = up2_1.cast_missile3
++          L11_3 = cast_missile3
+           L12_3 = up2_0.npc
+           L13_3 = nil
+           L14_3 = L1_3 + L8_3
+@@ L15_2
+       if L4_3 <= 4 then
+         L5_3 = up2_0.last_true_black_hole_index
+         if L5_3 then
+-          L5_3 = up2_1.remove_missile_by_id
++          L5_3 = remove_missile_by_id
+           L6_3 = 201065011520
+           L7_3 = up2_0.npc
+           L8_3 = true
+           L5_3(L6_3, L7_3, L8_3)
+-          L5_3 = up2_1.remove_missile_by_id
++          L5_3 = remove_missile_by_id
+           L6_3 = 201065011565
+           L7_3 = up2_0.npc
+           L8_3 = true
+@@ L15_2
+         L5_3 = up2_0.black_hole_missiles
+         L5_3 = L5_3[L4_3]
+         if L5_3 then
+-          L5_3 = up2_1.remove_missile_by_id
++          L5_3 = remove_missile_by_id
+           L6_3 = L3_3[L4_3]
+           L7_3 = up2_0.npc
+           L8_3 = true
+@@ L15_2
+           L5_3 = L7_3
+         end
+         L7_3 = up2_0.black_hole_missiles
+-        L8_3 = up2_1.cast_missile3
++        L8_3 = cast_missile3
+         L9_3 = up2_0.npc
+         L10_3 = nil
+         L11_3 = L1_3 + L5_3
+@@ L15_2
+           if not L5_3 then
+             L5_3 = up2_0.last_true_black_hole_index
+             if L5_3 then
+-              L5_3 = up2_1.remove_missile_by_id
++              L5_3 = remove_missile_by_id
+               L6_3 = 201065011520
+               L7_3 = up2_0.npc
+               L8_3 = true
+@@ L15_2
+     end
+   end
+   
+-  L12_2 = L15_2
+   L10_2.tick = L12_2
+   
+-  function L15_2(A0_3)
++  function L12_2(A0_3)
+     local L1_3, L2_3, L3_3, L4_3, L5_3, L6_3
+     L1_3 = A0_3.base
+     L1_3 = L1_3.start
+     L2_3 = A0_3
+     L1_3(L2_3)
+-    L1_3 = up2_0.set_scene_tips
++    L1_3 = set_scene_tips
+     L2_3 = 20106501
+     L3_3 = false
+     L4_3 = {}
+     L1_3(L2_3, L3_3, L4_3)
+-    L1_3 = up2_0.remove_missile_by_id
++    L1_3 = remove_missile_by_id
+     L2_3 = 201065011520
+     L3_3 = up2_1.npc
+     L4_3 = true
+     L1_3(L2_3, L3_3, L4_3)
+-    L1_3 = up2_0.remove_missile_by_id
++    L1_3 = remove_missile_by_id
+     L2_3 = 201065011561
+     L3_3 = up2_1.npc
+     L4_3 = true
+     L1_3(L2_3, L3_3, L4_3)
+-    L1_3 = up2_0.remove_missile_by_id
++    L1_3 = remove_missile_by_id
+     L2_3 = 201065011562
+     L3_3 = up2_1.npc
+     L4_3 = true
+     L1_3(L2_3, L3_3, L4_3)
+-    L1_3 = up2_0.remove_missile_by_id
++    L1_3 = remove_missile_by_id
+     L2_3 = 201065011563
+     L3_3 = up2_1.npc
+     L4_3 = true
+     L1_3(L2_3, L3_3, L4_3)
+-    L1_3 = up2_0.remove_missile_by_id
++    L1_3 = remove_missile_by_id
+     L2_3 = 201065011564
+     L3_3 = up2_1.npc
+     L4_3 = true
+     L1_3(L2_3, L3_3, L4_3)
+-    L1_3 = up2_0.remove_missile_by_id
++    L1_3 = remove_missile_by_id
+     L2_3 = 201065011565
+     L3_3 = up2_1.npc
+     L4_3 = true
+     L1_3(L2_3, L3_3, L4_3)
+-    L1_3 = up2_0.get_cur_camera_id
++    L1_3 = get_cur_camera_id
+     L1_3 = L1_3()
+     L2_3 = up2_1.Def_cam
+     if L1_3 ~= L2_3 then
+-      L1_3 = up2_0.set_camera
++      L1_3 = set_camera
+       L2_3 = up2_1.Def_cam
+       L3_3 = true
+       L1_3(L2_3, L3_3)
+     end
+-    L1_3 = up2_0.remove_missile_by_id
++    L1_3 = remove_missile_by_id
+     L2_3 = 201065011507
+     L3_3 = up2_1.npc
+     L4_3 = true
+     L1_3(L2_3, L3_3, L4_3)
+-    L1_3 = up2_0.remove_missile_by_id
++    L1_3 = remove_missile_by_id
+     L2_3 = 201065011508
+     L3_3 = up2_1.npc
+     L4_3 = true
+     L1_3(L2_3, L3_3, L4_3)
+-    L1_3 = up2_0.remove_missile_by_id
++    L1_3 = remove_missile_by_id
+     L2_3 = 201065011509
+     L3_3 = up2_1.npc
+     L4_3 = true
+     L1_3(L2_3, L3_3, L4_3)
+-    L1_3 = up2_0.remove_missile_by_id
++    L1_3 = remove_missile_by_id
+     L2_3 = 201065011515
+     L3_3 = up2_1.npc
+     L4_3 = true
+@@ L1_3
+     
+     function L1_3()
+       local L0_4, L1_4, L2_4, L3_4, L4_4, L5_4, L6_4, L7_4, L8_4
+-      L0_4 = up2_0.change_follow_target_new
++      L0_4 = change_follow_target_new
+       L1_4 = 3
+       L2_4 = up2_1.npc
+       L3_4 = {}
+@@ L1_3
+     L4_3 = L1_3
+     L5_3 = 1.8
+     L2_3(L3_3, L4_3, L5_3)
+-    L2_3 = up2_0.cast_magic
++    L2_3 = cast_magic
+     L3_3 = up2_1.npc
+     L4_3 = up2_1.npc
+     L5_3 = 1999242
+     L6_3 = 1
+     L2_3(L3_3, L4_3, L5_3, L6_3)
+-    L2_3 = up2_0.cast_magic
++    L2_3 = cast_magic
+     L3_3 = up2_1.npc
+     L4_3 = up2_1.npc
+     L5_3 = 1999261
+@@ L1_3
+     L2_3(L3_3, L4_3, L5_3, L6_3)
+   end
+   
+-  L12_2 = L15_2
+   L11_2.start = L12_2
+   
+-  function L15_2(A0_3)
++  function L12_2(A0_3)
+     local L1_3, L2_3, L3_3, L4_3, L5_3, L6_3, L7_3, L8_3
+     L1_3 = A0_3.base
+     L1_3 = L1_3.finish
+@@ L15_2
+     L1_3(L2_3)
+     L1_3 = up2_0.states
+     L1_3 = L1_3.ReturnPos
+-    L2_3 = up2_1.get_npc_time
++    L2_3 = get_npc_time
+     L3_3 = up2_0.npc
+     L2_3 = L2_3(L3_3)
+     L2_3 = L2_3 + 20
+@@ L15_2
+     L1_3 = up2_0.RoleFaint
+     if true == L1_3 then
+     end
+-    L1_3 = up2_1.cast_magic
++    L1_3 = cast_magic
+     L2_3 = up2_0.npc
+     L3_3 = up2_0.npc
+-    L4_3 = up2_2.Blade_timer
++    L4_3 = up1_4.Blade_timer
+     L1_3(L2_3, L3_3, L4_3)
+     L1_3 = up2_0.evade_config
+     L1_3.threshold = 100
+@@ L5_3
+       L1_4 = L1_4.onEnd
+       L2_4 = A0_4
+       L1_4(L2_4)
+-      L1_4 = up2_1.math
++      L1_4 = math
+       L1_4 = L1_4.random
+       L2_4 = 1
+       L3_4 = 3
+@@ L5_3
+     L2_3.cd = 20
+   end
+   
+-  L12_2 = L15_2
+   L11_2.finish = L12_2
+ end
+ 
+@@ L10_1
+   if "TIMELINE9_1_1_0" == A1_2 then
+     L2_2 = set_sceneobj_visible_save_state
+     L3_2 = "/Root/SkyBox_/SkyBox_Night"
+-    L4_2 = false
++    L4_2 = true
+     L5_2 = false
+     L2_2(L3_2, L4_2, L5_2)
+     L2_2 = set_sceneobj_visible_save_state
+     L3_2 = "/Root/Change_/Change_Night/FX/scenes_skybox_pre"
+-    L4_2 = false
++    L4_2 = true
+     L5_2 = false
+     L2_2(L3_2, L4_2, L5_2)
+     L2_2 = cast_magic

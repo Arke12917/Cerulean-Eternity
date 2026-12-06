@@ -1,0 +1,32 @@
+# Patch record #95: Petteia's Deduction endless-mode floor label in English
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 69
+title: Petteia's Deduction endless-mode floor label in English [msendless]
+chunk: uimodule/activity/minesweeper/ui_minesweeper_battle.lua
+targets: global ios
+@@ ui:ui_on_show
+   self:register_event()
+   self:refresh(true)
+   self:select_grid()
++  self:localize_labels()
+   Global.sound_mgr:play_ui_sound(Config.UI_SOUND_CFG.ui_minesweeper_battle_UI_SOUND)
+   
+   function self.v_wrap_fun()
+@@ ui:ui_on_update
+ 
+ function ui:ui_on_update()
+   self:hp_update_vfx()
++end
++
++function ui:localize_labels()
++  local texts = self.v_object:GetComponentsInChildren(typeof(CS.UnityEngine.UI.Text), true)
++  for i = 0, texts.Length - 1 do
++    local text = texts[i]
++    local current = text.text
++    if current and string.find(current, "\230\151\160\229\176\189", 1, true) then
++      text.text = string.gsub(current, "\230\151\160\229\176\189", "Endless")
++    end
++  end
+ end
+ 
+ function ui:ui_on_hide()

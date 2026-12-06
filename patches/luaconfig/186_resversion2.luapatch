@@ -1,0 +1,14 @@
+# Patch record #110: Black Florence dodge magics broadcast their begin: XLS/magic/magic.lua rows 1029012
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 186
+title: Black Florence dodge magics broadcast their begin: XLS/magic/magic.lua rows 1029012 [resversion2]
+pack: luaconfig
+chunk: XLS/res_version.lua
+strip-names
+@@
+ local L0_1, L1_1
+ L0_1 = {}
+-L0_1.res_version = "HY-2026.12.05-1"
++L0_1.res_version = "HY-2026.12.11-1"
+ return L0_1
+ 

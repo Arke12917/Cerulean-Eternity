@@ -1,0 +1,45 @@
+# Patch record #130: "Multiplayer Combat" tile in the EX tab
+patch: 102
+title: "Multiplayer Combat" tile in the EX tab [jointtile]
+chunk: uimodule/chapter/sub_panels/chapter_challenge.lua
+@@ ui:ui_finish_load
+     end
+   end)
+   self:_create_training_tile()
++  self:_create_joint_tile()
+   self.v_content_rect = self.v_uicompents.Content_rect
+   local scroll_rect = self.v_uicompents.ScrollView_rect:GetComponent(typeof(UnityEngine.UI.ScrollRect))
+   self:set_scrollrect_listener(scroll_rect, function()
+@@ ui:_create_training_tile
+   end)
+   if not ok then
+     Log.Error("training tile failed: " .. tostring(err))
++  end
++end
++
++function ui:_create_joint_tile()
++  local ok, err = pcall(function()
++    if not ActivityMgr:get_online_battle_act() then
++      return
++    end
++    local src = self.v_uiobjects.HeroTeacing
++    local obj = UnityGameObject.Instantiate(src, src.transform.parent)
++    obj.name = "JointOps_"
++    obj:SetActive(true)
++    Util.get_text("Content/ChapterName/Name", obj).text = LanguageMgr:get_text("5425")
++    local kong = Util.get_child_gameobj("Kong", obj)
++    if kong then
++      kong:SetActive(false)
++    end
++    Util.get_child_gameobj("Content/Red", obj):SetActive(false)
++    self:set_ui_lock(obj, false)
++    self:set_button_listener(Util.get_button(nil, obj), function()
++      UIMgr:get_ui("online_battle_point_detail"):ui_show(20030101)
++    end)
++    self.v_uiobjects.JointOps = obj
++  end)
++  if not ok then
++    Log.Error("joint operations tile failed: " .. tostring(err))
+   end
+ end
+ 

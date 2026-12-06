@@ -1,0 +1,189 @@
+# Patch record #46: XLS/condition/task.lua: the Eons Reverberations main-quest names -> English
+# Why: `condition.task` 110000 / 110001 / 110002 (the sub story chapter 11001's "Progress reward" panel) hold the
+# Chinese literals `外篇主线任务1..3` as `Name`; every other chapter's quests use a text key (4015-4035, "Chapter N Main Quest
+# M") and these three rows' `Desc` is already English (17365-17367, "Complete Sub Story [ER-5 / ER-12 / ER-17]").
+# Fix: each row's `Name` becomes `Sub Story Main Quest 1 / 2 / 3` (plain text swap in the chunk's Lua source: non-ASCII
+# bytes are decimal escapes). Checked by loading the old and new chunk (1158 rows): exactly the three `Name` fields
+# differ, `Desc` / `Award` / `Condition` identical on both roots.
+patch: 74
+title: XLS/condition/task.lua: the Eons Reverberations main-quest names -> English [tasktext]
+pack: luaconfig
+chunk: XLS/condition/task.lua
+targets: global ios
+@@
+     Duration = 0,
+     Id = 110000,
+     Jump = 0,
+-    Name = "\229\164\150\231\175\135\228\184\187\231\186\191\228\187\187\229\138\1611",
++    Name = "Sub Story Main Quest 1",
+     Priority = 0,
+     RestTime = ""
+   },
+@@
+     Duration = 0,
+     Id = 110001,
+     Jump = 0,
+-    Name = "\229\164\150\231\175\135\228\184\187\231\186\191\228\187\187\229\138\1612",
++    Name = "Sub Story Main Quest 2",
+     Priority = 0,
+     RestTime = ""
+   },
+@@
+     Duration = 0,
+     Id = 110002,
+     Jump = 0,
+-    Name = "\229\164\150\231\175\135\228\184\187\231\186\191\228\187\187\229\138\1613",
++    Name = "Sub Story Main Quest 3",
+     Priority = 0,
+     RestTime = ""
+   },
+@@
+     Priority = 0,
+     RestTime = ""
+   },
+-  [1001030001] = {
+-    Award = 34000,
+-    Condition = {
+-      [1] = 1001030001,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Zhantan's power reaches 3,000",
+-    Duration = 0,
+-    Id = 1001030001,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030002] = {
+-    Award = 34001,
+-    Condition = {
+-      [1] = 1001030002,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Zhantan's power reaches 7,000",
+-    Duration = 0,
+-    Id = 1001030002,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030003] = {
+-    Award = 34127,
+-    Condition = {
+-      [1] = 1001030003,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Zhantan's power reaches 12,000",
+-    Duration = 0,
+-    Id = 1001030003,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030004] = {
+-    Award = 34000,
+-    Condition = {
+-      [1] = 1001030004,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "All of Zhantan's skills are at the highest level",
+-    Duration = 0,
+-    Id = 1001030004,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030005] = {
+-    Award = 34001,
+-    Condition = {
+-      [1] = 1001030005,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Zhantan's potential: Level 3",
+-    Duration = 0,
+-    Id = 1001030005,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030006] = {
+-    Award = 34002,
+-    Condition = {
+-      [1] = 1001030006,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Zhantan's potential: Highest level",
+-    Duration = 0,
+-    Id = 1001030006,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030007] = {
+-    Award = 34000,
+-    Condition = {
+-      [1] = 1001030007,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Get Zhantan's 5-Star weapon",
+-    Duration = 0,
+-    Id = 1001030007,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030008] = {
+-    Award = 34002,
+-    Condition = {
+-      [1] = 1001030008,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Zhantan's 5-Star weapon synchronization: Level 5",
+-    Duration = 0,
+-    Id = 1001030008,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  },
+-  [1001030009] = {
+-    Award = 34001,
+-    Condition = {
+-      [1] = 1001030009,
+-      [2] = 0,
+-      [3] = 0
+-    },
+-    Desc = "Zhantan's 5-Star weapon: Level 90",
+-    Duration = 0,
+-    Id = 1001030009,
+-    Jump = 0,
+-    Name = "Character Achievement - Zhantan",
+-    Priority = 0,
+-    RestTime = ""
+-  }
++  [1001030001] = {["Award"]=34000,["Condition"]={[1]=1001030001,[2]=0,[3]=0},["Desc"]="Zhantan's power reaches 3,000",["Duration"]=0,["Id"]=1001030001,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030002] = {["Award"]=34001,["Condition"]={[1]=1001030002,[2]=0,[3]=0},["Desc"]="Zhantan's power reaches 7,000",["Duration"]=0,["Id"]=1001030002,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030003] = {["Award"]=34127,["Condition"]={[1]=1001030003,[2]=0,[3]=0},["Desc"]="Zhantan's power reaches 12,000",["Duration"]=0,["Id"]=1001030003,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030004] = {["Award"]=34000,["Condition"]={[1]=1001030004,[2]=0,[3]=0},["Desc"]="All of Zhantan's skills are at the highest level",["Duration"]=0,["Id"]=1001030004,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030005] = {["Award"]=34001,["Condition"]={[1]=1001030005,[2]=0,[3]=0},["Desc"]="Zhantan's potential: Level 3",["Duration"]=0,["Id"]=1001030005,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030006] = {["Award"]=34002,["Condition"]={[1]=1001030006,[2]=0,[3]=0},["Desc"]="Zhantan's potential: Highest level",["Duration"]=0,["Id"]=1001030006,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030007] = {["Award"]=34000,["Condition"]={[1]=1001030007,[2]=0,[3]=0},["Desc"]="Get Zhantan's 5-Star weapon",["Duration"]=0,["Id"]=1001030007,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030008] = {["Award"]=34002,["Condition"]={[1]=1001030008,[2]=0,[3]=0},["Desc"]="Zhantan's 5-Star weapon synchronization: Level 5",["Duration"]=0,["Id"]=1001030008,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""},
++  [1001030009] = {["Award"]=34001,["Condition"]={[1]=1001030009,[2]=0,[3]=0},["Desc"]="Zhantan's 5-Star weapon: Level 90",["Duration"]=0,["Id"]=1001030009,["Jump"]=0,["Name"]="Character Achievement - Zhantan",["Priority"]=0,["RestTime"]=""}
+ }
+ 

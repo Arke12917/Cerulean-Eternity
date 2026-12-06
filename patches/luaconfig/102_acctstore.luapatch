@@ -1,0 +1,93 @@
+# Patch record #59: Echoes of the Past boss 8
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 102
+title: Echoes of the Past boss 8 [acctstore]
+pack: luaconfig
+chunk: XLS/err_code/err_code.lua
+targets: global ios
+@@
+     id = 90003,
+     tips = "This account needs a password. Tap Log Out, then enter your account name and password.",
+     type = "BEACON_NO_PASSWORD"
++  },
++  [90001] = {
++    error_ui = 1,
++    id = 90001,
++    tips = "This account is already logged in on another device.",
++    type = "BEACON_DUPLICATE_LOGIN"
++  },
++  [90004] = {
++    error_ui = 1,
++    id = 90004,
++    tips = "This server has reached its account limit. Please contact the server owner.",
++    type = "BEACON_ACCOUNT_LIMIT"
++  },
++  [90005] = {
++    error_ui = 1,
++    id = 90005,
++    tips = "This account's data could not be loaded. Please contact the server owner.",
++    type = "BEACON_ACCOUNT_DATA_MISSING"
++  },
++  [90006] = {
++    error_ui = 1,
++    id = 90006,
++    tips = "This account name is not valid. Please choose another.",
++    type = "BEACON_INVALID_NAME"
++  },
++  [90007] = {
++    error_ui = 1,
++    id = 90007,
++    tips = "The server is busy. Please try again in a few minutes.",
++    type = "BEACON_SERVER_BUSY"
+   }
+ }
+ t.ABILITY_GAINED = t[1971]
+chunk: XLS/err_code/err_code.lua
+targets: cn
+@@
+   [90002] = {
+     error_ui = 1,
+     id = 90002,
+-    tips = "\232\175\165\232\180\166\229\143\183\231\154\132\229\175\134\231\160\129\228\184\141\230\173\163\231\161\174\227\128\130",
++    tips = "该账号的密码不正确。",
+     type = "BEACON_BAD_PASSWORD"
+   },
+   [90003] = {
+     error_ui = 1,
+     id = 90003,
+-    tips = "\232\175\165\232\180\166\229\143\183\233\156\128\232\166\129\229\175\134\231\160\129\227\128\130\232\175\183\231\130\185\229\135\187\233\128\128\229\135\186\231\153\187\229\189\149\239\188\140\231\132\182\229\144\142\232\190\147\229\133\165\232\180\166\229\143\183\229\144\141\229\146\140\229\175\134\231\160\129\227\128\130",
++    tips = "该账号需要密码。请点击退出登录，然后输入账号名和密码。",
+     type = "BEACON_NO_PASSWORD"
++  },
++  [90001] = {
++    error_ui = 1,
++    id = 90001,
++    tips = "该账号已在另一台设备上登录。",
++    type = "BEACON_DUPLICATE_LOGIN"
++  },
++  [90004] = {
++    error_ui = 1,
++    id = 90004,
++    tips = "本服务器的账号数量已达上限，请联系服务器管理员。",
++    type = "BEACON_ACCOUNT_LIMIT"
++  },
++  [90005] = {
++    error_ui = 1,
++    id = 90005,
++    tips = "无法加载该账号的数据，请联系服务器管理员。",
++    type = "BEACON_ACCOUNT_DATA_MISSING"
++  },
++  [90006] = {
++    error_ui = 1,
++    id = 90006,
++    tips = "该账号名无效，请换一个。",
++    type = "BEACON_INVALID_NAME"
++  },
++  [90007] = {
++    error_ui = 1,
++    id = 90007,
++    tips = "服务器繁忙，请几分钟后再试。",
++    type = "BEACON_SERVER_BUSY"
+   }
+ }
+ t.ABILITY_GAINED = t[1971]

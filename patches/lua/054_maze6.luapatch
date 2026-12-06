@@ -1,0 +1,15 @@
+# Patch record #84: Time and Thoughts
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 54
+title: Time and Thoughts [maze6]
+chunk: uimodule/activity/maze_game/ui_maze_game_illustrated.lua
+targets: global ios
+@@ click_cb
+           
+           function click_cb()
+             if is_unlock then
+-              UIMgr:try_show_ui("ui_maze_game_illustrated", nil, ponder_id)
++              UIMgr:get_ui("ui_maze_game_settle_tips"):ui_show(ponder_id)
+               NoviceMgr:close_ill_item_red(self.v_activity_id, cfg.Id, red_key)
+               RedPoint:SetActive(false)
+             elseif unlock_desc then

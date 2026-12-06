@@ -1,0 +1,15 @@
+# Patch record #110: Black Florence dodge magics broadcast their begin: XLS/magic/magic.lua rows 1029012
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 176
+title: Black Florence dodge magics broadcast their begin: XLS/magic/magic.lua rows 1029012 [jotime]
+pack: luaconfig
+chunk: XLS/activity/online_battle.lua
+@@
+ return {
+   {
+     ActyChildID = 1,
+-    ActyTimeId = 1,
++    ActyTimeId = 3,
+     ActyType = 1,
+     EpisodeIds = {
+       20030101,

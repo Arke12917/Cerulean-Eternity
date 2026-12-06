@@ -1,0 +1,598 @@
+# Patch record #64: 120 FPS option in Graphic > Frame Rate
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Why (feature, not a bug fix): the Frame Rate setting offers 30 / 60. Source read 2026-10-11: that toggle is not an FPS
+# value. `main.lua` sets `Application.targetFrameRate = 60` once and the toggle only sets
+# `OnDemandRendering.renderFrameInterval` to 2 or 1. The game logic is delta-time based (timers accumulate `elapsed` on
+# a 0.1 s tick, `low_update` and fixed update are 1/30 s accumulators, combat keyframes convert time through
+# `Config.LOGIC_FRAME`). Unity 2021.3.29f1c1, display 120 Hz, `vSyncCount` 0, and setting `targetFrameRate = 120` live
+# measured 120.1 fps (restored to 60 afterwards).
+# Change (all four in one patch): 1. `manager/render/render_mgr.lua` `M:set_render_frame`: value `3` sets
+# `targetFrameRate = 120`; any other value sets it back to 60 (it already was 60), so 30 and 60 behave as before. The
+# interval logic is untouched (3 falls into the existing `renderFrameInterval = 1` branch). 2. `ui/uimanager.lua`
+# `M:_do_set_render_frame`: when a heavy UI closes and the target is NORMAL, restore the user's saved 120
+# (`Global.quality_cfg.render_frame == 3`) instead of dropping to 60. Behaviour for 30 / 60 is unchanged on purpose. 3.
+# `uimodule/battle_setting/battle_setting_cfg.lua`: third `render_frame.ui_list` entry `{ui_name = "FrameNormalWin1",
+# value = 3}`. The settings view indexes `ui_list[value]`, so the list stays in value order. 4.
+# `uimodule/battle_setting/battle_setting_main.lua` `ui:refresh_resolution_panle` (non-Windows branch): show
+# `FrameNormalWin1` and set its
+patch: 20
+title: 120 FPS option in Graphic > Frame Rate
+chunk: main.lua
+targets: ios
+@@ game_world:init
+   })
+ end
+ 
++local DBG_FINGERS = 4
++local DBG_RING = 500
++local DBG_SHOW_MAX = 150
++local DBG_CHARS_MAX = 11000
++local DBG_TAIL_BYTES = 70000
++local DBG_PAD = 16384
++local DBG_COLOR = {
++  E = "#ff6b6b",
++  W = "#ffd166",
++  L = "#bfbfbf"
++}
++local dbg_ring = {}
++local dbg_total = 0
++local dbg_armed = true
++local dbg_Input = CSUnityEngine.Input
++
++local function dbg_touch_count()
++  return dbg_Input.touchCount
++end
++
++local function dbg_clip(s, n)
++  s = tostring(s)
++  if n < #s then
++    s = string.sub(s, 1, n) .. "..."
++  end
++  s = string.gsub(s, "<", "\226\128\185")
++  s = string.gsub(s, ">", "\226\128\186")
++  return s
++end
++
++local function dbg_push(lv, msg)
++  pcall(function()
++    dbg_total = dbg_total + 1
++    dbg_ring[(dbg_total - 1) % DBG_RING + 1] = {
++      lv = lv,
++      m = os.date("%H:%M:%S") .. " " .. tostring(msg)
++    }
++  end)
++end
++
++local function dbg_log_path()
++  return CSUnityEngine.Application.persistentDataPath .. "/debug/FX.log"
++end
++
++local function dbg_level_of(line)
++  local lv = string.match(line, "^%[%d+%-%d+%-%d+ [%d:%.]+ %[%d+%] (%a) %*mz%*%]")
++  if lv then
++    if "E" == lv or "C" == lv or "F" == lv then
++      return "E"
++    end
++    if "W" == lv then
++      return "W"
++    end
++    return "L"
++  end
++  if string.find(line, "Exception", 1, true) or string.find(line, "error CS", 1, true) then
++    return "E"
++  end
++  if string.find(line, "arning", 1, true) then
++    return "W"
++  end
++  return "L"
++end
++
++local function dbg_read_file_entries()
++  local ok, res = pcall(function()
++    local f = io.open(dbg_log_path(), "rb")
++    if not f then
++      return nil
++    end
++    local size = f:seek("end")
++    local start = size - DBG_TAIL_BYTES
++    if start < 0 then
++      start = 0
++    end
++    f:seek("set", start)
++    local data = f:read("a") or ""
++    f:close()
++    local out = {}
++    local cur
++    local first = true
++    for line in string.gmatch(data, "([^\r\n]*)\r?\n") do
++      if first and start > 0 then
++        first = false
++      else
++        first = false
++        line = string.gsub(line, "%s+$", "")
++        if string.match(line, "^%s*$") then
++        elseif cur and string.match(line, "^[ \t{}]") then
++          cur.m = cur.m .. "\n" .. line
++        else
++          cur = {
++            lv = dbg_level_of(line),
++            m = line
++          }
++          out[#out + 1] = cur
++        end
++      end
++    end
++    return out
++  end)
++  if ok then
++    return res
++  end
++  return nil
++end
++
++local function dbg_flush_file()
++  pcall(function()
++    CSService.Instance:CustomWriteLog(string.rep(" ", DBG_PAD))
++  end)
++end
++
++local function dbg_ring_entries()
++  local out = {}
++  local first = math.max(1, dbg_total - DBG_RING + 1)
++  for k = first, dbg_total do
++    local e = dbg_ring[(k - 1) % DBG_RING + 1]
++    if e then
++      out[#out + 1] = e
++    end
++  end
++  return out
++end
++
++local function dbg_build_text(entries)
++  local lines = {}
++  local chars = 0
++  local cnt = {
++    E = 0,
++    W = 0,
++    L = 0
++  }
++  for _, e in ipairs(entries) do
++    cnt[e.lv] = (cnt[e.lv] or 0) + 1
++  end
++  local shown = 0
++  local k = #entries
++  while k >= 1 and shown < DBG_SHOW_MAX do
++    local e = entries[k]
++    local line = "<color=" .. (DBG_COLOR[e.lv] or DBG_COLOR.L) .. ">" .. e.lv .. "</color> " .. dbg_clip(e.m, 700)
++    chars = chars + #line + 2
++    if chars > DBG_CHARS_MAX and shown > 0 then
++      break
++    end
++    lines[#lines + 1] = line
++    shown = shown + 1
++    k = k - 1
++  end
++  if 0 == shown then
++    return "(no log entries captured yet)", cnt
++  end
++  return table.concat(lines, [[
++
++
++]]), cnt
++end
++
++local function dbg_show()
++  local ok, err = pcall(function()
++    local ui = Global.ui_mgr and Global.ui_mgr:get_ui("lua_error")
++    if not ui then
++      return
++    end
++    dbg_flush_file()
++    local entries = dbg_read_file_entries()
++    local src = "FX.log"
++    if not entries or 0 == #entries then
++      entries = dbg_ring_entries()
++      src = "memory"
++    end
++    local text, cnt = dbg_build_text(entries)
++    local title = string.format("Console [%s]  E:%d  W:%d  L:%d  %d-finger tap = refresh", src, cnt.E, cnt.W, cnt.L, DBG_FINGERS)
++    ui:ui_show(text, title)
++  end)
++  if not ok then
++    dbg_push("E", "[console] show failed: " .. tostring(err))
++  end
++end
++
++local function dbg_tick()
++  local ok, n = pcall(dbg_touch_count)
++  if not ok or type(n) ~= "number" then
++    return
++  end
++  if n >= DBG_FINGERS then
++    if dbg_armed then
++      dbg_armed = false
++      dbg_show()
++    end
++  elseif n <= 1 then
++    dbg_armed = true
++  end
++end
++
++local function dbg_init()
++  pcall(function()
++    CS.System.IO.Directory.CreateDirectory(CSUnityEngine.Application.persistentDataPath .. "/debug")
++  end)
++  pcall(function()
++    require("utils.localstorage"):save_int(Global.config.WRITER_LOG_KEY, 1)
++  end)
++  pcall(function()
++    local map = {
++      Info = "L",
++      Warning = "W",
++      Error = "E",
++      Critical = "E",
++      Fatal = "E"
++    }
++    for name, lv in pairs(map) do
++      local orig = Log[name]
++      if type(orig) == "function" then
++        Log[name] = function(...)
++          local args = table.pack(...)
++          pcall(function()
++            local parts = {}
++            for i = 1, args.n do
++              parts[#parts + 1] = tostring(args[i])
++            end
++            dbg_push(lv, table.concat(parts, " "))
++          end)
++          return orig(...)
++        end
++      end
++    end
++  end)
++end
++
+ function game_world:init()
+   print("--------------------------Enter Game--------------------------------", os.date("!%Y-%m-%d %H:%M:%S"))
+   math.randomseed(os.time())
+@@ game_world:init
+   Global.share_res = require("utils.share_res")
+   ShareRes = Global.share_res
+   Log.load_log_flag()
++  Global.is_open_writer_log = true
+   Log.check_filter()
++  dbg_init()
+   Global.real_time = UnityTime.realtimeSinceStartup
+   Global.player_uuid = 0
+   Global.stop_update = false
+@@ game_world.on_update
+ end
+ 
+ function game_world.on_update(elapsed)
++  dbg_tick()
+   if NetworkHelper then
+     NetworkHelper:update()
+   end
+@@ game_world.on_err_report
+ end
+ 
+ function game_world.on_err_report(err_msg)
++  dbg_push("E", "[LuaErr] " .. tostring(err_msg))
+   if not GAME_RELEASE then
+     Global.lua_error.on_lua_error(err_msg, LanguageMgr:get_code_text("4"))
+   end
+chunk: manager/render/render_mgr.lua
+@@ M:set_unity_quality_setting
+ end
+ 
+ function M:set_unity_quality_setting(quality_level)
++  self.v_last_unity_quality = quality_level
+   local unity_quality = quality_level
+   if not UNITY_EDITOR then
+-    unity_quality = math.min(quality_level, MAX_MOBILE_UNITY_QUALITY)
++    unity_quality = math.min(quality_level, self:_native_on("level5") and self:_max_unity_quality() or MAX_MOBILE_UNITY_QUALITY)
+   end
+   CSGameMgr.SetCurQuality(unity_quality)
+   self.v_cs_unity_quality = unity_quality
+   UnityQualitySetting.SetQualityLevel(unity_quality)
+   UnityQualitySetting.streamingMipmapsActive = false
++  if self.v_native_mode then
++    self:_apply_native_overrides()
++  end
+ end
+ 
+ function M:set_graphic_info(level)
+@@ M:set_graphic_info
+   end
+   self.v_graphic_info = self.v_graphic_settings.graphicsSettings[level]
+   CSGameMgr.SetGraphicInfo(self.v_graphic_info)
+-  local enable_depth_of_field = UNITY_EDITOR or UNITY_STANDALONE_WIN or SDKManager:is_google_play_games()
++  local enable_depth_of_field = UNITY_EDITOR or UNITY_STANDALONE_WIN or SDKManager:is_google_play_games() or self:_native_on("dof")
+   self:enable_depth_of_field(enable_depth_of_field)
++  self:_force_graphic_flags()
+ end
+ 
+ function M:_on_quality_change(msg)
+@@ set_cam_clip_dist
+   self.v_quality_fps = Global.quality_cfg.fps
+   
+   local function set_cam_clip_dist()
+-    local cur_clip_factor = Global.quality_cfg.cam_dist
++    local cur_clip_factor = self:_native_on("camdist") and QualityDetailCfg[QUALITY.ULTRA].cam_dist or Global.quality_cfg.cam_dist
+     local clip_dist_component = Global.camera.clip_dist
+     for layer, dist in pairs(CAM_CLIP_DIST) do
+       clip_dist_component:SetDistance(layer, dist * cur_clip_factor)
+@@ set_cam_clip_dist
+   self:set_render_frame(Global.quality_cfg.render_frame)
+   self:check_post_process()
+   self:set_resolution(Global.quality_cfg.resolution)
++  if self.v_native_mode then
++    self:_apply_native_cfg()
++  end
++end
++
++local NATIVE_SHADOW_SIZE = {
++  ShadowMapData = 1024,
++  ShadowMapDataChar = 2048,
++  ShadowMapDataHair = 2048
++}
++local NATIVE_GRAPHIC_FLAGS = {
++  "RadialBlur",
++  "Distortion",
++  "Lut",
++  "Bloom",
++  "HDR",
++  "MSAA",
++  "RgbSplit",
++  "GaussianBlur"
++}
++local NATIVE_OPT_KEY = "native_opts"
++
++function M:get_native_opt(key)
++  if not self.v_native_opts then
++    self.v_native_opts = LocalStorage:load_table(NATIVE_OPT_KEY) or {}
++  end
++  return 0 ~= self.v_native_opts[key]
++end
++
++function M:set_native_opt(key, value)
++  self:get_native_opt(key)
++  self.v_native_opts[key] = true == value and 1 or 0
++  LocalStorage:save_table(NATIVE_OPT_KEY, self.v_native_opts)
++  if self.v_native_mode then
++    self:_refresh_native()
++  end
++end
++
++function M:_native_on(key)
++  return true == self.v_native_mode and self:get_native_opt(key)
++end
++
++function M:_max_unity_quality()
++  local ok, count = pcall(function()
++    return UnityQualitySetting.names.Length
++  end)
++  if ok and count and count > 0 then
++    return math.max(MAX_MOBILE_UNITY_QUALITY, count - 1)
++  end
++  return MAX_MOBILE_UNITY_QUALITY
++end
++
++function M:_force_graphic_flags()
++  local info = self.v_graphic_info
++  if not info or not self:_native_on("posts") then
++    return
++  end
++  for _, name in ipairs(NATIVE_GRAPHIC_FLAGS) do
++    info[name] = true
++  end
++end
++
++function M:_apply_native_cfg()
++  local base = self.v_quality_level and QualityDetailCfg[self.v_quality_level]
++  local ultra = QualityDetailCfg[QUALITY.ULTRA]
++  if not base or not Global.quality_cfg then
++    return
++  end
++  local src = self:_native_on("ultra") and ultra or base
++  for _, key in ipairs({
++    "postprocess",
++    "reflect",
++    "physics",
++    "rim",
++    "distortion"
++  }) do
++    Global.quality_cfg[key] = src[key]
++  end
++  Global.quality_cfg.cam_dist = (self:_native_on("camdist") and ultra or base).cam_dist
++end
++
++function M:_snapshot_native()
++  if self.v_native_saved then
++    return self.v_native_saved
++  end
++  local saved = {}
++  self.v_native_saved = saved
++  pcall(function()
++    saved.lodBias = UnityQualitySetting.lodBias
++    saved.maxLod = UnityQualitySetting.maximumLODLevel
++  end)
++  local gs = self.v_graphic_settings
++  if gs and not gs:IsNull() then
++    saved.shadow = {}
++    for k, _ in pairs(NATIVE_SHADOW_SIZE) do
++      saved.shadow[k] = gs[k].ShadowMapSize
++    end
++    saved.flags = {}
++    for i = 0, gs.graphicsSettings.Length - 1 do
++      local entry = gs.graphicsSettings[i]
++      local row = {}
++      for _, name in ipairs(NATIVE_GRAPHIC_FLAGS) do
++        row[name] = entry[name]
++      end
++      saved.flags[i] = row
++    end
++  end
++  return saved
++end
++
++function M:_apply_native_overrides()
++  local saved = self:_snapshot_native()
++  if not UNITY_EDITOR and not UNITY_STANDALONE_WIN then
++    if self:_native_on("tex") and not self:is_low_memory_device() then
++      UnityQualitySetting.masterTextureLimit = 0
++      UnityQualitySetting.streamingMipmapsMaxLevelReduction = 0
++      UnityQualitySetting.streamingMipmapsActive = false
++      self.v_native_tex = true
++    elseif self.v_native_tex then
++      self.v_native_tex = false
++      self:set_texture_streaming()
++    end
++  end
++  pcall(function()
++    local lod = self:_native_on("lod")
++    UnityQualitySetting.lodBias = lod and 10 or saved.lodBias
++    UnityQualitySetting.maximumLODLevel = lod and 0 or saved.maxLod
++  end)
++  local gs = self.v_graphic_settings
++  if gs and not gs:IsNull() and saved.shadow then
++    local shadow = self:_native_on("shadow")
++    for k, v in pairs(NATIVE_SHADOW_SIZE) do
++      gs[k].ShadowMapSize = shadow and v or saved.shadow[k]
++    end
++    if not self:_native_on("posts") then
++      for i = 0, gs.graphicsSettings.Length - 1 do
++        local entry = gs.graphicsSettings[i]
++        for name, v in pairs(saved.flags[i]) do
++          entry[name] = v
++        end
++      end
++    end
++  end
++end
++
++function M:_refresh_native()
++  self:_apply_native_overrides()
++  if self.v_last_unity_quality then
++    self:set_unity_quality_setting(self.v_last_unity_quality)
++  end
++  if self.v_quality_level then
++    self:set_graphic_info(self.v_quality_level - 1)
++  end
++  self:_apply_native_cfg()
++  
++  local function set_cam_clip_dist()
++    local factor = self:_native_on("camdist") and QualityDetailCfg[QUALITY.ULTRA].cam_dist or Global.quality_cfg.cam_dist
++    local clip_dist_component = Global.camera.clip_dist
++    for layer, dist in pairs(CAM_CLIP_DIST) do
++      clip_dist_component:SetDistance(layer, dist * factor)
++    end
++  end
++  
++  if Global.camera then
++    set_cam_clip_dist()
++  elseif self.v_cam_created_cbs then
++    self.v_cam_created_cbs[set_cam_clip_dist] = true
++  end
++  if Global.quality_cfg and Global.quality_cfg.shadow then
++    CSShadow.ReleaseShadowCamera()
++    self:set_shadow(Global.quality_cfg.shadow)
++  end
++  if BattleSettingMgr and BattleSettingMgr.get_anti_aliasing then
++    self:set_anti_aliasing(BattleSettingMgr:get_anti_aliasing())
++  end
++end
++
++function M:set_native_mode(on)
++  on = true == on
++  if true == self.v_native_mode == on then
++    return
++  end
++  self.v_native_mode = on
++  self:_refresh_native()
+ end
+ 
+ function M:set_fps(fps)
+@@ M:set_render_frame
+     return
+   end
+   self.v_render_frame = render_frame
++  if 3 == render_frame then
++    CSUnityEngine.Application.targetFrameRate = 120
++  else
++    CSUnityEngine.Application.targetFrameRate = 60
++  end
+   if render_frame == RENDER_FRAME.LOW then
+     CSOnDemandRendering.renderFrameInterval = 2
+   else
+@@ M:set_shadow
+   if quality > QualityShadow.LOW then
+     local cs_shadow_quality = CSShadow.ShadowQuality.Middle
+     if quality == QualityShadow.HIGH then
+-      cs_shadow_quality = CSShadow.ShadowQuality.Middle
++      cs_shadow_quality = self:_native_on("shadow") and CSShadow.ShadowQuality.High or CSShadow.ShadowQuality.Middle
+     end
+     CSShadow.UseShadowMap(cs_shadow_quality)
+   else
+@@ M:set_anti_aliasing
+     else
+       anti_aliasing = MSAA_X8
+     end
++  end
++  if is_on and self:_native_on("msaa") then
++    anti_aliasing = MSAA_X8
+   end
+   if UNITY_IOS then
+     anti_aliasing = math.max(anti_aliasing, MSAA_X2)
+chunk: ui/uimanager.lua
+@@ M:_do_set_render_frame
+ end
+ 
+ function M:_do_set_render_frame()
++  local want = self.v_render_lv
++  if want == RENDER_FRAME.NORMAL and 3 == Global.quality_cfg.render_frame then
++    want = 3
++  end
+   local cur = Global.render_mgr:get_render_frame()
+-  if cur ~= self.v_render_lv then
+-    Global.render_mgr:set_render_frame(self.v_render_lv)
++  if cur ~= want then
++    Global.render_mgr:set_render_frame(want)
+   end
+ end
+ 
+chunk: uimodule/battle_setting/battle_setting_cfg.lua
+@@
+       {
+         ui_name = "RenderVeryHigh",
+         value = SETTING.UNITY_QUALITY_SETTING_TYPE.VERY_HIGH
++      },
++      {
++        ui_name = "RenderNative",
++        value = 5
+       }
+     },
+     page_tag = M.PageTag.Quality
+@@
+       {
+         ui_name = "FrameNormal",
+         value = SETTING.RENDER_FRAME_TYPE.NORMAL
++      },
++      {
++        ui_name = "FrameNormalWin1",
++        value = 3
+       }
+     },
+     page_tag = M.PageTag.Quality
+@@
+       {
+         ui_name = "ResolutionVeryHigh",
+         value = SETTING.RESOLUTION.VERY_HIGH
++      },
++      {
++        ui_name = "ResolutionNative",
++        value = 5
+       }
+     },
+     page_tag = M.PageTag.Quality

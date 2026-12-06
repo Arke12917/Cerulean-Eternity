@@ -1,0 +1,159 @@
+# Patch record #30: XLS/activity/buddy_probation.lua: the version events' Character Trial windows
+# Why: rows 15-30 are the character trials of the version events (V1.1 up / down = Forsaken Eternity hub nodes 6/15 +
+# 6/16, V1.2 up / down = Whispers of the Stars hub 6/23 + 6/27). The client reads each row's StartTime / EndTime time
+# scheme for the hub node (`TimeLimitedActMgr` CharTryout: open only inside the window; live dump: Forsaken's nodes 5 /
+# 6 gave `timefail` with the popups 5/30 and 6/22, Whispers' 14 / 15 were open). The V1.1 windows ended in 2025; the
+# V1.2 ones end in 2030 only in the Abroad column (the CN column of schemes 10014 / 10016 is 2025-08).
+# Fix: EndTime of the 16 rows becomes time scheme 997, the "never ends" scheme (2030-04-10 Abroad / 2030-04-27 CN). The
+# four EndTime schemes involved (10008, 10010, 10014, 10016) are integer constants of the compiled chunk used by these
+# rows only, so the constants are rewritten in place (same chunk size). The schemes themselves are NOT edited:
+# 10007-10010 are shared with draw pools, banners, exchange goods and other activities. Checked by loading the old and
+# new chunk and comparing every field of every row: exactly rows 15-30, field EndTime only, on each root.
+patch: 23
+title: XLS/activity/buddy_probation.lua: the version events' Character Trial windows [probation]
+pack: luaconfig
+chunk: XLS/activity/buddy_probation.lua
+@@
+     BannerPath = "UIActivity/UIActivity_yd_jssy_jx",
+     BuddyID = 1001023,
+     Decs = "\229\167\172\229\164\143 V1.1\228\184\138",
+-    EndTime = 10008,
++    EndTime = 997,
+     EpisodeId = 350015,
+     Id = 15,
+     Priority = 110,
+@@
+     BannerPath = "UIActivity/UIActivity_yd_jssy_yl",
+     BuddyID = 1001024,
+     Decs = "\233\131\129\231\166\187 V1.1\228\184\139",
+-    EndTime = 10010,
++    EndTime = 997,
+     EpisodeId = 350016,
+     Id = 16,
+     Priority = 120,
+@@
+     BannerPath = "UIActivity/UIActivity_yd_jssy_jx",
+     BuddyID = 1001013,
+     Decs = "\232\181\171\232\143\178 V1.1\228\184\138",
+-    EndTime = 10008,
++    EndTime = 997,
+     EpisodeId = 350010,
+     Id = 17,
+     Priority = 109,
+@@
+     BannerPath = "UIActivity/UIActivity_yd_jssy_jx",
+     BuddyID = 1001015,
+     Decs = "\230\178\153\231\142\155\229\163\171 V1.1\228\184\138",
+-    EndTime = 10008,
++    EndTime = 997,
+     EpisodeId = 350012,
+     Id = 18,
+     Priority = 108,
+@@
+     BannerPath = "UIActivity/UIActivity_yd_jssy_jx",
+     BuddyID = 1001019,
+     Decs = "\229\174\129\232\142\142 V1.1\228\184\138",
+-    EndTime = 10008,
++    EndTime = 997,
+     EpisodeId = 350011,
+     Id = 19,
+     Priority = 107,
+@@
+     BannerPath = "UIActivity/UIActivity_yd_jssy_yl",
+     BuddyID = 1001021,
+     Decs = "\233\152\191\231\180\171 V1.1\228\184\139",
+-    EndTime = 10010,
++    EndTime = 997,
+     EpisodeId = 350013,
+     Id = 20,
+     Priority = 119,
+@@
+     BannerPath = "UIActivity/UIActivity_yd_jssy_yl",
+     BuddyID = 1001004,
+     Decs = "\232\150\170 V1.1\228\184\139",
+-    EndTime = 10010,
++    EndTime = 997,
+     EpisodeId = 350004,
+     Id = 21,
+     Priority = 118,
+@@
+     BannerPath = "UIActivity/UIActivity_yd_jssy_yl",
+     BuddyID = 1001018,
+     Decs = "\230\129\169\229\159\186  V1.1\228\184\139",
+-    EndTime = 10010,
++    EndTime = 997,
+     EpisodeId = 350006,
+     Id = 22,
+     Priority = 117,
+@@
+     BannerPath = "UIActivity/UIActivity_yd_jssy_fnmn",
+     BuddyID = 1001026,
+     Decs = "\232\143\178\229\168\156\231\177\179\229\168\156 V1.2\228\184\138",
+-    EndTime = 10014,
++    EndTime = 997,
+     EpisodeId = 350017,
+     Id = 23,
+     Priority = 130,
+@@
+     BannerPath = "UIActivity/UIActivity_yd_jssy_fnmn",
+     BuddyID = 1001011,
+     Decs = "\230\154\157 V1.2\228\184\138",
+-    EndTime = 10014,
++    EndTime = 997,
+     EpisodeId = 350014,
+     Id = 24,
+     Priority = 129,
+@@
+     BannerPath = "UIActivity/UIActivity_yd_jssy_fnmn",
+     BuddyID = 1001015,
+     Decs = "\230\178\153\231\142\155\229\163\171 V1.2\228\184\138",
+-    EndTime = 10014,
++    EndTime = 997,
+     EpisodeId = 350012,
+     Id = 25,
+     Priority = 128,
+@@
+     BannerPath = "UIActivity/UIActivity_yd_jssy_fnmn",
+     BuddyID = 1001019,
+     Decs = "\229\174\129\232\142\142 V1.2\228\184\138",
+-    EndTime = 10014,
++    EndTime = 997,
+     EpisodeId = 350011,
+     Id = 26,
+     Priority = 127,
+@@
+     BannerPath = "UIActivity/UIActivity_yd_jssy_jl",
+     BuddyID = 1001027,
+     Decs = "\233\135\145\231\188\149 V1.2\228\184\139",
+-    EndTime = 10016,
++    EndTime = 997,
+     EpisodeId = 350018,
+     Id = 27,
+     Priority = 140,
+@@
+     BannerPath = "UIActivity/UIActivity_yd_jssy_jl",
+     BuddyID = 1001013,
+     Decs = "\232\181\171\232\143\178 V1.2\228\184\139",
+-    EndTime = 10016,
++    EndTime = 997,
+     EpisodeId = 350010,
+     Id = 28,
+     Priority = 139,
+@@
+     BannerPath = "UIActivity/UIActivity_yd_jssy_jl",
+     BuddyID = 1001010,
+     Decs = "\233\152\191\230\150\175\232\146\130 V1.2\228\184\139",
+-    EndTime = 10016,
++    EndTime = 997,
+     EpisodeId = 350003,
+     Id = 29,
+     Priority = 138,
+@@
+     BannerPath = "UIActivity/UIActivity_yd_jssy_jl",
+     BuddyID = 1001018,
+     Decs = "\230\129\169\229\159\186 V1.2\228\184\139",
+-    EndTime = 10016,
++    EndTime = 997,
+     EpisodeId = 350006,
+     Id = 30,
+     Priority = 137,

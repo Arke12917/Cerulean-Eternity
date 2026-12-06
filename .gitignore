@@ -1,0 +1,46 @@
+__pycache__/
+*.py[cod]
+*.log
+
+# Game data and local settings: kept on disk, not in git
+gate/data/
+gate/**/*.json
+!gate/intro_config.json
+resource-server/feedback_url.txt
+
+# Settings of this installation (see settings.example.json)
+/settings.json
+
+# Account data written by the running server
+gate/accounts/
+gate/profiles/
+gate/warehouses/
+gate/run_audit/
+
+# TLS keys and certificates
+*.pem
+*.key
+*.crt
+*.cer
+
+# Written by the running update server
+resource-server/notice/
+
+# The public server certificate players install on iOS (certificate only: it holds no private key)
+!deploy/certificate/*.cer
+!deploy/certificate/*.pem
+
+# Build output of the installer
+installer/android_app/.gradle/
+installer/android_app/app/build/
+installer/android_app/build/
+installer/android_app/local.properties
+installer/build/
+installer/dist/
+*.spec
+
+# Built DLL patch programs
+patches/dll/.build/
+# What `dotnet build` writes next to each patch program (compiled files, NuGet caches with absolute paths)
+patches/dll/**/obj/
+patches/dll/**/bin/

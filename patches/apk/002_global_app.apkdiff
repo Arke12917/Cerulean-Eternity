@@ -1,0 +1,28 @@
+# What the installer changes in your own Global app (the base APK of the XAPK, `com.glohow.global.blackbeacon` 1.2.100), apart from the code and data that have their own edit packs.
+# The differences between that APK and the one the installer builds (before it merges the splits into one app), as the phone reads them. `apk-check` proves the list complete:
+#   python -m patching.cli apk-check --base <your base APK> --built <the built base APK> --patch patches/apk/002_global_app.apkdiff     (needs aapt2)
+# The package name stays the original one, so this build replaces an installed Global app of the same signature only; the first install needs the original app removed
+# (the app is signed with your own key).
+#
+# manifest: `MANAGE_EXTERNAL_STORAGE` is the All files access that the folder chooser and the update copy need. The last two lines are one meta-data value that is
+#           written in another form: 315759268562 and -2068311342 are the same number modulo 2^32 (the merge writes the value as a signed 32-bit integer).
+# files:    `classes5.dex` (new) is the folder chooser, patches/apk/picker/BBPicker.java compiled; `stamp-cert-sha256` is removed (the Play Store's stamp of the original signing certificate, which is not true for an app signed with your key);
+#           the `~` lines are described elsewhere:
+#             classes2.dex   patches/smali/003 (folder chooser hook)
+#             classes4.dex   patches/smali/001 and 002 (anti-cheat off, native crash monitor off)
+#             AndroidManifest.xml   this file
+#           The native libraries and the asset bundles of Global sit in the splits of the XAPK, not in this APK; `patches/native/` and `patches/dll/` describe them. `resources.arsc` does not change.
+patch: 2
+title: Global app (All files access, folder chooser, signature stamp)
+targets: global
+manifest:
++       E: uses-permission
++         A: http://schemas.android.com/apk/res/android:name(0x01010003)=android.permission.MANAGE_EXTERNAL_STORAGE
++             A: http://schemas.android.com/apk/res/android:value(0x01010024)=-2068311342
+-             A: http://schemas.android.com/apk/res/android:value(0x01010024)=315759268562
+files:
++ classes5.dex
+- stamp-cert-sha256
+~ AndroidManifest.xml
+~ classes2.dex
+~ classes4.dex

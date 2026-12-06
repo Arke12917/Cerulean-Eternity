@@ -1,0 +1,48 @@
+# Patch record #84: Time and Thoughts
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 49
+title: Time and Thoughts [maze]
+chunk: gamelogic/novice/ponder_maze_mgr.lua
+targets: global ios
+@@ M:init_game_data
+         is_active = is_type1
+       }
+     end
+-    for _, pre_node in pairs(node_cfg.PreNode) do
+-      self.v_node_state_map[node_id].pre_node = pre_node
++    local pre_node
++    for key, pre_node_id in pairs(node_cfg.PreNode) do
++      pre_node = pre_node or {}
++      pre_node[pre_node_id] = pre_node_id
+     end
++    self.v_node_state_map[node_id].pre_node = pre_node
+   end
+   self.v_thought_count_map = {}
+   for index, thought_id in pairs(map_cfg.Thought) do
+@@ M:check_node_active
+ 
+ function M:check_node_active(node_id)
+   local node_data = self.v_node_state_map[node_id]
+-  if not node_data then
++  if not node_data or node_data.is_active then
+     return
+   end
+   local is_active = false
+-  if not node_data.pre_node then
+-    is_active = true
+-  end
+-  local pre_node_data = self.v_node_state_map[node_data.pre_node]
+-  if not pre_node_data or pre_node_data.is_comp then
++  local pre_node_map = node_data.pre_node
++  if pre_node_map then
++    for pre_node_id in pairs(pre_node_map) do
++      local pre_node_data = self.v_node_state_map[pre_node_id]
++      if pre_node_data and pre_node_data.is_comp then
++        is_active = true
++        break
++      end
++    end
++  else
+     is_active = true
+   end
+   node_data.is_active = is_active

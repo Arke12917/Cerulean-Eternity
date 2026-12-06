@@ -1,0 +1,10 @@
+# The folder chooser starts with the game (D14), for CN: the same call as patch 3, in CN's main activity com.mingzhou.tsisdk_bridge.SDKUnityActivity (classes.dex).
+# It applies to the CN APK after the CN rebuild (another game SDK, see patches/apk/README.md), not to the original CN dex: that dex does not hold the same classes.
+patch: 4
+title: Folder chooser hook (CN)
+dex: classes.dex
+targets: cn
+class: Lcom/mingzhou/tsisdk_bridge/SDKUnityActivity;
+insert: .method protected onCreate(Landroid/os/Bundle;)V @@ invoke-super {p0, p1}, Lcom/unity3d/player/OriginalUnityPlayerActivity;->onCreate(Landroid/os/Bundle;)V
+    invoke-static {p0}, Lcom/beacon/picker/BBPicker;->start(Landroid/app/Activity;)V
+end

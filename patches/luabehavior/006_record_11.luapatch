@@ -1,0 +1,90 @@
+# Patch record #11: spell/equip/61709331.lua, 61709333.lua, 61709334.lua : Eternal Summer stage skill level 2
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Symptom (device, 2026-10-09): after the stage skill upgraded to level 2 (floor 1 leader cleared) the Flowstream no
+# longer curses enemies, so the Crane Effigy (spawned by `6170901`'s `on_magic_begin` on any kind-`61709` magic, e.g.
+# the curse `61709221`) never appears. Level 1 curses and spawns the crane.
+# Why (static + hook log): skill `617099102` (level 2, "persistent damage") casts missile `61709910201` (skillkeyframe,
+# identical in the CN data). The water-control spells only know the level-1 missile `61709910101` (and the level-3
+# ones): `61709334` starts the curse missiles (`61709920201`...) in `on_missile_begin_pos` only for `910101`/`910301`,
+# and the per-enemy / per-friend spells `61709331` / `61709333` only listen for enemies entering and leaving the water
+# for `910101` / `920301`. `6170991`'s own level table even sets the level-2 missile to `910101`, which is unused. After
+# the upgrade the hook log shows `61709910201` ending four times and no `61709221` / `61709222` on any enemy and no
+# crane spawn; level 1 shows all of them.
+# Change (diff `11_...diff`): `61709334`: `missile_cfg.Id == 61709910101` -> `... or == 61709910201`. `61709331` /
+# `61709333`: a second pair of `BOUND_CATCH_NPC` / `BOUND_RELEASE_NPC` listeners (and matching unlistens) for
+# `61709910201`. The missile data is untouched. Container +352 bytes; outSize header recomputed (2138 chunks, exactly
+# three differ).
+patch: 6
+title: spell/equip/61709331.lua, 61709333.lua, 61709334.lua : Eternal Summer stage skill level 2
+pack: luabehavior
+chunk: spell/equip/61709331.lua
+@@ M:_init
+ 
+ function M:_init(npc)
+   self.missile_id = 61709910101
++  self.missile_id_lv2 = 61709910201
++  self.missile_id_lv3 = 61709910301
+   self.god_missile_id = 61709920301
+   self.is_in_water = false
+   self.in_water = 0
+   listen_missile_evt(MISSILE_EVT_TYPE.BOUND_CATCH_NPC, npc, self.missile_id, self.on_water_catch_npc, self)
+   listen_missile_evt(MISSILE_EVT_TYPE.BOUND_RELEASE_NPC, npc, self.missile_id, self.on_water_release_npc, self)
++  listen_missile_evt(MISSILE_EVT_TYPE.BOUND_CATCH_NPC, npc, self.missile_id_lv2, self.on_water_catch_npc, self)
++  listen_missile_evt(MISSILE_EVT_TYPE.BOUND_RELEASE_NPC, npc, self.missile_id_lv2, self.on_water_release_npc, self)
++  listen_missile_evt(MISSILE_EVT_TYPE.BOUND_CATCH_NPC, npc, self.missile_id_lv3, self.on_water_catch_npc, self)
++  listen_missile_evt(MISSILE_EVT_TYPE.BOUND_RELEASE_NPC, npc, self.missile_id_lv3, self.on_water_release_npc, self)
+   listen_missile_evt(MISSILE_EVT_TYPE.BOUND_CATCH_NPC, npc, self.god_missile_id, self.on_god_water_catch_npc, self)
+   listen_missile_evt(MISSILE_EVT_TYPE.BOUND_RELEASE_NPC, npc, self.god_missile_id, self.on_god_water_release_npc, self)
+ end
+@@ M:on_remove
+ function M:on_remove()
+   unlisten_missile_evt(MISSILE_EVT_TYPE.BOUND_CATCH_NPC, self.npc, self.missile_id, self)
+   unlisten_missile_evt(MISSILE_EVT_TYPE.BOUND_RELEASE_NPC, self.npc, self.missile_id, self)
++  unlisten_missile_evt(MISSILE_EVT_TYPE.BOUND_CATCH_NPC, self.npc, self.missile_id_lv2, self)
++  unlisten_missile_evt(MISSILE_EVT_TYPE.BOUND_RELEASE_NPC, self.npc, self.missile_id_lv2, self)
++  unlisten_missile_evt(MISSILE_EVT_TYPE.BOUND_CATCH_NPC, self.npc, self.missile_id_lv3, self)
++  unlisten_missile_evt(MISSILE_EVT_TYPE.BOUND_RELEASE_NPC, self.npc, self.missile_id_lv3, self)
+   unlisten_missile_evt(MISSILE_EVT_TYPE.BOUND_CATCH_NPC, self.npc, self.god_missile_id, self)
+   unlisten_missile_evt(MISSILE_EVT_TYPE.BOUND_RELEASE_NPC, self.npc, self.god_missile_id, self)
+ end
+chunk: spell/equip/61709333.lua
+@@ M:_init
+ 
+ function M:_init(npc)
+   self.missile_id = 61709910101
++  self.missile_id_lv2 = 61709910201
++  self.missile_id_lv3 = 61709910301
+   self.god_missile_id = 61709920301
+   self.is_in_water = false
+   self.in_water = 0
+   listen_missile_evt(MISSILE_EVT_TYPE.BOUND_CATCH_NPC, npc, self.missile_id, self.on_water_catch_npc, self)
+   listen_missile_evt(MISSILE_EVT_TYPE.BOUND_RELEASE_NPC, npc, self.missile_id, self.on_water_release_npc, self)
++  listen_missile_evt(MISSILE_EVT_TYPE.BOUND_CATCH_NPC, npc, self.missile_id_lv2, self.on_water_catch_npc, self)
++  listen_missile_evt(MISSILE_EVT_TYPE.BOUND_RELEASE_NPC, npc, self.missile_id_lv2, self.on_water_release_npc, self)
++  listen_missile_evt(MISSILE_EVT_TYPE.BOUND_CATCH_NPC, npc, self.missile_id_lv3, self.on_water_catch_npc, self)
++  listen_missile_evt(MISSILE_EVT_TYPE.BOUND_RELEASE_NPC, npc, self.missile_id_lv3, self.on_water_release_npc, self)
+   listen_missile_evt(MISSILE_EVT_TYPE.BOUND_CATCH_NPC, npc, self.god_missile_id, self.on_god_water_catch_npc, self)
+   listen_missile_evt(MISSILE_EVT_TYPE.BOUND_RELEASE_NPC, npc, self.god_missile_id, self.on_god_water_release_npc, self)
+ end
+@@ M:on_remove
+ function M:on_remove()
+   unlisten_missile_evt(MISSILE_EVT_TYPE.BOUND_CATCH_NPC, self.npc, self.missile_id, self)
+   unlisten_missile_evt(MISSILE_EVT_TYPE.BOUND_RELEASE_NPC, self.npc, self.missile_id, self)
++  unlisten_missile_evt(MISSILE_EVT_TYPE.BOUND_CATCH_NPC, self.npc, self.missile_id_lv2, self)
++  unlisten_missile_evt(MISSILE_EVT_TYPE.BOUND_RELEASE_NPC, self.npc, self.missile_id_lv2, self)
++  unlisten_missile_evt(MISSILE_EVT_TYPE.BOUND_CATCH_NPC, self.npc, self.missile_id_lv3, self)
++  unlisten_missile_evt(MISSILE_EVT_TYPE.BOUND_RELEASE_NPC, self.npc, self.missile_id_lv3, self)
+   unlisten_missile_evt(MISSILE_EVT_TYPE.BOUND_CATCH_NPC, self.npc, self.god_missile_id, self)
+   unlisten_missile_evt(MISSILE_EVT_TYPE.BOUND_RELEASE_NPC, self.npc, self.god_missile_id, self)
+ end
+chunk: spell/equip/61709334.lua
+@@ M:on_missile_begin_pos
+     local fxmis = get_missile_skill_action_info(missile)
+     fxmis.dotmis = missile
+   end
+-  if missile_cfg.Id == 61709910101 then
++  if missile_cfg.Id == 61709910101 or missile_cfg.Id == 61709910201 then
+     cast_missile3(hero, nil, pos_x, pos_z, 61709920201, 1, nil, nil, missile)
+     if rogueMgr.dot_friend then
+       cast_missile3(hero, nil, pos_x, pos_z, 61709920202)

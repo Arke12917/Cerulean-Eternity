@@ -1,0 +1,440 @@
+# Patch record #65: Bluetooth gamepad support: left stick move, right stick camera, buttons
+# These hunks are the whole difference between the game's own chunk and the chunk the server ships at the start of the
+# backup chain, so they can include later changes to the same chunk.
+# Why (feature): the only existing key/mouse path is for Google Play Games on PC / MuMu
+# (`SDKManager.IsSupportKeyMouse()` is false on a phone), and the build's legacy Input Manager has only Unity's 18
+# default axes (right stick, triggers and D-pad are unreadable). `Gamepad.current`, and generic `ReadValue()` calls both
+# work). A/B/X/Y, both bumpers, analog triggers 0..1, both stick clicks, Start/Select, all four D-pad directions, both
+# sticks (-1..1, up = +y).
+# Change (one chunk, no new top-level locals, so the register layout of the rest of the file is untouched): -
+# `M:touch_effect_show` (already called every frame from `main.lua:232`) now starts with `self:gamepad_update()`. - New
+# `M:gamepad_update` (a `pcall` around `M:_gamepad_poll`, logs a failure once) and `M:_gamepad_poll`: reads
+# `CS.UnityEngine.InputSystem.Gamepad.current`; does nothing when there is no pad. - Fixed button table (`M:_pad_init`):
+# A = basic attack (`INPUT_COMMON`), B = dodge (`INPUT_SKILL1`), X = skill 1 (`INPUT_SKILL2`), Y = skill 2
+# (`INPUT_SKILL3`), RB = ultimate (`TPS_ATK_SKILL`), LB = combo burst (`INPUT_SPECAIL_SKILL`), RT = stage skill
+# (`TOWER_SKILL`, press at > 0.5, release at < 0.3), LT = interact (`INPUT_INTERACT`), D-pad left/right = switch
+# character 1/2 (`QTE1`/`QTE2`), D-pad up/down = switch-character ultimates (`QTE_UltSkill_1`/`_2`), Start = map
+# (`INPUT_NAVI
+patch: 21
+title: Bluetooth gamepad support: left stick move, right stick camera, buttons
+chunk: manager/input/input_mgr.lua
+@@
+ local TOUCH_EFFECT_MAX_COUNT = 2
+ M.inputs = {}
+ local GPG_INPUTOR_NAME = "GooglePlayGamesInputor"
++M.PAD_SPEC = {
++  [1001] = {
++    label = "A",
++    ctl = "buttonSouth"
++  },
++  [1002] = {label = "B", ctl = "buttonEast"},
++  [1003] = {label = "X", ctl = "buttonWest"},
++  [1004] = {
++    label = "Y",
++    ctl = "buttonNorth"
++  },
++  [1005] = {
++    label = "LB",
++    ctl = "leftShoulder"
++  },
++  [1006] = {
++    label = "RB",
++    ctl = "rightShoulder"
++  },
++  [1007] = {
++    label = "LT",
++    ctl = "leftTrigger",
++    trigger = true
++  },
++  [1008] = {
++    label = "RT",
++    ctl = "rightTrigger",
++    trigger = true
++  },
++  [1009] = {
++    label = "L3",
++    ctl = "leftStickButton"
++  },
++  [1010] = {
++    label = "R3",
++    ctl = "rightStickButton"
++  },
++  [1011] = {
++    label = "Back",
++    ctl = "selectButton"
++  },
++  [1012] = {
++    label = "D-Up",
++    parent = "dpad",
++    ctl = "up"
++  },
++  [1013] = {
++    label = "D-Dn",
++    parent = "dpad",
++    ctl = "down"
++  },
++  [1014] = {
++    label = "D-L",
++    parent = "dpad",
++    ctl = "left"
++  },
++  [1015] = {
++    label = "D-R",
++    parent = "dpad",
++    ctl = "right"
++  }
++}
++M.PAD_DEFAULT = {
++  button_basic_attack = 1006,
++  button_dodge = 1007,
++  button_skill1 = 1003,
++  button_skill2 = 1004,
++  button_ult_skill = 1008,
++  button_combo_burst = 1005,
++  button_stage_skill = 1002,
++  button_interact = 1001,
++  button_switch_char1 = 1012,
++  button_switch_char2 = 1013,
++  button_switch_c1_ult = 1014,
++  button_switch_c2_ult = 1015
++}
++M.PAD_HIDDEN = {
++  button_forward = true,
++  button_left = true,
++  button_backward = true,
++  button_right = true,
++  button_map = true
++}
+ 
+ function M:_init()
+   self:_init_google_play_games_inputor()
+@@ M:touch_effect_show
+ end
+ 
+ function M:touch_effect_show()
++  self:gamepad_update()
+   if self.v_touch_effect_list then
+     if CSInput:GetMouseButtonUp(0) then
+       for _, data in pairs(self.v_touch_effect_list) do
+@@ M.has_input
+   return M.inputs[input_code]
+ end
+ 
++function M._pad_press(input_code, is_down)
++  if not is_down then
++    if M.inputs[input_code] then
++      M.inputs[input_code] = nil
++      local up_msg = MsgGame:mq_publish2(Const.MSG_UI_FIGHT_INPUT_KEY_UP_CODE)
++      up_msg.mm_x = input_code
++    end
++    return
++  end
++  if SceneMgr and (SceneMgr:get_game_pause() or not SceneMgr:is_can_controlled()) then
++    return
++  end
++  local ui_fight = UIMgr:try_get_ui("fight")
++  if not ui_fight or not ui_fight.v_uiobjects.Main.activeSelf then
++    return
++  end
++  if UIMgr:try_get_visible_ui("uilogin") then
++    return
++  end
++  if GuideMgr and GuideMgr:get_cur_guider() then
++    return
++  end
++  local ui_timeline = UIMgr:try_get_visible_ui("ui_timeline")
++  if ui_timeline and not ui_timeline.is_show_ui then
++    return
++  end
++  if ui_fight:is_inputcode_enable(input_code) then
++    M.inputs[input_code] = true
++    local down_msg = MsgGame:mq_publish2(Const.MSG_UI_FIGHT_INPUT_CODE)
++    down_msg.mm_x = input_code
++  end
++end
++
++function M._pad_pause()
++  if UIMgr:try_get_visible_ui("battle_setting") or UIMgr:try_get_visible_ui("ui_input_listener") then
++    return
++  end
++  local bag = UIMgr:try_get_visible_ui("battle_bag4")
++  if bag then
++    if not UIMgr:try_get_visible_ui("uinotice_tips") and bag:get_is_can_back() then
++      bag:ui_hide()
++    end
++    return
++  end
++  if SceneMgr and (SceneMgr:get_game_pause() or not SceneMgr:is_can_controlled()) then
++    return
++  end
++  local ui_fight = UIMgr:try_get_ui("fight")
++  if not ui_fight or not ui_fight.v_uiobjects.Main.activeSelf then
++    return
++  end
++  if not ui_fight.v_uiobjects.Button_Pause.activeSelf then
++    return
++  end
++  if UIMgr:try_get_visible_ui("uilogin") then
++    return
++  end
++  if GuideMgr and GuideMgr:get_cur_guider() then
++    return
++  end
++  local ui_timeline = UIMgr:try_get_visible_ui("ui_timeline")
++  if ui_timeline and not ui_timeline.is_show_ui then
++    return
++  end
++  ui_fight:open_battle_bag()
++end
++
++function M:is_pad_mode()
++  return self.v_pad_connected == true and not SDKManager:is_support_key_mouse()
++end
++
++function M:is_key_ui_enabled()
++  return SDKManager:is_support_key_mouse() or self:is_pad_mode()
++end
++
++function M:pad_binding(btn_key, stored)
++  if 0 == stored then
++    return 0
++  end
++  if M.PAD_SPEC[stored] then
++    return stored
++  end
++  return M.PAD_DEFAULT[btn_key] or stored
++end
++
++function M:pad_invalidate()
++  if self.v_pad_ready then
++    self:_pad_release_all()
++    self.v_pad_ready = false
++  end
++end
++
++function M:pad_any_down()
++  local g = CS.UnityEngine.InputSystem.Gamepad.current
++  if not g then
++    return 0
++  end
++  local prev = self.v_pad_cap
++  local seed = not prev
++  if seed then
++    prev = {}
++    self.v_pad_cap = prev
++  end
++  local hit = 0
++  local start_down = g.startButton.isPressed
++  if start_down and not prev.start and not seed then
++    hit = 27
++  end
++  prev.start = start_down
++  for id, spec in pairs(M.PAD_SPEC) do
++    local control
++    if spec.parent then
++      control = g[spec.parent][spec.ctl]
++    else
++      control = g[spec.ctl]
++    end
++    local down
++    if spec.trigger then
++      down = control:ReadValue() > 0.5
++    else
++      down = control.isPressed
++    end
++    if down and not prev[id] and not seed and 0 == hit then
++      hit = id
++    end
++    prev[id] = down
++  end
++  return hit
++end
++
++function M:_pad_init()
++  self.v_pad_prev = {}
++  self.v_pad_held = {}
++  local buttons = {}
++  local info = BattleSettingMgr and BattleSettingMgr.v_local_setting_info
++  for _, t in pairs(BTNNAME_INFO) do
++    if not M.PAD_HIDDEN[t.key] then
++      local id = M.PAD_DEFAULT[t.key]
++      local stored = info and info[t.key]
++      if nil ~= stored then
++        id = self:pad_binding(t.key, stored)
++      end
++      local spec = M.PAD_SPEC[id]
++      if spec then
++        buttons[#buttons + 1] = {
++          ctl = spec.ctl,
++          parent = spec.parent,
++          trigger = spec.trigger,
++          code = t.input_code
++        }
++      end
++    end
++  end
++  buttons[#buttons + 1] = {
++    ctl = "startButton",
++    pause = true
++  }
++  self.v_pad_buttons = buttons
++  self.v_pad_gamepad = CS.UnityEngine.InputSystem.Gamepad
++  self.v_pad_ready = true
++end
++
++function M:_pad_release_all()
++  for input_code, _ in pairs(self.v_pad_held) do
++    self.v_pad_held[input_code] = nil
++    M._pad_press(input_code, false)
++  end
++  for i = 1, #self.v_pad_buttons do
++    self.v_pad_prev[i] = false
++  end
++  if self.v_pad_moving then
++    self.v_pad_moving = false
++    if not Global.joystick_pointer then
++      Joystick.on_joystick("end")
++    end
++  end
++  if self.v_pad_cam then
++    self.v_pad_cam = false
++    if Global.camera then
++      Global.camera:on_touch_swipe_end(0)
++    end
++  end
++end
++
++function M:_gamepad_poll()
++  if not self.v_pad_ready then
++    self:_pad_init()
++  end
++  local g = self.v_pad_gamepad.current
++  if not g then
++    if self.v_pad_connected then
++      self.v_pad_connected = false
++      self:_pad_release_all()
++    end
++    return
++  end
++  self.v_pad_connected = true
++  local prev = self.v_pad_prev
++  local buttons = self.v_pad_buttons
++  local dpad = g.dpad
++  for i = 1, #buttons do
++    local b = buttons[i]
++    local control
++    if b.parent then
++      control = dpad[b.ctl]
++    else
++      control = g[b.ctl]
++    end
++    local down
++    if b.trigger then
++      down = control:ReadValue() > (prev[i] and 0.3 or 0.5)
++    else
++      down = control.isPressed
++    end
++    if down ~= (prev[i] or false) then
++      prev[i] = down
++      if b.pause then
++        if down then
++          M._pad_pause()
++        end
++      else
++        M._pad_press(b.code, down)
++        if down then
++          if M.inputs[b.code] then
++            self.v_pad_held[b.code] = true
++          end
++        else
++          self.v_pad_held[b.code] = nil
++        end
++      end
++    end
++  end
++  local ls = g.leftStick:ReadValue()
++  local lx, ly = ls.x, ls.y
++  local lmag = math.sqrt(lx * lx + ly * ly)
++  if lmag > 0.25 then
++    if not Global.joystick_pointer then
++      local lscale = (_min(lmag, 1) - 0.25) / 0.75 / lmag
++      Joystick.on_joystick("move", lx * lscale, ly * lscale)
++      self.v_pad_moving = true
++    end
++  elseif self.v_pad_moving then
++    self.v_pad_moving = false
++    if not Global.joystick_pointer then
++      Joystick.on_joystick("end")
++    end
++  end
++  local rs = g.rightStick:ReadValue()
++  local rx, ry = rs.x, rs.y
++  local rmag = math.sqrt(rx * rx + ry * ry)
++  local aim_code, aim_key = self:_pad_aim_target()
++  if aim_code then
++    if self.v_pad_cam then
++      self.v_pad_cam = false
++      if Global.camera then
++        Global.camera:on_touch_swipe_end(0)
++      end
++    end
++    self:_pad_aim_drag(aim_code, aim_key, rx, ry, rmag)
++  elseif rmag > 0.2 and Global.camera and SceneMgr and not SceneMgr:get_game_pause() and SceneMgr:is_can_controlled() then
++    local rscale = (_min(rmag, 1) - 0.2) / 0.8 / rmag
++    local step = 750 * (Global.unscale_delta_time or 0.016) * rscale
++    Global.camera:on_touch_swipe(rx * step, ry * step)
++    self.v_pad_cam = true
++  elseif self.v_pad_cam then
++    self.v_pad_cam = false
++    if Global.camera then
++      Global.camera:on_touch_swipe_end(0)
++    end
++  end
++end
++
++M.PAD_AIM_CODES = {
++  INPUT_CODE.INPUT_SKILL2,
++  INPUT_CODE.INPUT_SKILL3,
++  INPUT_CODE.TOWER_SKILL
++}
++
++function M:_pad_aim_target()
++  if not next(self.v_pad_held) then
++    return nil
++  end
++  local indicator = require("uimodule.fight.skill_indicator")
++  for _, code in ipairs(M.PAD_AIM_CODES) do
++    if self.v_pad_held[code] then
++      local key = indicator.get_key(code)
++      if key and key.v_enable and key.joy_stick_r then
++        return code, key
++      end
++    end
++  end
++  return nil
++end
++
++function M:_pad_aim_drag(code, key, rx, ry, rmag)
++  local indicator = require("uimodule.fight.skill_indicator")
++  local r = key.joy_stick_r
++  if rmag > 0.2 then
++    local scale = (_min(rmag, 1) - 0.2) / 0.8
++    local x, y = rx / rmag * scale * r, ry / rmag * scale * r
++    if indicator.can_drag(x, y, key.start_drag_value, code) then
++      indicator.joy_stick_update(key, x, y)
++    end
++  elseif indicator.can_drag_state_map[code] then
++    indicator.joy_stick_update(key, 0, 0)
++  end
++end
++
++function M:gamepad_update()
++  local ok, err = pcall(self._gamepad_poll, self)
++  if not ok and not self.v_pad_failed then
++    self.v_pad_failed = true
++    Log.Error("gamepad_update failed", err)
++  end
++end
++
+ return M
+ 

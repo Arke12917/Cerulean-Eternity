@@ -1,0 +1,2407 @@
+# Step ZT_M5 of the build chain. The patch record has no entry for it yet.
+patch: 28
+title: zt_m5 (not described in the patch record yet)
+pack: luaconfig
+chunk: XLS/buddy/buddy_archives_client.lua
+targets: global
+@@
+       TitleName = LanguageMgr:get_text("8178")
+     }
+   },
+-  [1001030] = {
+-    {
+-      BuddyID = 1001030,
+-      Desc = LanguageMgr:get_text("8221"),
+-      Event = "ADD",
+-      ID = 100103001,
+-      Name = "\230\151\160\231\148\168",
+-      Priority = 1,
+-      SecondRightDay = 0,
+-      SecondRightMonth = 0,
+-      SpineGroupID = 404,
+-      Style = 1,
+-      TitleName = LanguageMgr:get_text("8172")
+-    },
+-    {
+-      Arg = 2,
+-      BuddyID = 1001030,
+-      Desc = LanguageMgr:get_text("8222"),
+-      Event = "FAVOR",
+-      ID = 100103002,
+-      LefgBgIcon = "Char/CharFile_100100411",
+-      Name = "",
+-      Priority = 2,
+-      SecondRightDay = 0,
+-      SecondRightMonth = 0,
+-      Style = 3,
+-      TitleName = LanguageMgr:get_text("8173")
+-    },
+-    {
+-      Arg = 3,
+-      BuddyID = 1001030,
+-      Desc = LanguageMgr:get_text("8223"),
+-      Event = "FAVOR",
+-      ID = 100103003,
+-      LefgBgIcon = "Char/CharFile_100100421",
+-      Name = "",
+-      Priority = 3,
+-      SecondRightDay = 0,
+-      SecondRightMonth = 0,
+-      Style = 3,
+-      TitleName = LanguageMgr:get_text("8174")
+-    },
+-    {
+-      Arg = 5,
+-      BuddyID = 1001030,
+-      Desc = LanguageMgr:get_text("8224"),
+-      Event = "FAVOR",
+-      ID = 100103004,
+-      LefgBgIcon = "Char/CharFile_100100431",
+-      Name = "",
+-      Priority = 4,
+-      SecondRightDay = 0,
+-      SecondRightMonth = 0,
+-      Style = 3,
+-      TitleName = LanguageMgr:get_text("8175")
+-    }
+-  }
++  [1001030] = {[1]={["BuddyID"]=1001030,["Desc"]="旃檀，唯实社派驻楔文会的使节，同时也是唯实社方面用于维系秘盟之间关系的联络人。旃檀的家庭关系十分复杂，她的父母亲戚遍布各行各业、五湖四海，可以说，旃檀自从幼时就见识到了比同龄人更为广阔的天地，有着更高的起点。可也不知为何，旃檀并没有像其他家族成员那样踏入世俗、投身家业，而是接过了唯实社的橄榄枝，迈入了世界的另一侧。\n在加入唯实社后，旃檀凭借着自身经验以及家族人脉，开始主导秘盟相关的外事工作，并很快获得了来自楔文会成员的一致认可。作为对她成绩的认可，她也被赋予了更多的责任——在巴别塔倒塌后，旃檀从废墟中救援起昏倒的主角与零，将他们送往乾，在执行任务的同时持续关注着主角一行人的行动。",["Event"]="ADD",["ID"]=100103001,["Name"]="无用",["Priority"]=1,["SecondRightDay"]=0,["SecondRightMonth"]=0,["SpineGroupID"]=530,["Style"]=1,["TitleName"]="通用档案"},[2]={["Arg"]=2,["BuddyID"]=1001030,["Desc"]="唯实社历来有一个传统，每当新成员通过考验，即将尘埃落定，正式成为社中一员前，那位老者总会与其做个面谈，向对方提出这样一个问题：“对于异象这等超脱常理的世外之物，吾辈将以何处之？”\n“那还用说？好的收着，坏的揍飞！嗯？你问我如何判断好坏？哎呀，这种麻烦的事情青会想好的。”\n——火红头发的社员如此说道。\n“取决于它带来的影响。就像人类对待死火山一样，若这异象安分守己，不叨扰周遭的生灵，我们就不必多加干预。”\n——手握提灯的社员如此评价。\n“比起处理异象，我更倾向于优先处理同异象有所牵扯的人。”\n——单手抚扇的社员如此回答。\n“人？”\n“嗯。一块磁石，在寻常人手中不过一块石头，可在窃贼囊中却能成为撬开暗锁的帮手。异象本身没有所谓的好坏优劣，全看人们以何种心性、何种方式去运用它。”\n“老朽明白了，依你所见，异象更像是一种工具。”\n“嗯，纵使异象如何怪谲离奇、如何有悖世间常理，它们终究是以人的意志为媒介来发挥效用。与其事后亡羊补牢，被动地处理异象所带来的的后果。不如在事前就主动采取措施，设立规则、施以压力、予以斡旋，让那些妄图借异象兴风作浪的人自觉收手——不战而屈人之兵，终归是种更高效的做法。”\n“呵呵，这倒是个大胆的观点。那依老朽之见……社里有项工作你应该会很感兴趣。”\n无独有偶，也正是面谈之后，旃檀被正式授予唯实社驻楔文会的特使身份。她也自此来活跃于世界各地，在唯实社与各秘盟之间架起通途。",["Event"]="FAVOR",["ID"]=100103002,["Name"]="",["Priority"]=2,["SecondRightDay"]=0,["SecondRightMonth"]=0,["SpineGroupID"]=530,["Style"]=1,["TitleName"]="不战而屈人之兵"},[3]={["Arg"]=3,["BuddyID"]=1001030,["Desc"]="就和大多数外事人员一样，旃檀的名字虽在唯实社的名册上，但在社内露面的情况却屈指可数。大多数时候，她不是在出差，就是在出差的路上。\n星期一 09:00 AM | 乾 丰碑城 唯实社分部 \n“上述这些，就是有关巴别塔主体结构修复的具体执行情况。根据施工团队的反馈来看，目前的施工进度并不乐观……详细情况，我会去现场好好了解情况。”\n星期二  11:00 AM | 欧贝德  巴别图书馆遗址 \n“所以，你们在原本的复原工作上又新增了观测室和试验场？！难怪施工人员会发那么大火……各位，复原巴别塔可不是在搭积木，需要严格的——哦？你们找到了新的赞助商？好吧，我会替你们多跑一趟。”\n星期三  03:20 PM | 德尔菲 奥克诺米亚区 会客厅\n“自然，这笔资金会第一时间投入到巴别塔的重建工作之中，德尔菲的学者们也能拿到与之相关研究权限，是一项双赢的举措，所以……等等，你说这是机械学院擅自做的决定，并没有经过金融学院的财务审核？！”\n星期四  08:20 AM | 北星 利德信用 贵宾室\n“当然，我压根不认同你们的理念，但——既然都决定变现了，那自然要挑选最富有的人做交易。把异象当投机筹码、将异常视作商机的你们，无疑是最优质的买家，我相信……你们会给出一个体面的数字。”\n星期五 05:50 PM |  西里尔 博格利亚 重工部办公室\n“不，我相信你们会考虑，因为——如果你们不参与进来，北星的那些财团将成为这一修缮工程的最大股东。届时，所有与巴别塔相关的事务，他们都将享有独立的知情权。这对于你们而言，显然是不可接受的吧？”\n……\n“很好，那如此一来，我们就算达成共识了。”\n斡旋，调停，权衡，博弈，在各方之间谋取一个所有人都能接受的平衡点，这既是旃檀日复一日的生活，亦是她所背负的责任。",["Event"]="FAVOR",["ID"]=100103003,["Name"]="",["Priority"]=3,["SecondRightDay"]=0,["SecondRightMonth"]=0,["SpineGroupID"]=530,["Style"]=1,["TitleName"]="漫长的差旅"},[4]={["Arg"]=5,["BuddyID"]=1001030,["Desc"]="对于自己加入唯实社之前的人生轨迹，旃檀始终讳莫如深，极少谈及自己的那些过往，即便是与她有关的档案，也只有几行轻描淡写的记录。社里也曾有好奇心旺盛的人，试图追溯她的家庭过往——族脉绵延却声名寂寂，家底殷实偏无半分贵气，所有特质都像被精心称量过，不多不少地悬在某个微妙的平衡点上，好似被刻意经营得如此平庸。\n在小时候，旃檀就敏锐地注意到了这个问题，却始终未能问出口——直至那天，她意外找到那把乌木扇骨。\n“喔，那旃儿的意思是，我们祖上做过什么了不得的大事咯？”\n“是，爷爷。我在书上看到过，说……古有能言善辩之士，游说列国，合纵连横，集天下之力以抗暴夏。及其功成，诸王赐其乌扇以为信物，谓之‘从约长’。”\n“哈哈，旃儿确实聪慧过人。但这扇啊，其实是爷爷的朋友送过来的，说不准就是从哪个古玩铺子淘的，当不得真！”\n“可若真是仿品……为何会被郑重收在祠堂的紫檀匣中？这样的待遇，未免显得太过郑重了。”\n爷爷只是微笑着起身，微微抿了口茶。\n“所以，旃儿是觉得家里人守着这方天地，折了祖上的名声？”\n“不敢。我只是觉得……若我们有这些本事，本可以做些更有价值的事情。”\n“阳动而行，阴止而藏。呵，在这太平年代，还有什么比过好安稳的日子更有价值的事情？”\n“……”\n“既然你心意已决，那我且问你一个问题吧。”\n短暂的沉默过后，爷爷再度起身，将方才那柄扇轻轻展来。\n“旃儿，你瞧这两条鱼，谁会赢？”\n只见扇面上两尾金鳞鱼正绕着墨色水纹游弋 —— 一尾摆尾挺鳍，有破浪穿涛的悍勇；另一尾却敛脊沉腹，藏着百折不回的韧劲，分明是一攻一守的架势。\n“不，谁也不会赢。它们看似在争，实则全凭执扇人的心意。”\n“此话怎讲？”\n“鱼动则浪生，两鱼相逐，便有暗流涌动。执扇人只需轻轻一转，便可借着这相争之势搅动潮水 —— 或是让勇鱼展露锋芒，或是让韧鱼拖缓变数，把这大势为己所用。”\n“呵，如此甚好，那我便知……该把你送往何处了。”",["Event"]="FAVOR",["ID"]=100103004,["Name"]="",["Priority"]=4,["SecondRightDay"]=0,["SecondRightMonth"]=0,["SpineGroupID"]=530,["Style"]=1,["TitleName"]="纵横捭阖"}}
+ }
+ 
+chunk: XLS/buddy/buddy_archives_overview.lua
+targets: global
+@@
+     },
+     Style = 1
+   },
+-  [1001030] = {
+-    BodyWeight = "41kg",
+-    BuddyDesc = "",
+-    CampName = LanguageMgr:get_text("174"),
+-    Date = LanguageMgr:get_text("8139"),
+-    Height = "163cm",
+-    Id = 1001030,
+-    OffsetX = 340,
+-    OffsetY = -79.9,
+-    PlaceOfBirth = LanguageMgr:get_text("8154"),
+-    Pos = {
+-      0.1,
+-      0.9,
+-      0.815
+-    },
+-    RealName = LanguageMgr:get_text("8"),
+-    Rotate = {
+-      0,
+-      -173.24,
+-      0
+-    },
+-    Style = 1
+-  }
++  [1001030] = {["BodyWeight"]="49kg",["BuddyDesc"]="",["CampName"]="唯实社",["Date"]="世界历37年2月10日",["Height"]="168cm",["Id"]=1001030,["OffsetX"]=340,["OffsetY"]=-79.9,["PlaceOfBirth"]="乾",["Pos"]={[1]=0.1,[2]=0.9,[3]=0.815},["RealName"]="谭旃",["Rotate"]={[1]=0,[2]=-173.24,[3]=0},["Style"]=1}
+ }
+ 
+chunk: XLS/buddy/buddy_base_attr.lua
+targets: global
+@@
+       treated_additive = 0
+     }
+   },
+-  [1001030] = {
+-    {
+-      Id = 1001030,
+-      Lv = 1,
+-      attack = 42.87,
+-      back_ground_cvenergy = 13,
+-      crit_atk_per = 500,
+-      crit_def_per = 0,
+-      crit_dmg_atk_per = 3000,
+-      crit_dmg_def_per = 0,
+-      cvexenergy = 0,
+-      defense = 69.72,
+-      elmabadd1 = 0,
+-      elmabadd2 = 0,
+-      elmabadd3 = 0,
+-      elmabadd4 = 0,
+-      elmabadd5 = 0,
+-      elmabadd6 = 0,
+-      energy = 100,
+-      exenergy = 100,
+-      fight_line_bar = 0,
+-      fight_line_bar_max = 100,
+-      hp = 1272.6,
+-      max_energy = 100,
+-      mvspeed = 10000,
+-      normal_dmg_increase = 0,
+-      on_ground_cvenergy = 3,
+-      penetrate = 0,
+-      sta_skill_dmg_resi = 8500,
+-      team_skill_energy = 0,
+-      team_skill_energy_max = 100,
+-      treat_additive = 0,
+-      treated_additive = 0
+-    },
+-    {
+-      Id = 1001030,
+-      Lv = 2,
+-      attack = 173.51,
+-      back_ground_cvenergy = 13,
+-      crit_atk_per = 500,
+-      crit_def_per = 0,
+-      crit_dmg_atk_per = 3000,
+-      crit_dmg_def_per = 0,
+-      cvexenergy = 0,
+-      defense = 159.95,
+-      elmabadd1 = 0,
+-      elmabadd2 = 0,
+-      elmabadd3 = 0,
+-      elmabadd4 = 0,
+-      elmabadd5 = 0,
+-      elmabadd6 = 0,
+-      energy = 100,
+-      exenergy = 100,
+-      fight_line_bar = 0,
+-      fight_line_bar_max = 100,
+-      hp = 3617.06,
+-      max_energy = 100,
+-      mvspeed = 10000,
+-      normal_dmg_increase = 0,
+-      on_ground_cvenergy = 3,
+-      penetrate = 0,
+-      sta_skill_dmg_resi = 8500,
+-      team_skill_energy = 0,
+-      team_skill_energy_max = 100,
+-      treat_additive = 0,
+-      treated_additive = 0
+-    },
+-    {
+-      Id = 1001030,
+-      Lv = 3,
+-      attack = 319.71,
+-      back_ground_cvenergy = 13,
+-      crit_atk_per = 500,
+-      crit_def_per = 0,
+-      crit_dmg_atk_per = 3000,
+-      crit_dmg_def_per = 0,
+-      cvexenergy = 0,
+-      defense = 260.91,
+-      elmabadd1 = 0,
+-      elmabadd2 = 0,
+-      elmabadd3 = 0,
+-      elmabadd4 = 0,
+-      elmabadd5 = 0,
+-      elmabadd6 = 0,
+-      energy = 100,
+-      exenergy = 100,
+-      fight_line_bar = 0,
+-      fight_line_bar_max = 100,
+-      hp = 6240.38,
+-      max_energy = 100,
+-      mvspeed = 10000,
+-      normal_dmg_increase = 0,
+-      on_ground_cvenergy = 3,
+-      penetrate = 0,
+-      sta_skill_dmg_resi = 8500,
+-      team_skill_energy = 0,
+-      team_skill_energy_max = 100,
+-      treat_additive = 0,
+-      treated_additive = 0
+-    },
+-    {
+-      Id = 1001030,
+-      Lv = 4,
+-      attack = 484.54,
+-      back_ground_cvenergy = 13,
+-      crit_atk_per = 500,
+-      crit_def_per = 0,
+-      crit_dmg_atk_per = 3000,
+-      crit_dmg_def_per = 0,
+-      cvexenergy = 0,
+-      defense = 374.84,
+-      elmabadd1 = 0,
+-      elmabadd2 = 0,
+-      elmabadd3 = 0,
+-      elmabadd4 = 0,
+-      elmabadd5 = 0,
+-      elmabadd6 = 0,
+-      energy = 100,
+-      exenergy = 100,
+-      fight_line_bar = 0,
+-      fight_line_bar_max = 100,
+-      hp = 9199.36,
+-      max_energy = 100,
+-      mvspeed = 10000,
+-      normal_dmg_increase = 0,
+-      on_ground_cvenergy = 3,
+-      penetrate = 0,
+-      sta_skill_dmg_resi = 8500,
+-      team_skill_energy = 0,
+-      team_skill_energy_max = 100,
+-      treat_additive = 0,
+-      treated_additive = 0
+-    },
+-    {
+-      Id = 1001030,
+-      Lv = 5,
+-      attack = 608.55,
+-      back_ground_cvenergy = 13,
+-      crit_atk_per = 500,
+-      crit_def_per = 0,
+-      crit_dmg_atk_per = 3000,
+-      crit_dmg_def_per = 0,
+-      cvexenergy = 0,
+-      defense = 461.75,
+-      elmabadd1 = 0,
+-      elmabadd2 = 0,
+-      elmabadd3 = 0,
+-      elmabadd4 = 0,
+-      elmabadd5 = 0,
+-      elmabadd6 = 0,
+-      energy = 100,
+-      exenergy = 100,
+-      fight_line_bar = 0,
+-      fight_line_bar_max = 100,
+-      hp = 11440.62,
+-      max_energy = 100,
+-      mvspeed = 10000,
+-      normal_dmg_increase = 0,
+-      on_ground_cvenergy = 3,
+-      penetrate = 0,
+-      sta_skill_dmg_resi = 8500,
+-      team_skill_energy = 0,
+-      team_skill_energy_max = 100,
+-      treat_additive = 0,
+-      treated_additive = 0
+-    },
+-    {
+-      Id = 1001030,
+-      Lv = 6,
+-      attack = 757.3,
+-      back_ground_cvenergy = 13,
+-      crit_atk_per = 500,
+-      crit_def_per = 0,
+-      crit_dmg_atk_per = 3000,
+-      crit_dmg_def_per = 0,
+-      cvexenergy = 0,
+-      defense = 566.18,
+-      elmabadd1 = 0,
+-      elmabadd2 = 0,
+-      elmabadd3 = 0,
+-      elmabadd4 = 0,
+-      elmabadd5 = 0,
+-      elmabadd6 = 0,
+-      energy = 100,
+-      exenergy = 100,
+-      fight_line_bar = 0,
+-      fight_line_bar_max = 100,
+-      hp = 14131.16,
+-      max_energy = 100,
+-      mvspeed = 10000,
+-      normal_dmg_increase = 0,
+-      on_ground_cvenergy = 3,
+-      penetrate = 0,
+-      sta_skill_dmg_resi = 8500,
+-      team_skill_energy = 0,
+-      team_skill_energy_max = 100,
+-      treat_additive = 0,
+-      treated_additive = 0
+-    }
+-  },
++  [1001030] = {[1]={["Id"]=1001030,["Lv"]=1,["attack"]=47.157,["back_ground_cvenergy"]=50,["crit_atk_per"]=500,["crit_def_per"]=0,["crit_dmg_atk_per"]=3000,["crit_dmg_def_per"]=0,["cvexenergy"]=0,["defense"]=69.72,["elmabadd1"]=0,["elmabadd2"]=0,["elmabadd3"]=0,["elmabadd4"]=0,["elmabadd5"]=0,["elmabadd6"]=0,["energy"]=300,["exenergy"]=100,["fight_line_bar"]=0,["fight_line_bar_max"]=100,["hp"]=1272.6,["max_energy"]=300,["mvspeed"]=10000,["normal_dmg_increase"]=0,["on_ground_cvenergy"]=3,["penetrate"]=0,["sta_skill_dmg_resi"]=8500,["team_skill_energy"]=0,["team_skill_energy_max"]=100,["treat_additive"]=0,["treated_additive"]=0},[2]={["Id"]=1001030,["Lv"]=2,["attack"]=208.212,["back_ground_cvenergy"]=50,["crit_atk_per"]=500,["crit_def_per"]=0,["crit_dmg_atk_per"]=3000,["crit_dmg_def_per"]=0,["cvexenergy"]=0,["defense"]=159.95,["elmabadd1"]=0,["elmabadd2"]=0,["elmabadd3"]=0,["elmabadd4"]=0,["elmabadd5"]=0,["elmabadd6"]=0,["energy"]=300,["exenergy"]=100,["fight_line_bar"]=0,["fight_line_bar_max"]=100,["hp"]=3617.06,["max_energy"]=300,["mvspeed"]=10000,["normal_dmg_increase"]=0,["on_ground_cvenergy"]=3,["penetrate"]=0,["sta_skill_dmg_resi"]=8500,["team_skill_energy"]=0,["team_skill_energy_max"]=100,["treat_additive"]=0,["treated_additive"]=0},[3]={["Id"]=1001030,["Lv"]=3,["attack"]=383.652,["back_ground_cvenergy"]=50,["crit_atk_per"]=500,["crit_def_per"]=0,["crit_dmg_atk_per"]=3000,["crit_dmg_def_per"]=0,["cvexenergy"]=0,["defense"]=260.91,["elmabadd1"]=0,["elmabadd2"]=0,["elmabadd3"]=0,["elmabadd4"]=0,["elmabadd5"]=0,["elmabadd6"]=0,["energy"]=300,["exenergy"]=100,["fight_line_bar"]=0,["fight_line_bar_max"]=100,["hp"]=6240.38,["max_energy"]=300,["mvspeed"]=10000,["normal_dmg_increase"]=0,["on_ground_cvenergy"]=3,["penetrate"]=0,["sta_skill_dmg_resi"]=8500,["team_skill_energy"]=0,["team_skill_energy_max"]=100,["treat_additive"]=0,["treated_additive"]=0},[4]={["Id"]=1001030,["Lv"]=4,["attack"]=581.448,["back_ground_cvenergy"]=50,["crit_atk_per"]=500,["crit_def_per"]=0,["crit_dmg_atk_per"]=3000,["crit_dmg_def_per"]=0,["cvexenergy"]=0,["defense"]=374.84,["elmabadd1"]=0,["elmabadd2"]=0,["elmabadd3"]=0,["elmabadd4"]=0,["elmabadd5"]=0,["elmabadd6"]=0,["energy"]=300,["exenergy"]=100,["fight_line_bar"]=0,["fight_line_bar_max"]=100,["hp"]=9199.36,["max_energy"]=300,["mvspeed"]=10000,["normal_dmg_increase"]=0,["on_ground_cvenergy"]=3,["penetrate"]=0,["sta_skill_dmg_resi"]=8500,["team_skill_energy"]=0,["team_skill_energy_max"]=100,["treat_additive"]=0,["treated_additive"]=0},[5]={["Id"]=1001030,["Lv"]=5,["attack"]=730.26,["back_ground_cvenergy"]=50,["crit_atk_per"]=500,["crit_def_per"]=0,["crit_dmg_atk_per"]=3000,["crit_dmg_def_per"]=0,["cvexenergy"]=0,["defense"]=461.75,["elmabadd1"]=0,["elmabadd2"]=0,["elmabadd3"]=0,["elmabadd4"]=0,["elmabadd5"]=0,["elmabadd6"]=0,["energy"]=300,["exenergy"]=100,["fight_line_bar"]=0,["fight_line_bar_max"]=100,["hp"]=11440.62,["max_energy"]=300,["mvspeed"]=10000,["normal_dmg_increase"]=0,["on_ground_cvenergy"]=3,["penetrate"]=0,["sta_skill_dmg_resi"]=8500,["team_skill_energy"]=0,["team_skill_energy_max"]=100,["treat_additive"]=0,["treated_additive"]=0},[6]={["Id"]=1001030,["Lv"]=6,["attack"]=908.76,["back_ground_cvenergy"]=50,["crit_atk_per"]=500,["crit_def_per"]=0,["crit_dmg_atk_per"]=3000,["crit_dmg_def_per"]=0,["cvexenergy"]=0,["defense"]=566.18,["elmabadd1"]=0,["elmabadd2"]=0,["elmabadd3"]=0,["elmabadd4"]=0,["elmabadd5"]=0,["elmabadd6"]=0,["energy"]=300,["exenergy"]=100,["fight_line_bar"]=0,["fight_line_bar_max"]=100,["hp"]=14131.16,["max_energy"]=300,["mvspeed"]=10000,["normal_dmg_increase"]=0,["on_ground_cvenergy"]=3,["penetrate"]=0,["sta_skill_dmg_resi"]=8500,["team_skill_energy"]=0,["team_skill_energy_max"]=100,["treat_additive"]=0,["treated_additive"]=0}},
+   [1001099] = {
+     {
+       Id = 1001099,
+chunk: XLS/buddy/buddy_break.lua
+targets: global
+@@
+       Lv = 6
+     }
+   },
+-  [1001030] = {
+-    {
+-      BreakRewardID = 100,
+-      Coin = 2700,
+-      Condition = 15010,
+-      Id = 1001030,
+-      Item = {1020, 1064},
+-      ItemCount = {6, 3},
+-      Lv = 1
+-    },
+-    {
+-      BreakRewardID = 101,
+-      Coin = 8100,
+-      Condition = 15020,
+-      Id = 1001030,
+-      Item = {1020, 1064},
+-      ItemCount = {18, 9},
+-      Lv = 2
+-    },
+-    {
+-      BreakRewardID = 102,
+-      Coin = 16200,
+-      Condition = 15030,
+-      Id = 1001030,
+-      Item = {1021, 1069},
+-      ItemCount = {12, 6},
+-      Lv = 3
+-    },
+-    {
+-      BreakRewardID = 103,
+-      Coin = 27000,
+-      Condition = 15040,
+-      Id = 1001030,
+-      Item = {1021, 1069},
+-      ItemCount = {18, 9},
+-      Lv = 4
+-    },
+-    {
+-      BreakRewardID = 104,
+-      Coin = 36000,
+-      Condition = 15050,
+-      Id = 1001030,
+-      Item = {1022, 1074},
+-      ItemCount = {8, 4},
+-      Lv = 5
+-    },
+-    {
+-      Coin = 0,
+-      Condition = 0,
+-      Id = 1001030,
+-      Item = {0},
+-      ItemCount = {0},
+-      Lv = 6
+-    }
+-  }
++  [1001030] = {[1]={["BreakRewardID"]=100,["Coin"]=2700,["Condition"]=15010,["Id"]=1001030,["Item"]={[1]=1020,[2]=1062},["ItemCount"]={[1]=6,[2]=3},["Lv"]=1},[2]={["BreakRewardID"]=101,["Coin"]=8100,["Condition"]=15020,["Id"]=1001030,["Item"]={[1]=1020,[2]=1062},["ItemCount"]={[1]=18,[2]=9},["Lv"]=2},[3]={["BreakRewardID"]=102,["Coin"]=16200,["Condition"]=15030,["Id"]=1001030,["Item"]={[1]=1021,[2]=1067},["ItemCount"]={[1]=12,[2]=6},["Lv"]=3},[4]={["BreakRewardID"]=103,["Coin"]=27000,["Condition"]=15040,["Id"]=1001030,["Item"]={[1]=1021,[2]=1067},["ItemCount"]={[1]=18,[2]=9},["Lv"]=4},[5]={["BreakRewardID"]=104,["Coin"]=36000,["Condition"]=15050,["Id"]=1001030,["Item"]={[1]=1022,[2]=1072},["ItemCount"]={[1]=8,[2]=4},["Lv"]=5},[6]={["Coin"]=0,["Condition"]=0,["Id"]=1001030,["Item"]={[1]=0},["ItemCount"]={[1]=0},["Lv"]=6}}
+ }
+ 
+chunk: XLS/buddy/buddy_fashion.lua
+targets: global
+@@
+     Type = 1,
+     Year = 1
+   },
+-  [3001030] = {
+-    Batch = 1,
+-    BuddyId = 1001030,
+-    Describe = LanguageMgr:get_text("8548"),
+-    DisplayRegionCfg = 1,
+-    GetDesc = LanguageMgr:get_text("214"),
+-    Icon = {},
+-    Id = 3001030,
+-    IsBase = 1,
+-    ModelId = "H1001030",
+-    Name = LanguageMgr:get_text("8545"),
+-    Painter = "\226\128\148\226\128\148",
+-    Quality = 3,
+-    ShopBgType = 1,
+-    ShowPriority = 2,
+-    SpriteId = "Hero/Skin/1001030_F_1",
+-    Tag = 0,
+-    Type = 1,
+-    Year = 1
+-  },
++  [3001030] = {["Batch"]=1,["BuddyId"]=1001030,["Describe"]="秘盟没有强制规定制式服装。\n成员会根据自己的审美喜好，自由选择合适的穿搭。",["DisplayRegionCfg"]=1,["GetDesc"]="未解锁",["Icon"]={},["Id"]=3001030,["IsBase"]=1,["ModelId"]="H1001030",["Name"]="初始时装",["Painter"]="——",["Quality"]=3,["ShopBgType"]=1,["ShowPriority"]=2,["SpriteId"]="Hero/Skin/1001030_F_1",["Tag"]=0,["Type"]=1,["Year"]=1},
+   [3002001] = {
+     Batch = 1,
+     BuddyId = 1001001,
+@@
+     Type = 2,
+     Year = 1
+   },
+-  [3002030] = {
+-    Batch = 1,
+-    BuddyId = 1001030,
+-    Describe = LanguageMgr:get_text("14341"),
+-    DisplayRegionCfg = 1,
+-    DisplayViewOffset2 = {
+-      4,
+-      -44,
+-      0.482
+-    },
+-    GetDesc = LanguageMgr:get_text("14663"),
+-    Icon = {
+-      [2] = "tx_l2_30",
+-      [3] = "Hero/1001030_half2",
+-      [5] = "Hero/1001030_Skin01"
+-    },
+-    Id = 3002030,
+-    ItemIcon = "tx_f2_30_",
+-    ModelId = "H1001030",
+-    Name = LanguageMgr:get_text("8546"),
+-    Painter = "\226\128\148\226\128\148",
+-    Quality = 4,
+-    ShopBgType = 1,
+-    ShowPriority = 1,
+-    SpriteId = "Hero/Skin/1001030_F_2",
+-    Tag = 0,
+-    Type = 2,
+-    Year = 1
+-  },
++  [3002030] = {["Batch"]=1,["BuddyId"]=1001030,["Describe"]="秘盟没有强制规定制式服装。\n成员会根据自己的审美喜好，自由选择合适的穿搭。\n每个人对“色彩”都有不同的想法。",["DisplayRegionCfg"]=1,["DisplayViewOffset2"]={[1]=4,[2]=-44,[3]=0.482},["GetDesc"]="角色好感度奖励获取",["Icon"]={[2]="tx_l2_30",[3]="Hero/1001030_half2",[5]="Hero/1001030_Skin01"},["Id"]=3002030,["ItemIcon"]="tx_f2_30_",["ModelId"]="H1001030",["Name"]="缤纷色彩",["Painter"]="——",["Quality"]=4,["ReleaseTime"]=997,["ShopBgType"]=1,["ShowPriority"]=1,["SpriteId"]="Hero/Skin/1001030_F_2",["Tag"]=0,["Type"]=2,["Year"]=1},
+   [3003001] = {
+     Batch = 1,
+     BuddyId = 1001001,
+chunk: XLS/buddy/buddy_fashion_list.lua
+targets: global
+@@
+       Year = 1
+     }
+   },
+-  [1001030] = {
+-    {
+-      Batch = 1,
+-      BuddyId = 1001030,
+-      Describe = LanguageMgr:get_text("8548"),
+-      DisplayRegionCfg = 1,
+-      GetDesc = LanguageMgr:get_text("214"),
+-      Icon = {},
+-      Id = 3001030,
+-      IsBase = 1,
+-      ModelId = "H1001030",
+-      Name = LanguageMgr:get_text("8545"),
+-      Painter = "\226\128\148\226\128\148",
+-      Quality = 3,
+-      ShopBgType = 1,
+-      ShowPriority = 2,
+-      SpriteId = "Hero/Skin/1001030_F_1",
+-      Tag = 0,
+-      Type = 1,
+-      Year = 1
+-    },
+-    {
+-      Batch = 1,
+-      BuddyId = 1001030,
+-      Describe = LanguageMgr:get_text("14341"),
+-      DisplayRegionCfg = 1,
+-      DisplayViewOffset2 = {
+-        4,
+-        -44,
+-        0.482
+-      },
+-      GetDesc = LanguageMgr:get_text("14663"),
+-      Icon = {
+-        [2] = "tx_l2_30",
+-        [3] = "Hero/1001030_half2",
+-        [5] = "Hero/1001030_Skin01"
+-      },
+-      Id = 3002030,
+-      ItemIcon = "tx_f2_30_",
+-      ModelId = "H1001030",
+-      Name = LanguageMgr:get_text("8546"),
+-      Painter = "\226\128\148\226\128\148",
+-      Quality = 4,
+-      ShopBgType = 1,
+-      ShowPriority = 1,
+-      SpriteId = "Hero/Skin/1001030_F_2",
+-      Tag = 0,
+-      Type = 2,
+-      Year = 1
+-    }
+-  }
++  [1001030] = {[1]={["Batch"]=1,["BuddyId"]=1001030,["Describe"]="秘盟没有强制规定制式服装。\n成员会根据自己的审美喜好，自由选择合适的穿搭。",["DisplayRegionCfg"]=1,["GetDesc"]="未解锁",["Icon"]={},["Id"]=3001030,["IsBase"]=1,["ModelId"]="H1001030",["Name"]="初始时装",["Painter"]="——",["Quality"]=3,["ShopBgType"]=1,["ShowPriority"]=2,["SpriteId"]="Hero/Skin/1001030_F_1",["Tag"]=0,["Type"]=1,["Year"]=1},[2]={["Batch"]=1,["BuddyId"]=1001030,["Describe"]="秘盟没有强制规定制式服装。\n成员会根据自己的审美喜好，自由选择合适的穿搭。\n每个人对“色彩”都有不同的想法。",["DisplayRegionCfg"]=1,["DisplayViewOffset2"]={[1]=4,[2]=-44,[3]=0.482},["GetDesc"]="角色好感度奖励获取",["Icon"]={[2]="tx_l2_30",[3]="Hero/1001030_half2",[5]="Hero/1001030_Skin01"},["Id"]=3002030,["ItemIcon"]="tx_f2_30_",["ModelId"]="H1001030",["Name"]="缤纷色彩",["Painter"]="——",["Quality"]=4,["ReleaseTime"]=997,["ShopBgType"]=1,["ShowPriority"]=1,["SpriteId"]="Hero/Skin/1001030_F_2",["Tag"]=0,["Type"]=2,["Year"]=1}}
+ }
+ 
+chunk: XLS/buddy/buddy_pos_info.lua
+targets: global
+@@
+     },
+     HeroId = 1001029
+   },
+-  [1001030] = {
+-    {
+-      CameraClipping = {0.3, 1000},
+-      CameraFOV = 7,
+-      CameraPosition = {
+-        0.25,
+-        1.18,
+-        -9
+-      },
+-      CameraRotation = {
+-        0,
+-        0,
+-        0
+-      },
+-      ClosestCameraPosition = {
+-        0.25,
+-        1.18,
+-        -9
+-      },
+-      FarthestCameraPosition = {
+-        0.25,
+-        1.18,
+-        -9
+-      },
+-      ModelRotation = {
+-        0,
+-        180,
+-        0
+-      },
+-      StopAnim = "arder_idle"
+-    },
+-    {
+-      CameraClipping = {0.3, 1000},
+-      CameraFOV = 7,
+-      CameraPosition = {
+-        0.23,
+-        1.1,
+-        -10.07
+-      },
+-      CameraRotation = {
+-        0,
+-        0,
+-        0
+-      },
+-      ClosestCameraPosition = {
+-        0.23,
+-        1.1,
+-        -10.07
+-      },
+-      FarthestCameraPosition = {
+-        0.23,
+-        1.1,
+-        -10.07
+-      },
+-      ModelRotation = {
+-        0,
+-        172,
+-        0
+-      },
+-      StopAnim = "arder_idle"
+-    },
+-    {
+-      CameraClipping = {0.3, 1000},
+-      CameraFOV = 5.5,
+-      CameraPosition = {
+-        0.12,
+-        1.28,
+-        -9.2
+-      },
+-      CameraRotation = {
+-        0,
+-        0,
+-        0
+-      },
+-      ClosestCameraPosition = {
+-        0.12,
+-        1.28,
+-        -9.2
+-      },
+-      FarthestCameraPosition = {
+-        0.12,
+-        1.28,
+-        -9.2
+-      },
+-      ModelRotation = {
+-        0,
+-        188.69,
+-        0
+-      },
+-      StopAnim = "arder_idle"
+-    },
+-    {
+-      CameraClipping = {0.3, 1000},
+-      CameraFOV = 7,
+-      CameraPosition = {
+-        0.39,
+-        0.84,
+-        -16.9
+-      },
+-      CameraRotation = {
+-        0,
+-        0,
+-        0
+-      },
+-      ClosestCameraPosition = {
+-        0.39,
+-        0.84,
+-        -16.9
+-      },
+-      FarthestCameraPosition = {
+-        0.39,
+-        0.84,
+-        -16.9
+-      },
+-      ModelRotation = {
+-        0,
+-        180,
+-        0
+-      },
+-      StopAnim = "arder_idle"
+-    },
+-    [7] = {
+-      CameraClipping = {5, 1000},
+-      CameraFOV = 5.6,
+-      CameraPosition = {
+-        0.02,
+-        1.255,
+-        -8.6
+-      },
+-      CameraRotation = {
+-        0,
+-        0,
+-        0
+-      },
+-      ClosestCameraPosition = {
+-        0.02,
+-        1.255,
+-        -8.6
+-      },
+-      FarthestCameraPosition = {
+-        0.02,
+-        1.255,
+-        -8.6
+-      },
+-      ModelRotation = {
+-        0,
+-        180,
+-        0
+-      },
+-      StopAnim = "arder_idle"
+-    },
+-    HeroId = 1001030
+-  },
++  [1001030] = {[1]={["ApproachAnim"]="ui_idle_1",["CameraClipping"]={[1]=0.3,[2]=1000},["CameraFOV"]=7,["CameraPosition"]={[1]=0.25,[2]=1.18,[3]=-9},["CameraRotation"]={[1]=0,[2]=0,[3]=0},["ClosestCameraPosition"]={[1]=0.25,[2]=1.18,[3]=-9},["FarthestCameraPosition"]={[1]=0.25,[2]=1.18,[3]=-9},["ModelRotation"]={[1]=0,[2]=180,[3]=0},["StopAnim"]="ui_idle_2"},[2]={["CameraClipping"]={[1]=0.3,[2]=1000},["CameraFOV"]=7,["CameraPosition"]={[1]=0.23,[2]=1.1,[3]=-10.07},["CameraRotation"]={[1]=0,[2]=0,[3]=0},["ClosestCameraPosition"]={[1]=0.23,[2]=1.1,[3]=-10.07},["FarthestCameraPosition"]={[1]=0.23,[2]=1.1,[3]=-10.07},["ModelRotation"]={[1]=0,[2]=172,[3]=0}},[3]={["CameraClipping"]={[1]=0.3,[2]=1000},["CameraFOV"]=5.5,["CameraPosition"]={[1]=0.12,[2]=1.28,[3]=-9.2},["CameraRotation"]={[1]=0,[2]=0,[3]=0},["ClosestCameraPosition"]={[1]=0.12,[2]=1.28,[3]=-9.2},["FarthestCameraPosition"]={[1]=0.12,[2]=1.28,[3]=-9.2},["ModelRotation"]={[1]=0,[2]=188.69,[3]=0}},[4]={["CameraClipping"]={[1]=0.3,[2]=1000},["CameraFOV"]=7,["CameraPosition"]={[1]=0.39,[2]=0.84,[3]=-16.9},["CameraRotation"]={[1]=0,[2]=0,[3]=0},["ClosestCameraPosition"]={[1]=0.39,[2]=0.84,[3]=-16.9},["FarthestCameraPosition"]={[1]=0.39,[2]=0.84,[3]=-16.9},["ModelRotation"]={[1]=0,[2]=180,[3]=0}},[7]={["CameraClipping"]={[1]=5,[2]=1000},["CameraFOV"]=5.6,["CameraPosition"]={[1]=0.02,[2]=1.255,[3]=-8.6},["CameraRotation"]={[1]=0,[2]=0,[3]=0},["ClosestCameraPosition"]={[1]=0.02,[2]=1.255,[3]=-8.6},["FarthestCameraPosition"]={[1]=0.02,[2]=1.255,[3]=-8.6},["ModelRotation"]={[1]=0,[2]=180,[3]=0},["StopAnim"]="ui_idle_2"},["HeroId"]=1001030},
+   [3003009] = {
+     {
+       ApproachAnim = "ui_idle_1",
+chunk: XLS/buddy/buddy_voice_client.lua
+targets: global
+@@
+       Title = LanguageMgr:get_text("11827")
+     }
+   },
+-  [1001030] = {
+-    {
+-      Condition = 0,
+-      HeroId = 1001030,
+-      Id = 100103001,
+-      NeedHide = 0,
+-      Page = 1,
+-      SortOrder = 20,
+-      Title = LanguageMgr:get_text("11815")
+-    },
+-    {
+-      Condition = 0,
+-      HeroId = 1001030,
+-      Id = 100103002,
+-      NeedHide = 0,
+-      Page = 1,
+-      SortOrder = 19,
+-      Title = LanguageMgr:get_text("450")
+-    },
+-    {
+-      Condition = 0,
+-      HeroId = 1001030,
+-      Id = 100103003,
+-      NeedHide = 0,
+-      Page = 1,
+-      SortOrder = 18,
+-      Title = LanguageMgr:get_text("184")
+-    },
+-    {
+-      Condition = 0,
+-      HeroId = 1001030,
+-      Id = 100103004,
+-      NeedHide = 0,
+-      Page = 1,
+-      SortOrder = 17,
+-      Title = LanguageMgr:get_text("11816")
+-    },
+-    {
+-      Condition = 0,
+-      HeroId = 1001030,
+-      Id = 100103016,
+-      NeedHide = 0,
+-      Page = 1,
+-      SortOrder = 16,
+-      Title = LanguageMgr:get_text("11828")
+-    },
+-    {
+-      Condition = 0,
+-      HeroId = 1001030,
+-      Id = 100103017,
+-      NeedHide = 0,
+-      Page = 1,
+-      SortOrder = 15,
+-      Title = LanguageMgr:get_text("11829")
+-    },
+-    {
+-      Condition = 0,
+-      HeroId = 1001030,
+-      Id = 100103018,
+-      NeedHide = 0,
+-      Page = 1,
+-      SortOrder = 14,
+-      Title = LanguageMgr:get_text("11830")
+-    },
+-    {
+-      Condition = 0,
+-      HeroId = 1001030,
+-      Id = 100103005,
+-      NeedHide = 0,
+-      Page = 1,
+-      SortOrder = 13,
+-      Title = LanguageMgr:get_text("11817")
+-    },
+-    {
+-      Condition = 0,
+-      HeroId = 1001030,
+-      Id = 100103006,
+-      NeedHide = 0,
+-      Page = 1,
+-      SortOrder = 12,
+-      Title = LanguageMgr:get_text("11818")
+-    },
+-    {
+-      Condition = 0,
+-      HeroId = 1001030,
+-      Id = 100103021,
+-      NeedHide = 0,
+-      Page = 2,
+-      SortOrder = 11,
+-      Title = LanguageMgr:get_text("11833")
+-    },
+-    {
+-      Condition = 0,
+-      HeroId = 1001030,
+-      Id = 100103007,
+-      NeedHide = 0,
+-      Page = 1,
+-      SortOrder = 11,
+-      Title = LanguageMgr:get_text("11819")
+-    },
+-    {
+-      Condition = 0,
+-      HeroId = 1001030,
+-      Id = 100103022,
+-      NeedHide = 0,
+-      Page = 2,
+-      SortOrder = 10,
+-      Title = LanguageMgr:get_text("11834")
+-    },
+-    {
+-      Condition = 1044100100102,
+-      HeroId = 1001030,
+-      Id = 100103008,
+-      NeedHide = 0,
+-      Page = 1,
+-      SortOrder = 10,
+-      Title = LanguageMgr:get_text("11820")
+-    },
+-    {
+-      Condition = 0,
+-      HeroId = 1001030,
+-      Id = 100103023,
+-      NeedHide = 0,
+-      Page = 2,
+-      SortOrder = 9,
+-      Title = LanguageMgr:get_text("11835")
+-    },
+-    {
+-      Condition = 1044100100103,
+-      HeroId = 1001030,
+-      Id = 100103009,
+-      NeedHide = 0,
+-      Page = 1,
+-      SortOrder = 9,
+-      Title = LanguageMgr:get_text("11821")
+-    },
+-    {
+-      Condition = 0,
+-      HeroId = 1001030,
+-      Id = 100103024,
+-      NeedHide = 0,
+-      Page = 2,
+-      SortOrder = 8,
+-      Title = LanguageMgr:get_text("11836")
+-    },
+-    {
+-      Condition = 1044100100105,
+-      HeroId = 1001030,
+-      Id = 100103010,
+-      NeedHide = 0,
+-      Page = 1,
+-      SortOrder = 8,
+-      Title = LanguageMgr:get_text("11822")
+-    },
+-    {
+-      Condition = 0,
+-      HeroId = 1001030,
+-      Id = 100103025,
+-      NeedHide = 0,
+-      Page = 2,
+-      SortOrder = 7,
+-      Title = LanguageMgr:get_text("11837")
+-    },
+-    {
+-      Condition = 0,
+-      HeroId = 1001030,
+-      Id = 100103011,
+-      NeedHide = 0,
+-      Page = 1,
+-      SortOrder = 7,
+-      Title = LanguageMgr:get_text("11823")
+-    },
+-    {
+-      Condition = 0,
+-      HeroId = 1001030,
+-      Id = 100103026,
+-      NeedHide = 0,
+-      Page = 2,
+-      SortOrder = 6,
+-      Title = LanguageMgr:get_text("266")
+-    },
+-    {
+-      Condition = 1044100100102,
+-      HeroId = 1001030,
+-      Id = 100103012,
+-      NeedHide = 0,
+-      Page = 1,
+-      SortOrder = 6,
+-      Title = LanguageMgr:get_text("11824")
+-    },
+-    {
+-      Condition = 0,
+-      HeroId = 1001030,
+-      Id = 100103027,
+-      NeedHide = 0,
+-      Page = 2,
+-      SortOrder = 5,
+-      Title = LanguageMgr:get_text("186")
+-    },
+-    {
+-      Condition = 1044100100103,
+-      HeroId = 1001030,
+-      Id = 100103013,
+-      NeedHide = 0,
+-      Page = 1,
+-      SortOrder = 5,
+-      Title = LanguageMgr:get_text("11825")
+-    },
+-    {
+-      Condition = 0,
+-      HeroId = 1001030,
+-      Id = 100103028,
+-      NeedHide = 0,
+-      Page = 2,
+-      SortOrder = 4,
+-      Title = LanguageMgr:get_text("11838")
+-    },
+-    {
+-      Condition = 1044100100104,
+-      HeroId = 1001030,
+-      Id = 100103014,
+-      NeedHide = 0,
+-      Page = 1,
+-      SortOrder = 4,
+-      Title = LanguageMgr:get_text("11826")
+-    },
+-    {
+-      Condition = 0,
+-      HeroId = 1001030,
+-      Id = 100103029,
+-      NeedHide = 0,
+-      Page = 2,
+-      SortOrder = 3,
+-      Title = LanguageMgr:get_text("11839")
+-    },
+-    {
+-      Condition = 1044100100105,
+-      HeroId = 1001030,
+-      Id = 100103015,
+-      NeedHide = 0,
+-      Page = 1,
+-      SortOrder = 3,
+-      Title = LanguageMgr:get_text("11827")
+-    },
+-    {
+-      Condition = 0,
+-      HeroId = 1001030,
+-      Id = 100103019,
+-      NeedHide = 0,
+-      Page = 2,
+-      SortOrder = 2,
+-      Title = LanguageMgr:get_text("11831")
+-    },
+-    {
+-      Condition = 0,
+-      HeroId = 1001030,
+-      Id = 100103020,
+-      NeedHide = 0,
+-      Page = 2,
+-      SortOrder = 1,
+-      Title = LanguageMgr:get_text("11832")
+-    }
+-  }
++  [1001030] = {[1]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103001,["NeedHide"]=0,["Page"]=1,["SortOrder"]=20,["Title"]="获得人物"},[2]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103002,["NeedHide"]=0,["Page"]=1,["SortOrder"]=19,["Title"]="升级"},[3]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103003,["NeedHide"]=0,["Page"]=1,["SortOrder"]=18,["Title"]="突破"},[4]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103004,["NeedHide"]=0,["Page"]=1,["SortOrder"]=17,["Title"]="编入队伍"},[5]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103016,["NeedHide"]=0,["Page"]=1,["SortOrder"]=16,["Title"]="待机"},[6]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103017,["NeedHide"]=0,["Page"]=1,["SortOrder"]=15,["Title"]="登录问候"},[7]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103018,["NeedHide"]=0,["Page"]=1,["SortOrder"]=14,["Title"]="快速点击"},[8]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103005,["NeedHide"]=0,["Page"]=1,["SortOrder"]=13,["Title"]="交流1"},[9]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103006,["NeedHide"]=0,["Page"]=1,["SortOrder"]=12,["Title"]="交流2"},[10]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103021,["NeedHide"]=0,["Page"]=2,["SortOrder"]=11,["Title"]="战斗语音1"},[11]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103007,["NeedHide"]=0,["Page"]=1,["SortOrder"]=11,["Title"]="交流3"},[12]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103022,["NeedHide"]=0,["Page"]=2,["SortOrder"]=10,["Title"]="战斗语音2"},[13]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103008,["NeedHide"]=0,["Page"]=1,["SortOrder"]=10,["Title"]="交流4"},[14]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103023,["NeedHide"]=0,["Page"]=2,["SortOrder"]=9,["Title"]="回避"},[15]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103009,["NeedHide"]=0,["Page"]=1,["SortOrder"]=9,["Title"]="交流5"},[16]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103024,["NeedHide"]=0,["Page"]=2,["SortOrder"]=8,["Title"]="受伤"},[17]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103010,["NeedHide"]=0,["Page"]=1,["SortOrder"]=8,["Title"]="交流6"},[18]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103025,["NeedHide"]=0,["Page"]=2,["SortOrder"]=7,["Title"]="重伤"},[19]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103011,["NeedHide"]=0,["Page"]=1,["SortOrder"]=7,["Title"]="感谢"},[20]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103026,["NeedHide"]=0,["Page"]=2,["SortOrder"]=6,["Title"]="阵亡"},[21]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103012,["NeedHide"]=0,["Page"]=1,["SortOrder"]=6,["Title"]="好感提升1"},[22]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103027,["NeedHide"]=0,["Page"]=2,["SortOrder"]=5,["Title"]="终结技"},[23]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103013,["NeedHide"]=0,["Page"]=1,["SortOrder"]=5,["Title"]="好感提升2"},[24]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103028,["NeedHide"]=0,["Page"]=2,["SortOrder"]=4,["Title"]="战斗入场"},[25]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103014,["NeedHide"]=0,["Page"]=1,["SortOrder"]=4,["Title"]="好感提升3"},[26]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103029,["NeedHide"]=0,["Page"]=2,["SortOrder"]=3,["Title"]="战斗结算"},[27]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103015,["NeedHide"]=0,["Page"]=1,["SortOrder"]=3,["Title"]="好感提升4"},[28]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103019,["NeedHide"]=0,["Page"]=2,["SortOrder"]=2,["Title"]="胜利结算"},[29]={["Condition"]=0,["HeroId"]=1001030,["Id"]=100103020,["NeedHide"]=0,["Page"]=2,["SortOrder"]=1,["Title"]="失败结算"}}
+ }
+ 
+chunk: XLS/character/character.lua
+targets: global
+@@
+     name = "\231\142\175\231\187\149\228\184\137\231\129\171\231\144\131\230\128\170",
+     powerMax = 100
+   },
+-  [201030] = {
+-    AttribId = 1002001,
+-    BodyRadius = 0.3,
+-    BornMagic = {
+-      "character.monster.201030"
+-    },
+-    CanHitBackOnStun = true,
+-    CanNotHitFly = false,
+-    CollisionPriority = 3,
+-    CreateBallAfterDead = {1},
+-    DeadEffect = {
+-      "Fx_Common_Death"
+-    },
+-    DeadEffectRotation = 1,
+-    DefaultSAAtkLevel = 1,
+-    DefaultSADefLevel = 1,
+-    EnergyLimited = 5,
+-    ExSkillEnergyMax = 100,
+-    ForceRecoverToughTime = 3,
+-    ForceRemoveTime = 10,
+-    HitDownTime = 1.2,
+-    IsHitOnCollidePos = 0,
+-    Kind = 2,
+-    LockVelocity = 0,
+-    MissileScale = 0,
+-    ModelId = "M203005",
+-    ModelScale = 1,
+-    NpcId = 201030,
+-    OutFightRecoverToughSpeed = 1000,
+-    OutFightRecoverToughTime = 60,
+-    PlayCommonBeHit = 1,
+-    PromotedId = 1,
+-    Protect = 100,
+-    Rebound = {0.7, 0.3},
+-    RobotBornMagic = {0},
+-    ShowSmallHpType = 0,
+-    Speed = {
+-      1,
+-      1,
+-      1.5,
+-      1.5
+-    },
+-    SpeedBuffer = 0,
+-    SuperArmorBreakTime = 8,
+-    TimeOfStunState = 0,
+-    ToughnessInfo = {
+-      {
+-        3828,
+-        1,
+-        1
+-      }
+-    },
+-    TriggerBeHit = true,
+-    UltWorldFreezeTime = 3,
+-    name = "\230\181\129\230\175\146\232\135\170\231\136\134\230\128\170",
+-    powerMax = 100
+-  },
+-  [201031] = {
+-    AttribId = 1002001,
+-    BodyRadius = 0.3,
+-    BornMagic = {
+-      "character.monster.201031"
+-    },
+-    CanHitBackOnStun = true,
+-    CanNotHitFly = false,
+-    CollisionPriority = 3,
+-    CreateBallAfterDead = {1},
+-    DeadEffect = {
+-      "Fx_Common_Death"
+-    },
+-    DeadEffectRotation = 1,
+-    DefaultSAAtkLevel = 1,
+-    DefaultSADefLevel = 1,
+-    EnergyLimited = 5,
+-    ExSkillEnergyMax = 100,
+-    ForceRecoverToughTime = 3,
+-    ForceRemoveTime = 10,
+-    HitDownTime = 1.2,
+-    IsHitOnCollidePos = 0,
+-    Kind = 2,
+-    LockVelocity = 0,
+-    MissileScale = 0,
+-    ModelId = "M202005",
+-    ModelScale = 1,
+-    NpcId = 201031,
+-    OutFightRecoverToughSpeed = 1000,
+-    OutFightRecoverToughTime = 60,
+-    PlayCommonBeHit = 1,
+-    PromotedId = 1,
+-    Protect = 100,
+-    Rebound = {0.7, 0.3},
+-    RobotBornMagic = {0},
+-    ShowSmallHpType = 0,
+-    Speed = {
+-      1,
+-      1,
+-      1.5,
+-      1.5
+-    },
+-    SpeedBuffer = 0,
+-    SuperArmorBreakTime = 8,
+-    TimeOfStunState = 0,
+-    ToughnessInfo = {
+-      {
+-        3828,
+-        1,
+-        1
+-      }
+-    },
+-    TriggerBeHit = true,
+-    UltWorldFreezeTime = 3,
+-    name = "\230\173\187\228\186\134\229\143\171\229\132\191\229\173\144\230\128\170",
+-    powerMax = 100
+-  },
+-  [201032] = {
+-    AttribId = 1002001,
+-    BodyRadius = 0.3,
+-    BornMagic = {
+-      "character.monster.201032"
+-    },
+-    CanHitBackOnStun = true,
+-    CanNotHitFly = false,
+-    CollisionPriority = 3,
+-    CreateBallAfterDead = {1},
+-    DeadEffect = {
+-      "Fx_Common_Death"
+-    },
+-    DeadEffectRotation = 1,
+-    DefaultSAAtkLevel = 1,
+-    DefaultSADefLevel = 1,
+-    EnergyLimited = 5,
+-    ExSkillEnergyMax = 100,
+-    ForceRecoverToughTime = 3,
+-    ForceRemoveTime = 10,
+-    HitDownTime = 1.2,
+-    IsHitOnCollidePos = 0,
+-    Kind = 2,
+-    LockVelocity = 0,
+-    MissileScale = 0,
+-    ModelId = "M201005",
+-    ModelScale = 1,
+-    NpcId = 201032,
+-    OutFightRecoverToughSpeed = 1000,
+-    OutFightRecoverToughTime = 60,
+-    PlayCommonBeHit = 1,
+-    PromotedId = 1,
+-    Protect = 100,
+-    Rebound = {0.7, 0.3},
+-    RobotBornMagic = {0},
+-    ShowSmallHpType = 0,
+-    Speed = {
+-      3.5,
+-      3.5,
+-      1.5,
+-      1.5
+-    },
+-    SpeedBuffer = 0,
+-    SuperArmorBreakTime = 8,
+-    TimeOfStunState = 0,
+-    ToughnessInfo = {
+-      {
+-        3828,
+-        1,
+-        1
+-      }
+-    },
+-    TriggerBeHit = true,
+-    UltWorldFreezeTime = 3,
+-    name = "\229\132\191\229\173\144\230\128\170",
+-    powerMax = 100
+-  },
+-  [201033] = {
+-    AttribId = 1002001,
+-    BodyRadius = 0.3,
+-    BornMagic = {
+-      "character.monster.201033"
+-    },
+-    CanHitBackOnStun = true,
+-    CanNotHitFly = false,
+-    CollisionPriority = 3,
+-    CreateBallAfterDead = {1},
+-    DeadEffect = {
+-      "Fx_Common_Death"
+-    },
+-    DeadEffectRotation = 1,
+-    DefaultSAAtkLevel = 1,
+-    DefaultSADefLevel = 1,
+-    EnergyLimited = 5,
+-    ExSkillEnergyMax = 100,
+-    ForceRecoverToughTime = 3,
+-    ForceRemoveTime = 10,
+-    HitDownTime = 1.2,
+-    IsHitOnCollidePos = 0,
+-    Kind = 2,
+-    LockVelocity = 0,
+-    MissileScale = 0,
+-    ModelId = "M207006",
+-    ModelScale = 1,
+-    NpcId = 201033,
+-    OutFightRecoverToughSpeed = 1000,
+-    OutFightRecoverToughTime = 60,
+-    PlayCommonBeHit = 1,
+-    PromotedId = 1,
+-    Protect = 100,
+-    Rebound = {0.7, 0.3},
+-    RobotBornMagic = {0},
+-    ShowSmallHpType = 0,
+-    Speed = {
+-      1.5,
+-      1.5,
+-      1.5,
+-      1.5
+-    },
+-    SpeedBuffer = 0,
+-    SuperArmorBreakTime = 8,
+-    TimeOfStunState = 0,
+-    ToughnessInfo = {
+-      {
+-        3828,
+-        1,
+-        1
+-      }
+-    },
+-    TriggerBeHit = true,
+-    UltWorldFreezeTime = 3,
+-    name = "\229\144\142\230\146\164\229\136\134\232\163\130\230\149\163\229\188\185\230\128\170",
+-    powerMax = 100
+-  },
++  [201030] = {["AttribId"]=1002001,["BodyRadius"]=0.3,["BornMagic"]={[1]="character.monster.201030"},["CanHitBackOnStun"]=true,["CanNotHitFly"]=false,["CollisionPriority"]=3,["CreateBallAfterDead"]={[1]=1},["DeadEffect"]={[1]="Fx_Common_Death"},["DeadEffectRotation"]=1,["DefaultSAAtkLevel"]=1,["DefaultSADefLevel"]=1,["EnergyLimited"]=5,["ExSkillEnergyMax"]=100,["ForceRecoverToughTime"]=3,["ForceRemoveTime"]=10,["HitDownTime"]=1.2,["IsHitOnCollidePos"]=0,["Kind"]=2,["LockVelocity"]=0,["MissileScale"]=0,["ModelId"]="M203005",["ModelScale"]=1,["NpcId"]=201030,["OutFightRecoverToughSpeed"]=1000,["OutFightRecoverToughTime"]=60,["PlayCommonBeHit"]=1,["PromotedId"]=1,["Protect"]=100,["Rebound"]={[1]=0.7,[2]=0.3},["RobotBornMagic"]={[1]=0},["ShowSmallHpType"]=0,["Speed"]={[1]=1,[2]=1,[3]=1.5,[4]=1.5},["SpeedBuffer"]=0,["SuperArmorBreakTime"]=8,["TimeOfStunState"]=0,["ToughnessInfo"]={[1]={[1]=3828,[2]=1,[3]=1}},["TriggerBeHit"]=true,["name"]="流毒自爆怪",["powerMax"]=100},
++  [201031] = {["AttribId"]=1002001,["BodyRadius"]=0.3,["BornMagic"]={[1]="character.monster.201031"},["CanHitBackOnStun"]=true,["CanNotHitFly"]=false,["CollisionPriority"]=3,["CreateBallAfterDead"]={[1]=1},["DeadEffect"]={[1]="Fx_Common_Death"},["DeadEffectRotation"]=1,["DefaultSAAtkLevel"]=1,["DefaultSADefLevel"]=1,["EnergyLimited"]=5,["ExSkillEnergyMax"]=100,["ForceRecoverToughTime"]=3,["ForceRemoveTime"]=10,["HitDownTime"]=1.2,["IsHitOnCollidePos"]=0,["Kind"]=2,["LockVelocity"]=0,["MissileScale"]=0,["ModelId"]="M202005",["ModelScale"]=1,["NpcId"]=201031,["OutFightRecoverToughSpeed"]=1000,["OutFightRecoverToughTime"]=60,["PlayCommonBeHit"]=1,["PromotedId"]=1,["Protect"]=100,["Rebound"]={[1]=0.7,[2]=0.3},["RobotBornMagic"]={[1]=0},["ShowSmallHpType"]=0,["Speed"]={[1]=1,[2]=1,[3]=1.5,[4]=1.5},["SpeedBuffer"]=0,["SuperArmorBreakTime"]=8,["TimeOfStunState"]=0,["ToughnessInfo"]={[1]={[1]=3828,[2]=1,[3]=1}},["TriggerBeHit"]=true,["name"]="死了叫儿子怪",["powerMax"]=100},
++  [201032] = {["AttribId"]=1002001,["BodyRadius"]=0.3,["BornMagic"]={[1]="character.monster.201032"},["CanHitBackOnStun"]=true,["CanNotHitFly"]=false,["CollisionPriority"]=3,["CreateBallAfterDead"]={[1]=1},["DeadEffect"]={[1]="Fx_Common_Death"},["DeadEffectRotation"]=1,["DefaultSAAtkLevel"]=1,["DefaultSADefLevel"]=1,["EnergyLimited"]=5,["ExSkillEnergyMax"]=100,["ForceRecoverToughTime"]=3,["ForceRemoveTime"]=10,["HitDownTime"]=1.2,["IsHitOnCollidePos"]=0,["Kind"]=2,["LockVelocity"]=0,["MissileScale"]=0,["ModelId"]="M201005",["ModelScale"]=1,["NpcId"]=201032,["OutFightRecoverToughSpeed"]=1000,["OutFightRecoverToughTime"]=60,["PlayCommonBeHit"]=1,["PromotedId"]=1,["Protect"]=100,["Rebound"]={[1]=0.7,[2]=0.3},["RobotBornMagic"]={[1]=0},["ShowSmallHpType"]=0,["Speed"]={[1]=3.5,[2]=3.5,[3]=1.5,[4]=1.5},["SpeedBuffer"]=0,["SuperArmorBreakTime"]=8,["TimeOfStunState"]=0,["ToughnessInfo"]={[1]={[1]=3828,[2]=1,[3]=1}},["TriggerBeHit"]=true,["name"]="儿子怪",["powerMax"]=100},
++  [201033] = {["AttribId"]=1002001,["BodyRadius"]=0.3,["BornMagic"]={[1]="character.monster.201033"},["CanHitBackOnStun"]=true,["CanNotHitFly"]=false,["CollisionPriority"]=3,["CreateBallAfterDead"]={[1]=1},["DeadEffect"]={[1]="Fx_Common_Death"},["DeadEffectRotation"]=1,["DefaultSAAtkLevel"]=1,["DefaultSADefLevel"]=1,["EnergyLimited"]=5,["ExSkillEnergyMax"]=100,["ForceRecoverToughTime"]=3,["ForceRemoveTime"]=10,["HitDownTime"]=1.2,["IsHitOnCollidePos"]=0,["Kind"]=2,["LockVelocity"]=0,["MissileScale"]=0,["ModelId"]="M207006",["ModelScale"]=1,["NpcId"]=201033,["OutFightRecoverToughSpeed"]=1000,["OutFightRecoverToughTime"]=60,["PlayCommonBeHit"]=1,["PromotedId"]=1,["Protect"]=100,["Rebound"]={[1]=0.7,[2]=0.3},["RobotBornMagic"]={[1]=0},["ShowSmallHpType"]=0,["Speed"]={[1]=1.5,[2]=1.5,[3]=1.5,[4]=1.5},["SpeedBuffer"]=0,["SuperArmorBreakTime"]=8,["TimeOfStunState"]=0,["ToughnessInfo"]={[1]={[1]=3828,[2]=1,[3]=1}},["TriggerBeHit"]=true,["name"]="后撤分裂散弹怪",["powerMax"]=100},
+   [201034] = {
+     AttribId = 1002001,
+     BodyRadius = 0.3,
+@@
+     name = "\231\165\158.\233\147\130\233\184\162",
+     powerMax = 100
+   },
+-  [1001030] = {
+-    AttribId = 1001030,
+-    BodyRadius = 0.3,
+-    BornMagic = {
+-      "character.role.1001030"
+-    },
+-    CanHitBackOnStun = true,
+-    CanNotHitFly = false,
+-    CollisionPriority = 2,
+-    CounterSound = 1016134,
+-    DeadEffect = {},
+-    DeadEffectRotation = 0,
+-    DefaultSAAtkLevel = 10,
+-    DefaultSADefLevel = 10,
+-    EnergyLimited = 5,
+-    ExSkillEnergyMax = 100,
+-    ForceRecoverToughTime = 99,
+-    ForceRemoveTime = 10,
+-    HitDownTime = 0.2,
+-    IsHitOnCollidePos = 0,
+-    Kind = 1,
+-    LockVelocity = 0,
+-    MissileScale = 0,
+-    ModelId = "H1001030",
+-    ModelScale = 1,
+-    NpcId = 1001030,
+-    OutFightRecoverToughSpeed = 99,
+-    OutFightRecoverToughTime = 99,
+-    PlayCommonBeHit = 1,
+-    PromotedId = 1,
+-    Protect = 100,
+-    Rebound = {0.7, 0.3},
+-    RobotBornMagic = {0},
+-    ShowSmallHpType = 0,
+-    Speed = {
+-      1,
+-      2,
+-      5,
+-      7
+-    },
+-    SpeedBuffer = 0,
+-    SuperArmorBreakTime = 8,
+-    TimeOfStunState = 0,
+-    TriggerBeHit = true,
+-    UltWorldFreezeTime = 3.15,
+-    name = LanguageMgr:get_text("14130"),
+-    powerMax = 100
+-  },
++  [1001030] = {["AttribId"]=1001030,["BodyRadius"]=0.3,["BornMagic"]={[1]="character.role.1001030"},["CanHitBackOnStun"]=true,["CanNotHitFly"]=false,["CollisionPriority"]=2,["DeadEffect"]={},["DeadEffectRotation"]=0,["DefaultSAAtkLevel"]=10,["DefaultSADefLevel"]=10,["EnergyLimited"]=5,["ExSkillEnergyMax"]=100,["ForceRecoverToughTime"]=99,["ForceRemoveTime"]=10,["HitDownTime"]=0.2,["IsHitOnCollidePos"]=0,["Kind"]=1,["LockVelocity"]=0,["MissileScale"]=0,["ModelId"]="H1001030",["ModelScale"]=1,["NpcId"]=1001030,["OutFightRecoverToughSpeed"]=99,["OutFightRecoverToughTime"]=99,["PlayCommonBeHit"]=1,["PromotedId"]=1,["Protect"]=100,["Rebound"]={[1]=0.7,[2]=0.3},["RobotBornMagic"]={[1]=0},["ShowSmallHpType"]=0,["Speed"]={[1]=1,[2]=2,[3]=5,[4]=7},["SpeedBuffer"]=0,["SuperArmorBreakTime"]=8,["TimeOfStunState"]=0,["TriggerBeHit"]=true,["name"]="旃檀",["powerMax"]=200},
+   [1001099] = {
+     AttribId = 1012110,
+     BodyRadius = 0.3,
+@@
+     name = "\229\133\137\229\177\143\230\128\170",
+     powerMax = 100
+   },
+-  [3001030] = {
+-    AttribId = 1002001,
+-    BodyRadius = 0.3,
+-    BoneShakeRatio = {
+-      0.3,
+-      0.3,
+-      0.3
+-    },
+-    BornMagic = {
+-      "character.trap.3001030"
+-    },
+-    CanHitBackOnStun = true,
+-    CanNotHitFly = false,
+-    CollisionPriority = 1,
+-    DeadEffect = {},
+-    DeadEffectRotation = 0,
+-    DefaultSAAtkLevel = 25,
+-    DefaultSADefLevel = 999,
+-    EnergyLimited = 5,
+-    ExSkillEnergyMax = 100,
+-    ForceRecoverToughTime = 99,
+-    ForceRemoveTime = 10,
+-    HitDownTime = 1.2,
+-    IsHitOnCollidePos = 0,
+-    Kind = 2,
+-    LockVelocity = 0,
+-    MissileScale = 0,
+-    ModelId = "M201008",
+-    ModelScale = 1,
+-    NpcId = 3001030,
+-    OutFightRecoverToughSpeed = 99,
+-    OutFightRecoverToughTime = 99,
+-    PlayCommonBeHit = 1,
+-    PromotedId = 1,
+-    Protect = 100,
+-    Rebound = {0.7, 0.3},
+-    RobotBornMagic = {0},
+-    ShowSmallHpType = 0,
+-    Speed = {
+-      4,
+-      4,
+-      4,
+-      4
+-    },
+-    SpeedBuffer = 0,
+-    SuperArmorBreakTime = 8,
+-    TimeOfStunState = 0,
+-    TriggerBeHit = true,
+-    UltWorldFreezeTime = 3,
+-    name = "TPS\233\171\152\233\128\159\228\189\142\232\161\128\230\128\170",
+-    powerMax = 100
+-  },
++  [3001030] = {["AttribId"]=1002001,["BodyRadius"]=0.3,["BoneShakeRatio"]={[1]=0.3,[2]=0.3,[3]=0.3},["BornMagic"]={[1]="character.trap.3001030"},["CanHitBackOnStun"]=true,["CanNotHitFly"]=false,["CollisionPriority"]=1,["DeadEffect"]={},["DeadEffectRotation"]=0,["DefaultSAAtkLevel"]=25,["DefaultSADefLevel"]=999,["EnergyLimited"]=5,["ExSkillEnergyMax"]=100,["ForceRecoverToughTime"]=99,["ForceRemoveTime"]=10,["HitDownTime"]=1.2,["IsHitOnCollidePos"]=0,["Kind"]=2,["LockVelocity"]=0,["MissileScale"]=0,["ModelId"]="M201008",["ModelScale"]=1,["NpcId"]=3001030,["OutFightRecoverToughSpeed"]=99,["OutFightRecoverToughTime"]=99,["PlayCommonBeHit"]=1,["PromotedId"]=1,["Protect"]=100,["Rebound"]={[1]=0.7,[2]=0.3},["RobotBornMagic"]={[1]=0},["ShowSmallHpType"]=0,["Speed"]={[1]=4,[2]=4,[3]=4,[4]=4},["SpeedBuffer"]=0,["SuperArmorBreakTime"]=8,["TimeOfStunState"]=0,["TriggerBeHit"]=true,["name"]="TPS高速低血怪",["powerMax"]=100},
+   [3001031] = {
+     AttribId = 1002001,
+     BodyRadius = 0.3,
+@@
+     name = "\231\169\183\228\184\190\230\168\161\229\188\143-\230\128\170\231\137\169\232\175\141\230\157\161\228\184\147\231\148\168\229\173\144\229\188\185",
+     powerMax = 100
+   },
+-  [3002030] = {
+-    AttribId = 1002015,
+-    BodyRadius = 0.3,
+-    BoneShakeRatio = {
+-      0.3,
+-      0.3,
+-      0.3
+-    },
+-    BornMagic = {
+-      "character.trap.3002030",
+-      399930,
+-      399933,
+-      3001022003,
+-      399969
+-    },
+-    CanHitBackOnStun = true,
+-    CanNotHitFly = false,
+-    CollisionPriority = 999,
+-    DeadEffect = {},
+-    DeadEffectRotation = 0,
+-    DefaultSAAtkLevel = 25,
+-    DefaultSADefLevel = 999,
+-    EnergyLimited = 5,
+-    ExSkillEnergyMax = 100,
+-    ForceRecoverToughTime = 99,
+-    ForceRemoveTime = 10,
+-    HitBackRatio = {
+-      0,
+-      0,
+-      0
+-    },
+-    HitDownTime = 0.2,
+-    IsHitOnCollidePos = 0,
+-    Kind = 5,
+-    LockVelocity = 0,
+-    MissileScale = 0,
+-    ModelId = "T3001003",
+-    ModelScale = 1,
+-    NpcClass = "simple_npc1",
+-    NpcId = 3002030,
+-    OutFightRecoverToughSpeed = 99,
+-    OutFightRecoverToughTime = 99,
+-    PlayCommonBeHit = 1,
+-    PromotedId = 1,
+-    Protect = 100,
+-    Rebound = {0.7, 0.3},
+-    RobotBornMagic = {0},
+-    ShowSmallHpType = 0,
+-    Speed = {
+-      1,
+-      1,
+-      5,
+-      7
+-    },
+-    SpeedBuffer = 0,
+-    SuperArmorBreakTime = 8,
+-    TimeOfStunState = 0,
+-    TriggerBeHit = true,
+-    UltWorldFreezeTime = 3,
+-    name = "\239\188\136\232\130\137\233\184\189\239\188\137\229\188\185\229\185\149\231\130\174\229\143\176-\231\186\175\232\186\178\233\129\191",
+-    powerMax = 100
+-  },
++  [3002030] = {["AttribId"]=1002015,["BodyRadius"]=0.3,["BoneShakeRatio"]={[1]=0.3,[2]=0.3,[3]=0.3},["BornMagic"]={[1]="character.trap.3002030",[2]=399930,[3]=399933,[4]=3001022003,[5]=399969},["CanHitBackOnStun"]=true,["CanNotHitFly"]=false,["CollisionPriority"]=999,["DeadEffect"]={},["DeadEffectRotation"]=0,["DefaultSAAtkLevel"]=25,["DefaultSADefLevel"]=999,["EnergyLimited"]=5,["ExSkillEnergyMax"]=100,["ForceRecoverToughTime"]=99,["ForceRemoveTime"]=10,["HitBackRatio"]={[1]=0,[2]=0,[3]=0},["HitDownTime"]=0.2,["IsHitOnCollidePos"]=0,["Kind"]=5,["LockVelocity"]=0,["MissileScale"]=0,["ModelId"]="T3001003",["ModelScale"]=1,["NpcClass"]="simple_npc1",["NpcId"]=3002030,["OutFightRecoverToughSpeed"]=99,["OutFightRecoverToughTime"]=99,["PlayCommonBeHit"]=1,["PromotedId"]=1,["Protect"]=100,["Rebound"]={[1]=0.7,[2]=0.3},["RobotBornMagic"]={[1]=0},["ShowSmallHpType"]=0,["Speed"]={[1]=1,[2]=1,[3]=5,[4]=7},["SpeedBuffer"]=0,["SuperArmorBreakTime"]=8,["TimeOfStunState"]=0,["TriggerBeHit"]=true,["name"]="（肉鸽）弹幕炮台-纯躲避",["powerMax"]=100},
+   [3002031] = {
+     AttribId = 1002015,
+     BodyRadius = 0.3,
+@@
+     name = LanguageMgr:get_text("2370"),
+     powerMax = 100
+   },
+-  [20103001] = {
+-    AttribId = 1002001,
+-    BodyRadius = 0.4,
+-    BornMagic = {
+-      "character.monster.20103001"
+-    },
+-    CanHitBackOnStun = true,
+-    CanNotHitFly = false,
+-    CollisionPriority = 2,
+-    CreateBallAfterDead = {1, 0},
+-    DeadEffect = {
+-      "Fx_Common_Death"
+-    },
+-    DeadEffectRotation = 0,
+-    DefaultSAAtkLevel = 25,
+-    DefaultSADefLevel = 15,
+-    ElementWeakList = {2, 3},
+-    EnergyLimited = 5,
+-    ExSkillEnergyMax = 100,
+-    ForceRecoverToughTime = 3,
+-    ForceRemoveTime = 10,
+-    HitDownTime = 1.2,
+-    HitEffect = {
+-      {
+-        "Fx_Ancient_s",
+-        -90
+-      },
+-      {
+-        "Fx_Ancient_s",
+-        90
+-      },
+-      {
+-        "Fx_Ancient_s",
+-        0
+-      },
+-      {
+-        "Fx_Ancient_b",
+-        -90
+-      },
+-      {
+-        "Fx_Ancient_b",
+-        90
+-      },
+-      {
+-        "Fx_Ancient_b",
+-        0
+-      }
+-    },
+-    HitPos = "HitPos",
+-    IsHitOnCollidePos = 0,
+-    Kind = 2,
+-    LockVelocity = 0,
+-    MissileScale = 0,
+-    ModelId = "M201030",
+-    ModelScale = 0.8,
+-    NpcId = 20103001,
+-    OutFightRecoverToughSpeed = 1000,
+-    OutFightRecoverToughTime = 60,
+-    PlayCommonBeHit = 1,
+-    PromotedId = 1,
+-    Protect = 100,
+-    Rebound = {0.7, 0.4},
+-    RobotBornMagic = {0},
+-    ShowSmallHpType = 1,
+-    Speed = {
+-      1.5,
+-      1.5,
+-      4,
+-      5
+-    },
+-    SpeedBuffer = 0.1,
+-    SuperArmorBreakTime = 8,
+-    TimeOfStunState = 0,
+-    TriggerBeHit = true,
+-    UltWorldFreezeTime = 3,
+-    name = LanguageMgr:get_text("2371"),
+-    powerMax = 100
+-  },
+-  [20103002] = {
+-    AttribId = 1002001,
+-    BodyRadius = 0.4,
+-    BornMagic = {
+-      "character.monster.20103001"
+-    },
+-    CanHitBackOnStun = true,
+-    CanNotHitFly = false,
+-    CollisionPriority = 2,
+-    CreateBallAfterDead = {1, 0},
+-    DeadEffect = {
+-      "Fx_Common_Death"
+-    },
+-    DeadEffectRotation = 0,
+-    DefaultSAAtkLevel = 25,
+-    DefaultSADefLevel = 15,
+-    ElementWeakList = {2, 3},
+-    EnergyLimited = 5,
+-    ExSkillEnergyMax = 100,
+-    ForceRecoverToughTime = 3,
+-    ForceRemoveTime = 10,
+-    HitDownTime = 1.2,
+-    HitEffect = {
+-      {
+-        "Fx_Ancient_s",
+-        -90
+-      },
+-      {
+-        "Fx_Ancient_s",
+-        90
+-      },
+-      {
+-        "Fx_Ancient_s",
+-        0
+-      },
+-      {
+-        "Fx_Ancient_b",
+-        -90
+-      },
+-      {
+-        "Fx_Ancient_b",
+-        90
+-      },
+-      {
+-        "Fx_Ancient_b",
+-        0
+-      }
+-    },
+-    HitPos = "HitPos",
+-    IsHitOnCollidePos = 0,
+-    Kind = 2,
+-    LockVelocity = 0,
+-    MissileScale = 0,
+-    ModelId = "M201030",
+-    ModelScale = 0.8,
+-    NpcId = 20103002,
+-    OutFightRecoverToughSpeed = 1000,
+-    OutFightRecoverToughTime = 60,
+-    PlayCommonBeHit = 1,
+-    PromotedId = 1,
+-    Protect = 100,
+-    Rebound = {0.7, 0.4},
+-    RobotBornMagic = {0},
+-    ShowSmallHpType = 0,
+-    Speed = {
+-      1.5,
+-      1.5,
+-      4,
+-      5
+-    },
+-    SpeedBuffer = 0.1,
+-    SuperArmorBreakTime = 8,
+-    TimeOfStunState = 0,
+-    TriggerBeHit = true,
+-    UltWorldFreezeTime = 3,
+-    name = LanguageMgr:get_text("2371"),
+-    powerMax = 100
+-  },
++  [20103001] = {["AttribId"]=1002001,["BodyRadius"]=0.4,["BornMagic"]={[1]="character.monster.20103001"},["CanHitBackOnStun"]=true,["CanNotHitFly"]=false,["CollisionPriority"]=2,["CreateBallAfterDead"]={[1]=1,[2]=0},["DeadEffect"]={[1]="Fx_Common_Death"},["DeadEffectRotation"]=0,["DefaultSAAtkLevel"]=25,["DefaultSADefLevel"]=15,["ElementWeakList"]={[1]=2,[2]=3},["EnergyLimited"]=5,["ExSkillEnergyMax"]=100,["ForceRecoverToughTime"]=3,["ForceRemoveTime"]=10,["HitDownTime"]=1.2,["HitEffect"]={[1]={[1]="Fx_Ancient_s",[2]=-90},[2]={[1]="Fx_Ancient_s",[2]=90},[3]={[1]="Fx_Ancient_s",[2]=0},[4]={[1]="Fx_Ancient_b",[2]=-90},[5]={[1]="Fx_Ancient_b",[2]=90},[6]={[1]="Fx_Ancient_b",[2]=0}},["HitPos"]="HitPos",["IsHitOnCollidePos"]=0,["Kind"]=2,["LockVelocity"]=0,["MissileScale"]=0,["ModelId"]="M201030",["ModelScale"]=0.8,["NpcId"]=20103001,["OutFightRecoverToughSpeed"]=1000,["OutFightRecoverToughTime"]=60,["PlayCommonBeHit"]=1,["PromotedId"]=1,["Protect"]=100,["Rebound"]={[1]=0.7,[2]=0.4},["RobotBornMagic"]={[1]=0},["ShowSmallHpType"]=1,["Speed"]={[1]=1.5,[2]=1.5,[3]=4,[4]=5},["SpeedBuffer"]=0.1,["SuperArmorBreakTime"]=8,["TimeOfStunState"]=0,["TriggerBeHit"]=true,["name"]="遗尘亡影",["powerMax"]=100},
++  [20103002] = {["AttribId"]=1002001,["BodyRadius"]=0.4,["BornMagic"]={[1]="character.monster.20103001"},["CanHitBackOnStun"]=true,["CanNotHitFly"]=false,["CollisionPriority"]=2,["CreateBallAfterDead"]={[1]=1,[2]=0},["DeadEffect"]={[1]="Fx_Common_Death"},["DeadEffectRotation"]=0,["DefaultSAAtkLevel"]=25,["DefaultSADefLevel"]=15,["ElementWeakList"]={[1]=2,[2]=3},["EnergyLimited"]=5,["ExSkillEnergyMax"]=100,["ForceRecoverToughTime"]=3,["ForceRemoveTime"]=10,["HitDownTime"]=1.2,["HitEffect"]={[1]={[1]="Fx_Ancient_s",[2]=-90},[2]={[1]="Fx_Ancient_s",[2]=90},[3]={[1]="Fx_Ancient_s",[2]=0},[4]={[1]="Fx_Ancient_b",[2]=-90},[5]={[1]="Fx_Ancient_b",[2]=90},[6]={[1]="Fx_Ancient_b",[2]=0}},["HitPos"]="HitPos",["IsHitOnCollidePos"]=0,["Kind"]=2,["LockVelocity"]=0,["MissileScale"]=0,["ModelId"]="M201030",["ModelScale"]=0.8,["NpcId"]=20103002,["OutFightRecoverToughSpeed"]=1000,["OutFightRecoverToughTime"]=60,["PlayCommonBeHit"]=1,["PromotedId"]=1,["Protect"]=100,["Rebound"]={[1]=0.7,[2]=0.4},["RobotBornMagic"]={[1]=0},["ShowSmallHpType"]=0,["Speed"]={[1]=1.5,[2]=1.5,[3]=4,[4]=5},["SpeedBuffer"]=0.1,["SuperArmorBreakTime"]=8,["TimeOfStunState"]=0,["TriggerBeHit"]=true,["name"]="遗尘亡影",["powerMax"]=100},
+   [20103101] = {
+     AttribId = 1022008,
+     BodyRadius = 0.8,
+chunk: XLS/character/character_model.lua
+targets: global
+@@
+     MotionPath = "H1001030_Show",
+     Scale_UI_Model = 1
+   },
+-  H1001030_Weapon_1 = {
+-    ControllerPath = "H1001030_Weapon_1_2.overrideController",
+-    EffectScale = 1,
+-    ExtraControllerPath = {
+-      "",
+-      "",
+-      ""
+-    },
+-    LowModelPath = "",
+-    ModelId = "H1001030_Weapon_1",
+-    ModelPath = "H1001030_Weapon_1_2",
+-    Scale_UI_Model = 1
+-  },
++  H1001030_Weapon_1 = {["ControllerPath"]="H1001030_Weapon_1_2.overrideController",["EffectScale"]=1,["ExtraControllerPath"]={[1]="",[2]="",[3]=""},["LowModelPath"]="",["ModelId"]="H1001030_Weapon_1",["ModelPath"]="H1001030_Weapon_1",["Scale_UI_Model"]=1},
+   H1001030_Weapon_1_2 = {
+     ControllerPath = "H1001030_Weapon_1_2.overrideController",
+     EffectScale = 1,
+@@
+     ModelPath = "H1001030_Weapon_1_2",
+     Scale_UI_Model = 1
+   },
+-  H1001030_Weapon_1_2_UI = {
+-    ControllerPath = "H1001030_Weapon_1_2_Show.overrideController",
+-    EffectScale = 1,
+-    ExtraControllerPath = {
+-      "",
+-      "",
+-      ""
+-    },
+-    LowModelPath = "",
+-    ModelId = "H1001030_Weapon_1_2_UI",
+-    ModelPath = "H1001030_Weapon_1_2",
+-    MotionPath = "H1001010_Weapon_1_Show",
+-    Scale_UI_Model = 1
+-  },
+-  H1001030_Weapon_1_UI = {
+-    ControllerPath = "H1001030_Weapon_1_2_Show.overrideController",
+-    EffectScale = 1,
+-    ExtraControllerPath = {
+-      "",
+-      "",
+-      ""
+-    },
+-    LowModelPath = "",
+-    ModelId = "H1001030_Weapon_1_UI",
+-    ModelPath = "H1001030_Weapon_1_2",
+-    MotionPath = "H1001010_Weapon_1_Show",
+-    Scale_UI_Model = 1
+-  },
++  H1001030_Weapon_1_2_UI = {["ControllerPath"]="H1001030_Weapon_1_2Show.overrideController",["EffectScale"]=1,["ExtraControllerPath"]={[1]="",[2]="",[3]=""},["LowModelPath"]="",["ModelId"]="H1001030_Weapon_1_2_UI",["ModelPath"]="H1001030_Weapon_1_2_UI",["MotionPath"]="H1001030_Weapon_1_2Show",["Scale_UI_Model"]=1},
++  H1001030_Weapon_1_UI = {["ControllerPath"]="H1001030_Weapon_1_2Show.overrideController",["EffectScale"]=1,["ExtraControllerPath"]={[1]="",[2]="",[3]=""},["LowModelPath"]="",["ModelId"]="H1001030_Weapon_1_UI",["ModelPath"]="H1001030_Weapon_1_UI",["MotionPath"]="H1001030_Weapon_1_2Show",["Scale_UI_Model"]=1},
+   H1001099 = {
+     ControllerPath = "H1001099.overrideController",
+     EffectScale = 1,
+chunk: XLS/character/unit_physical_button.lua
+targets: global
+@@
+       InitIcon = "ult"
+     }
+   },
+-  [1001030] = {
+-    atk = {
+-      BtnName = "atk",
+-      CharId = 1001030,
+-      Id = 0,
+-      InitIcon = "atk"
+-    },
+-    dash = {
+-      BtnName = "dash",
+-      CharId = 1001030,
+-      Id = 1,
+-      InitIcon = "dash"
+-    },
+-    sk1 = {
+-      BtnName = "sk1",
+-      CharId = 1001030,
+-      Id = 2,
+-      InitIcon = "throw_fan"
+-    },
+-    sk2 = {
+-      BtnName = "sk2",
+-      CharId = 1001030,
+-      Id = 3,
+-      InitIcon = "skill3_1"
+-    },
+-    ult = {
+-      BtnName = "ult",
+-      CharId = 1001030,
+-      Id = 4,
+-      InitIcon = "ult"
+-    }
+-  }
++  [1001030] = {["atk"]={["BtnName"]="atk",["CharId"]=1001030,["Id"]=0,["InitIcon"]="atk"},["dash"]={["BtnName"]="dash",["CharId"]=1001030,["Id"]=1,["InitIcon"]="dash"},["sk1"]={["BtnName"]="sk1",["CharId"]=1001030,["Id"]=2,["InitIcon"]="throw_fan"},["sk2"]={["BtnName"]="sk2",["CharId"]=1001030,["Id"]=3,["InitIcon"]="sweep"},["ult"]={["BtnName"]="ult",["CharId"]=1001030,["Id"]=4,["InitIcon"]="ult"}}
+ }
+ 
+chunk: XLS/character/unit_skill_action.lua
+targets: global
+@@
+       TransEnable = nil
+     }
+   },
+-  [1001030] = {
+-    air_sprint = {
+-      CharId = 1001030,
+-      Id = 13,
+-      IdealStartDist = 5,
+-      MaxDistance = 10,
+-      SearchAngleWeight = {5, -0.05},
+-      SearchDistWeight = {
+-        8,
+-        -2,
+-        0,
+-        10,
+-        -2,
+-        0
+-      },
+-      SearchViscousWeight = {3, 2},
+-      SecAngle = 60,
+-      SecRadius = 5,
+-      SkActName = "air_sprint",
+-      StrSkills = {"air_sprint"},
+-      TransDisable = nil,
+-      TransEnable = nil,
+-      Type = "skill"
+-    },
+-    atk1 = {
+-      CharId = 1001030,
+-      Id = 1,
+-      IdealStartDist = 15,
+-      MaxDistance = 10,
+-      SearchAngleWeight = nil,
+-      SearchDistWeight = nil,
+-      SearchViscousWeight = nil,
+-      SecAngle = 60,
+-      SecRadius = 15,
+-      SkActName = "atk1",
+-      StrSkills = {"atk1"},
+-      TransDisable = nil,
+-      TransEnable = nil,
+-      Type = "atk"
+-    },
+-    atk2 = {
+-      CharId = 1001030,
+-      Id = 2,
+-      IdealStartDist = 15,
+-      MaxDistance = 10,
+-      SearchAngleWeight = nil,
+-      SearchDistWeight = nil,
+-      SearchViscousWeight = nil,
+-      SecAngle = 60,
+-      SecRadius = 15,
+-      SkActName = "atk2",
+-      StrSkills = {"atk2"},
+-      TransDisable = {"throw_fan"},
+-      TransEnable = nil,
+-      Type = "atk"
+-    },
+-    atk3 = {
+-      CharId = 1001030,
+-      Id = 3,
+-      IdealStartDist = 5,
+-      MaxDistance = 10,
+-      SearchAngleWeight = nil,
+-      SearchDistWeight = nil,
+-      SearchViscousWeight = nil,
+-      SecAngle = 60,
+-      SecRadius = 5,
+-      SkActName = "atk3",
+-      StrSkills = {"atk3"},
+-      TransDisable = nil,
+-      TransEnable = nil,
+-      Type = "atk"
+-    },
+-    atk4 = {
+-      CharId = 1001030,
+-      Id = 4,
+-      IdealStartDist = 5,
+-      MaxDistance = 10,
+-      SearchAngleWeight = nil,
+-      SearchDistWeight = nil,
+-      SearchViscousWeight = nil,
+-      SecAngle = 60,
+-      SecRadius = 5,
+-      SkActName = "atk4",
+-      StrSkills = {"atk4"},
+-      TransDisable = nil,
+-      TransEnable = nil,
+-      Type = "atk"
+-    },
+-    born = {
+-      CharId = 1001030,
+-      Id = 18,
+-      IdealStartDist = 5,
+-      MaxDistance = 2.5,
+-      SearchAngleWeight = nil,
+-      SearchDistWeight = nil,
+-      SearchViscousWeight = nil,
+-      SecAngle = 60,
+-      SecRadius = 5,
+-      SkActName = "born",
+-      StrSkills = {"born"},
+-      TransDisable = nil,
+-      TransEnable = nil
+-    },
+-    counter = {
+-      CharId = 1001030,
+-      Id = 19,
+-      IdealStartDist = 5,
+-      MaxDistance = 10,
+-      SearchAngleWeight = nil,
+-      SearchDistWeight = nil,
+-      SearchViscousWeight = nil,
+-      SecAngle = 60,
+-      SecRadius = 5,
+-      SkActName = "counter",
+-      StrSkills = {"counter"},
+-      TransDisable = nil,
+-      TransEnable = {"dashOut", "dashIn"}
+-    },
+-    dashIn = {
+-      CharId = 1001030,
+-      Id = 7,
+-      IdealStartDist = 5,
+-      MaxDistance = 10,
+-      SearchAngleWeight = nil,
+-      SearchDistWeight = nil,
+-      SearchViscousWeight = nil,
+-      SecAngle = 60,
+-      SecRadius = 5,
+-      SkActName = "dashIn",
+-      StrSkills = {"dashIn"},
+-      TransDisable = nil,
+-      TransEnable = nil
+-    },
+-    dashOut = {
+-      CharId = 1001030,
+-      Id = 6,
+-      IdealStartDist = 5,
+-      MaxDistance = 10,
+-      SearchAngleWeight = nil,
+-      SearchDistWeight = nil,
+-      SearchViscousWeight = nil,
+-      SecAngle = 60,
+-      SecRadius = 5,
+-      SkActName = "dashOut",
+-      StrSkills = {"dashOut"},
+-      TransDisable = nil,
+-      TransEnable = nil
+-    },
+-    faint = {
+-      CharId = 1001030,
+-      Id = 20,
+-      IdealStartDist = 5,
+-      MaxDistance = 10,
+-      SearchAngleWeight = nil,
+-      SearchDistWeight = nil,
+-      SearchViscousWeight = nil,
+-      SecAngle = 60,
+-      SecRadius = 5,
+-      SkActName = "faint",
+-      StrSkills = {"faint"},
+-      TransDisable = nil,
+-      TransEnable = nil
+-    },
+-    fish_drop2 = {
+-      CharId = 1001030,
+-      Id = 16,
+-      IdealStartDist = 5,
+-      MaxDistance = 10,
+-      SearchAngleWeight = nil,
+-      SearchDistWeight = nil,
+-      SearchViscousWeight = nil,
+-      SecAngle = 60,
+-      SecRadius = 5,
+-      SkActName = "fish_drop2",
+-      StrSkills = {"fish_drop2"},
+-      TransDisable = nil,
+-      TransEnable = nil,
+-      Type = "skill"
+-    },
+-    heavy = {
+-      CharId = 1001030,
+-      Id = 5,
+-      IdealStartDist = 5,
+-      MaxDistance = 10,
+-      SearchAngleWeight = nil,
+-      SearchDistWeight = nil,
+-      SearchViscousWeight = nil,
+-      SecAngle = 60,
+-      SecRadius = 5,
+-      SkActName = "heavy",
+-      StrSkills = {"heavy"},
+-      TransDisable = nil,
+-      TransEnable = nil
+-    },
+-    linkQte = {
+-      CharId = 1001030,
+-      Id = 23,
+-      IdealStartDist = 2,
+-      MaxDistance = 10,
+-      SearchAngleWeight = nil,
+-      SearchDistWeight = nil,
+-      SearchViscousWeight = nil,
+-      SecAngle = 0,
+-      SecRadius = 2,
+-      SkActName = "linkQte",
+-      StrSkills = {"linkQte"},
+-      TransDisable = nil,
+-      TransEnable = nil
+-    },
+-    qte = {
+-      CharId = 1001030,
+-      Id = 24,
+-      IdealStartDist = 2,
+-      MaxDistance = 2,
+-      SearchAngleWeight = nil,
+-      SearchDistWeight = nil,
+-      SearchViscousWeight = {5, 5},
+-      SecAngle = 60,
+-      SecRadius = 2,
+-      SkActName = "qte",
+-      StrSkills = {"qte"},
+-      TransDisable = nil,
+-      TransEnable = nil
+-    },
+-    skill3_1 = {
+-      CharId = 1001030,
+-      Id = 14,
+-      IdealStartDist = 5,
+-      MaxDistance = 10,
+-      SearchAngleWeight = nil,
+-      SearchDistWeight = nil,
+-      SearchViscousWeight = nil,
+-      SecAngle = 60,
+-      SecRadius = 5,
+-      SkActName = "skill3_1",
+-      StrSkills = {"skill3_1"},
+-      TransDisable = nil,
+-      TransEnable = nil,
+-      Type = "skill"
+-    },
+-    skill3_2 = {
+-      CharId = 1001030,
+-      Id = 15,
+-      IdealStartDist = 2,
+-      MaxDistance = 10,
+-      SearchAngleWeight = nil,
+-      SearchDistWeight = nil,
+-      SearchViscousWeight = nil,
+-      SecAngle = 60,
+-      SecRadius = 2,
+-      SkActName = "skill3_2",
+-      StrSkills = {"skill3_2"},
+-      TransDisable = nil,
+-      TransEnable = nil,
+-      Type = "skill"
+-    },
+-    sprint = {
+-      CharId = 1001030,
+-      Id = 9,
+-      IdealStartDist = 5,
+-      MaxDistance = 10,
+-      SearchAngleWeight = nil,
+-      SearchDistWeight = nil,
+-      SearchViscousWeight = nil,
+-      SecAngle = 60,
+-      SecRadius = 5,
+-      SkActName = "sprint",
+-      StrSkills = {"sprint"},
+-      TransDisable = nil,
+-      TransEnable = nil,
+-      Type = "skill"
+-    },
+-    stab = {
+-      CharId = 1001030,
+-      Id = 10,
+-      IdealStartDist = 5,
+-      MaxDistance = 10,
+-      SearchAngleWeight = nil,
+-      SearchDistWeight = nil,
+-      SearchViscousWeight = nil,
+-      SecAngle = 60,
+-      SecRadius = 5,
+-      SkActName = "stab",
+-      StrSkills = {"stab"},
+-      TransDisable = nil,
+-      TransEnable = nil,
+-      Type = "skill"
+-    },
+-    sweep = {
+-      CharId = 1001030,
+-      Id = 11,
+-      IdealStartDist = 5,
+-      MaxDistance = 10,
+-      SearchAngleWeight = nil,
+-      SearchDistWeight = nil,
+-      SearchViscousWeight = nil,
+-      SecAngle = 60,
+-      SecRadius = 5,
+-      SkActName = "sweep",
+-      StrSkills = {"sweep"},
+-      TransDisable = nil,
+-      TransEnable = nil,
+-      Type = "skill"
+-    },
+-    throw_fan = {
+-      CharId = 1001030,
+-      Id = 8,
+-      IdealStartDist = 5,
+-      MaxDistance = 10,
+-      SearchAngleWeight = nil,
+-      SearchDistWeight = nil,
+-      SearchViscousWeight = nil,
+-      SecAngle = 60,
+-      SecRadius = 5,
+-      SkActName = "throw_fan",
+-      StrSkills = {"throw_fan"},
+-      TransDisable = nil,
+-      TransEnable = nil,
+-      Type = "skill"
+-    },
+-    ult = {
+-      CharId = 1001030,
+-      Id = 17,
+-      IdealStartDist = 5,
+-      MaxDistance = 10,
+-      SearchAngleWeight = nil,
+-      SearchDistWeight = nil,
+-      SearchViscousWeight = nil,
+-      SecAngle = 60,
+-      SecRadius = 5,
+-      SkActName = "ult",
+-      StrSkills = {"ult"},
+-      TransDisable = nil,
+-      TransEnable = nil
+-    },
+-    ultEmpty = {
+-      CharId = 1001030,
+-      Id = 22,
+-      IdealStartDist = 5,
+-      MaxDistance = 10,
+-      SearchAngleWeight = nil,
+-      SearchDistWeight = nil,
+-      SearchViscousWeight = nil,
+-      SecAngle = 60,
+-      SecRadius = 5,
+-      SkActName = "ultEmpty",
+-      StrSkills = {"ultEmpty"},
+-      TransDisable = nil,
+-      TransEnable = nil
+-    },
+-    ultFast = {
+-      CharId = 1001030,
+-      Id = 21,
+-      IdealStartDist = 5,
+-      MaxDistance = 10,
+-      SearchAngleWeight = nil,
+-      SearchDistWeight = nil,
+-      SearchViscousWeight = nil,
+-      SecAngle = 60,
+-      SecRadius = 5,
+-      SkActName = "ultFast",
+-      StrSkills = {"ult"},
+-      TransDisable = nil,
+-      TransEnable = nil
+-    },
+-    xiuyouyanji = {
+-      CharId = 1001030,
+-      Id = 12,
+-      IdealStartDist = 5,
+-      MaxDistance = 10,
+-      SearchAngleWeight = nil,
+-      SearchDistWeight = nil,
+-      SearchViscousWeight = nil,
+-      SecAngle = 60,
+-      SecRadius = 5,
+-      SkActName = "xiuyouyanji",
+-      StrSkills = {
+-        "xiuyouyanji"
+-      },
+-      TransDisable = nil,
+-      TransEnable = nil,
+-      Type = "skill"
+-    }
+-  }
++  [1001030] = {["air_sprint"]={["CharId"]=1001030,["Id"]=13,["IdealStartDist"]=5,["MaxDistance"]=10,["SearchAngleWeight"]={[1]={[1]=5,[2]=-0.05}},["SearchDistWeight"]={[1]={[1]=8,[2]=-2,[3]=0},[2]={[1]=10,[2]=-2,[3]=0}},["SearchViscousWeight"]={[1]={[1]=3},[2]={[1]=2}},["SecAngle"]=60,["SecRadius"]=5,["SkActName"]="air_sprint",["StrSkills"]={[1]="air_sprint"},["TransDisable"]={},["TransEnable"]={},["Type"]="skill"},["atk1"]={["CharId"]=1001030,["Id"]=1,["IdealStartDist"]=15,["MaxDistance"]=10,["SearchAngleWeight"]={[1]={[1]=5,[2]=-0.05}},["SearchDistWeight"]={[1]={[1]=8,[2]=-2,[3]=0},[2]={[1]=10,[2]=-2,[3]=0}},["SearchViscousWeight"]={[1]={[1]=3},[2]={[1]=2}},["SecAngle"]=60,["SecRadius"]=15,["SkActName"]="atk1",["StrSkills"]={[1]="atk1"},["TransDisable"]={},["TransEnable"]={},["Type"]="atk"},["atk2"]={["CharId"]=1001030,["Id"]=2,["IdealStartDist"]=15,["MaxDistance"]=10,["SearchAngleWeight"]={[1]={[1]=5,[2]=-0.05}},["SearchDistWeight"]={[1]={[1]=8,[2]=-2,[3]=0},[2]={[1]=10,[2]=-2,[3]=0}},["SearchViscousWeight"]={[1]={[1]=3},[2]={[1]=2}},["SecAngle"]=60,["SecRadius"]=15,["SkActName"]="atk2",["StrSkills"]={[1]="atk2"},["TransDisable"]={},["TransEnable"]={},["Type"]="atk"},["atk3"]={["CharId"]=1001030,["Id"]=3,["IdealStartDist"]=5,["MaxDistance"]=10,["SearchAngleWeight"]={[1]={[1]=5,[2]=-0.05}},["SearchDistWeight"]={[1]={[1]=8,[2]=-2,[3]=0},[2]={[1]=10,[2]=-2,[3]=0}},["SearchViscousWeight"]={[1]={[1]=3},[2]={[1]=2}},["SecAngle"]=60,["SecRadius"]=5,["SkActName"]="atk3",["StrSkills"]={[1]="atk3"},["TransDisable"]={},["TransEnable"]={},["Type"]="atk"},["atk4"]={["CharId"]=1001030,["Id"]=4,["IdealStartDist"]=5,["MaxDistance"]=10,["SearchAngleWeight"]={[1]={[1]=5,[2]=-0.05}},["SearchDistWeight"]={[1]={[1]=8,[2]=-2,[3]=0},[2]={[1]=10,[2]=-2,[3]=0}},["SearchViscousWeight"]={[1]={[1]=3},[2]={[1]=2}},["SecAngle"]=60,["SecRadius"]=5,["SkActName"]="atk4",["StrSkills"]={[1]="atk4"},["TransDisable"]={},["TransEnable"]={},["Type"]="atk"},["born"]={["CharId"]=1001030,["Id"]=18,["IdealStartDist"]=5,["MaxDistance"]=2.5,["SearchAngleWeight"]={[1]={[1]=5,[2]=-0.05}},["SearchDistWeight"]={[1]={[1]=8,[2]=-2,[3]=0},[2]={[1]=10,[2]=-2,[3]=0}},["SearchViscousWeight"]={[1]={[1]=3},[2]={[1]=2}},["SecAngle"]=60,["SecRadius"]=5,["SkActName"]="born",["StrSkills"]={[1]="born"},["TransDisable"]={},["TransEnable"]={}},["counter"]={["CharId"]=1001030,["Id"]=19,["IdealStartDist"]=5,["MaxDistance"]=10,["SearchAngleWeight"]={[1]={[1]=5,[2]=-0.05}},["SearchDistWeight"]={[1]={[1]=8,[2]=-2,[3]=0},[2]={[1]=10,[2]=-2,[3]=0}},["SearchViscousWeight"]={[1]={[1]=3},[2]={[1]=2}},["SecAngle"]=60,["SecRadius"]=5,["SkActName"]="counter",["StrSkills"]={[1]="counter"},["TransDisable"]={},["TransEnable"]={[1]="dashOut",[2]="dashIn"}},["dashIn"]={["CharId"]=1001030,["Id"]=7,["IdealStartDist"]=5,["MaxDistance"]=10,["SearchAngleWeight"]={[1]={[1]=5,[2]=-0.05}},["SearchDistWeight"]={[1]={[1]=8,[2]=-2,[3]=0},[2]={[1]=10,[2]=-2,[3]=0}},["SearchViscousWeight"]={[1]={[1]=3},[2]={[1]=2}},["SecAngle"]=60,["SecRadius"]=5,["SkActName"]="dashIn",["StrSkills"]={[1]="dashIn"},["TransDisable"]={},["TransEnable"]={}},["dashOut"]={["CharId"]=1001030,["Id"]=6,["IdealStartDist"]=5,["MaxDistance"]=10,["SearchAngleWeight"]={[1]={[1]=5,[2]=-0.05}},["SearchDistWeight"]={[1]={[1]=8,[2]=-2,[3]=0},[2]={[1]=10,[2]=-2,[3]=0}},["SearchViscousWeight"]={[1]={[1]=3},[2]={[1]=2}},["SecAngle"]=60,["SecRadius"]=5,["SkActName"]="dashOut",["StrSkills"]={[1]="dashOut"},["TransDisable"]={},["TransEnable"]={}},["faint"]={["CharId"]=1001030,["Id"]=20,["IdealStartDist"]=5,["MaxDistance"]=10,["SearchAngleWeight"]={[1]={[1]=5,[2]=-0.05}},["SearchDistWeight"]={[1]={[1]=8,[2]=-2,[3]=0},[2]={[1]=10,[2]=-2,[3]=0}},["SearchViscousWeight"]={[1]={[1]=3},[2]={[1]=2}},["SecAngle"]=60,["SecRadius"]=5,["SkActName"]="faint",["StrSkills"]={[1]="faint"},["TransDisable"]={},["TransEnable"]={}},["fish_drop2"]={["CharId"]=1001030,["Id"]=16,["IdealStartDist"]=5,["MaxDistance"]=10,["SearchAngleWeight"]={[1]={[1]=5,[2]=-0.05}},["SearchDistWeight"]={[1]={[1]=8,[2]=-2,[3]=0},[2]={[1]=10,[2]=-2,[3]=0}},["SearchViscousWeight"]={[1]={[1]=3},[2]={[1]=2}},["SecAngle"]=60,["SecRadius"]=5,["SkActName"]="fish_drop2",["StrSkills"]={[1]="fish_drop2"},["TransDisable"]={},["TransEnable"]={},["Type"]="skill"},["heavy"]={["CharId"]=1001030,["Id"]=5,["IdealStartDist"]=5,["MaxDistance"]=10,["SearchAngleWeight"]={[1]={[1]=5,[2]=-0.05}},["SearchDistWeight"]={[1]={[1]=8,[2]=-2,[3]=0},[2]={[1]=10,[2]=-2,[3]=0}},["SearchViscousWeight"]={[1]={[1]=3},[2]={[1]=2}},["SecAngle"]=60,["SecRadius"]=5,["SkActName"]="heavy",["StrSkills"]={[1]="heavy"},["TransDisable"]={},["TransEnable"]={}},["linkQte"]={["CharId"]=1001030,["Id"]=23,["IdealStartDist"]=2,["MaxDistance"]=10,["SearchAngleWeight"]={[1]={[1]=5,[2]=-0.05}},["SearchDistWeight"]={[1]={[1]=8,[2]=-2,[3]=0},[2]={[1]=10,[2]=-2,[3]=0}},["SearchViscousWeight"]={[1]={[1]=3},[2]={[1]=2}},["SecAngle"]=0,["SecRadius"]=2,["SkActName"]="linkQte",["StrSkills"]={[1]="linkQte"},["TransDisable"]={},["TransEnable"]={}},["qte"]={["CharId"]=1001030,["Id"]=24,["IdealStartDist"]=2,["MaxDistance"]=2,["SearchAngleWeight"]={[1]={[1]=5,[2]=-0.05}},["SearchDistWeight"]={[1]={[1]=8,[2]=-2,[3]=0},[2]={[1]=10,[2]=-2,[3]=0}},["SearchViscousWeight"]={[1]={[1]=5},[2]={[1]=5}},["SecAngle"]=60,["SecRadius"]=2,["SkActName"]="qte",["StrSkills"]={[1]="qte"},["TransDisable"]={},["TransEnable"]={}},["skill3_1"]={["CharId"]=1001030,["Id"]=14,["IdealStartDist"]=5,["MaxDistance"]=10,["SearchAngleWeight"]={[1]={[1]=5,[2]=-0.05}},["SearchDistWeight"]={[1]={[1]=8,[2]=-2,[3]=0},[2]={[1]=10,[2]=-2,[3]=0}},["SearchViscousWeight"]={[1]={[1]=3},[2]={[1]=2}},["SecAngle"]=60,["SecRadius"]=5,["SkActName"]="skill3_1",["StrSkills"]={[1]="skill3_1"},["TransDisable"]={},["TransEnable"]={},["Type"]="skill"},["skill3_2"]={["CharId"]=1001030,["Id"]=15,["IdealStartDist"]=2,["MaxDistance"]=10,["SearchAngleWeight"]={[1]={[1]=5,[2]=-0.05}},["SearchDistWeight"]={[1]={[1]=8,[2]=-2,[3]=0},[2]={[1]=10,[2]=-2,[3]=0}},["SearchViscousWeight"]={[1]={[1]=3},[2]={[1]=2}},["SecAngle"]=60,["SecRadius"]=2,["SkActName"]="skill3_2",["StrSkills"]={[1]="skill3_2"},["TransDisable"]={},["TransEnable"]={},["Type"]="skill"},["sprint"]={["CharId"]=1001030,["Id"]=9,["IdealStartDist"]=5,["MaxDistance"]=10,["SearchAngleWeight"]={[1]={[1]=5,[2]=-0.05}},["SearchDistWeight"]={[1]={[1]=8,[2]=-2,[3]=0},[2]={[1]=10,[2]=-2,[3]=0}},["SearchViscousWeight"]={[1]={[1]=3},[2]={[1]=2}},["SecAngle"]=60,["SecRadius"]=5,["SkActName"]="sprint",["StrSkills"]={[1]="sprint"},["TransDisable"]={},["TransEnable"]={},["Type"]="skill"},["stab"]={["CharId"]=1001030,["Id"]=10,["IdealStartDist"]=5,["MaxDistance"]=10,["SearchAngleWeight"]={[1]={[1]=5,[2]=-0.05}},["SearchDistWeight"]={[1]={[1]=8,[2]=-2,[3]=0},[2]={[1]=10,[2]=-2,[3]=0}},["SearchViscousWeight"]={[1]={[1]=3},[2]={[1]=2}},["SecAngle"]=60,["SecRadius"]=5,["SkActName"]="stab",["StrSkills"]={[1]="stab"},["TransDisable"]={},["TransEnable"]={},["Type"]="skill"},["sweep"]={["CharId"]=1001030,["Id"]=11,["IdealStartDist"]=5,["MaxDistance"]=10,["SearchAngleWeight"]={[1]={[1]=5,[2]=-0.05}},["SearchDistWeight"]={[1]={[1]=8,[2]=-2,[3]=0},[2]={[1]=10,[2]=-2,[3]=0}},["SearchViscousWeight"]={[1]={[1]=3},[2]={[1]=2}},["SecAngle"]=60,["SecRadius"]=5,["SkActName"]="sweep",["StrSkills"]={[1]="sweep"},["TransDisable"]={},["TransEnable"]={},["Type"]="skill"},["throw_fan"]={["CharId"]=1001030,["Id"]=8,["IdealStartDist"]=5,["MaxDistance"]=10,["SearchAngleWeight"]={[1]={[1]=5,[2]=-0.05}},["SearchDistWeight"]={[1]={[1]=8,[2]=-2,[3]=0},[2]={[1]=10,[2]=-2,[3]=0}},["SearchViscousWeight"]={[1]={[1]=3},[2]={[1]=2}},["SecAngle"]=60,["SecRadius"]=5,["SkActName"]="throw_fan",["StrSkills"]={[1]="throw_fan"},["TransDisable"]={},["TransEnable"]={},["Type"]="skill"},["ult"]={["CharId"]=1001030,["Id"]=17,["IdealStartDist"]=5,["MaxDistance"]=10,["SearchAngleWeight"]={[1]={[1]=5,[2]=-0.05}},["SearchDistWeight"]={[1]={[1]=8,[2]=-2,[3]=0},[2]={[1]=10,[2]=-2,[3]=0}},["SearchViscousWeight"]={[1]={[1]=3},[2]={[1]=2}},["SecAngle"]=60,["SecRadius"]=5,["SkActName"]="ult",["StrSkills"]={[1]="ult"},["TransDisable"]={},["TransEnable"]={}},["ultEmpty"]={["CharId"]=1001030,["Id"]=22,["IdealStartDist"]=5,["MaxDistance"]=10,["SearchAngleWeight"]={[1]={[1]=5,[2]=-0.05}},["SearchDistWeight"]={[1]={[1]=8,[2]=-2,[3]=0},[2]={[1]=10,[2]=-2,[3]=0}},["SearchViscousWeight"]={[1]={[1]=3},[2]={[1]=2}},["SecAngle"]=60,["SecRadius"]=5,["SkActName"]="ultEmpty",["StrSkills"]={[1]="ultEmpty"},["TransDisable"]={},["TransEnable"]={}},["ultFast"]={["CharId"]=1001030,["Id"]=21,["IdealStartDist"]=5,["MaxDistance"]=10,["SearchAngleWeight"]={[1]={[1]=5,[2]=-0.05}},["SearchDistWeight"]={[1]={[1]=8,[2]=-2,[3]=0},[2]={[1]=10,[2]=-2,[3]=0}},["SearchViscousWeight"]={[1]={[1]=3},[2]={[1]=2}},["SecAngle"]=60,["SecRadius"]=5,["SkActName"]="ultFast",["StrSkills"]={[1]="ult"},["TransDisable"]={},["TransEnable"]={}},["xiuyouyanji"]={["CharId"]=1001030,["Id"]=12,["IdealStartDist"]=5,["MaxDistance"]=10,["SearchAngleWeight"]={[1]={[1]=5,[2]=-0.05}},["SearchDistWeight"]={[1]={[1]=8,[2]=-2,[3]=0},[2]={[1]=10,[2]=-2,[3]=0}},["SearchViscousWeight"]={[1]={[1]=3},[2]={[1]=2}},["SecAngle"]=60,["SecRadius"]=5,["SkActName"]="xiuyouyanji",["StrSkills"]={[1]="xiuyouyanji"},["TransDisable"]={},["TransEnable"]={},["Type"]="skill"}}
+ }
+ t[1001001].atk1.TransEnable = t[1001001].atk1.TransDisable
+ t[1001001].atk2.SearchAngleWeight = t[1001001].atk1.SearchAngleWeight
+chunk: XLS/combat_effectiveness/advance_coeff.lua
+targets: global
+@@
+     },
+     Id = 1001029
+   },
+-  [1001030] = {
+-    Coeff = {
+-      1,
+-      1,
+-      1,
+-      1,
+-      1,
+-      1,
+-      1
+-    },
+-    Id = 1001030
+-  }
++  [1001030] = {["Coeff"]={[1]=86.7,[2]=95.2,[3]=104.6,[4]=114.9,[5]=114.9,[6]=126.3,[7]=138.7},["Id"]=1001030}
+ }
+ 
+chunk: XLS/equip/equip.lua
+targets: global
+@@
+     SubType = 29,
+     WorldDesc = LanguageMgr:get_text("14570")
+   },
+-  [2010300] = {
+-    BaseAttrList = {20, 22},
+-    BrandName = LanguageMgr:get_text("241"),
+-    BuddyID = 1001030,
+-    DecomposeId = 110,
+-    Desc = LanguageMgr:get_text("13959"),
+-    EquipType = 3,
+-    FashionTransform = {
+-      -29.5,
+-      -55.6,
+-      26,
+-      1
+-    },
+-    Icon = "Char_weapon_1600",
+-    Id = 2010300,
+-    ModelPath = "H1001030_Weapon_1",
+-    MultiPosRotate = {
+-      -3,
+-      -10,
+-      0.6,
+-      24
+-    },
+-    Name = "\230\151\131\230\170\128\230\153\174\230\173\166",
+-    Painting = {
+-      "2010160_draw",
+-      "2010160"
+-    },
+-    Priority = 3,
+-    Quality = 3,
+-    ResId = {20103001},
+-    ShowInArchive = 1,
+-    SinglePosRotate = {
+-      0,
+-      0,
+-      0,
+-      0
+-    },
+-    SkillCondition = {
+-      "",
+-      "\229\188\128\229\144\175\230\157\161\228\187\1822"
+-    },
+-    SkillId = {0, 101},
+-    SkillNum = 2,
+-    SkinName = "\230\151\131\230\170\128\230\153\174\230\173\166",
+-    SmallIcon = "H1001001",
+-    SubType = 29,
+-    WorldDesc = LanguageMgr:get_text("14571")
+-  },
+-  [2010301] = {
+-    BaseAttrList = {20, 22},
+-    BrandName = LanguageMgr:get_text("241"),
+-    BuddyID = 1001030,
+-    DecomposeId = 111,
+-    Desc = LanguageMgr:get_text("13959"),
+-    EquipType = 3,
+-    FashionTransform = {
+-      -29.5,
+-      -55.6,
+-      26,
+-      1
+-    },
+-    Icon = "Char_weapon_1600",
+-    Id = 2010301,
+-    ModelPath = "H1001030_Weapon_1",
+-    MultiPosRotate = {
+-      -3,
+-      -10,
+-      0.6,
+-      24
+-    },
+-    Name = "\230\151\131\230\170\128\230\153\174\230\173\166\194\183\230\148\185\232\137\175",
+-    Painting = {
+-      "2010160_draw",
+-      "2010160"
+-    },
+-    Priority = 3,
+-    Quality = 4,
+-    ResId = {20103011},
+-    ShowInArchive = 1,
+-    SinglePosRotate = {
+-      0,
+-      0,
+-      0,
+-      0
+-    },
+-    SkillCondition = {
+-      "",
+-      "\229\188\128\229\144\175\230\157\161\228\187\1822"
+-    },
+-    SkillId = {0, 101},
+-    SkillNum = 2,
+-    SkinName = "\230\151\131\230\170\128\230\153\174\230\173\166\194\183\230\148\185\232\137\175",
+-    SmallIcon = "H1001001",
+-    SubType = 29,
+-    WorldDesc = LanguageMgr:get_text("14571")
+-  },
+-  [2010302] = {
+-    BaseAttrList = {20, 22},
+-    BirthGemstoneId = 971029,
+-    BirthGemstoneQuality = 6,
+-    BrandName = LanguageMgr:get_text("241"),
+-    BuddyID = 1001030,
+-    DecomposeId = 112,
+-    Desc = LanguageMgr:get_text("13959"),
+-    EquipType = 3,
+-    FashionTransform = {
+-      -29.5,
+-      -55.6,
+-      26,
+-      1
+-    },
+-    Icon = "Char_weapon_1602",
+-    Id = 2010302,
+-    ModelPath = "H1001030_Weapon_1",
+-    MultiPosRotate = {
+-      -3,
+-      -10,
+-      0.6,
+-      24
+-    },
+-    Name = "\230\151\131\230\170\128\228\184\147\230\173\166",
+-    Painting = {
+-      "2010162_draw",
+-      "2010162"
+-    },
+-    Priority = 3,
+-    Quality = 5,
+-    ResId = {20103021},
+-    ShowInArchive = 1,
+-    SinglePosRotate = {
+-      0,
+-      0,
+-      0,
+-      0
+-    },
+-    SkillCondition = {
+-      "",
+-      "\229\188\128\229\144\175\230\157\161\228\187\1822"
+-    },
+-    SkillId = {0, 101},
+-    SkillNum = 2,
+-    SkinName = "\230\151\131\230\170\128\228\184\147\230\173\166",
+-    SmallIcon = "H1001001",
+-    SubType = 29,
+-    WorldDesc = LanguageMgr:get_text("14571")
+-  }
++  [2010300] = {["BaseAttrList"]={[1]=20,[2]=22},["BrandName"]="原初系列",["BuddyID"]=1001030,["DecomposeId"]=110,["Desc"]="旃檀的专属武器。",["EquipType"]=3,["FashionTransform"]={[1]=-29.5,[2]=-55.6,[3]=26,[4]=1},["Icon"]="Char_weapon_3000",["Id"]=2010300,["ModelPath"]="H1001030_Weapon_1",["MultiPosRotate"]={[1]=6,[2]=0,[3]=0.6,[4]=0},["Name"]="凌霜",["Painting"]={[1]="2010300_draw",[2]="2010300"},["Priority"]=3,["Quality"]=3,["ResId"]={[1]=20103001},["ShowInArchive"]=1,["SinglePosRotate"]={[1]=0,[2]=0,[3]=0,[4]=0},["SkillCondition"]={[1]="",[2]="开启条件2"},["SkillId"]={[1]=0,[2]=101},["SkillNum"]=2,["SkinName"]="凌霜",["SmallIcon"]="H1001001",["SubType"]=30,["WorldDesc"]="以檀木为骨，绫绢为面制成的典雅折扇，展开时仿佛有梅花般的清幽。\n梅花是孤傲而凛然的花朵，其不畏严寒的特质常被人用来寄托自身的高洁品格。\n于此苦寒之中傲然挺拔的花，是否也在等待着雪中跋涉的旅行客？"},
++  [2010301] = {["BaseAttrList"]={[1]=20,[2]=22},["BrandName"]="原初系列",["BuddyID"]=1001030,["DecomposeId"]=111,["Desc"]="旃檀的专属武器。",["EquipType"]=3,["FashionTransform"]={[1]=-29.5,[2]=-55.6,[3]=26,[4]=1},["Icon"]="Char_weapon_3000",["Id"]=2010301,["ModelPath"]="H1001030_Weapon_1",["MultiPosRotate"]={[1]=6,[2]=0,[3]=0.6,[4]=0},["Name"]="凌霜·改良",["Painting"]={[1]="2010300_draw",[2]="2010300"},["Priority"]=3,["Quality"]=4,["ResId"]={[1]=20103011},["ShowInArchive"]=1,["SinglePosRotate"]={[1]=0,[2]=0,[3]=0,[4]=0},["SkillCondition"]={[1]="",[2]="开启条件2"},["SkillId"]={[1]=0,[2]=101},["SkillNum"]=2,["SkinName"]="凌霜·改良",["SmallIcon"]="H1001001",["SubType"]=30,["WorldDesc"]="以檀木为骨，绫绢为面制成的典雅折扇，展开时仿佛有梅花般的清幽。\n梅花是孤傲而凛然的花朵，其不畏严寒的特质常被人用来寄托自身的高洁品格。\n于此苦寒之中傲然挺拔的花，是否也在等待着雪中跋涉的旅行客？"},
++  [2010302] = {["BaseAttrList"]={[1]=20,[2]=22},["BirthGemstoneId"]=971029,["BirthGemstoneQuality"]=6,["BrandName"]="原初系列",["BuddyID"]=1001030,["DecomposeId"]=112,["Desc"]="旃檀的专属武器。",["EquipType"]=3,["FashionTransform"]={[1]=-29.5,[2]=-55.6,[3]=26,[4]=1},["Icon"]="Char_weapon_3002",["Id"]=2010302,["ModelPath"]="H1001030_Weapon_1",["MultiPosRotate"]={[1]=-6,[2]=-25,[3]=0.6,[4]=0},["Name"]="灼华",["Painting"]={[1]="2010302_draw",[2]="2010302"},["Priority"]=3,["Quality"]=5,["ResId"]={[1]=20103021},["ShowInArchive"]=1,["SinglePosRotate"]={[1]=0,[2]=0,[3]=0,[4]=0},["SkillCondition"]={[1]="",[2]="开启条件2"},["SkillId"]={[1]=0,[2]=101},["SkillNum"]=2,["SkinName"]="灼华",["SmallIcon"]="H1001001",["SubType"]=30,["WorldDesc"]="旃檀自制的折扇，一改古朴淡雅的作风，其扇面明艳璀璨，若茂盛繁花，又似荒原野火。\n只是世人的目光易被繁花、野火此等可见之物所吸引，却不知是怎样的烈风催动着花朵萌动，星火迸燃。\n但也正是那看不见摸不着的风，才能托起扶摇直上九万里的志向。"}
+ }
+ 
+chunk: XLS/equip/equip_advance.lua
+targets: global
+@@
+       UnlockGemstoneSlotId = 3
+     }
+   },
+-  [2010300] = {
+-    {
+-      CostCommonId = 0,
+-      CostEquipId = 2010270,
+-      Id = 2010300,
+-      Lv = 1,
+-      SkillId = 201027001
+-    },
+-    {
+-      CostCommonId = 0,
+-      CostEquipId = 2010270,
+-      Id = 2010300,
+-      Lv = 2,
+-      QualityChange = {
+-        {1, 4}
+-      },
+-      SkillId = 201027002
+-    },
+-    {
+-      CostCommonId = 0,
+-      CostEquipId = 2010270,
+-      Id = 2010300,
+-      Lv = 3,
+-      QualityChange = {
+-        {1, 5}
+-      },
+-      SkillId = 201027003
+-    }
+-  },
+-  [2010301] = {
+-    {
+-      CostCommonId = 32,
+-      CostEquipId = 2010271,
+-      Id = 2010301,
+-      Lv = 1,
+-      SkillId = 201027101
+-    },
+-    {
+-      CostCommonId = 32,
+-      CostEquipId = 2010271,
+-      Id = 2010301,
+-      Lv = 2,
+-      QualityChange = {
+-        {1, 4}
+-      },
+-      SkillId = 201027102
+-    },
+-    {
+-      CostCommonId = 32,
+-      CostEquipId = 2010271,
+-      Id = 2010301,
+-      Lv = 3,
+-      QualityChange = {
+-        {1, 5}
+-      },
+-      SkillId = 201027103
+-    },
+-    {
+-      CostCommonId = 32,
+-      CostEquipId = 2010271,
+-      Id = 2010301,
+-      Lv = 4,
+-      SkillId = 201027104,
+-      UnlockGemstoneSlotId = 2
+-    },
+-    {
+-      CostCommonId = 32,
+-      CostEquipId = 2010271,
+-      Id = 2010301,
+-      Lv = 5,
+-      QualityChange = {
+-        {2, 4}
+-      },
+-      SkillId = 201027105
+-    }
+-  },
+-  [2010302] = {
+-    {
+-      BirthGemstoneLevelChange = 1,
+-      CostCommonId = 33,
+-      CostEquipId = 2010272,
+-      Id = 2010302,
+-      Lv = 1,
+-      SkillId = 201027201
+-    },
+-    {
+-      BirthGemstoneLevelChange = 2,
+-      CostCommonId = 33,
+-      CostEquipId = 2010272,
+-      Id = 2010302,
+-      Lv = 2,
+-      QualityChange = {
+-        {1, 5}
+-      },
+-      SkillId = 201027202
+-    },
+-    {
+-      BirthGemstoneLevelChange = 3,
+-      CostCommonId = 33,
+-      CostEquipId = 2010272,
+-      Id = 2010302,
+-      Lv = 3,
+-      SkillId = 201027203,
+-      UnlockGemstoneSlotId = 2
+-    },
+-    {
+-      BirthGemstoneLevelChange = 4,
+-      CostCommonId = 33,
+-      CostEquipId = 2010272,
+-      Id = 2010302,
+-      Lv = 4,
+-      QualityChange = {
+-        {2, 4}
+-      },
+-      SkillId = 201027204
+-    },
+-    {
+-      BirthGemstoneLevelChange = 5,
+-      CostCommonId = 33,
+-      CostEquipId = 2010272,
+-      Id = 2010302,
+-      Lv = 5,
+-      SkillId = 201027205,
+-      UnlockGemstoneSlotId = 3
+-    }
+-  }
++  [2010300] = {[1]={["CostCommonId"]=0,["CostEquipId"]=2010300,["Id"]=2010300,["Lv"]=1,["SkillId"]=201030001},[2]={["CostCommonId"]=0,["CostEquipId"]=2010300,["Id"]=2010300,["Lv"]=2,["QualityChange"]={[1]={[1]=1,[2]=4}},["SkillId"]=201030002},[3]={["CostCommonId"]=0,["CostEquipId"]=2010300,["Id"]=2010300,["Lv"]=3,["QualityChange"]={[1]={[1]=1,[2]=5}},["SkillId"]=201030003}},
++  [2010301] = {[1]={["CostCommonId"]=32,["CostEquipId"]=2010301,["Id"]=2010301,["Lv"]=1,["SkillId"]=201030101},[2]={["CostCommonId"]=32,["CostEquipId"]=2010301,["Id"]=2010301,["Lv"]=2,["QualityChange"]={[1]={[1]=1,[2]=4}},["SkillId"]=201030102},[3]={["CostCommonId"]=32,["CostEquipId"]=2010301,["Id"]=2010301,["Lv"]=3,["QualityChange"]={[1]={[1]=1,[2]=5}},["SkillId"]=201030103},[4]={["CostCommonId"]=32,["CostEquipId"]=2010301,["Id"]=2010301,["Lv"]=4,["SkillId"]=201030104,["UnlockGemstoneSlotId"]=2},[5]={["CostCommonId"]=32,["CostEquipId"]=2010301,["Id"]=2010301,["Lv"]=5,["QualityChange"]={[1]={[1]=2,[2]=4}},["SkillId"]=201030105}},
++  [2010302] = {[1]={["BirthGemstoneLevelChange"]=1,["CostCommonId"]=33,["CostEquipId"]=2010302,["Id"]=2010302,["Lv"]=1,["SkillId"]=201030201},[2]={["BirthGemstoneLevelChange"]=2,["CostCommonId"]=33,["CostEquipId"]=2010302,["Id"]=2010302,["Lv"]=2,["QualityChange"]={[1]={[1]=1,[2]=5}},["SkillId"]=201030202},[3]={["BirthGemstoneLevelChange"]=3,["CostCommonId"]=33,["CostEquipId"]=2010302,["Id"]=2010302,["Lv"]=3,["SkillId"]=201030203,["UnlockGemstoneSlotId"]=2},[4]={["BirthGemstoneLevelChange"]=4,["CostCommonId"]=33,["CostEquipId"]=2010302,["Id"]=2010302,["Lv"]=4,["QualityChange"]={[1]={[1]=2,[2]=4}},["SkillId"]=201030204},[5]={["BirthGemstoneLevelChange"]=5,["CostCommonId"]=33,["CostEquipId"]=2010302,["Id"]=2010302,["Lv"]=5,["SkillId"]=201030205,["UnlockGemstoneSlotId"]=3}}
+ }
+ 
+chunk: XLS/equip/equip_res.lua
+targets: global
+@@
+       0
+     }
+   },
+-  [20103001] = {
+-    AttachPoint = "Bip001 Prop1",
+-    Id = 20103001,
+-    ModelPath = "H1001030_Weapon_1_2",
+-    Name = "\230\151\131\230\170\1280\231\186\167",
+-    PlayAnim = 1,
+-    RootPosition = {
+-      0,
+-      -0.2,
+-      1.89
+-    },
+-    SimpleViewOffset = {-0.79, -211},
+-    UIPosition = {
+-      -0.33,
+-      1.13,
+-      1.4
+-    },
+-    UIRotation = {
+-      0,
+-      0,
+-      0
+-    }
+-  },
++  [20103001] = {["AttachPoint"]="Bip001 Prop1",["Id"]=20103001,["ModelPath"]="H1001030_Weapon_1",["Name"]="旃檀0级",["PlayAnim"]=1,["RootPosition"]={[1]=0,[2]=-0.2,[3]=1.89},["SimpleViewOffset"]={[1]=-0.79,[2]=-211},["UIPosition"]={[1]=0.06,[2]=1.1,[3]=-0.5},["UIRotation"]={[1]=0,[2]=0,[3]=0}},
+   [20103011] = {
+     AttachPoint = "Bip001 Prop1",
+     Id = 20103011,
+chunk: XLS/player/player_spine.lua
+targets: global
+@@
+     PosZ = 0,
+     Scale = 1
+   },
+-  [3001030] = {
+-    BuddyID = 1001030,
+-    BuddyName = LanguageMgr:get_text("14130"),
+-    FashionId = 3001030,
+-    Name = LanguageMgr:get_text("8545"),
+-    PosZ = 0,
+-    Scale = 1
+-  },
++  [3001030] = {["BuddyID"]=1001030,["BuddyName"]="旃檀",["FashionId"]=3001030,["IsBase"]=1,["Name"]="初始时装",["PosZ"]=0,["PosZ1"]=0,["Scale"]=1,["Scale1"]=1},
+   [3002001] = {
+     BuddyID = 1001001,
+     BuddyName = LanguageMgr:get_text("8"),
+@@
+     PosZ = 0,
+     Scale = 1
+   },
+-  [3002030] = {
+-    BuddyID = 1001030,
+-    BuddyName = LanguageMgr:get_text("14130"),
+-    FashionId = 3002030,
+-    Name = LanguageMgr:get_text("8546"),
+-    PosZ = 0,
+-    Scale = 1
+-  },
++  [3002030] = {["BuddyID"]=1001030,["BuddyName"]="旃檀",["FashionId"]=3002030,["Name"]="缤纷色彩",["PosZ"]=0,["PosZ1"]=0,["Scale"]=1,["Scale1"]=1},
+   [3003001] = {
+     BuddyID = 1001001,
+     BuddyName = LanguageMgr:get_text("8"),

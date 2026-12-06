@@ -1,0 +1,44 @@
+# Patch record #94: Petteia's Deduction boss card keeps its 3x3 size after a fresh reveal
+# Symptom (ipad, cn android): revealing the boss for the first time shows its card at 1x1 inside the 3x3 dark area;
+# saving out and coming back draws it 3x3.
+# Cause (live cn android, `tools/dump_minesweeper_boss.js` / `refresh_minesweeper_boss.js` /
+# `replay_minesweeper_boss.js`): `Grid:set_uiobject` scales a revealed boss cell to 3. A fresh reveal runs the flip
+# (`Ani_UIMineBattle_Out_pd`) -> `v_wrap_fun` (`refresh()` = scale 3, then `Ani_UIMineBattle_Teshu_In_pd`), and
+# afterwards the cell reads localScale 1,1,1 (grid data identical to a reloaded boss); a plain `refresh()` made it
+# 3,3,1, and `play_flip_vfx` on the live grid (no server) reproduced the 1x1 card. A reload skips the animations.
+# Fix: the cell remembers its scale (`v_cell_scale`, set in `set_uiobject`) and re-applies it when `Teshu_In` stops
+# (`v_scale_fun`, registered in `ui_finish_load`, removed in `on_clear`). Runtime-tested before building: replay + that
+# handler -> 3,3,1.
+patch: 68
+title: Petteia's Deduction boss card keeps its 3x3 size after a fresh reveal [msbossscale]
+chunk: uimodule/activity/minesweeper/grid_tem_class.lua
+@@ self.v_wrap_fun
+   end
+   
+   self.v_uicompents.Ani_UIMineBattle_Out_pd:stopped("+", self.v_wrap_fun)
++  
++  function self.v_scale_fun()
++    local s = self.v_cell_scale or 1
++    self.v_object.transform:SetLocalScaleA(s, s, 1)
++  end
++  
++  self.v_uicompents.Ani_UIMineBattle_Teshu_In_pd:stopped("+", self.v_scale_fun)
+ end
+ 
+ function Grid:set_data(data)
+@@ Grid:on_clear
+ 
+ function Grid:on_clear()
+   self.v_uicompents.Ani_UIMineBattle_Out_pd:stopped("-", self.v_wrap_fun)
++  self.v_uicompents.Ani_UIMineBattle_Teshu_In_pd:stopped("-", self.v_scale_fun)
+ end
+ 
+ function Grid:refresh()
+@@ Grid:set_uiobject
+   self.v_uiobjects.Mask:SetActiveEx(1 == uiobject_flags & 1)
+   self.v_nodetem_img.enabled = 1 ~= uiobject_flags >> 8 & 1 and true or false
+   local scale = 1 == uiobject_flags >> 9 & 1 and 3 or 1
++  self.v_cell_scale = scale
+   self.v_object.transform:SetLocalScaleA(scale, scale, 1)
+   self.v_uiobjects.Item:SetActiveEx(1 == uiobject_flags >> 10 & 1)
+ end

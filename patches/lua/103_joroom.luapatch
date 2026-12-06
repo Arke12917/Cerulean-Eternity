@@ -1,0 +1,2377 @@
+# Patch record #131: Joint Operations screens made usable: room screen, English, readable buttons
+# This is a further step of the same patch record entry; the entry's first step explains the whole change.
+patch: 103
+title: Joint Operations screens made usable: room screen, English, readable buttons [joroom]
+chunk: gamelogic/activity/online_battle_act.lua
+@@ M:on_enterwar_room
+ 
+ function M:on_enterwar_room(data)
+   self.v_fight_info = data
++  local jo_team = UIMgr:try_get_loaded_ui("online_team")
++  if jo_team and jo_team.on_war_start then
++    jo_team:on_war_start(data)
++  end
+ end
+ 
+ function M:on_match_exit(data)
++  require("uimodule.stage_activity.online_battle.online_battle_helper").room_ended()
+   self.v_match_room_info = nil
+ end
+ 
+@@ M:on_system_leaveroom
+ end
+ 
+ function M:on_system_leaveroom(data)
++  require("uimodule.stage_activity.online_battle.online_battle_helper").room_ended()
+   self:_clear_match_info()
+   UIMgr:try_hide_ui("online_team")
+   local lab
+@@ M:request_leave_room
+ 
+ function M:request_leave_room(callback)
+   Network:call("c2gs_leave_room", {}, function(ok, resp)
++    require("uimodule.stage_activity.online_battle.online_battle_helper").room_ended()
+     if ok then
+       if callback then
+         callback()
+chunk: ui/uiconfig.lua
+@@
+     normal_update = true
+   },
+   online_team = {
+-    resource = "prefab/JointOperations/UIJointTeam.prefab",
++    resource = "prefab/JointOperations/JointCreateRoomTips.prefab",
+     class = "stage_activity.online_battle.online_team",
+     sync_load = false,
+     sort_order = order_cfg.System,
+chunk: uimodule/chapter/sub_panels/chapter_challenge.lua
+@@ ui:_create_joint_tile
+     Util.get_child_gameobj("Content/Red", obj):SetActive(false)
+     self:set_ui_lock(obj, false)
+     self:set_button_listener(Util.get_button(nil, obj), function()
+-      UIMgr:get_ui("online_battle_point_detail"):ui_show(20030101)
++      require("uimodule.stage_activity.online_battle.online_battle_helper").open_roster(20030101)
+     end)
+     self.v_uiobjects.JointOps = obj
+   end)
+chunk: uimodule/stage_activity/online_battle/online_battle_helper.lua
+@@ no_cb
+   })
+ end
+ 
++local JO_EN = {
++  ["\229\136\155\229\187\186\230\136\191\233\151\180"] = "Create Room",
++  ["\229\191\171\233\128\159\229\140\185\233\133\141"] = "Quick Match",
++  ["\229\191\171\233\128\159\229\138\160\229\133\165"] = "Quick Join",
++  ["\229\191\171\233\128\159\229\138\160\229\133\165\231\173\137\231\186\167"] = "Join Lv.",
++  ["\229\133\179\229\141\161\230\156\128\228\189\142\231\173\137\231\186\167"] = "Min Lv.",
++  ["\232\135\170\229\138\168\229\140\185\233\133\141"] = "Auto Match",
++  ["\229\143\150 \230\182\136"] = "Cancel",
++  ["\231\161\174 \232\174\164"] = "Confirm",
++  ["\231\161\174 \229\174\154"] = "OK",
++  ["\229\143\130 \229\138\160"] = "Join",
++  ["\230\139\146 \231\187\157"] = "Decline",
++  ["\229\165\150\229\138\177"] = "Rewards",
++  ["\230\154\130\230\151\160"] = "None",
++  ["\233\166\150\233\128\154"] = "First Clear",
++  ["\232\129\148\229\144\136\228\189\156\230\136\152"] = "Multiplayer Combat",
++  ["\232\129\148\229\144\136\228\189\156\230\136\152\229\140\185\233\133\141\228\184\173"] = "Matching for Multiplayer Combat...",
++  ["\232\129\148\229\144\136\228\189\156\230\136\152\231\187\132\233\152\159\232\175\183\230\177\130"] = "Multiplayer Combat Invitation",
++  ["\230\152\175\229\144\166\228\184\173\230\150\173\229\140\185\233\133\141\239\188\159"] = "Stop matching?",
++  ["\230\152\175\229\144\166\233\128\128\229\135\186\229\189\147\229\137\141\230\136\191\233\151\180\239\188\159"] = "Leave this room?",
++  ["\230\152\175\229\144\166\233\135\141\230\150\176\230\148\185\229\140\185\233\133\141"] = "Match again?",
++  ["\229\183\178\229\138\160\229\133\165\229\140\185\233\133\141\233\152\159\229\136\151\239\188\140\232\175\183\231\168\141\231\173\137\239\188\129"] = "Joined the match queue, please wait!",
++  ["\232\167\146\232\137\178\229\177\158\230\128\167"] = "Character Stats",
++  ["\230\142\168\232\141\144\229\177\158\230\128\167"] = "Recommended Elements",
++  ["\230\142\168\232\141\144\229\177\158"] = "Recommended Elements",
++  ["\229\133\179\233\148\174\229\173\151"] = "Keywords",
++  ["\230\140\129\231\187\173\228\189\156\230\136\152"] = "Sustain",
++  ["\231\148\159\229\145\189\231\187\167\230\137\191"] = "HP Carry"
++}
++local JO_HIDE = {
++  ["C R E A T E  R O O M"] = true,
++  ["F A S T  M A T C H I N G"] = true,
++  ["B R E A C H"] = true,
++  ["C A N C E L"] = true,
++  ["A T T E N D"] = true,
++  ["R E F U S E"] = true,
++  ["O P E R A T I O N"] = true
++}
++
++function helper.fix_ui(ui)
++  pcall(function()
++    local root = ui.v_object
++    local texts = root:GetComponentsInChildren(typeof(UnityEngine.UI.Text), true)
++    for i = 0, texts.Length - 1 do
++      local tx = texts[i]
++      local en = JO_EN[tx.text]
++      if nil ~= en then
++        pcall(function()
++          tx.gameObject:GetComponent("UILanguage").enabled = false
++        end)
++        tx.text = en
++      end
++      if JO_HIDE[tx.text] then
++        tx.gameObject:SetActive(false)
++      elseif string.len(tx.text) <= 28 then
++        tx.horizontalOverflow = UnityEngine.HorizontalWrapMode.Overflow
++      end
++    end
++    local buttons = root:GetComponentsInChildren(typeof(UnityEngine.UI.Button), true)
++    for i = 0, buttons.Length - 1 do
++      local go = buttons[i].gameObject
++      local img = go:GetComponent("UnityEngine.UI.Image")
++      if nil ~= img and nil == img.sprite and img.color.a > 0.5 then
++        img.color = UnityEngine.Color(0.55, 0.42, 0.28, 1)
++        local inner = go:GetComponentsInChildren(typeof(UnityEngine.UI.Text), true)
++        for j = 0, inner.Length - 1 do
++          inner[j].color = UnityEngine.Color(1, 1, 1, 1)
++          if inner[j].fontSize > 40 then
++            inner[j].fontSize = 40
++          end
++        end
++      end
++    end
++  end)
++end
++
++function helper.add_back(ui, src_name)
++  pcall(function()
++    local root = ui.v_object.transform
++    if root:Find("JtBack") then
++      return
++    end
++    local src = ui.v_uiobjects[src_name]
++    local obj = UnityGameObject.Instantiate(src, root)
++    obj.name = "JtBack"
++    obj:SetActive(true)
++    local rect = Util.get_rect_transform(nil, obj)
++    rect.component:SetAnchoredMinMax(0, 1, 0, 1)
++    rect.component:SetPivot(0, 1)
++    rect.component:SetAnchoredPositionA(50, -50)
++    rect:SetSizeDeltaA(280, 90)
++    obj:GetComponent("UnityEngine.UI.Image").color = UnityEngine.Color(0.55, 0.42, 0.28, 1)
++    local label
++    for i = 0, obj.transform.childCount - 1 do
++      local c = obj.transform:GetChild(i)
++      local tx = c.gameObject:GetComponent("UnityEngine.UI.Text")
++      if nil ~= tx and string.len(tx.text) > 0 and c.name == "Text" then
++        label = tx
++      end
++      if c.name ~= "Text" then
++        c.gameObject:SetActive(false)
++      end
++    end
++    if nil ~= label then
++      pcall(function()
++        label.gameObject:GetComponent("UILanguage").enabled = false
++      end)
++      local lr = Util.get_rect_transform(nil, label.gameObject)
++      lr.component:SetAnchoredMinMax(0.5, 0.5, 0.5, 0.5)
++      lr.component:SetPivot(0.5, 0.5)
++      lr.component:SetAnchoredPositionA(0, 0)
++      lr:SetSizeDeltaA(280, 90)
++      label.alignment = UnityEngine.TextAnchor.MiddleCenter
++      label.horizontalOverflow = UnityEngine.HorizontalWrapMode.Overflow
++      label.fontSize = 40
++      label.color = UnityEngine.Color(1, 1, 1, 1)
++      label.text = "< Back"
++    end
++    ui:set_button_listener(Util.get_button(nil, obj), function()
++      ui:ui_hide()
++    end)
++    obj.transform:SetAsLastSibling()
++  end)
++end
++
++function helper.refresh_level_range(ui)
++  local cfg = ui.v_online_cfg
++  ui.v_left_lv_num.text = cfg.LimitGrade
++  ui.v_min_lv_num.text = cfg.LimitGrade
++  ui.v_set_lv_num.text = cfg.LimitGrade
++  ui.v_slider.minValue = cfg.LimitGrade
++  local max_level = 90
++  pcall(function()
++    local best = 0
++    for _, group in pairs(ShareRes.create("buddy.buddy_level")) do
++      if type(group) == "table" then
++        for _, row in pairs(group) do
++          if type(row) == "table" and type(row.Lv) == "number" and best < row.Lv then
++            best = row.Lv
++          end
++        end
++      end
++    end
++    if best > 0 then
++      max_level = best
++    end
++  end)
++  ui.v_slider.maxValue = max_level
++  ui.v_rgith_lv_num.text = max_level
++  ui.v_slider.value = cfg.LimitGrade
++end
++
++local JO_STAGES = {20030101, 20030102}
++
++function helper.switch_stage(ui, delta)
++  pcall(function()
++    local idx = 1
++    for i, id in ipairs(JO_STAGES) do
++      if id == ui.v_point_id then
++        idx = i
++      end
++    end
++    idx = (idx - 1 + delta) % #JO_STAGES + 1
++    local point_id = JO_STAGES[idx]
++    ui.v_point_id = point_id
++    ui.v_point_cfg = ShareRes.get_chapter_point_cfg(point_id)
++    ui.v_detail_cfg = ShareRes.get_chapter_point_details_cfg(ui.v_point_cfg.PointDetail)
++    ui:init_point_info()
++    ui:_refresh_point_detail()
++    ui:_refresh_cost_info()
++    ui:_refresh_drop_award()
++  end)
++end
++
++function helper.add_stage_arrows(ui)
++  pcall(function()
++    local root = ui.v_object.transform
++    if root:Find("JtPrev") then
++      return
++    end
++    
++    local function make(name, text, pos_x, delta)
++      local obj = UnityGameObject.Instantiate(ui.v_uiobjects.BtnCreateRoom, root)
++      obj.name = name
++      obj:SetActive(true)
++      local rect = Util.get_rect_transform(nil, obj)
++      rect.component:SetAnchoredMinMax(1, 1, 1, 1)
++      rect.component:SetPivot(1, 1)
++      rect.component:SetAnchoredPositionA(pos_x, -50)
++      rect:SetSizeDeltaA(280, 90)
++      obj:GetComponent("UnityEngine.UI.Image").color = UnityEngine.Color(0.55, 0.42, 0.28, 1)
++      local label
++      for i = 0, obj.transform.childCount - 1 do
++        local c = obj.transform:GetChild(i)
++        local tx = c.gameObject:GetComponent("UnityEngine.UI.Text")
++        if nil ~= tx and string.len(tx.text) > 0 and c.name == "Text" then
++          label = tx
++        end
++        if c.name ~= "Text" then
++          c.gameObject:SetActive(false)
++        end
++      end
++      if nil ~= label then
++        pcall(function()
++          label.gameObject:GetComponent("UILanguage").enabled = false
++        end)
++        local lr = Util.get_rect_transform(nil, label.gameObject)
++        lr.component:SetAnchoredMinMax(0.5, 0.5, 0.5, 0.5)
++        lr.component:SetPivot(0.5, 0.5)
++        lr.component:SetAnchoredPositionA(0, 0)
++        lr:SetSizeDeltaA(280, 90)
++        label.alignment = UnityEngine.TextAnchor.MiddleCenter
++        label.horizontalOverflow = UnityEngine.HorizontalWrapMode.Overflow
++        label.fontSize = 40
++        label.color = UnityEngine.Color(1, 1, 1, 1)
++        label.text = text
++      end
++      ui:set_button_listener(Util.get_button(nil, obj), function()
++        helper.switch_stage(ui, delta)
++      end)
++      obj.transform:SetAsLastSibling()
++    end
++    
++    make("JtNext", "Stage >", -50, 1)
++    make("JtPrev", "< Stage", -350, -1)
++  end)
++end
++
++local function jo_boss_type()
++  return require("cs_share.common_define").CHALLENGE_TYPE.BOSS
++end
++
++function helper.open_roster(epi, back_to_room)
++  Global.jo_roster_mode = {point_id = epi, back = back_to_room}
++  UIMgr:get_ui("team"):ui_show(epi, epi, jo_boss_type())
++end
++
++function helper.require_roster(epi)
++  if Global.jo_roster_ok then
++    return false
++  end
++  helper.open_roster(epi, true)
++  return true
++end
++
++function helper.room_ended()
++  Global.jo_roster_ok = nil
++  Global.jo_roster_mode = nil
++  pcall(function()
++    local r = UIMgr:try_get_loaded_ui("online_team")
++    if r then
++      r.v_jo_prompted = false
++    end
++  end)
++end
++
++function helper.roster_cancel()
++  local mode = Global.jo_roster_mode
++  if not mode then
++    return
++  end
++  Global.jo_roster_mode = nil
++  if mode.back and not Global.jo_roster_ok then
++    pcall(function()
++      local act = ActivityMgr:get_online_battle_act()
++      if act then
++        act:request_leave_room()
++      end
++    end)
++  end
++end
++
++function helper.roster_select(team_ui)
++  local mode = Global.jo_roster_mode
++  if not mode then
++    return false
++  end
++  if team_ui.v_point_id ~= mode.point_id or team_ui.v_fight_type ~= jo_boss_type() then
++    Global.jo_roster_mode = nil
++    return false
++  end
++  Global.jo_roster_mode = nil
++  local ok, err = pcall(function()
++    FormationMgr:change_fight_team(team_ui.v_fight_team_id, team_ui.v_pos_data, team_ui.v_cur_starting_pos)
++    FormationMgr:send_save_fight_team(team_ui.v_fight_team_id, function(saved)
++      if not saved then
++        return
++      end
++      Global.jo_roster = {
++        team_id = team_ui.v_fight_team_id,
++        pos_data = team_ui.v_pos_data,
++        param = team_ui.v_chapter_id or team_ui.v_floor_num
++      }
++      Global.jo_roster_ok = true
++      team_ui:ui_hide()
++      if not mode.back then
++        UIMgr:get_ui("online_battle_point_detail"):ui_show(mode.point_id)
++      else
++        NextFrameMgr:add_next_update(function()
++          pcall(function()
++            local act = ActivityMgr:get_online_battle_act()
++            local room = act and act.v_match_room_info
++            if room then
++              UIMgr:get_ui("online_team"):ui_show(room.epi_id or mode.point_id)
++            end
++          end)
++        end)
++      end
++    end)
++  end)
++  if not ok then
++    Log.Error("joint roster select failed: " .. tostring(err))
++  end
++  return true
++end
++
++function helper.start_stage(epi)
++  local r = Global.jo_roster
++  Global.jo_roster_ok = nil
++  local team_id = r and r.team_id
++  local ok, err = pcall(function()
++    if r and r.pos_data then
++      SceneMgr:set_heros_team_pos(r.pos_data)
++    end
++    local team = team_id and FormationMgr:get_fight_team_send_data(team_id) or FormationMgr:get_fight_team_send_data(nil, epi, true)
++    TowerMgr:on_new_enter_tower(jo_boss_type(), epi, r and r.param or epi, nil, team, nil, nil, nil)
++  end)
++  if not ok then
++    Log.Error("joint start stage failed: " .. tostring(err))
++  end
++end
++
+ return helper
+ 
+chunk: uimodule/stage_activity/online_battle/online_battle_match_tips.lua
+@@ ui:ui_on_show
+ function ui:ui_on_show(tip_type, param, ...)
+   self.v_tip_type = tip_type
+   self.v_param = param
++  OnlineHelper.fix_ui(self)
+   self.v_invited:SetActive(self.v_tip_type == OnlineConfig.Quick_TIPS_TYPE.INVITATION)
+   self.v_matching:SetActive(self.v_tip_type == OnlineConfig.Quick_TIPS_TYPE.MATCH)
+   if self.v_tip_type == OnlineConfig.Quick_TIPS_TYPE.MATCH then
+@@ ui:_refresh_match_time
+ end
+ 
+ function ui:_refresh_match_time()
++  if not self.v_join_time then
++    self:ui_hide()
++    return
++  end
+   local match_time = GlobalTimeMgr:get_unscaled_time() - self.v_join_time
+   if match_time > self.online_cfg.MatchTime then
+     self:ui_hide()
+chunk: uimodule/stage_activity/online_battle/online_battle_point_detail.lua
+@@ ui:ui_on_show
+   self:_refresh_cost_info()
+   self:_refresh_drop_award()
+   self:_regist_client_event()
++  OnlineHelper.fix_ui(self)
++  OnlineHelper.add_back(self, "BtnCreateRoom")
++  OnlineHelper.add_stage_arrows(self)
+ end
+ 
+ function ui:ui_on_hide()
+chunk: uimodule/stage_activity/online_battle/online_battle_tips.lua
+@@
+ local Base = require("ui.uibase")
+ local OnlineConfig = require("gamelogic.activity.online_config")
++local OnlineHelper = require("uimodule.stage_activity.online_battle.online_battle_helper")
+ local ui = Util.create_child_mt(Base)
+ local CommonDef = require("cs_share.common_define")
+ local Act_ID = CommonDef.ACTY_TYPE.ONLINE_BATTLE
+@@ ui:ui_on_show
+ function ui:ui_on_show(tip_type, param)
+   self.v_tip_type = tip_type
+   self.v_param = param
++  OnlineHelper.fix_ui(self)
+   self.v_invite:SetActive(self.v_tip_type == OnlineConfig.Notice_TIPS_TYPE.INVITATION)
+   self.v_matching:SetActive(self.v_tip_type == OnlineConfig.Notice_TIPS_TYPE.MATCH)
+   self.v_room:SetActive(self.v_tip_type == OnlineConfig.Notice_TIPS_TYPE.ROOM)
+chunk: uimodule/stage_activity/online_battle/online_create_room_tips.lua
+@@
+ local Base = require("ui.uibase")
+ local commonDef = require("cs_share.common_define")
++local OnlineHelper = require("uimodule.stage_activity.online_battle.online_battle_helper")
+ local ui = Util.create_child_mt(Base)
+ local UnityPlayerPrefs = UnityEngine.PlayerPrefs
+ local BIND_TYPE = Config.BIND_TYPE
+@@ ui:ui_on_show
+   self.v_point_id = point_id
+   self.v_point_cfg = ShareRes.get_chapter_point_cfg(point_id)
+   self.v_online_cfg = ShareRes.create("activity.online_battle", 1)
+-  self:_refesh_level_range()
++  OnlineHelper.refresh_level_range(self)
++  OnlineHelper.fix_ui(self)
+ end
+ 
+ function ui:ui_on_hide()
+chunk: uimodule/stage_activity/online_battle/online_team.lua
+targets: global ios
+@@
+ local Base = require("ui.uibase")
+-local HERO_CLASS = require("uimodule.stage_activity.online_battle.team_member")
+-local POINT_INFO_CLASS = require("uimodule.chapter.point_info_common")
+-local ModelRtView = require("ui.model_rt_view.signboard_rt_view_new")
+-local MODEL_CONFIG = require("ui.model_rt_view.model_config")
+ local CommonDef = require("cs_share.common_define")
+-local OnlineConfig = require("gamelogic.activity.online_config")
+-local CHARACTER_CONFIG = require("uimodule.character.character_config")
+-local CHAPTER_CONFIG = require("uimodule.chapter.chapter_config")
+ local OnlineHelper = require("uimodule.stage_activity.online_battle.online_battle_helper")
+ local ui = Util.create_child_mt(Base)
+-local MODEL_PARAM = MODEL_CONFIG.UI_TEAM_MODEL_PARAM
+ local Act_ID = CommonDef.ACTY_TYPE.ONLINE_BATTLE
+-local TRIGGER_SOUND_TYPE = CHARACTER_CONFIG.TRIGGER_SOUND_TYPE
+-local UnityPlayerPrefs = UnityEngine.PlayerPrefs
+ local ROOM_CHANGE_TYPE = CommonDef.ROOM_CHANGE_TYPE
+ local ROOM_ABOUT_MAP = CommonDef.ROOM_ABOUT_MAP
+-local BIND_TYPE = Config.BIND_TYPE
+-local MODEL = {
+-  v_count_down = {
+-    " CountDown",
+-    BIND_TYPE.OBJECT
+-  },
+-  v_auto_toggle = {
+-    "AutoToggle",
+-    BIND_TYPE.TOGGLE
+-  },
+-  v_btn_ready = {
+-    "BtnReady",
+-    BIND_TYPE.BUTTON
+-  },
+-  v_btn_start_fight = {
+-    "BtnStartFight",
+-    BIND_TYPE.BUTTON
+-  },
+-  v_btn_strength = {
+-    "BtnStrength",
+-    BIND_TYPE.BUTTON
+-  },
+-  v_button_return = {
+-    "Button_return",
+-    BIND_TYPE.BUTTON
+-  },
+-  v_cant_ready = {
+-    "CantReady",
+-    BIND_TYPE.BUTTON
+-  },
+-  v_captain_btn_group = {
+-    "CaptainBtnGroup",
+-    BIND_TYPE.OBJECT
+-  },
+-  v_count_num = {
+-    "CountNum",
+-    BIND_TYPE.TEXT
+-  },
+-  v_drag_img = {
+-    "DragImg",
+-    BIND_TYPE.IMAGE
+-  },
+-  v_fight_cost_icon = {
+-    "FightCostIcon",
+-    BIND_TYPE.IMAGE
+-  },
+-  v_fight_cost = {
+-    "FightCost",
+-    BIND_TYPE.TEXT
+-  },
+-  v_force_amount = {
+-    "ForceAmount",
+-    BIND_TYPE.TEXT
+-  },
+-  v_force_max = {
+-    "ForceMax",
+-    BIND_TYPE.TEXT
+-  },
+-  v_get_ready = {
+-    "GetReady",
+-    BIND_TYPE.BUTTON
+-  },
+-  v_hero_pos1 = {
+-    "HeroPos1",
+-    BIND_TYPE.BUTTON
+-  },
+-  v_hero_pos2 = {
+-    "HeroPos2",
+-    BIND_TYPE.BUTTON
+-  },
+-  v_hero_pos3 = {
+-    "HeroPos3",
+-    BIND_TYPE.BUTTON
+-  },
+-  v_hero = {
+-    "Hero",
+-    BIND_TYPE.OBJECT
+-  },
+-  v_info_parent = {
+-    "InfoParent",
+-    BIND_TYPE.OBJECT
+-  },
+-  v_main = {
+-    "Main",
+-    BIND_TYPE.OBJECT
+-  },
+-  v_member_btn_group = {
+-    "MemberBtnGroup",
+-    BIND_TYPE.OBJECT
+-  },
+-  v_ready_cost_icon = {
+-    "ReadyCostIcon",
+-    BIND_TYPE.IMAGE
+-  },
+-  v_ready_cost = {
+-    "ReadyCost",
+-    BIND_TYPE.TEXT
+-  },
+-  v_right = {
+-    "Right",
+-    BIND_TYPE.OBJECT
+-  },
+-  v_select = {
+-    "Select",
+-    BIND_TYPE.IMAGE
+-  },
+-  v_un_select = {
+-    "UnSelect",
+-    BIND_TYPE.IMAGE
+-  },
+-  v_up = {
+-    "Up",
+-    BIND_TYPE.OBJECT
+-  },
+-  v_wait_ready = {
+-    "WaitReady",
+-    BIND_TYPE.IMAGE
+-  }
++local STATE = ROOM_ABOUT_MAP.STATE_MAP
++local CAPTAIN_POS = ROOM_ABOUT_MAP.POS_MAP.CAPATIN_POS
++local MAX_ROWS = 4
++local COL_TITLE = UnityEngine.Color(0.96, 0.86, 0.6, 1)
++local COL_TEXT = UnityEngine.Color(1, 1, 1, 1)
++local COL_DIM = UnityEngine.Color(0.72, 0.72, 0.72, 1)
++local COL_OK = UnityEngine.Color(0.55, 0.92, 0.55, 1)
++local COL_WARN = UnityEngine.Color(1, 0.78, 0.4, 1)
++local COL_BTN = UnityEngine.Color(0.55, 0.42, 0.28, 1)
++local COL_BTN_OFF = UnityEngine.Color(0.28, 0.28, 0.3, 1)
++local COL_BACK = UnityEngine.Color(0.05, 0.05, 0.07, 1)
++local COL_ROW = UnityEngine.Color(1, 1, 1, 0.1)
++local STATE_TEXT = {
++  [STATE.NOT_READY] = "Not ready",
++  [STATE.CHOICE_ROLE] = "Choosing character",
++  [STATE.READY] = "READY",
++  [STATE.IN_WAR] = "In battle"
+ }
+ 
++local function place(obj, x, y, w, h)
++  local rect = Util.get_rect_transform(nil, obj)
++  rect.component:SetAnchoredMinMax(0.5, 0.5, 0.5, 0.5)
++  rect.component:SetPivot(0.5, 0.5)
++  rect.component:SetAnchoredPositionA(x, y)
++  rect:SetSizeDeltaA(w, h)
++end
++
++local function style_text(txt, size, color, align, text)
++  txt.fontSize = size
++  txt.color = color
++  txt.alignment = align
++  txt.horizontalOverflow = UnityEngine.HorizontalWrapMode.Overflow
++  txt.verticalOverflow = UnityEngine.VerticalWrapMode.Overflow
++  txt.raycastTarget = false
++  txt.text = text
++end
++
++function ui:_clone_text(parent, name, size, color, align)
++  local obj = UnityGameObject.Instantiate(self.v_jt_text_src, parent)
++  obj.name = name
++  obj:SetActive(true)
++  pcall(function()
++    obj:GetComponent("UILanguage").enabled = false
++  end)
++  style_text(Util.get_text(nil, obj), size, color, align, "")
++  return obj
++end
++
++function ui:_clone_button(parent, name, cb)
++  local obj = UnityGameObject.Instantiate(self.v_jt_btn_src, parent)
++  obj.name = name
++  obj:SetActive(true)
++  local img = obj:GetComponent("UnityEngine.UI.Image")
++  img.color = COL_BTN
++  local label = obj.transform:Find("Text")
++  local en = obj.transform:Find("EnText")
++  if en then
++    en.gameObject:SetActive(false)
++  end
++  pcall(function()
++    label.gameObject:GetComponent("UILanguage").enabled = false
++  end)
++  self:set_button_listener(Util.get_button(nil, obj), cb)
++  return {
++    obj = obj,
++    img = img,
++    label = label.gameObject,
++    txt = Util.get_text(nil, label.gameObject)
++  }
++end
++
++function ui:_build()
++  local root = self.v_object.transform
++  self.v_jt_text_src = self.v_uiobjects.RoomName
++  self.v_jt_btn_src = self.v_uiobjects.BtnCreateBreach
++  local back = UnityGameObject.Instantiate(self.v_uiobjects.Return, root)
++  back.name = "JtRoot"
++  back:SetActive(true)
++  local brect = Util.get_rect_transform(nil, back)
++  brect.component:SetAnchoredMinMax(0, 0, 1, 1)
++  brect.component:SetPivot(0.5, 0.5)
++  brect.component:SetAnchoredPositionA(0, 0)
++  brect:SetSizeDeltaA(0, 0)
++  local bimg = back:GetComponent("UnityEngine.UI.Image")
++  bimg.color = COL_BACK
++  self.v_jt_back = back
++  self.v_jt_rect = brect.component
++  local top = back.transform
++  self.v_jt_title = self:_clone_text(top, "JtTitle", 64, COL_TITLE, UnityEngine.TextAnchor.MiddleCenter)
++  self.v_jt_sub = self:_clone_text(top, "JtSub", 38, COL_DIM, UnityEngine.TextAnchor.MiddleCenter)
++  self.v_jt_hint = self:_clone_text(top, "JtHint", 32, COL_DIM, UnityEngine.TextAnchor.MiddleCenter)
++  self.v_jt_rows = {}
++  for i = 1, MAX_ROWS do
++    local row = {}
++    row.bg = UnityGameObject.Instantiate(self.v_uiobjects.Return, top)
++    row.bg.name = "JtRow" .. i
++    row.bg:SetActive(true)
++    row.bg:GetComponent("UnityEngine.UI.Image").color = COL_ROW
++    row.bg:GetComponent("UnityEngine.UI.Image").raycastTarget = false
++    local rb = row.bg:GetComponent("UnityEngine.UI.Button")
++    if rb then
++      rb.enabled = false
++    end
++    row.info = self:_clone_text(row.bg.transform, "Info", 40, COL_TEXT, UnityEngine.TextAnchor.MiddleLeft)
++    row.state = self:_clone_text(row.bg.transform, "State", 40, COL_TEXT, UnityEngine.TextAnchor.MiddleCenter)
++    row.kick = self:_clone_button(row.bg.transform, "Kick", function()
++      self:_kick(row.uuid)
++    end)
++    row.lead = self:_clone_button(row.bg.transform, "MakeLeader", function()
++      self:_make_leader(row.uuid)
++    end)
++    self.v_jt_rows[i] = row
++  end
++  self.v_jt_btn_leave = self:_clone_button(top, "JtLeave", function()
++    OnlineHelper.quit_room(self)
++  end)
++  self.v_jt_btn_ready = self:_clone_button(top, "JtReady", function()
++    self:_toggle_ready()
++  end)
++  self.v_jt_btn_invite = self:_clone_button(top, "JtInvite", function()
++    self:_invite_all()
++  end)
++  self.v_jt_btn_start = self:_clone_button(top, "JtStart", function()
++    self:_start()
++  end)
++  for i = 0, root.childCount - 1 do
++    local c = root:GetChild(i)
++    if c.name ~= "JtRoot" then
++      c.gameObject:SetActive(false)
++    end
++  end
++  back.transform:SetAsLastSibling()
++end
++
++function ui:_layout()
++  local w, h = self.v_jt_rect.rect.width, self.v_jt_rect.rect.height
++  if w < 400 or h < 400 then
++    w, h = 1770, 1599
++  end
++  local rw = w - 160
++  place(self.v_jt_title, 0, h / 2 - 100, w - 200, 90)
++  place(self.v_jt_sub, 0, h / 2 - 180, w - 200, 56)
++  place(self.v_jt_btn_leave.obj, -w / 2 + 190, h / 2 - 100, 290, 90)
++  place(self.v_jt_btn_leave.label, 0, 0, 290, 90)
++  for i, row in ipairs(self.v_jt_rows) do
++    place(row.bg, 0, h / 2 - 340 - (i - 1) * 150, rw, 130)
++    place(row.info, -rw / 2 + 440, 0, 840, 130)
++    place(row.state, 110, 0, 360, 130)
++    place(row.kick.obj, rw / 2 - 360, 0, 200, 90)
++    place(row.kick.label, 0, 0, 200, 90)
++    place(row.lead.obj, rw / 2 - 130, 0, 220, 90)
++    place(row.lead.label, 0, 0, 220, 90)
++  end
++  local by = -h / 2 + 150
++  local bw = (rw - 60) / 3
++  for i, b in ipairs({
++    self.v_jt_btn_ready,
++    self.v_jt_btn_invite,
++    self.v_jt_btn_start
++  }) do
++    local x = -rw / 2 + bw / 2 + (i - 1) * (bw + 30)
++    place(b.obj, x, by, bw, 100)
++    place(b.label, 0, 0, bw, 100)
++  end
++  place(self.v_jt_hint, 0, by + 110, w - 160, 50)
++end
++
++function ui:_set_btn(b, text, enabled)
++  b.txt.horizontalOverflow = UnityEngine.HorizontalWrapMode.Overflow
++  b.txt.verticalOverflow = UnityEngine.VerticalWrapMode.Overflow
++  b.txt.fontSize = 38
++  b.txt.color = COL_TEXT
++  b.txt.alignment = UnityEngine.TextAnchor.MiddleCenter
++  b.txt.raycastTarget = false
++  b.txt.text = text
++  b.img.color = enabled and COL_BTN or COL_BTN_OFF
++end
++
++function ui:_players()
++  local act = ActivityMgr:get_online_battle_act()
++  local info = act and act:get_match_room_info()
++  return info, act
++end
++
++function ui:_me(info)
++  for _, p in ipairs(info.playerlist) do
++    if p.uuid == Global.player_uuid then
++      return p
++    end
++  end
++end
++
++function ui:_refresh()
++  local info, act = self:_players()
++  if not info then
++    return
++  end
++  local players = info.playerlist
++  local me = self:_me(info)
++  local is_leader = nil ~= me and me.pos == CAPTAIN_POS
++  local stage = ""
++  pcall(function()
++    stage = ShareRes.get_chapter_point_cfg(info.epi_id).PointName
++  end)
++  Util.get_text(nil, self.v_jt_title).text = "Multiplayer Combat"
++  Util.get_text(nil, self.v_jt_sub).text = string.format("Stage %s     Players %d / 3     %s", stage, #players, is_leader and "You are the room leader" or "Waiting for the leader")
++  local all_ready = #players > 0
++  for i = 1, MAX_ROWS do
++    local row = self.v_jt_rows[i]
++    local p = players[i]
++    row.bg:SetActive(nil ~= p)
++    if p then
++      row.uuid = p.uuid
++      local title = p.pos == CAPTAIN_POS and "[Leader] " or "[Member] "
++      Util.get_text(nil, row.info).text = string.format("%s%s%s", title, p.player_name, p.uuid == Global.player_uuid and "  (you)" or "")
++      local ready = p.state == STATE.READY
++      if not ready then
++        all_ready = false
++      end
++      local st = Util.get_text(nil, row.state)
++      st.text = STATE_TEXT[p.state] or tostring(p.state)
++      st.color = ready and COL_OK or COL_WARN
++      local can_manage = is_leader and p.uuid ~= Global.player_uuid
++      row.kick.obj:SetActive(can_manage)
++      row.lead.obj:SetActive(can_manage)
++      if can_manage then
++        self:_set_btn(row.kick, "Kick", true)
++        self:_set_btn(row.lead, "Make Leader", true)
++      end
++    end
++  end
++  self:_set_btn(self.v_jt_btn_leave, "< Leave Room", true)
++  local my_ready = nil ~= me and me.state == STATE.READY
++  self:_set_btn(self.v_jt_btn_ready, my_ready and "Cancel Ready" or "Ready", true)
++  self:_set_btn(self.v_jt_btn_invite, "Invite Friends", true)
++  local can_start = is_leader and all_ready and #players >= 1
++  self:_set_btn(self.v_jt_btn_start, is_leader and "Start Battle" or "Leader starts", can_start)
++  local hint = "Press Ready, then the leader presses Start Battle."
++  if is_leader and all_ready and #players < 2 then
++    hint = "Everyone is ready. You can start alone, or tap Invite Friends to wait for another player."
++  end
++  Util.get_text(nil, self.v_jt_hint).text = hint
++end
++
++function ui:_epi()
++  local info = self:_players()
++  return info and info.epi_id or self.v_point_id or 20030101
++end
++
++function ui:_toggle_ready()
++  local info, act = self:_players()
++  local me = info and self:_me(info)
++  if not me then
++    return
++  end
++  local want_ready = me.state ~= STATE.READY
++  if want_ready and OnlineHelper.require_roster(self:_epi()) then
++    return
++  end
++  act:request_change_roomstate(ROOM_CHANGE_TYPE.PLAYER_STATE, want_ready and STATE.READY or STATE.NOT_READY, function()
++    self:_refresh()
++  end)
++end
++
++function ui:_invite_all()
++  local act = ActivityMgr:get_online_battle_act()
++  act:invite_all_friend(function()
++    UIMgr:get_ui("uimessagetip"):ui_show("Invitation sent to your online friends.")
++  end)
++end
++
++function ui:_kick(uuid)
++  local act = ActivityMgr:get_online_battle_act()
++  act:request_kickout_player(uuid)
++end
++
++function ui:_make_leader(uuid)
++  local act = ActivityMgr:get_online_battle_act()
++  act:request_room_transfer_capatin(uuid)
++end
++
++function ui:_start()
++  local info, act = self:_players()
++  local me = info and self:_me(info)
++  if not me or me.pos ~= CAPTAIN_POS then
++    UIMgr:get_ui("uimessagetip"):ui_show("Only the room leader can start the battle.")
++    return
++  end
++  if OnlineHelper.require_roster(self:_epi()) then
++    return
++  end
++  UIMgr:get_ui("uimessagetip"):ui_show("Starting: everyone now picks a team (separate fights for now).")
++  act:request_joinwar_room()
++end
++
++function ui:on_war_start(data)
++  local info = self:_players()
++  local epi = info and info.epi_id or self.v_point_id
++  if not epi or TowerMgr:check_fight_progress() then
++    return
++  end
++  OnlineHelper.start_stage(epi)
++  self.v_jo_prompted = false
++end
++
+ function ui:ui_finish_load()
+-  self:init_model(MODEL)
+-  self:set_button("BtnReady", function()
+-    self:_onlick_ready_btn()
++  local ok, err = pcall(function()
++    self:_build()
+   end)
+-  self:set_button("BtnStartFight", function()
+-    self:_onclick_fight_btn()
+-  end)
+-  self:set_button("BtnStrength", function()
+-    UIMgr:get_ui("uiforcerecharg"):ui_show()
+-  end)
+-  self:set_button("Button_return", function()
+-    self:_onclick_close_btn()
+-  end)
+-  self:set_button("CantReady", function()
+-  end)
+-  self:set_button("GetReady", function()
+-    self:_onlick_get_ready_btn()
+-  end)
+-  self:set_toggle_listener(self.v_auto_toggle, function(isOn)
+-    self:_onclick_auto_toggle(isOn)
+-  end)
+-  self.v_hero_list = {}
+-  for i = 1, 3 do
+-    self.v_hero_list[i] = HERO_CLASS:ui_wrap_ex(self, self["v_hero_pos" .. i], false)
++  if not ok then
++    Log.Error("joint room ui build failed: " .. tostring(err))
+   end
+ end
+ 
+ function ui:ui_on_show(point_id, ...)
+   self.v_point_id = point_id
+-  self.v_point_cfg = ShareRes.get_chapter_point_cfg(self.v_point_id)
+-  self.v_show_stage_info = true
+-  self.v_is_inint = true
+-  self.v_pos_data = {}
+-  self.v_lie_cfg_list = {}
+-  self.v_lie_timer_list = {}
+-  self:_refresh_background()
+-  self:_init_point_info()
+-  self:_refresh_cost_info()
+-  self:_refresh_team_info()
+-  self:_regist_client_event()
+-end
+-
+-function ui:_regist_client_event()
+-  self:bind_auto_mq(Const.MSG_ON_UI_APPEAR, self._response_show_ui_event, self)
+-  self:bind_auto_mq(Const.MSG_ROLE_RES_CHANGE, self._refresh_cost_info, self)
+-  self:bind_auto_mq(Const.MSG_ON_MATCH_ROOM_UPDATE, self._refresh_team_info, self)
+-  self:bind_auto_mq(Const.MSG_ON_MATCH_ROOM_MEMBER_CHANGE, self._refresh_team_info, self)
+-  self:bind_auto_mq(Const.MSG_ON_FIGHT_CUT_DOWN_UPDATE, self._refresh_fight_cut_down_event, self)
+-  self:bind_auto_mq(Const.MSG_ON_PLAYER_STATE_UPDATE, self._refresh_player_state_update, self)
+-end
+-
+-function ui:_response_show_ui_event(msg)
+-  if nil == msg then
++  if not self.v_jt_back then
+     return
+   end
+-  local show_ui_name = msg.mm_obj
+-  if show_ui_name == self.v_ui_name then
+-    self:set_model_enable()
++  local ok, err = pcall(function()
++    self:_layout()
++    self:_refresh()
++  end)
++  if not ok then
++    Log.Error("joint room ui show failed: " .. tostring(err))
+   end
+-  self:_refresh_team_info()
+-end
+-
+-function ui:_refresh_fight_cut_down_event(msg)
+-  self.v_count_down:SetActive(msg.mm_x)
+-  self.v_fight_cut_time = msg.mm_y
+-end
+-
+-function ui:_refresh_player_state_update(msg)
+-  if Global.player_uuid ~= msg.mm_x then
+-    return
+-  end
+-  self:_refresh_operate_view()
+-end
+-
+-function ui:ui_on_hide()
+-  self.v_is_inint = true
+-  self:_release_point_info_obj()
+-  self.v_pos_data = nil
+-  self.v_lie_cfg_list = nil
+-  self.v_lie_timer_list = nil
+-  if self.v_model_view then
+-    self.v_model_view:on_destroy()
+-    self.v_model_view = nil
+-  end
+-  self.v_model_idx_list = nil
+-end
+-
+-function ui:_release_point_info_obj()
+-  if self.v_point_info_obj then
+-    ResMgr:destroy_gameobj(self.v_point_info_obj)
+-    self.v_point_info_obj = nil
+-  end
+-  if self.v_point_info_lua_obj then
+-    self.v_point_info_lua_obj:set_enable(false)
+-    self:remove_wrap_ui(self.v_point_info_lua_obj)
+-  end
+-end
+-
+-function ui:ui_on_update(delta_time)
+-  if self.v_count_down.activeSelf and self.v_fight_cut_time then
+-    self.v_fight_cut_time = self.v_fight_cut_time - delta_time
+-    self.v_count_num.text = math.ceil(self.v_fight_cut_time)
+-  end
+-  if not self.v_model_view then
+-    return
+-  end
+-  self.v_model_view:update()
+-  for pos = 1, 3 do
+-    if not (self.v_lie_cfg_list and self.v_lie_cfg_list[pos]) or not self.v_model_idx_list[pos] then
+-    else
+-      if not self.v_lie_timer_list[pos].is_playing then
+-        self.v_lie_timer_list[pos].cd = self.v_lie_timer_list[pos].cd + GlobalTimeMgr:get_dt_time()
+-      end
+-      if self.v_lie_timer_list[pos].cd > self.v_lie_cfg_list[pos].LieCd and not self.v_lie_timer_list[pos].is_playing then
+-        local random_act = self.v_lie_cfg_list[pos].Act[math.random(#self.v_lie_cfg_list[pos].Act)]
+-        local model_index = self.v_model_idx_list[pos]
+-        self.v_model_view:play_anim(random_act, model_index, function()
+-          self.v_lie_timer_list[pos].cd = 0
+-          self.v_lie_timer_list[pos].is_playing = false
+-        end)
+-        self.v_lie_timer_list[pos].is_playing = true
+-      end
+-    end
+-  end
+-end
+-
+-function ui:_refresh_background()
+-  self:_change_bg_state(true)
+-  if not self.v_model_view then
+-    self.v_model_view = ModelRtView:new(MODEL_PARAM.BG_NAME, nil, function()
+-      self:_change_bg_state(false)
++  self:_regist_client_event()
++  if not Global.jo_roster_ok and not self.v_jo_prompted then
++    self.v_jo_prompted = true
++    NextFrameMgr:add_next_update(function()
++      pcall(function()
++        OnlineHelper.require_roster(self:_epi())
++      end)
+     end)
+   end
+ end
+ 
+-function ui:_init_point_info()
+-  self:_release_point_info_obj()
+-  if self.v_point_cfg.PointDesc ~= nil then
+-    return
+-  end
+-  local path = Path.get_language_full_prefab_path(CHAPTER_CONFIG.POINT_INFO_RES_PATH)
+-  local point_info_obj = ResMgr:load_gameobj(path)
+-  point_info_obj.transform:SetParent(self.v_uiobjects.InfoParent.transform, false)
+-  self.v_point_info_obj = point_info_obj
+-  self.v_point_info_lua_obj = POINT_INFO_CLASS:ui_wrap_ex(self, point_info_obj, false)
+-  self.v_point_info_lua_obj:set_enable(true, nil, self.v_point_id)
+-  self.v_point_info_lua_obj:update_info_btn_visible(true)
++function ui:_regist_client_event()
++  self:bind_auto_mq(Const.MSG_ON_MATCH_ROOM_UPDATE, self._on_room_msg, self)
++  self:bind_auto_mq(Const.MSG_ON_MATCH_ROOM_MEMBER_CHANGE, self._on_room_msg, self)
++  self:bind_auto_mq(Const.MSG_ON_PLAYER_STATE_UPDATE, self._on_room_msg, self)
+ end
+ 
+-function ui:check_fight()
+-  local point_cfg = ShareRes.get_chapter_point_cfg(self.v_point_id)
+-  local cost_val = point_cfg.FightCost[2]
+-  if self.v_fight_type == CommonDef.CHALLENGE_TYPE.CHAPTER then
+-    local first_fight = ChapterMgr:check_no_first_suc_by_point_id(self.v_chapter_id, self.v_point_id)
+-    if first_fight then
+-      cost_val = point_cfg.FightCost[1]
+-    end
+-    local point_data = ChapterMgr:get_point_data_by_id(self.v_chapter_id, self.v_point_id)
+-    if not point_data then
+-      Util.show_message_tip(2043)
+-      return
+-    end
+-    local daily_fight_Num = point_cfg.FightNum
+-    local cur_fight_num = point_data.buy_challenge_cnt + daily_fight_Num
+-    if cur_fight_num <= point_data.daily_challenge_cnt then
+-      Util.show_message_tip(1058)
+-      self:buy_challenge_num()
+-      return
+-    end
+-  end
+-  local cur_val = BagMgr:get_item_num(Config.PLAYER_SP_ITEMID)
+-  if cost_val > cur_val then
+-    Util.show_message_tip(2216)
+-    return
+-  end
+-  local min_fight_num = point_cfg.MinFightCount
+-  local is_meet = true
+-  if not self.is_fixed_point then
+-    local main_num = FormationMgr:get_common_num_by_id(self.v_formation_type, self.v_fight_type)
+-    if min_fight_num > main_num then
+-      is_meet = false
+-    end
+-  else
+-    local cur_num = UtilTable.hash_lenth(self.v_pos_data)
+-    if min_fight_num > cur_num then
+-      is_meet = false
+-    end
+-  end
+-  if not is_meet then
+-    Util.show_message_tip(2318, min_fight_num)
+-  end
+-  if not self.v_model_idx_list[self.v_cur_starting_pos] then
+-    Util.show_message_tip(2217)
+-    return
+-  end
+-  return true
+-end
+-
+-function ui:buy_challenge_num()
+-  local point_cfg = ShareRes.get_chapter_point_cfg(self.v_point_id)
+-  local cost_id = point_cfg.BuyFightNumCost[1]
+-  local cost_num = point_cfg.BuyFightNumCost[2]
+-  local item_cfg = ShareRes.get_item_cfg(cost_id)
+-  
+-  local function sure_callback()
+-    local item_num = BagMgr:get_item_num(cost_id)
+-    if item_num < cost_num then
+-      Util.show_message_tip(2115)
+-      return
+-    end
+-    ChapterMgr:buy_challenge_num(self.v_chapter_id, self.v_point_id)
+-  end
+-  
+-  local tip = string.format(LanguageMgr:get_code_text("478"), item_cfg.Name .. "\239\188\154" .. cost_num)
+-  UIMgr:get_ui("uinotice_tips"):ui_show(sure_callback, nil, tip)
+-end
+-
+-function ui:_refresh_cost_info()
+-  local point_cfg = ShareRes.get_chapter_point_cfg(self.v_point_id)
+-  local has_pass = ActivityMgr:invoke(Act_ID, "get_point_has_passed", self.v_point_id)
+-  local cost_val = has_pass and point_cfg.FightCost[2] or point_cfg.FightCost[1]
+-  local cur_val = BagMgr:get_item_num(Config.PLAYER_SP_ITEMID)
+-  self.v_uicompents.ForceAmount_txt.text = cur_val
+-  local item_cfg = ShareRes.get_item_cfg(Config.PLAYER_SP_ITEMID)
+-  local item_maxnum = CharacterMgr:get_res_force_max_val()
+-  self.v_uicompents.ForceMax_txt.text = item_maxnum
+-  self.v_ready_cost.text = cost_val
+-  self.v_fight_cost.text = cost_val
+-end
+-
+-function ui:_refresh_team_info()
+-  self:_refresh_model_view()
+-  self:_refresh_operate_view()
+-end
+-
+-function ui:_refresh_model_view()
+-  local team_role_list = ActivityMgr:invoke(Act_ID, "get_hero_list")
+-  local buddy_list = CharacterMgr:get_buddy_list_show()
+-  for _, v in pairs(buddy_list) do
+-    v.team = 0
+-    for _, member in ipairs(team_role_list) do
+-      if member.buddy_info.id == v.id then
+-        v.team = 1
+-      end
+-    end
+-  end
+-  self:_clear_model_list()
+-  for i = 1, 3 do
+-    local uiobj = self.v_hero_list[i]
+-    uiobj:set_enable(false)
+-    uiobj:set_enable(true, i, team_role_list)
+-  end
+-end
+-
+-function ui:_refresh_operate_view()
+-  local role_list = ActivityMgr:invoke(Act_ID, "get_hero_list")
+-  self.v_is_leader = false
+-  for _, v in ipairs(role_list) do
+-    if v.uuid == Global.player_uuid and v.pos == OnlineConfig.MEMBER_TITLE.LEADER then
+-      self.v_is_leader = true
+-      break
+-    end
+-  end
+-  self.v_auto_toggle:SetActive(self.v_is_leader)
+-  self.v_captain_btn_group:SetActive(self.v_is_leader)
+-  self.v_member_btn_group:SetActive(not self.v_is_leader)
+-  self.v_count_down:SetActive(false)
+-  if self.v_is_leader then
+-    self:_refresh_leader_operate()
+-  else
+-    self:_refresh_member_operate()
+-  end
+-end
+-
+-function ui:_refresh_leader_operate()
+-  local match_info = ActivityMgr:invoke(Act_ID, "get_match_room_info")
+-  self.v_auto_toggle.isOn = 1 == match_info.match
+-  local is_all_ready = true
+-  local role_list = ActivityMgr:invoke(Act_ID, "get_hero_list")
+-  local team_num = #role_list
+-  for _, v in ipairs(role_list) do
+-    if v.state ~= ROOM_ABOUT_MAP.STATE_MAP.READY then
+-      is_all_ready = false
+-      break
+-    end
+-  end
+-  self.v_wait_ready:SetActive(not is_all_ready or team_num < 3)
+-  self.v_btn_start_fight:SetActive(is_all_ready)
+-end
+-
+-function ui:_refresh_member_operate()
+-  local my_info
+-  local role_list = ActivityMgr:invoke(Act_ID, "get_hero_list")
+-  for _, v in ipairs(role_list) do
+-    if v.uuid == Global.player_uuid then
+-      my_info = v
+-      break
+-    end
+-  end
+-  if not my_info then
+-    self.v_member_btn_group:SetActive(false)
+-    return
+-  end
+-  local same_with_other = false
+-  local my_role_id = role_list[1].buddy_info.id
+-  for i = 2, 3 do
+-    if role_list[i] and my_role_id == role_list[i].buddy_info.id then
+-      same_with_other = true
+-      break
+-    end
+-  end
+-  self.v_cant_ready:SetActive(my_info.state == ROOM_ABOUT_MAP.STATE_MAP.NOT_READY and same_with_other)
+-  local can_ready = my_info.state == ROOM_ABOUT_MAP.STATE_MAP.CHOICE_ROLE or my_info.state == ROOM_ABOUT_MAP.STATE_MAP.NOT_READY and not same_with_other
+-  self.v_btn_ready:SetActive(can_ready)
+-  self.v_get_ready:SetActive(my_info.state == ROOM_ABOUT_MAP.STATE_MAP.READY)
+-end
+-
+-function ui:_onclick_auto_toggle(isOn)
+-  local key = ROOM_CHANGE_TYPE.ROOM_AUTOMATCH
+-  local value = isOn and ROOM_ABOUT_MAP.MATCH_MAP.AUTO_MATCH or ROOM_ABOUT_MAP.MATCH_MAP.NOT_MATCH
+-  ActivityMgr:invoke(Act_ID, "request_change_roomstate", key, value)
+-  local auto = isOn and 1 or 0
+-  UnityPlayerPrefs.SetInt("auto_match_remmber", auto)
+-end
+-
+-function ui:_onclick_close_btn()
+-  local in_matching = ActivityMgr:invoke(Act_ID, "get_in_matching")
+-  if in_matching then
+-    OnlineHelper.quit_match(self)
+-    return
+-  end
+-  local in_room = ActivityMgr:invoke(Act_ID, "get_match_room_info") ~= nil
+-  if in_room then
+-    OnlineHelper.quit_room(self)
+-    return
+-  end
+-  self:ui_hide()
+-end
+-
+-function ui:_onlick_ready_btn()
+-  self:_set_ready(true)
+-end
+-
+-function ui:_onlick_get_ready_btn()
+-  self:_set_ready(false)
+-end
+-
+-function ui:_set_ready(is_ready)
+-  local role_list = ActivityMgr:invoke(Act_ID, "get_hero_list")
+-  local my_role_id = role_list[1].buddy_info.id
+-  for i = 2, 3 do
+-    if role_list[i] and my_role_id == role_list[i].buddy_info.id then
+-      Util.show_message_tip(2044)
+-      return
+-    end
+-  end
+-  
+-  local function cb()
+-    self.v_btn_ready:SetActive(false)
+-    self.v_get_ready:SetActive(true)
+-  end
+-  
+-  local key = ROOM_CHANGE_TYPE.PLAYER_STATE
+-  local value = is_ready and ROOM_ABOUT_MAP.STATE_MAP.READY or ROOM_ABOUT_MAP.STATE_MAP.NOT_READY
+-  ActivityMgr:invoke(Act_ID, "request_change_roomstate", key, value, cb)
+-end
+-
+-function ui:_onclick_fight_btn()
+-  ActivityMgr:invoke(Act_ID, "request_joinwar_room", function()
+-    self:ui_hide()
++function ui:_on_room_msg(msg)
++  pcall(function()
++    self:_refresh()
+   end)
+ end
+ 
+-function ui:cache_ui()
+-  return true
+-end
+-
+-function ui:get_cache_data()
+-  return self.v_point_id
+-end
+-
+-function ui:_clear_model_list()
+-  if self.v_model_idx_list then
+-    for _, idx in pairs(self.v_model_idx_list) do
+-      self.v_model_view:remove_npc_by_index(idx)
+-    end
+-  end
+-  self.v_model_idx_list = {}
+-  local init_camera_param = MODEL_PARAM.INIT_CAMERA_PARAM
+-  self.v_model_view:set_camera_param(init_camera_param)
+-end
+-
+-function ui:set_model(pos_id, buddy_id, fashion_id)
+-  local NPC_PARAM_LIST = MODEL_PARAM.MUL_NPC_PARAM
+-  if buddy_id and 0 ~= buddy_id then
+-    local buddy_cfg = ShareRes.create("buddy.buddy", buddy_id)
+-    if 0 == fashion_id then
+-      fashion_id = ShareRes.create("buddy.buddy", buddy_id).FashionInitId
+-    end
+-    local model_id = ShareRes.create("buddy.buddy_fashion", fashion_id).ModelId
+-    if not model_id then
+-      Log.Error("get hero model id failure, buddy_id=", buddy_id, buddy_cfg.ModelId)
+-      return
+-    end
+-    local npc_param = {
+-      pos_x = NPC_PARAM_LIST[pos_id].pos_x,
+-      pos_y = NPC_PARAM_LIST[pos_id].pos_y,
+-      pos_z = NPC_PARAM_LIST[pos_id].pos_z
+-    }
+-    local params = {
+-      model_id = model_id,
+-      npc_id = buddy_cfg.ModelId,
+-      npc_param = npc_param,
+-      team_pos = pos_id
+-    }
+-    local model_idx = self.v_model_view:load_npc(params)
+-    self.v_model_idx_list[pos_id] = model_idx
+-    self.v_model_view:load_signboard_npc_param(NPC_PARAM_LIST[pos_id], model_idx)
+-    self.v_pos_data[pos_id] = buddy_id
+-  else
+-    self.v_pos_data[pos_id] = 0
+-    if self.v_model_idx_list[pos_id] then
+-      self.v_model_view:remove_npc_by_index(self.v_model_idx_list[pos_id])
+-      self.v_model_idx_list[pos_id] = nil
+-    end
+-  end
+-  self:_set_lie_cfg_list(pos_id, self.v_pos_data[pos_id])
+-end
+-
+-function ui:_set_lie_cfg_list(pos, buddy_id)
+-  if 0 ~= buddy_id then
+-    self.v_lie_cfg_list[pos] = ShareRes.get_buddy_lie_cfg(buddy_id)
+-  else
+-    self.v_lie_cfg_list[pos] = nil
+-  end
+-  for index = 1, 3 do
+-    local data = {}
+-    data.cd = 0
+-    data.is_playing = false
+-    self.v_lie_timer_list[index] = data
+-  end
+-end
+-
+-function ui:_random_play_buddy_sound()
+-  local buddy_list = {}
+-  for _, data in pairs(self.v_pos_data) do
+-    if 0 ~= data.buddy_id then
+-      table.insert(buddy_list, data.buddy_id)
+-    end
+-  end
+-  if #buddy_list <= 0 then
+-    return
+-  end
+-  local buddy_id = buddy_list[math.random(1, #buddy_list)]
+-  CharacterMgr:trigger_buddy_sound(TRIGGER_SOUND_TYPE.GOTO_TEAM, buddy_id)
+-end
+-
+-function ui:set_model_enable()
+-  if self.v_model_view then
+-    self.v_model_view:set_visible(true)
+-    self:_change_bg_state(false)
+-  end
+-end
+-
+-function ui:set_model_disable()
+-  if self.v_model_view then
+-    self.v_model_view:set_visible(false)
+-  end
+-end
+-
+-function ui:_change_bg_state(is_on)
+-  self.v_uiobjects.FullScreenBackground:SetActive(is_on)
++function ui:ui_on_hide()
+ end
+ 
+ return ui
+chunk: uimodule/stage_activity/online_battle/online_team.lua
+targets: cn
+@@
+ local Base = require("ui.uibase")
+-local HERO_CLASS = require("uimodule.stage_activity.online_battle.team_member")
+-local POINT_INFO_CLASS = require("uimodule.chapter.point_info_common")
+-local ModelRtView = require("ui.model_rt_view.signboard_rt_view_new")
+-local MODEL_CONFIG = require("ui.model_rt_view.model_config")
+ local CommonDef = require("cs_share.common_define")
+-local OnlineConfig = require("gamelogic.activity.online_config")
+-local CHARACTER_CONFIG = require("uimodule.character.character_config")
+-local CHAPTER_CONFIG = require("uimodule.chapter.chapter_config")
+ local OnlineHelper = require("uimodule.stage_activity.online_battle.online_battle_helper")
+ local ui = Util.create_child_mt(Base)
+-local MODEL_PARAM = MODEL_CONFIG.UI_TEAM_MODEL_PARAM
+ local Act_ID = CommonDef.ACTY_TYPE.ONLINE_BATTLE
+-local TRIGGER_SOUND_TYPE = CHARACTER_CONFIG.TRIGGER_SOUND_TYPE
+-local UnityPlayerPrefs = UnityEngine.PlayerPrefs
+ local ROOM_CHANGE_TYPE = CommonDef.ROOM_CHANGE_TYPE
+ local ROOM_ABOUT_MAP = CommonDef.ROOM_ABOUT_MAP
+-local BIND_TYPE = Config.BIND_TYPE
+-local MODEL = {
+-  v_count_down = {
+-    " CountDown",
+-    BIND_TYPE.OBJECT
+-  },
+-  v_auto_toggle = {
+-    "AutoToggle",
+-    BIND_TYPE.TOGGLE
+-  },
+-  v_btn_ready = {
+-    "BtnReady",
+-    BIND_TYPE.BUTTON
+-  },
+-  v_btn_start_fight = {
+-    "BtnStartFight",
+-    BIND_TYPE.BUTTON
+-  },
+-  v_btn_strength = {
+-    "BtnStrength",
+-    BIND_TYPE.BUTTON
+-  },
+-  v_button_return = {
+-    "Button_return",
+-    BIND_TYPE.BUTTON
+-  },
+-  v_cant_ready = {
+-    "CantReady",
+-    BIND_TYPE.BUTTON
+-  },
+-  v_captain_btn_group = {
+-    "CaptainBtnGroup",
+-    BIND_TYPE.OBJECT
+-  },
+-  v_count_num = {
+-    "CountNum",
+-    BIND_TYPE.TEXT
+-  },
+-  v_drag_img = {
+-    "DragImg",
+-    BIND_TYPE.IMAGE
+-  },
+-  v_fight_cost_icon = {
+-    "FightCostIcon",
+-    BIND_TYPE.IMAGE
+-  },
+-  v_fight_cost = {
+-    "FightCost",
+-    BIND_TYPE.TEXT
+-  },
+-  v_force_amount = {
+-    "ForceAmount",
+-    BIND_TYPE.TEXT
+-  },
+-  v_force_max = {
+-    "ForceMax",
+-    BIND_TYPE.TEXT
+-  },
+-  v_get_ready = {
+-    "GetReady",
+-    BIND_TYPE.BUTTON
+-  },
+-  v_hero_pos1 = {
+-    "HeroPos1",
+-    BIND_TYPE.BUTTON
+-  },
+-  v_hero_pos2 = {
+-    "HeroPos2",
+-    BIND_TYPE.BUTTON
+-  },
+-  v_hero_pos3 = {
+-    "HeroPos3",
+-    BIND_TYPE.BUTTON
+-  },
+-  v_hero = {
+-    "Hero",
+-    BIND_TYPE.OBJECT
+-  },
+-  v_info_parent = {
+-    "InfoParent",
+-    BIND_TYPE.OBJECT
+-  },
+-  v_main = {
+-    "Main",
+-    BIND_TYPE.OBJECT
+-  },
+-  v_member_btn_group = {
+-    "MemberBtnGroup",
+-    BIND_TYPE.OBJECT
+-  },
+-  v_ready_cost_icon = {
+-    "ReadyCostIcon",
+-    BIND_TYPE.IMAGE
+-  },
+-  v_ready_cost = {
+-    "ReadyCost",
+-    BIND_TYPE.TEXT
+-  },
+-  v_right = {
+-    "Right",
+-    BIND_TYPE.OBJECT
+-  },
+-  v_select = {
+-    "Select",
+-    BIND_TYPE.IMAGE
+-  },
+-  v_un_select = {
+-    "UnSelect",
+-    BIND_TYPE.IMAGE
+-  },
+-  v_up = {
+-    "Up",
+-    BIND_TYPE.OBJECT
+-  },
+-  v_wait_ready = {
+-    "WaitReady",
+-    BIND_TYPE.IMAGE
+-  }
++local STATE = ROOM_ABOUT_MAP.STATE_MAP
++local CAPTAIN_POS = ROOM_ABOUT_MAP.POS_MAP.CAPATIN_POS
++local MAX_ROWS = 4
++local COL_TITLE = UnityEngine.Color(0.96, 0.86, 0.6, 1)
++local COL_TEXT = UnityEngine.Color(1, 1, 1, 1)
++local COL_DIM = UnityEngine.Color(0.72, 0.72, 0.72, 1)
++local COL_OK = UnityEngine.Color(0.55, 0.92, 0.55, 1)
++local COL_WARN = UnityEngine.Color(1, 0.78, 0.4, 1)
++local COL_BTN = UnityEngine.Color(0.55, 0.42, 0.28, 1)
++local COL_BTN_OFF = UnityEngine.Color(0.28, 0.28, 0.3, 1)
++local COL_BACK = UnityEngine.Color(0.05, 0.05, 0.07, 1)
++local COL_ROW = UnityEngine.Color(1, 1, 1, 0.1)
++local STATE_TEXT = {
++  [STATE.NOT_READY] = "Not ready",
++  [STATE.CHOICE_ROLE] = "Choosing character",
++  [STATE.READY] = "READY",
++  [STATE.IN_WAR] = "In battle"
+ }
+ 
++local function place(obj, x, y, w, h)
++  local rect = Util.get_rect_transform(nil, obj)
++  rect.component:SetAnchoredMinMax(0.5, 0.5, 0.5, 0.5)
++  rect.component:SetPivot(0.5, 0.5)
++  rect.component:SetAnchoredPositionA(x, y)
++  rect:SetSizeDeltaA(w, h)
++end
++
++local function style_text(txt, size, color, align, text)
++  txt.fontSize = size
++  txt.color = color
++  txt.alignment = align
++  txt.horizontalOverflow = UnityEngine.HorizontalWrapMode.Overflow
++  txt.verticalOverflow = UnityEngine.VerticalWrapMode.Overflow
++  txt.raycastTarget = false
++  txt.text = text
++end
++
++function ui:_clone_text(parent, name, size, color, align)
++  local obj = UnityGameObject.Instantiate(self.v_jt_text_src, parent)
++  obj.name = name
++  obj:SetActive(true)
++  pcall(function()
++    obj:GetComponent("UILanguage").enabled = false
++  end)
++  style_text(Util.get_text(nil, obj), size, color, align, "")
++  return obj
++end
++
++function ui:_clone_button(parent, name, cb)
++  local obj = UnityGameObject.Instantiate(self.v_jt_btn_src, parent)
++  obj.name = name
++  obj:SetActive(true)
++  local img = obj:GetComponent("UnityEngine.UI.Image")
++  img.color = COL_BTN
++  local label = obj.transform:Find("Text")
++  local en = obj.transform:Find("EnText")
++  if en then
++    en.gameObject:SetActive(false)
++  end
++  pcall(function()
++    label.gameObject:GetComponent("UILanguage").enabled = false
++  end)
++  self:set_button_listener(Util.get_button(nil, obj), cb)
++  return {
++    obj = obj,
++    img = img,
++    label = label.gameObject,
++    txt = Util.get_text(nil, label.gameObject)
++  }
++end
++
++function ui:_build()
++  local root = self.v_object.transform
++  self.v_jt_text_src = self.v_uiobjects.RoomName
++  self.v_jt_btn_src = self.v_uiobjects.BtnCreateBreach
++  local back = UnityGameObject.Instantiate(self.v_uiobjects.Return, root)
++  back.name = "JtRoot"
++  back:SetActive(true)
++  local brect = Util.get_rect_transform(nil, back)
++  brect.component:SetAnchoredMinMax(0, 0, 1, 1)
++  brect.component:SetPivot(0.5, 0.5)
++  brect.component:SetAnchoredPositionA(0, 0)
++  brect:SetSizeDeltaA(0, 0)
++  local bimg = back:GetComponent("UnityEngine.UI.Image")
++  bimg.color = COL_BACK
++  self.v_jt_back = back
++  self.v_jt_rect = brect.component
++  local top = back.transform
++  self.v_jt_title = self:_clone_text(top, "JtTitle", 64, COL_TITLE, UnityEngine.TextAnchor.MiddleCenter)
++  self.v_jt_sub = self:_clone_text(top, "JtSub", 38, COL_DIM, UnityEngine.TextAnchor.MiddleCenter)
++  self.v_jt_hint = self:_clone_text(top, "JtHint", 32, COL_DIM, UnityEngine.TextAnchor.MiddleCenter)
++  self.v_jt_rows = {}
++  for i = 1, MAX_ROWS do
++    local row = {}
++    row.bg = UnityGameObject.Instantiate(self.v_uiobjects.Return, top)
++    row.bg.name = "JtRow" .. i
++    row.bg:SetActive(true)
++    row.bg:GetComponent("UnityEngine.UI.Image").color = COL_ROW
++    row.bg:GetComponent("UnityEngine.UI.Image").raycastTarget = false
++    local rb = row.bg:GetComponent("UnityEngine.UI.Button")
++    if rb then
++      rb.enabled = false
++    end
++    row.info = self:_clone_text(row.bg.transform, "Info", 40, COL_TEXT, UnityEngine.TextAnchor.MiddleLeft)
++    row.state = self:_clone_text(row.bg.transform, "State", 40, COL_TEXT, UnityEngine.TextAnchor.MiddleCenter)
++    row.kick = self:_clone_button(row.bg.transform, "Kick", function()
++      self:_kick(row.uuid)
++    end)
++    row.lead = self:_clone_button(row.bg.transform, "MakeLeader", function()
++      self:_make_leader(row.uuid)
++    end)
++    self.v_jt_rows[i] = row
++  end
++  self.v_jt_btn_leave = self:_clone_button(top, "JtLeave", function()
++    OnlineHelper.quit_room(self)
++  end)
++  self.v_jt_btn_ready = self:_clone_button(top, "JtReady", function()
++    self:_toggle_ready()
++  end)
++  self.v_jt_btn_invite = self:_clone_button(top, "JtInvite", function()
++    self:_invite_all()
++  end)
++  self.v_jt_btn_start = self:_clone_button(top, "JtStart", function()
++    self:_start()
++  end)
++  for i = 0, root.childCount - 1 do
++    local c = root:GetChild(i)
++    if c.name ~= "JtRoot" then
++      c.gameObject:SetActive(false)
++    end
++  end
++  back.transform:SetAsLastSibling()
++end
++
++function ui:_layout()
++  local w, h = self.v_jt_rect.rect.width, self.v_jt_rect.rect.height
++  if w < 400 or h < 400 then
++    w, h = 1770, 1599
++  end
++  local rw = w - 160
++  place(self.v_jt_title, 0, h / 2 - 100, w - 200, 90)
++  place(self.v_jt_sub, 0, h / 2 - 180, w - 200, 56)
++  place(self.v_jt_btn_leave.obj, -w / 2 + 190, h / 2 - 100, 290, 90)
++  place(self.v_jt_btn_leave.label, 0, 0, 290, 90)
++  for i, row in ipairs(self.v_jt_rows) do
++    place(row.bg, 0, h / 2 - 340 - (i - 1) * 150, rw, 130)
++    place(row.info, -rw / 2 + 440, 0, 840, 130)
++    place(row.state, 110, 0, 360, 130)
++    place(row.kick.obj, rw / 2 - 360, 0, 200, 90)
++    place(row.kick.label, 0, 0, 200, 90)
++    place(row.lead.obj, rw / 2 - 130, 0, 220, 90)
++    place(row.lead.label, 0, 0, 220, 90)
++  end
++  local by = -h / 2 + 150
++  local bw = (rw - 60) / 3
++  for i, b in ipairs({
++    self.v_jt_btn_ready,
++    self.v_jt_btn_invite,
++    self.v_jt_btn_start
++  }) do
++    local x = -rw / 2 + bw / 2 + (i - 1) * (bw + 30)
++    place(b.obj, x, by, bw, 100)
++    place(b.label, 0, 0, bw, 100)
++  end
++  place(self.v_jt_hint, 0, by + 110, w - 160, 50)
++end
++
++function ui:_set_btn(b, text, enabled)
++  b.txt.horizontalOverflow = UnityEngine.HorizontalWrapMode.Overflow
++  b.txt.verticalOverflow = UnityEngine.VerticalWrapMode.Overflow
++  b.txt.fontSize = 38
++  b.txt.color = COL_TEXT
++  b.txt.alignment = UnityEngine.TextAnchor.MiddleCenter
++  b.txt.raycastTarget = false
++  b.txt.text = text
++  b.img.color = enabled and COL_BTN or COL_BTN_OFF
++end
++
++function ui:_players()
++  local act = ActivityMgr:get_online_battle_act()
++  local info = act and act:get_match_room_info()
++  return info, act
++end
++
++function ui:_me(info)
++  for _, p in ipairs(info.playerlist) do
++    if p.uuid == Global.player_uuid then
++      return p
++    end
++  end
++end
++
++function ui:_refresh()
++  local info, act = self:_players()
++  if not info then
++    return
++  end
++  local players = info.playerlist
++  local me = self:_me(info)
++  local is_leader = nil ~= me and me.pos == CAPTAIN_POS
++  local stage = ""
++  pcall(function()
++    stage = ShareRes.get_chapter_point_cfg(info.epi_id).PointName
++  end)
++  Util.get_text(nil, self.v_jt_title).text = "Multiplayer Combat"
++  Util.get_text(nil, self.v_jt_sub).text = string.format("Stage %s     Players %d / 3     %s", stage, #players, is_leader and "You are the room leader" or "Waiting for the leader")
++  local all_ready = #players > 0
++  for i = 1, MAX_ROWS do
++    local row = self.v_jt_rows[i]
++    local p = players[i]
++    row.bg:SetActive(nil ~= p)
++    if p then
++      row.uuid = p.uuid
++      local title = p.pos == CAPTAIN_POS and "[Leader] " or "[Member] "
++      Util.get_text(nil, row.info).text = string.format("%s%s%s", title, p.player_name, p.uuid == Global.player_uuid and "  (you)" or "")
++      local ready = p.state == STATE.READY
++      if not ready then
++        all_ready = false
++      end
++      local st = Util.get_text(nil, row.state)
++      st.text = STATE_TEXT[p.state] or tostring(p.state)
++      st.color = ready and COL_OK or COL_WARN
++      local can_manage = is_leader and p.uuid ~= Global.player_uuid
++      row.kick.obj:SetActive(can_manage)
++      row.lead.obj:SetActive(can_manage)
++      if can_manage then
++        self:_set_btn(row.kick, "Kick", true)
++        self:_set_btn(row.lead, "Make Leader", true)
++      end
++    end
++  end
++  self:_set_btn(self.v_jt_btn_leave, "< Leave Room", true)
++  local my_ready = nil ~= me and me.state == STATE.READY
++  self:_set_btn(self.v_jt_btn_ready, my_ready and "Cancel Ready" or "Ready", true)
++  self:_set_btn(self.v_jt_btn_invite, "Invite Friends", true)
++  local can_start = is_leader and all_ready and #players >= 1
++  self:_set_btn(self.v_jt_btn_start, is_leader and "Start Battle" or "Leader starts", can_start)
++  local hint = "Press Ready, then the leader presses Start Battle."
++  if is_leader and all_ready and #players < 2 then
++    hint = "Everyone is ready. You can start alone, or tap Invite Friends to wait for another player."
++  end
++  Util.get_text(nil, self.v_jt_hint).text = hint
++end
++
++function ui:_epi()
++  local info = self:_players()
++  return info and info.epi_id or self.v_point_id or 20030101
++end
++
++function ui:_toggle_ready()
++  local info, act = self:_players()
++  local me = info and self:_me(info)
++  if not me then
++    return
++  end
++  local want_ready = me.state ~= STATE.READY
++  if want_ready and OnlineHelper.require_roster(self:_epi()) then
++    return
++  end
++  act:request_change_roomstate(ROOM_CHANGE_TYPE.PLAYER_STATE, want_ready and STATE.READY or STATE.NOT_READY, function()
++    self:_refresh()
++  end)
++end
++
++function ui:_invite_all()
++  local act = ActivityMgr:get_online_battle_act()
++  act:invite_all_friend(function()
++    UIMgr:get_ui("uimessagetip"):ui_show("Invitation sent to your online friends.")
++  end)
++end
++
++function ui:_kick(uuid)
++  local act = ActivityMgr:get_online_battle_act()
++  act:request_kickout_player(uuid)
++end
++
++function ui:_make_leader(uuid)
++  local act = ActivityMgr:get_online_battle_act()
++  act:request_room_transfer_capatin(uuid)
++end
++
++function ui:_start()
++  local info, act = self:_players()
++  local me = info and self:_me(info)
++  if not me or me.pos ~= CAPTAIN_POS then
++    UIMgr:get_ui("uimessagetip"):ui_show("Only the room leader can start the battle.")
++    return
++  end
++  if OnlineHelper.require_roster(self:_epi()) then
++    return
++  end
++  UIMgr:get_ui("uimessagetip"):ui_show("Starting: everyone now picks a team (separate fights for now).")
++  act:request_joinwar_room()
++end
++
++function ui:on_war_start(data)
++  local info = self:_players()
++  local epi = info and info.epi_id or self.v_point_id
++  if not epi or TowerMgr:check_fight_progress() then
++    return
++  end
++  OnlineHelper.start_stage(epi)
++  self.v_jo_prompted = false
++end
++
+ function ui:ui_finish_load()
+-  self:init_model(MODEL)
+-  self:set_button("BtnReady", function()
+-    self:_onlick_ready_btn()
++  local ok, err = pcall(function()
++    self:_build()
+   end)
+-  self:set_button("BtnStartFight", function()
+-    self:_onclick_fight_btn()
+-  end)
+-  self:set_button("BtnStrength", function()
+-    UIMgr:get_ui("uiforcerecharg"):ui_show()
+-  end)
+-  self:set_button("Button_return", function()
+-    self:_onclick_close_btn()
+-  end)
+-  self:set_button("CantReady", function()
+-  end)
+-  self:set_button("GetReady", function()
+-    self:_onlick_get_ready_btn()
+-  end)
+-  self:set_toggle_listener(self.v_auto_toggle, function(isOn)
+-    self:_onclick_auto_toggle(isOn)
+-  end)
+-  self.v_hero_list = {}
+-  for i = 1, 3 do
+-    self.v_hero_list[i] = HERO_CLASS:ui_wrap_ex(self, self["v_hero_pos" .. i], false)
++  if not ok then
++    Log.Error("joint room ui build failed: " .. tostring(err))
+   end
+ end
+ 
+ function ui:ui_on_show(point_id, ...)
+   self.v_point_id = point_id
+-  self.v_point_cfg = ShareRes.get_chapter_point_cfg(self.v_point_id)
+-  self.v_show_stage_info = true
+-  self.v_is_inint = true
+-  self.v_pos_data = {}
+-  self.v_lie_cfg_list = {}
+-  self.v_lie_timer_list = {}
+-  self:_refresh_background()
+-  self:_init_point_info()
+-  self:_refresh_cost_info()
+-  self:_refresh_team_info()
+-  self:_regist_client_event()
+-end
+-
+-function ui:_regist_client_event()
+-  self:bind_auto_mq(Const.MSG_ON_UI_APPEAR, self._response_show_ui_event, self)
+-  self:bind_auto_mq(Const.MSG_ROLE_RES_CHANGE, self._refresh_cost_info, self)
+-  self:bind_auto_mq(Const.MSG_ON_MATCH_ROOM_UPDATE, self._refresh_team_info, self)
+-  self:bind_auto_mq(Const.MSG_ON_MATCH_ROOM_MEMBER_CHANGE, self._refresh_team_info, self)
+-  self:bind_auto_mq(Const.MSG_ON_FIGHT_CUT_DOWN_UPDATE, self._refresh_fight_cut_down_event, self)
+-  self:bind_auto_mq(Const.MSG_ON_PLAYER_STATE_UPDATE, self._refresh_player_state_update, self)
+-end
+-
+-function ui:_response_show_ui_event(msg)
+-  if nil == msg then
++  if not self.v_jt_back then
+     return
+   end
+-  local show_ui_name = msg.mm_obj
+-  if show_ui_name == self.v_ui_name then
+-    self:set_model_enable()
++  local ok, err = pcall(function()
++    self:_layout()
++    self:_refresh()
++  end)
++  if not ok then
++    Log.Error("joint room ui show failed: " .. tostring(err))
+   end
+-  self:_refresh_team_info()
+-end
+-
+-function ui:_refresh_fight_cut_down_event(msg)
+-  self.v_count_down:SetActive(msg.mm_x)
+-  self.v_fight_cut_time = msg.mm_y
+-end
+-
+-function ui:_refresh_player_state_update(msg)
+-  if Global.player_uuid ~= msg.mm_x then
+-    return
+-  end
+-  self:_refresh_operate_view()
+-end
+-
+-function ui:ui_on_hide()
+-  self.v_is_inint = true
+-  self:_release_point_info_obj()
+-  self.v_pos_data = nil
+-  self.v_lie_cfg_list = nil
+-  self.v_lie_timer_list = nil
+-  if self.v_model_view then
+-    self.v_model_view:on_destroy()
+-    self.v_model_view = nil
+-  end
+-  self.v_model_idx_list = nil
+-end
+-
+-function ui:_release_point_info_obj()
+-  if self.v_point_info_obj then
+-    ResMgr:destroy_gameobj(self.v_point_info_obj)
+-    self.v_point_info_obj = nil
+-  end
+-  if self.v_point_info_lua_obj then
+-    self.v_point_info_lua_obj:set_enable(false)
+-    self:remove_wrap_ui(self.v_point_info_lua_obj)
+-  end
+-end
+-
+-function ui:ui_on_update(delta_time)
+-  if self.v_count_down.activeSelf and self.v_fight_cut_time then
+-    self.v_fight_cut_time = self.v_fight_cut_time - delta_time
+-    self.v_count_num.text = math.ceil(self.v_fight_cut_time)
+-  end
+-  if not self.v_model_view then
+-    return
+-  end
+-  self.v_model_view:update()
+-  for pos = 1, 3 do
+-    if not (self.v_lie_cfg_list and self.v_lie_cfg_list[pos]) or not self.v_model_idx_list[pos] then
+-    else
+-      if not self.v_lie_timer_list[pos].is_playing then
+-        self.v_lie_timer_list[pos].cd = self.v_lie_timer_list[pos].cd + GlobalTimeMgr:get_dt_time()
+-      end
+-      if self.v_lie_timer_list[pos].cd > self.v_lie_cfg_list[pos].LieCd and not self.v_lie_timer_list[pos].is_playing then
+-        local random_act = self.v_lie_cfg_list[pos].Act[math.random(#self.v_lie_cfg_list[pos].Act)]
+-        local model_index = self.v_model_idx_list[pos]
+-        self.v_model_view:play_anim(random_act, model_index, function()
+-          self.v_lie_timer_list[pos].cd = 0
+-          self.v_lie_timer_list[pos].is_playing = false
+-        end)
+-        self.v_lie_timer_list[pos].is_playing = true
+-      end
+-    end
+-  end
+-end
+-
+-function ui:_refresh_background()
+-  self:_change_bg_state(true)
+-  if not self.v_model_view then
+-    self.v_model_view = ModelRtView:new(MODEL_PARAM.BG_NAME, nil, function()
+-      self:_change_bg_state(false)
++  self:_regist_client_event()
++  if not Global.jo_roster_ok and not self.v_jo_prompted then
++    self.v_jo_prompted = true
++    NextFrameMgr:add_next_update(function()
++      pcall(function()
++        OnlineHelper.require_roster(self:_epi())
++      end)
+     end)
+   end
+ end
+ 
+-function ui:_init_point_info()
+-  self:_release_point_info_obj()
+-  if self.v_point_cfg.PointDesc ~= nil then
+-    return
+-  end
+-  local path = Path.get_language_full_prefab_path(CHAPTER_CONFIG.POINT_INFO_RES_PATH)
+-  local point_info_obj = ResMgr:load_gameobj(path)
+-  point_info_obj.transform:SetParent(self.v_uiobjects.InfoParent.transform, false)
+-  self.v_point_info_obj = point_info_obj
+-  self.v_point_info_lua_obj = POINT_INFO_CLASS:ui_wrap_ex(self, point_info_obj, false)
+-  self.v_point_info_lua_obj:set_enable(true, nil, self.v_point_id)
+-  self.v_point_info_lua_obj:update_info_btn_visible(true)
++function ui:_regist_client_event()
++  self:bind_auto_mq(Const.MSG_ON_MATCH_ROOM_UPDATE, self._on_room_msg, self)
++  self:bind_auto_mq(Const.MSG_ON_MATCH_ROOM_MEMBER_CHANGE, self._on_room_msg, self)
++  self:bind_auto_mq(Const.MSG_ON_PLAYER_STATE_UPDATE, self._on_room_msg, self)
+ end
+ 
+-function ui:check_fight()
+-  local point_cfg = ShareRes.get_chapter_point_cfg(self.v_point_id)
+-  local cost_val = point_cfg.FightCost[2]
+-  if self.v_fight_type == CommonDef.CHALLENGE_TYPE.CHAPTER then
+-    local first_fight = ChapterMgr:check_no_first_suc_by_point_id(self.v_chapter_id, self.v_point_id)
+-    if first_fight then
+-      cost_val = point_cfg.FightCost[1]
+-    end
+-    local point_data = ChapterMgr:get_point_data_by_id(self.v_chapter_id, self.v_point_id)
+-    if not point_data then
+-      Util.show_message_tip(2043)
+-      return
+-    end
+-    local daily_fight_Num = point_cfg.FightNum
+-    local cur_fight_num = point_data.buy_challenge_cnt + daily_fight_Num
+-    if cur_fight_num <= point_data.daily_challenge_cnt then
+-      Util.show_message_tip(1058)
+-      self:buy_challenge_num()
+-      return
+-    end
+-  end
+-  local cur_val = BagMgr:get_item_num(Config.PLAYER_SP_ITEMID)
+-  if cost_val > cur_val then
+-    Util.show_message_tip(2216)
+-    return
+-  end
+-  local min_fight_num = point_cfg.MinFightCount
+-  local is_meet = true
+-  if not self.is_fixed_point then
+-    local main_num = FormationMgr:get_common_num_by_id(self.v_formation_type, self.v_fight_type)
+-    if min_fight_num > main_num then
+-      is_meet = false
+-    end
+-  else
+-    local cur_num = UtilTable.hash_lenth(self.v_pos_data)
+-    if min_fight_num > cur_num then
+-      is_meet = false
+-    end
+-  end
+-  if not is_meet then
+-    Util.show_message_tip(2318, min_fight_num)
+-  end
+-  if not self.v_model_idx_list[self.v_cur_starting_pos] then
+-    Util.show_message_tip(2217)
+-    return
+-  end
+-  return true
+-end
+-
+-function ui:buy_challenge_num()
+-  local point_cfg = ShareRes.get_chapter_point_cfg(self.v_point_id)
+-  local cost_id = point_cfg.BuyFightNumCost[1]
+-  local cost_num = point_cfg.BuyFightNumCost[2]
+-  local item_cfg = ShareRes.get_item_cfg(cost_id)
+-  
+-  local function sure_callback()
+-    local item_num = BagMgr:get_item_num(cost_id)
+-    if item_num < cost_num then
+-      Util.show_message_tip(2115)
+-      return
+-    end
+-    ChapterMgr:buy_challenge_num(self.v_chapter_id, self.v_point_id)
+-  end
+-  
+-  local tip = string.format("\230\152\175\229\144\166\228\189\191\231\148\168%s\229\162\158\229\138\1601\230\172\161\230\140\145\230\136\152\230\172\161\230\149\176", item_cfg.Name .. "\239\188\154" .. cost_num)
+-  UIMgr:get_ui("uinotice_tips"):ui_show(sure_callback, nil, tip)
+-end
+-
+-function ui:_refresh_cost_info()
+-  local point_cfg = ShareRes.get_chapter_point_cfg(self.v_point_id)
+-  local has_pass = ActivityMgr:invoke(Act_ID, "get_point_has_passed", self.v_point_id)
+-  local cost_val = has_pass and point_cfg.FightCost[2] or point_cfg.FightCost[1]
+-  local cur_val = BagMgr:get_item_num(Config.PLAYER_SP_ITEMID)
+-  self.v_uicompents.ForceAmount_txt.text = cur_val
+-  local item_cfg = ShareRes.get_item_cfg(Config.PLAYER_SP_ITEMID)
+-  local item_maxnum = CharacterMgr:get_res_force_max_val()
+-  self.v_uicompents.ForceMax_txt.text = item_maxnum
+-  self.v_ready_cost.text = cost_val
+-  self.v_fight_cost.text = cost_val
+-end
+-
+-function ui:_refresh_team_info()
+-  self:_refresh_model_view()
+-  self:_refresh_operate_view()
+-end
+-
+-function ui:_refresh_model_view()
+-  local team_role_list = ActivityMgr:invoke(Act_ID, "get_hero_list")
+-  local buddy_list = CharacterMgr:get_buddy_list_show()
+-  for _, v in pairs(buddy_list) do
+-    v.team = 0
+-    for _, member in ipairs(team_role_list) do
+-      if member.buddy_info.id == v.id then
+-        v.team = 1
+-      end
+-    end
+-  end
+-  self:_clear_model_list()
+-  for i = 1, 3 do
+-    local uiobj = self.v_hero_list[i]
+-    uiobj:set_enable(false)
+-    uiobj:set_enable(true, i, team_role_list)
+-  end
+-end
+-
+-function ui:_refresh_operate_view()
+-  local role_list = ActivityMgr:invoke(Act_ID, "get_hero_list")
+-  self.v_is_leader = false
+-  for _, v in ipairs(role_list) do
+-    if v.uuid == Global.player_uuid and v.pos == OnlineConfig.MEMBER_TITLE.LEADER then
+-      self.v_is_leader = true
+-      break
+-    end
+-  end
+-  self.v_auto_toggle:SetActive(self.v_is_leader)
+-  self.v_captain_btn_group:SetActive(self.v_is_leader)
+-  self.v_member_btn_group:SetActive(not self.v_is_leader)
+-  self.v_count_down:SetActive(false)
+-  if self.v_is_leader then
+-    self:_refresh_leader_operate()
+-  else
+-    self:_refresh_member_operate()
+-  end
+-end
+-
+-function ui:_refresh_leader_operate()
+-  local match_info = ActivityMgr:invoke(Act_ID, "get_match_room_info")
+-  self.v_auto_toggle.isOn = 1 == match_info.match
+-  local is_all_ready = true
+-  local role_list = ActivityMgr:invoke(Act_ID, "get_hero_list")
+-  local team_num = #role_list
+-  for _, v in ipairs(role_list) do
+-    if v.state ~= ROOM_ABOUT_MAP.STATE_MAP.READY then
+-      is_all_ready = false
+-      break
+-    end
+-  end
+-  self.v_wait_ready:SetActive(not is_all_ready or team_num < 3)
+-  self.v_btn_start_fight:SetActive(is_all_ready)
+-end
+-
+-function ui:_refresh_member_operate()
+-  local my_info
+-  local role_list = ActivityMgr:invoke(Act_ID, "get_hero_list")
+-  for _, v in ipairs(role_list) do
+-    if v.uuid == Global.player_uuid then
+-      my_info = v
+-      break
+-    end
+-  end
+-  if not my_info then
+-    self.v_member_btn_group:SetActive(false)
+-    return
+-  end
+-  local same_with_other = false
+-  local my_role_id = role_list[1].buddy_info.id
+-  for i = 2, 3 do
+-    if role_list[i] and my_role_id == role_list[i].buddy_info.id then
+-      same_with_other = true
+-      break
+-    end
+-  end
+-  self.v_cant_ready:SetActive(my_info.state == ROOM_ABOUT_MAP.STATE_MAP.NOT_READY and same_with_other)
+-  local can_ready = my_info.state == ROOM_ABOUT_MAP.STATE_MAP.CHOICE_ROLE or my_info.state == ROOM_ABOUT_MAP.STATE_MAP.NOT_READY and not same_with_other
+-  self.v_btn_ready:SetActive(can_ready)
+-  self.v_get_ready:SetActive(my_info.state == ROOM_ABOUT_MAP.STATE_MAP.READY)
+-end
+-
+-function ui:_onclick_auto_toggle(isOn)
+-  local key = ROOM_CHANGE_TYPE.ROOM_AUTOMATCH
+-  local value = isOn and ROOM_ABOUT_MAP.MATCH_MAP.AUTO_MATCH or ROOM_ABOUT_MAP.MATCH_MAP.NOT_MATCH
+-  ActivityMgr:invoke(Act_ID, "request_change_roomstate", key, value)
+-  local auto = isOn and 1 or 0
+-  UnityPlayerPrefs.SetInt("auto_match_remmber", auto)
+-end
+-
+-function ui:_onclick_close_btn()
+-  local in_matching = ActivityMgr:invoke(Act_ID, "get_in_matching")
+-  if in_matching then
+-    OnlineHelper.quit_match(self)
+-    return
+-  end
+-  local in_room = ActivityMgr:invoke(Act_ID, "get_match_room_info") ~= nil
+-  if in_room then
+-    OnlineHelper.quit_room(self)
+-    return
+-  end
+-  self:ui_hide()
+-end
+-
+-function ui:_onlick_ready_btn()
+-  self:_set_ready(true)
+-end
+-
+-function ui:_onlick_get_ready_btn()
+-  self:_set_ready(false)
+-end
+-
+-function ui:_set_ready(is_ready)
+-  local role_list = ActivityMgr:invoke(Act_ID, "get_hero_list")
+-  local my_role_id = role_list[1].buddy_info.id
+-  for i = 2, 3 do
+-    if role_list[i] and my_role_id == role_list[i].buddy_info.id then
+-      Util.show_message_tip(2044)
+-      return
+-    end
+-  end
+-  
+-  local function cb()
+-    self.v_btn_ready:SetActive(false)
+-    self.v_get_ready:SetActive(true)
+-  end
+-  
+-  local key = ROOM_CHANGE_TYPE.PLAYER_STATE
+-  local value = is_ready and ROOM_ABOUT_MAP.STATE_MAP.READY or ROOM_ABOUT_MAP.STATE_MAP.NOT_READY
+-  ActivityMgr:invoke(Act_ID, "request_change_roomstate", key, value, cb)
+-end
+-
+-function ui:_onclick_fight_btn()
+-  ActivityMgr:invoke(Act_ID, "request_joinwar_room", function()
+-    self:ui_hide()
++function ui:_on_room_msg(msg)
++  pcall(function()
++    self:_refresh()
+   end)
+ end
+ 
+-function ui:cache_ui()
+-  return true
+-end
+-
+-function ui:get_cache_data()
+-  return self.v_point_id
+-end
+-
+-function ui:_clear_model_list()
+-  if self.v_model_idx_list then
+-    for _, idx in pairs(self.v_model_idx_list) do
+-      self.v_model_view:remove_npc_by_index(idx)
+-    end
+-  end
+-  self.v_model_idx_list = {}
+-  local init_camera_param = MODEL_PARAM.INIT_CAMERA_PARAM
+-  self.v_model_view:set_camera_param(init_camera_param)
+-end
+-
+-function ui:set_model(pos_id, buddy_id, fashion_id)
+-  local NPC_PARAM_LIST = MODEL_PARAM.MUL_NPC_PARAM
+-  if buddy_id and 0 ~= buddy_id then
+-    local buddy_cfg = ShareRes.create("buddy.buddy", buddy_id)
+-    if 0 == fashion_id then
+-      fashion_id = ShareRes.create("buddy.buddy", buddy_id).FashionInitId
+-    end
+-    local model_id = ShareRes.create("buddy.buddy_fashion", fashion_id).ModelId
+-    if not model_id then
+-      Log.Error("get hero model id failure, buddy_id=", buddy_id, buddy_cfg.ModelId)
+-      return
+-    end
+-    local npc_param = {
+-      pos_x = NPC_PARAM_LIST[pos_id].pos_x,
+-      pos_y = NPC_PARAM_LIST[pos_id].pos_y,
+-      pos_z = NPC_PARAM_LIST[pos_id].pos_z
+-    }
+-    local params = {
+-      model_id = model_id,
+-      npc_id = buddy_cfg.ModelId,
+-      npc_param = npc_param,
+-      team_pos = pos_id
+-    }
+-    local model_idx = self.v_model_view:load_npc(params)
+-    self.v_model_idx_list[pos_id] = model_idx
+-    self.v_model_view:load_signboard_npc_param(NPC_PARAM_LIST[pos_id], model_idx)
+-    self.v_pos_data[pos_id] = buddy_id
+-  else
+-    self.v_pos_data[pos_id] = 0
+-    if self.v_model_idx_list[pos_id] then
+-      self.v_model_view:remove_npc_by_index(self.v_model_idx_list[pos_id])
+-      self.v_model_idx_list[pos_id] = nil
+-    end
+-  end
+-  self:_set_lie_cfg_list(pos_id, self.v_pos_data[pos_id])
+-end
+-
+-function ui:_set_lie_cfg_list(pos, buddy_id)
+-  if 0 ~= buddy_id then
+-    self.v_lie_cfg_list[pos] = ShareRes.get_buddy_lie_cfg(buddy_id)
+-  else
+-    self.v_lie_cfg_list[pos] = nil
+-  end
+-  for index = 1, 3 do
+-    local data = {}
+-    data.cd = 0
+-    data.is_playing = false
+-    self.v_lie_timer_list[index] = data
+-  end
+-end
+-
+-function ui:_random_play_buddy_sound()
+-  local buddy_list = {}
+-  for _, data in pairs(self.v_pos_data) do
+-    if 0 ~= data.buddy_id then
+-      table.insert(buddy_list, data.buddy_id)
+-    end
+-  end
+-  if #buddy_list <= 0 then
+-    return
+-  end
+-  local buddy_id = buddy_list[math.random(1, #buddy_list)]
+-  CharacterMgr:trigger_buddy_sound(TRIGGER_SOUND_TYPE.GOTO_TEAM, buddy_id)
+-end
+-
+-function ui:set_model_enable()
+-  if self.v_model_view then
+-    self.v_model_view:set_visible(true)
+-    self:_change_bg_state(false)
+-  end
+-end
+-
+-function ui:set_model_disable()
+-  if self.v_model_view then
+-    self.v_model_view:set_visible(false)
+-  end
+-end
+-
+-function ui:_change_bg_state(is_on)
+-  self.v_uiobjects.FullScreenBackground:SetActive(is_on)
++function ui:ui_on_hide()
+ end
+ 
+ return ui
+chunk: uimodule/team/team.lua
+@@ ui:on_go_back
+ end
+ 
+ function ui:on_go_back()
++  require("uimodule.stage_activity.online_battle.online_battle_helper").roster_cancel()
+   if SceneMgr:check_main_scene() then
+     self:click_return_btn()
+     FormationMgr:send_save_fight_team(self.v_fight_team_id, nil, true)
+@@ ui:on_go_main
+ end
+ 
+ function ui:on_go_main()
++  require("uimodule.stage_activity.online_battle.online_battle_helper").roster_cancel()
+   FormationMgr:send_save_fight_team(self.v_fight_team_id, nil, true)
+   AssistMgr:clear_assist_buddy_info()
+   if SceneMgr:check_main_scene() then
+@@ ui:start_fight
+ end
+ 
+ function ui:start_fight()
++  if require("uimodule.stage_activity.online_battle.online_battle_helper").roster_select(self) then
++    return
++  end
+   local tower_type = FIGHT_TYPE2TOWER[self.v_fight_type]
+   
+   local function callback(ok)
