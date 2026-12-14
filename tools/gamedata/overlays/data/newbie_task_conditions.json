@@ -1,0 +1,247 @@
+{
+ "_comment": "For each task of Wall Shadow's Sightings: whether the server can answer its condition from saved state (trackable) and a note on which client condition function it is and what it counts. The client has the type and numbers only; the gating decision and the notes are the server's own.",
+ "match": {
+  "tasks": "id"
+ },
+ "add": {
+  "tasks": [
+   {
+    "id": 22101,
+    "trackable": true,
+    "note": "cond_chapter_node_finish -- node 7 in state_store.finished_node_ids"
+   },
+   {
+    "id": 22102,
+    "trackable": true,
+    "note": "cond_episode_history_star -- ch1 EX point, real star_staing_state via EX_POINT_TO_TOWER"
+   },
+   {
+    "id": 22103,
+    "trackable": true,
+    "note": "cond_episode_had_pass -- 'Forge of Vulcan I' is a resource/material stage (episode_id 201021 in MATERIAL_EPI_ID_BY_EPISODE -> material_id 10201 -> state_store.get_material_point_stars, star_count>0). User pointed out they'd already cleared it -- initially mis-filed as 'unidentified'."
+   },
+   {
+    "id": 22104,
+    "trackable": true,
+    "note": "cond_episode_had_pass -- LINEAR 'Chronoburst III' (PointId, not a chapter.linear_point config key -- resolved via LINEAR_POINT_TO_TOWER[10010913].linear_id=3, then state_store.get_linear_progress()['3'].passed)"
+   },
+   {
+    "id": 22105,
+    "trackable": true,
+    "note": "cond_buddy_synthesize_grade -- count of owned buddies with lv>=20 (params[1])"
+   },
+   {
+    "id": 22106,
+    "trackable": true,
+    "note": "cond_buddy_weapon_synthesize_grade -- count of owned weapon instances with lv>=20"
+   },
+   {
+    "id": 22201,
+    "trackable": true,
+    "note": "cond_chapter_node_finish"
+   },
+   {
+    "id": 22202,
+    "trackable": true,
+    "note": "cond_episode_had_pass -- 'Elemental Analysis II' is also a resource/material stage, same mechanism as 22103"
+   },
+   {
+    "id": 22203,
+    "trackable": true,
+    "note": "cond_episode_had_pass -- 'Search for Origin - Epiphany II' is also a resource/material stage, same mechanism as 22103"
+   },
+   {
+    "id": 22204,
+    "trackable": true,
+    "note": "cond_draw_count_history -- lifetime Retrieval pulls, retrieval.total_draws (sum of every pool's draw_cnt)"
+   },
+   {
+    "id": 22205,
+    "trackable": true,
+    "note": "count of owned buddies with lv>=40"
+   },
+   {
+    "id": 22206,
+    "trackable": true,
+    "note": "count of owned weapons with lv>=40"
+   },
+   {
+    "id": 22207,
+    "trackable": true,
+    "note": "cond_episode_had_pass -- Character Tutorial 'General', BUDDY_TEACH_POINTS[10030001]=3 floors, state_store.get_buddy_teach_progress"
+   },
+   {
+    "id": 22301,
+    "trackable": true,
+    "note": "cond_chapter_node_finish"
+   },
+   {
+    "id": 22302,
+    "trackable": true,
+    "note": "cond_chapter_node_finish -- side story node (Side Story is PARKED/unreached per project memory, so this will simply never trigger yet, not a tracking gap)"
+   },
+   {
+    "id": 22303,
+    "trackable": true,
+    "note": "cond_episode_had_pass -- LINEAR 'Parry III' (linear_id=6 via LINEAR_POINT_TO_TOWER)"
+   },
+   {
+    "id": 22304,
+    "trackable": true,
+    "note": "cond_infinite_episode_score -- Brute Force/Infinite episode 1001, state_store.get_infinite_scores"
+   },
+   {
+    "id": 22305,
+    "trackable": true,
+    "note": "cond_pass_boss_fight -- base_id 6, state_store.get_boss_fight_pass_times"
+   },
+   {
+    "id": 22306,
+    "trackable": true,
+    "note": "cond_buddy_favor_level -- any owned buddy favor_lv>=2, state_store.get_buddy_favor"
+   },
+   {
+    "id": 22401,
+    "trackable": true,
+    "note": "cond_chapter_node_finish (chapter 4 -- not started per project memory, will simply never trigger yet)"
+   },
+   {
+    "id": 22402,
+    "trackable": true,
+    "note": "Tome of Fate episode 20042011 cleared (saved Tome run result)"
+   },
+   {
+    "id": 22403,
+    "trackable": true,
+    "note": "cond_building_level -- Babel Tower (building type 1) at level 2, read from the saved building levels"
+   },
+   {
+    "id": 22404,
+    "trackable": true,
+    "note": "cond_infinite_episode_score -- episode 1002"
+   },
+   {
+    "id": 22405,
+    "trackable": true,
+    "note": "Peripheral Area stage 20100003: 1 star"
+   },
+   {
+    "id": 22406,
+    "trackable": true,
+    "note": "cond_episode_had_pass -- LINEAR 'Pursuit of the False God III' (linear_id=12 via LINEAR_POINT_TO_TOWER)"
+   },
+   {
+    "id": 22407,
+    "trackable": true,
+    "note": "count of owned buddies with lv>=60"
+   },
+   {
+    "id": 22408,
+    "trackable": true,
+    "note": "count of owned weapons with lv>=60"
+   },
+   {
+    "id": 22501,
+    "trackable": true,
+    "note": "ch4 EX stage 10040111 with 3 stars (EX best time)"
+   },
+   {
+    "id": 22502,
+    "trackable": true,
+    "note": "250 Seals of Fate (item 28) spent, from the saved spent total"
+   },
+   {
+    "id": 22503,
+    "trackable": true,
+    "note": "one character's skills upgraded 10 times, from the saved skill levels"
+   },
+   {
+    "id": 22504,
+    "trackable": true,
+    "note": "Peripheral Area stage 20100005: 1 star"
+   },
+   {
+    "id": 22505,
+    "trackable": true,
+    "note": "Tome of Fate episode 20041021 cleared (saved Tome run result)"
+   },
+   {
+    "id": 22506,
+    "trackable": true,
+    "note": "hard mode point 3002106 (chapter 2-6) cleared"
+   },
+   {
+    "id": 22601,
+    "trackable": true,
+    "note": "cond_chapter_node_finish (chapter 5 -- not started, will simply never trigger yet)"
+   },
+   {
+    "id": 22602,
+    "trackable": true,
+    "note": "cond_building_level -- Babel Tower (building type 1) at level 3, read from the saved building levels"
+   },
+   {
+    "id": 22603,
+    "trackable": true,
+    "note": "cond_chapter_node_finish -- side story node (PARKED, will simply never trigger yet)"
+   },
+   {
+    "id": 22604,
+    "trackable": true,
+    "note": "cond_puzzle_up_level -- Ancient Mark upgrades done (count in state_store; semantics from the task text, the condition handler is not in the decompiled source)"
+   },
+   {
+    "id": 22605,
+    "trackable": true,
+    "note": "count of owned buddies with lv>=70"
+   },
+   {
+    "id": 22606,
+    "trackable": true,
+    "note": "count of owned weapons with lv>=70"
+   },
+   {
+    "id": 22701,
+    "trackable": true,
+    "note": "ch5 EX stage 10050111 with 3 stars (EX best time)"
+   },
+   {
+    "id": 22702,
+    "trackable": true,
+    "note": "cond_draw_count_history -- lifetime Retrieval pulls, retrieval.total_draws (sum of every pool's draw_cnt)"
+   },
+   {
+    "id": 22703,
+    "trackable": true,
+    "note": "Peripheral Area stage 20100006: 1 star"
+   },
+   {
+    "id": 22704,
+    "trackable": true,
+    "note": "500 Seals of Fate (item 28) spent, from the saved spent total"
+   },
+   {
+    "id": 22705,
+    "trackable": true,
+    "note": "cond_pass_boss_fight -- base_id 14"
+   },
+   {
+    "id": 22706,
+    "trackable": true,
+    "note": "hard mode point 3003106 (chapter 3-6) cleared"
+   }
+  ]
+ },
+ "override": {
+  "reason": "Task 22306 (an affection level condition, type 1145): the client's row says a target of 1 with the level 2 as a parameter, but the server counts the highest affection level of any character and compares it with the target (features/new_player_tasks/rules.py), so the target has to be the level itself, 2, and the parameter list empty.",
+  "set": {
+   "tasks": [
+    {
+     "id": 22306,
+     "value": 2,
+     "params": []
+    }
+   ]
+  }
+ }
+}

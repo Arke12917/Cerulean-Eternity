@@ -1,0 +1,29 @@
+{
+ "_comment": "The chapter 3 notes written by hand: why the chapter and its challenge stage unlock, where each floor's room data came from, and the one scene entry (room 103308) the client's map tables do not list.",
+ "match": {},
+ "add": {
+  "unlock_condition_desc": "Clear Chapter 2 EX (point 10020111). DEVICE-CONFIRMED 2026-09-04: condition.condition[110302] = Type 1024, Param [10020111] (tools/dump_ch3_recon_gaps.js -> files/ch3g_condition.json).",
+  "room_scene": {
+   "103308": {
+    "scene_logic_id": "Sc04.100105",
+    "scene_id": 165,
+    "map_info": "1034_2"
+   }
+  },
+  "map_connect": {
+   "100103101": {
+    "_source": "offline gamesrc lua (tower_floor[103x].MapGroup -> 100103101.lua; tower.lua[103] FloorGroup)"
+   },
+   "100103201": {
+    "_source": "offline gamesrc lua (tower_floor[103x].MapGroup -> 100103201.lua; tower.lua[103] FloorGroup)"
+   },
+   "10332": {
+    "_source": "offline gamesrc lua (tower_floor[103x].MapGroup -> 10332.lua; tower.lua[103] FloorGroup)"
+   },
+   "10334": {
+    "_source": "offline gamesrc lua (tower_floor[103x].MapGroup -> 10334.lua; tower.lua[103] FloorGroup)"
+   }
+  },
+  "ex_chapter_unlock_desc": "Clear Main Story 3-18 (node 300020). condition[915] Type 1083 Param [300020]."
+ }
+}

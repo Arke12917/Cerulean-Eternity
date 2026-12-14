@@ -1,0 +1,12 @@
+{
+ "_comment": "How many monster waves of room 1311 belong to each of the two chapter 3 nodes that share it (3-2 and 3-3). The room's total (8) is wrong for either node alone; the split was worked out by hand from which monster events fire before and after the node change.",
+ "match": {},
+ "add": {
+  "1311": {
+   "per_node_expected_wave_kills": {
+    "300002": 3,
+    "300003": 2
+   }
+  }
+ }
+}

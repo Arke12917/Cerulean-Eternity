@@ -1,0 +1,12 @@
+{
+ "_comment": "The chapter 2 notes written by hand: why the chapter unlocks (the text next to the unlock condition) and where the floor 3 room data was first dumped from. The client's tables only hold the condition id.",
+ "match": {},
+ "add": {
+  "unlock_condition_desc": "Clear Chapter 1 EX (point 10010113)",
+  "map_connect": {
+   "102301": {
+    "_source": "device-dumped (dump_chapter2_full.js). 6 rooms incl 2 extra (102305/102309). node progression path: 102301->102302->102304->102303."
+   }
+  }
+ }
+}

@@ -1,0 +1,5 @@
+[
+    {"condition_id": 31, "task_type": 1,  "arg": [1, 0]},
+    {"condition_id": 32, "task_type": 11, "arg": [0, 0]},
+    {"condition_id": 33, "task_type": 4,  "arg": [60, 0]},
+]

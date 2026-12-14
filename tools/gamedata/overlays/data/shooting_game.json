@@ -1,0 +1,26 @@
+{
+ "_comment": "A note for each counting task of the shooting game: what it counts, in plain words with the client's condition type. The client has the type and the number but no such description for this screen; nothing in the server reads the notes.",
+ "match": {
+  "counter_tasks": "id"
+ },
+ "add": {
+  "counter_tasks": [
+   {
+    "id": 29705,
+    "note": "Consume a total of 80 Clarity (condition type 1027, item 4; reward group 42521)"
+   },
+   {
+    "id": 29707,
+    "note": "Consume a total of 240 Clarity"
+   },
+   {
+    "id": 29708,
+    "note": "Complete 2 Babel Tower field missions (condition type 1150, cond_building_task_count: the building commissions)"
+   },
+   {
+    "id": 29710,
+    "note": "Complete 4 Babel Tower field missions"
+   }
+  ]
+ }
+}

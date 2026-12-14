@@ -1,0 +1,19 @@
+{
+ "_comment": "The task each chapter 2 node starts on, worked out by hand from the room scripts (which room completes which task) and the node room ranges; the client's tables do not hold it.",
+ "match": {},
+ "add": {
+  "_node_active_task_comment": "Ch2 node id (2000xx) -> the battle-task that node's stage STARTS on. Derived from the real per-room COMPLETE_TASK (LOGIC_ACTION Type 5) actions in gate/data/room_events/raw/Sc0103.*/Sc0101.2012*/Sc0203.1023* cross-referenced with the chain order (PreTaskId/Sort) and each node's room span (chapter2_nodes.json first/last_room_id): a node's own last room fires COMPLETE_TASK(active), or -- when it doesn't -- the NEXT node's first room fires it as catch-up (confirmed pattern for 2-3->1214, 2-10->102204). fighted.py's _push_battle_task pushes the chain with every task BEFORE this one COMPLETE(3) + this one RECEIVE(2); _handle_complete_task_report then advances within the stage as the client's real c2gs_call_scene('complete_task', id) reports arrive (scene_behavior.lua:1539). 2-16 (F4 boss) has no chain.",
+  "node_active_task": {
+   "200003": 102101,
+   "200004": 102102,
+   "200005": 102103,
+   "200006": 102104,
+   "200008": 102201,
+   "200010": 102201,
+   "200011": 102202,
+   "200013": 102301,
+   "200014": 102302,
+   "200015": 102303
+  }
+ }
+}

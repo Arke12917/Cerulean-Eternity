@@ -1,0 +1,15 @@
+(
+    "_curse_ring_floor_idx", "_curse_ring_value", "_curse_ring_debuffs", "_curse_ring_remodel_used", "_curse_ring_live_cards",
+    "_curse_ring_live_cards_floor", "_curse_ring_fight_round", "_curse_ring_card_events",
+    "_curse_ring_used_events", "_curse_ring_card_offers", "_curse_ring_offer_card",
+    "_curse_ring_pending_pickups", "_curse_ring_pending_removal", "_curse_ring_push_debuffs",
+    "_curse_ring_value_pending", "_curse_ring_last_gain", "_curse_ring_offer_buffs",
+    "_curse_ring_card_ornaments", "_curse_ring_ornament_card", "_curse_ring_card_recup",
+    "_curse_ring_card_shop", "_curse_ring_card_tasks", "_curse_ring_accepted_tasks",
+    "_curse_ring_task_counts", "_curse_run_stats",
+    "_curse_ring_stage_skill", "_curse_ring_stage_school", "_curse_ring_stage_level",
+    "_curse_ring_leaders_cleared", "_curse_ring_owned_abilities", "_curse_ring_sect_order",
+    "_curse_ring_pending_drops", "_curse_ring_ornament_slots", "_curse_ring_broken_slots",
+    "_curse_ring_uses_left", "_curse_ring_dead_heroes", "_curse_ring_break_rolled",
+    "_curse_ring_pending_ornament_drops", "_curse_ring_pending_inlay", "_curse_ring_next_drop_uuid",
+)

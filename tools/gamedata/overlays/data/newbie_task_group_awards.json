@@ -1,0 +1,13 @@
+{
+ "_comment": "Items of a phase bonus that are not bag items. The client does not say which item kinds are bag items; 3004009 is a character fashion, already owned by every account, so claiming it grants nothing.",
+ "match": {},
+ "add": {
+  "groups": {
+   "207": {
+    "non_bag_items": [
+     3004009
+    ]
+   }
+  }
+ }
+}

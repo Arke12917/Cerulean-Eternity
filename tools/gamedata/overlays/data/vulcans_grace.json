@@ -1,0 +1,42 @@
+{
+ "_comment": "A note for each task of Vulcan's Grace: what it asks for, in plain words with the name of the client's condition type. The client has the condition type and numbers but no such description for this screen; nothing in the server reads the notes.",
+ "match": {
+  "tasks": "id"
+ },
+ "add": {
+  "tasks": [
+   {
+    "id": 501502301,
+    "note": "Reach Seer Lv.40 (cond_player_lv_reach)"
+   },
+   {
+    "id": 501502302,
+    "note": "Retrieve x30 (cond_draw_count): draws made in all"
+   },
+   {
+    "id": 501502303,
+    "note": "Complete Sub Story [ER-17] (cond_chapter_node_finish): node 910017 finished"
+   },
+   {
+    "id": 501502304,
+    "note": "Clear Side Story - The Blade's Oath (cond_chapter_node_finish): node 9805 finished"
+   },
+   {
+    "id": 501502305,
+    "note": "Whispers of the Stars (cond_add_item_hisotry): 3500 of item 42 earned in all, which is the Stellar Resonance coin"
+   },
+   {
+    "id": 501502306,
+    "note": "Fishing Under the Stars (cond_fish_episode_star_number): 1 star in stage 10 of activity 35"
+   },
+   {
+    "id": 501502307,
+    "note": "Summer Feast Stall (cond_fish_barbecue_all_score): a score of 70000 in all in activity 36"
+   },
+   {
+    "id": 501502308,
+    "note": "Time and Thoughts (cond_ponder_pass_episode): stage 106 of activity 41 passed"
+   }
+  ]
+ }
+}

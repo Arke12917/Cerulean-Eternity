@@ -1,0 +1,10 @@
+{
+ "_comment": "The status of the starter pack privilege: the server has no purchase system for it. Written by hand; nothing reads it.",
+ "match": {},
+ "add": {
+  "starter_pack": {
+   "sys_jump_id": 12108,
+   "status": "NOT WIRED -- no mall/gift-shop purchase system exists server-side"
+  }
+ }
+}

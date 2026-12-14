@@ -1,0 +1,7 @@
+{
+ "_comment": "Floor 1014 (the single room floor) is listed with no tasks; the client's table has none for it.",
+ "match": {},
+ "add": {
+  "1014": []
+ }
+}

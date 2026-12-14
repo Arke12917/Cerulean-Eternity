@@ -1,0 +1,10 @@
+{
+ "_comment": "The English label of task group 332 and a note on where it comes from. The client's own label for the group is Chinese text that the game never shows, so this English name is a translation written by hand; nothing in the server reads group_name.",
+ "match": {
+  "tasks": "id"
+ },
+ "add": {
+  "group_name": "Summer Event Dungeon Task Group",
+  "group_name_note": "The game's own label for group 332 is the plain Chinese text 夏日活动副本任务组 in condition.task_group; it has no English text and the game never shows it. The English here is a translation. Nothing reads group_id or these two fields."
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "_comment": "The chapter 1 maze rooms this server added to the client's maps: the wrong-pick punishment rooms (floor 1011 room 9, floor 1015 room 11) and the scripted trail rooms of floor 1015 (12 and 13). The client's tables do not list them as rooms of those maps; the room numbers are this server's own, and each room carries a note on why it exists.",
+ "match": {},
+ "add": {
+  "1011": {
+   "9": {
+    "logic_num": 101113,
+    "start_dir": 0,
+    "end_dir": 0,
+    "_note": "NOT device-extracted like the rest of this file -- manually added. Room 101113 (SceneLogicID Sc0102.10120113, confirmed real via tools/bulk_extract_chapter1_scene_v3.js's live sweep of the full tower.tower_room table) is the library maze's real wrong-pick punishment room: raw FinishiConditionDict=[kill all monsters], MonsterRefreshCfg.MonsterWave=1, TimelineName=timeline1_1WzMonster, followed by StoryId 201112 (the wrong-pick voiceline). NOT part of floor 1011's normal 8-room walkable graph (reached only by a forced server-pushed gs2c_tp_room to GET here, never physically walked into). room_num 9 is this server's own invention to make it addressable through the existing room_num/RoomInfo system. User-clarified real design: room 9's own real exit leads DIRECTLY to room 4 (not back to room 1) -- the player walks into this waypoint themselves once the punishment fight clears. target_dir=1 is an unverified placeholder (matches room 1's own tp3->room4 connection's target_dir, for consistency, not device-confirmed to matter).",
+    "connections": {
+     "1": {
+      "target_room_num": 4,
+      "target_dir": 1,
+      "locked": false
+     }
+    }
+   }
+  },
+  "1015": {
+   "11": {
+    "logic_num": 101506,
+    "start_dir": 0,
+    "end_dir": 0,
+    "_note": "NOT device-extracted like the rest of this file -- manually added, mirroring floor 1011 room_num 9's own precedent. Room 101506 (Sc0102.10120506) is floor 1015's maze wrong-pick punishment room: raw FinishiConditionDict=[kill all monsters], MonsterRefreshCfg.MonsterWave=1/MonsterCount=6, StoryId 5010603 on entry. NOT part of floor 1015's normal walkable graph (reached only by a forced server-pushed gs2c_tp_room, never physically walked into). room_num 11 is this server's own invention (next free number past 3/6/9/10) to make it addressable through the existing room_num/RoomInfo system. REVISED 2026-08-22 (3rd revision): target room 13 (101505, the trail's finale), not room 12 -- device-confirmed room 11 itself is subject to the SAME bPass-suppresses-monster-respawn client mechanic as any other room (RoomInfo.status==ROOM_STATE_PASS permanently blocks its own monster-spawn/tp-creation once cleared once), so a 2nd-or-later failure landed in an already-passed room 11 with nothing to interact with. Targeting room 13 directly makes every failure's outcome consistent regardless of visit count, at the cost of skipping room 12's own content on any failure. target_dir=1 is an unverified placeholder, not device-confirmed to matter.",
+    "connections": {
+     "1": {
+      "target_room_num": 13,
+      "target_dir": 1,
+      "locked": false
+     }
+    }
+   },
+   "12": {
+    "logic_num": 101504,
+    "start_dir": 0,
+    "end_dir": 0,
+    "_note": "NOT device-extracted -- manually added 2026-08-22, same precedent as room_num 11. Room 101504 (Sc0102.10120504) is floor 1015's maze trail's 2nd step: a forced scripted encounter (raw config confirms auto-playing 'scene_timeline_maze_EnjiPath2' + StoryId 5010602 on entry, then auto-spawning 4 monsters once that timeline finishes) PLUS its own real 4-waypoint junction (user-corrected from reference footage). This 'connections' entry is now VESTIGIAL for judge_tp resolution -- once (1015, 12) was added to fighted.py's MAZE_TP_CORRECT_ANSWER/MAZE_WAYPOINTS, ALL its judge_tp reports route through the maze-specific branch (MAZE_ADVANCE_ON_CORRECT/MAZE_PUNISHMENT_ROOM), never falling through to this generic CHAPTER1_MAP_CONNECT-based resolution. Kept only as documentation: the room's real exit (device-confirmed correct answer tp4) leads to room 13 (101505, the trail's finale).",
+    "connections": {
+     "4": {
+      "target_room_num": 13,
+      "target_dir": 1,
+      "locked": false
+     }
+    }
+   },
+   "13": {
+    "logic_num": 101505,
+    "start_dir": 0,
+    "end_dir": 0,
+    "_note": "NOT device-extracted -- manually added 2026-08-22, same precedent as room_num 11/12. Room 101505 (Sc0102.10120505) is floor 1015's maze trail's finale: NPCId 101505 ('Enki bubble'), a Type=5 (STORY_END) event on StoryId 4010605 that fires COMPLETE_TASK(101502) (already wired via BATTLE_TASK_COMPLETION_TRIGGERS, unrelated to this maze mechanism) plus a real monster spawn (RefreshCfg Type=8 action) and kill-all condition. NOT part of floor 1015's normal walkable graph. room_num 13 is this server's own invention (next free number). Its own real exit leads to room 6 (101507, the floor's true end room), matching the overall floor graph 9->10->3->6. target_dir=1/src_dir=1 are unverified placeholders, not device-confirmed to matter.",
+    "connections": {
+     "1": {
+      "target_room_num": 6,
+      "target_dir": 1,
+      "locked": false
+     }
+    }
+   }
+  }
+ }
+}

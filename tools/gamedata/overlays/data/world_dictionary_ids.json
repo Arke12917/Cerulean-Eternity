@@ -1,0 +1,14 @@
+{
+ "_comment": "Entry 5001 (Cosmos) is never unlocked: the client's condition for it is an item count of 9999 that no one reaches, and its text says it is not released. The server marks it locked for good.",
+ "match": {
+  "entries": "id"
+ },
+ "add": {
+  "entries": [
+   {
+    "id": 5001,
+    "permalock": true
+   }
+  ]
+ }
+}

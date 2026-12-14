@@ -1,0 +1,47 @@
+{
+ "_comment": "The story number written next to each teleport-pause node (1-1, 2-3, ...) and the note on where the client table came from. The client table only holds the node's display name, not its story number.",
+ "match": {
+  "tp_settle_nodes": "node_id"
+ },
+ "add": {
+  "_source": "luapack/XLS/chapter/chapter_settle_room_node_map.lua x chapter_node.lua (lua5.4 dump). sub-key = TpDir OR 0 when the node has no TpDir. check_need_pause_tp reads cfgs[last_room_id][walked_dir], so only non-zero-key entries are ever a real client pause/221 trigger.",
+  "tp_settle_nodes": [
+   {
+    "node_id": 4,
+    "tag": "1-1"
+   },
+   {
+    "node_id": 5,
+    "tag": "1-2"
+   },
+   {
+    "node_id": 200004,
+    "tag": "2-3"
+   },
+   {
+    "node_id": 200005,
+    "tag": "2-4"
+   },
+   {
+    "node_id": 200008,
+    "tag": "2-7"
+   },
+   {
+    "node_id": 300004,
+    "tag": "3-4"
+   },
+   {
+    "node_id": 300009,
+    "tag": "3-9"
+   },
+   {
+    "node_id": 300015,
+    "tag": "3-13"
+   },
+   {
+    "node_id": 400008,
+    "tag": "4-8-1"
+   }
+  ]
+ }
+}

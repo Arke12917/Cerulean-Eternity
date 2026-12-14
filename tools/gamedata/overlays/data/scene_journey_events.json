@@ -1,0 +1,60 @@
+{
+ "_comment": "The parts of the hub journey event file that the client's tables do not hold: the state numbers, what each field and gate kind means, the reasons written next to each event, the nodes an event marks finished, and which events the server keeps closed.",
+ "match": {},
+ "add": {
+  "_state_enum": {
+   "NOT_OPEN": 0,
+   "UNDER_WAY": 1,
+   "COMPLETE": 2
+  },
+  "_gate_types": {
+   "node_finished": "cond_chapter_node_finish -- node_id in state_store.get_finished_node_ids(account)",
+   "journey_event_finished": "cond_journey_event_finish -- event_id in state_store.get_finished_journey_event_ids(account)",
+   "episode_passed": "cond_episode_had_pass -- state_store.get_ex_point_best_time(account, episode_id) is not None"
+  },
+  "_fields": {
+   "sort": "scene_journey_event.Sort -- client picks the lowest-Sort UNDER_WAY event as current",
+   "settle_btn_state": "scene_journey_event.SettleBtnState -- 0 none / 1 SHOW_NEXT_AND_FORCE_SETTLE_TO_MAIN (Proceed shatters + force-settle) / 2 HIDE_NEXT_AND_FORCE_SETTLE_TO_MAIN. Client-side only; server does not act on it.",
+   "compulsory": "scene_journey_event.Compulsory -- 1 => forced blocking hub cutscene (check_event_is_finish stays false until steps run)",
+   "gate": "start Condition -- event becomes UNDER_WAY when this passes AND pre_event_id (if any) is COMPLETE",
+   "finish_gate": "scene_journey_event.FinishCondition -- when met, the event auto-completes (client check_event_is_finish -> send_msg; server mirrors it in _compute_journey_event_states)",
+   "pre_event_id": "scene_journey_event.PreEventId -- must be COMPLETE first",
+   "related_node_id": "the chapter node whose map 'Clear' state this event stands in for -- marked finished + next unlocked on event completion (1822 handler)",
+   "ship_disabled": "true => _compute_journey_event_states forces NOT_OPEN regardless of gate. For events whose payoff we cannot deliver yet (ch4/ch5/EX-Trial content). Re-enable when that content is built. See docs/cn-only-content.md."
+  },
+  "events": {
+   "1": {
+    "note": "after 1-6 (node 10), auto-completes at 1-8 (node 13)"
+   },
+   "2": {
+    "note": "after 1-10 (node 16), auto-completes at 1-13 (node 20)"
+   },
+   "3": {
+    "note": "after 1-17 (node 26), forced hub cutscene, no finish gate -- completes only when its steps run"
+   },
+   "4": {
+    "related_node_id": 300006,
+    "note": "after 3-5 'Farewell' (node 300005). The picture-frame-shatter hub cutscene = the 3-6 'Nemesis' beat. Steps: TL_Animation/Xiangkuangposui_01/02 + Sound_Sc03_glass_break + dialogue 100008/100010/100011 + NPC interact 100009. Does NOT play story 100103061. Completion marks node 300006 finished."
+   },
+   "5": {
+    "note": "after event 4, auto-completes at 3-18 (node 300020)"
+   },
+   "6": {
+    "note": "after event 5, auto-completes at 4-7 (node 400007). Re-enabled 2026-11-01 (ch4 built)."
+   },
+   "7": {
+    "note": "after 5-18 (node 500018). Re-enabled 2026-11-01 (ch5 built)."
+   },
+   "8": {
+    "note": "after Chapter 1 EX; finishes when Trial of Prophecy stage 1 (episode 500101) is passed. Re-enabled 2026-11-01 (Trial built). Its hub NPC model spawns and then CRASHES on_scene_journey_event_list_init's remove_npc_by_index on any re-push (signboard_rt_view_new.lua:669 v_npc_param nil, device-confirmed 2026-09-07), blocking every later event. Watch for it again now that it can run."
+   },
+   "9": {
+    "ship_disabled": true,
+    "note": "JOURNEY_EVENT_ID.BIRTHDAY_TIPS -- not chapter-gated (own trigger, ui_birthday_tips). DISABLED; birthday flow out of scope."
+   }
+  },
+  "steps": {
+   "_comment": "Reference only -- the client runs these from its own bundled config. Kept here so a future feature that needs step-level server involvement has the data. EventId -> Step -> [{action_id | action_id_list, params, ...}]."
+  }
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "_comment": "Whether each decoration picture is handed out (wired) by the server: chapters 1 to 3 are, the side, sub and event pictures have no story node to wait for and are not. The client has no such flag.",
+ "match": {
+  "entries": "id"
+ },
+ "add": {
+  "entries": [
+   {
+    "id": 990000,
+    "wired": true
+   },
+   {
+    "id": 990001,
+    "wired": true
+   },
+   {
+    "id": 990002,
+    "wired": true
+   },
+   {
+    "id": 990004,
+    "wired": true
+   },
+   {
+    "id": 990009,
+    "wired": true
+   },
+   {
+    "id": 990003,
+    "wired": true
+   },
+   {
+    "id": 990005,
+    "wired": true
+   },
+   {
+    "id": 990006,
+    "wired": true
+   },
+   {
+    "id": 990007,
+    "wired": true
+   },
+   {
+    "id": 990008,
+    "wired": true
+   },
+   {
+    "id": 990010,
+    "wired": true
+   },
+   {
+    "id": 990011,
+    "wired": true
+   },
+   {
+    "id": 990012,
+    "wired": true
+   },
+   {
+    "id": 990013,
+    "wired": true
+   },
+   {
+    "id": 990014,
+    "wired": true
+   },
+   {
+    "id": 990015,
+    "wired": true
+   },
+   {
+    "id": 990016,
+    "wired": true
+   },
+   {
+    "id": 990017,
+    "wired": true
+   },
+   {
+    "id": 990018,
+    "wired": true
+   },
+   {
+    "id": 990019,
+    "wired": true
+   },
+   {
+    "id": 990020,
+    "wired": true
+   },
+   {
+    "id": 990021,
+    "wired": true
+   },
+   {
+    "id": 990022,
+    "wired": true
+   },
+   {
+    "id": 990023,
+    "wired": true
+   },
+   {
+    "id": 990024,
+    "wired": true
+   },
+   {
+    "id": 991000,
+    "wired": false
+   },
+   {
+    "id": 991001,
+    "wired": false
+   },
+   {
+    "id": 991002,
+    "wired": false
+   },
+   {
+    "id": 991003,
+    "wired": false
+   },
+   {
+    "id": 991004,
+    "wired": false
+   },
+   {
+    "id": 991005,
+    "wired": false
+   },
+   {
+    "id": 991006,
+    "wired": false
+   },
+   {
+    "id": 991007,
+    "wired": false
+   },
+   {
+    "id": 991008,
+    "wired": false
+   },
+   {
+    "id": 992001,
+    "wired": false
+   },
+   {
+    "id": 992002,
+    "wired": false
+   },
+   {
+    "id": 992003,
+    "wired": false
+   },
+   {
+    "id": 993001,
+    "wired": false
+   }
+  ]
+ }
+}

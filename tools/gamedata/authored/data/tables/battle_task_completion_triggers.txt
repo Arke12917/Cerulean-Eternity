@@ -1,0 +1,6 @@
+{
+    1015: {
+        101501: {"event": "fight_end", "room_logic_num": 101501},
+        101502: {"event": "story_end", "story_id": 4010605},
+    },
+}

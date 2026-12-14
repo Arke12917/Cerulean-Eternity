@@ -1,0 +1,5 @@
+{
+    "c2gs_heartbeat_fs", "c2gs_cast_missile", "c2gs_remove_missile",
+    "c2gs_cast_skill", "c2gs_stop_skill", "c2gs_missile_explosion",
+    "c2gs_magic_damage",
+}

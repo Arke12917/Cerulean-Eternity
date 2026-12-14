@@ -1,0 +1,14 @@
+{
+    4:  {"tag": "1-1",  "floor_id": 1011, "first_room_id": 101101, "last_room_id": 101102, "floor_idx": 1},
+    5:  {"tag": "1-2",  "floor_id": 1011, "first_room_id": 101103, "last_room_id": 101103, "floor_idx": 1},
+    6:  {"tag": "1-3",  "floor_id": 1011, "first_room_id": 101105, "last_room_id": 101107, "floor_idx": 1},
+    7:  {"tag": "1-4",  "floor_id": 1011, "first_room_id": 101107, "last_room_id": 101108, "floor_idx": 1},
+    9:  {"tag": "1-5",  "floor_id": 1015, "first_room_id": 101501, "last_room_id": 101507, "floor_idx": 5},
+    11: {"tag": "1-7",  "floor_id": 1012, "first_room_id": 101201, "last_room_id": 101204, "floor_idx": 6},
+    13: {"tag": "1-8",  "floor_id": 1012, "first_room_id": 101204, "last_room_id": 101207, "floor_idx": 6},
+    14: {"tag": "1-9",  "floor_id": 1012, "first_room_id": 101207, "last_room_id": 101208, "floor_idx": 6},
+    19: {"tag": "1-12", "floor_id": 1013, "first_room_id": 101301, "last_room_id": 101303, "floor_idx": 9},
+    20: {"tag": "1-13", "floor_id": 1013, "first_room_id": 101303, "last_room_id": 101305, "floor_idx": 9},
+    21: {"tag": "1-14", "floor_id": 1013, "first_room_id": 101305, "last_room_id": 101308, "floor_idx": 9},
+    24: {"tag": "1-16", "floor_id": 1014, "first_room_id": 101401, "last_room_id": 101401, "floor_idx": 10},
+}

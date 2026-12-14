@@ -1,0 +1,8 @@
+{
+    (1011, 1):  {"scene_id": 101104, "loop": [1, 2],  "on_done": None},
+    (1011, 9):  {"scene_id": 101113, "loop": [2],      "on_done": ("room", 4, 1)},
+    (1015, 3):  {"scene_id": 101503, "loop": [2, 3],   "on_done": None},
+    (1015, 12): {"scene_id": 101504, "loop": [2, 3],   "on_done": None},
+    (1015, 13): {"scene_id": 101505, "loop": [1],      "on_done": ("room", 6, 2)},
+    (1015, 11): {"scene_id": 101506, "loop": [4],      "on_done": ("swap", 13)},
+}

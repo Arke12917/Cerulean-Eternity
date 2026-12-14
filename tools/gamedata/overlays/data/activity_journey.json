@@ -1,0 +1,34 @@
+{
+ "_comment": "A chapter name for each journey of Memory of Babel Tower, as the screen words it. The client's row has only a chapter number; the names were written by hand.",
+ "match": {
+  "journeys": "id"
+ },
+ "add": {
+  "journeys": [
+   {
+    "id": 1,
+    "chapter_name": "Chapter 3 (exclusive weapon)"
+   },
+   {
+    "id": 2,
+    "chapter_name": "Chapter 1"
+   },
+   {
+    "id": 3,
+    "chapter_name": "Chapter 2"
+   },
+   {
+    "id": 4,
+    "chapter_name": "Chapter 3"
+   },
+   {
+    "id": 5,
+    "chapter_name": "Chapter 4"
+   },
+   {
+    "id": 6,
+    "chapter_name": "Chapter 5"
+   }
+  ]
+ }
+}

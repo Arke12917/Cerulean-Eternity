@@ -1,0 +1,19 @@
+{
+ "_comment": "The task each chapter 3 node starts on, worked out by hand the same way as chapter 2 (first unclaimed task whose room lies in the node's room range); the client's tables do not hold it.",
+ "match": {},
+ "add": {
+  "node_active_task": {
+   "300002": 103101,
+   "300003": 103102,
+   "300004": 103106,
+   "300005": 103110,
+   "300007": 103201,
+   "300008": 103203,
+   "300009": 103204,
+   "300011": 103205,
+   "300014": 103301,
+   "300015": 103304,
+   "300016": 103307
+  }
+ }
+}

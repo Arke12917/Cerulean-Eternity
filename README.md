@@ -40,7 +40,7 @@ Named after the anomalous cerulean water in the final chapter of Black Beacon's 
 
 The original game and its files are not distributed here. You need your own copy.
 
-The server also reads the game's data tables from `gate/data/`. They come from the game itself, so they are not in this repository either. When a table is missing the server prints a warning that names it, and the feature that needs it stays empty.
+The server also reads the game's data tables from `gate/data/` (and six tables in `gate/`). They come from the game itself, so they are not in this repository either. `tools/gamedata/` builds them from your own client files (the hand-written fields of some files are kept apart as overlays), and ships only the 52 files that are written by hand (see its README).
 
 Note: Resume Points are currently only fully enabled/tested for chapters 1 to 3 and core game-modes e.g. Tome of Fate. Chapters 4 to 8 and the side stories do not have resume logic, when resuming from a disconnect/force quit the stage starts from the beginning.
 ## Running the game

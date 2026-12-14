@@ -1,0 +1,4 @@
+{
+ "_comment": "Server notices shown in the hub's Notice window (System tab). Edit with tools/notice_admin.py (add / list / remove); the gate re-reads this file at every login and every c2gs_notice_read, no restart needed. Each entry: {uuid, title, content, start_time, end_time, jump_image} (unix seconds; jump_image is an optional bundled texture path such as 'Notice/Notice_banner_csys'). The client's own config notices (notice.notice, the 2023 Activity-tab entries) are all expired in the time scheme and stay hidden; only these System-tab notices (Notice.type = 2) are ever shown.",
+ "notices": []
+}

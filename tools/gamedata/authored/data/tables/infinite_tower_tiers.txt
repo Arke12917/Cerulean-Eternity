@@ -1,0 +1,7 @@
+[
+    (1001, "Arithmetic unit - Defined",  0, 200201, 200201),
+    (1002, "Arithmetic unit - Complex",  0, 200301, 200301),
+    (1003, "Arithmetic unit - Chaotic",  0, 200401, 200401),
+    (1004, "Arithmetic unit - Endless",  1, 200501, 200501),
+    (1005, "Arithmetic Unit - Paradox",  0, 200601, 200601),
+]

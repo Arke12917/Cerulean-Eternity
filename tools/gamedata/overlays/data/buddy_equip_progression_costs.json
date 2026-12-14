@@ -1,0 +1,30 @@
+{
+ "_comment": "The explanation the working server's file carries inside each curve (which client table it comes from and what is the same for every character). Written by hand; nothing in the server reads it.",
+ "match": {},
+ "add": {
+  "buddy_break_curve": {
+   "_comment": "buddy.buddy_break[buddy_id][break_lv] -- IDENTICAL across all 27 buddies except elem_item (see buddy_elemental_item below). break_lv 6 is the max-reached sentinel (Coin=0/no items) -- breakthrough stops at break_lv 6 for every buddy, confirmed device-side, not TIER_MAX_LV's per-level cap."
+  },
+  "buddy_elemental_item_tier1": {
+   "_comment": "Buddy's real elemental breakthrough material, break_lv-tier-1 value (item id 1061-1065). tier2 = tier1+5, tier3 = tier1+10 (confirmed uniform +5 stride device-side for every buddy dumped). Formerly guessed as 'grant all 5 elements' (CHAR_ELEMENT_BREAK_ITEM_IDS) -- this is the real per-buddy value."
+  },
+  "buddy_advance_curve": {
+   "_comment": "buddy.buddy_advance[buddy_id][advance_lv] -- CostId is ALWAYS ADVANCE_ITEM_BY_BUDDY_ID[buddy_id] (=20000+last-3-digits, already a known formula), CostCnt is ALWAYS 1, for exactly 7 real levels. Corrects gated.py's old 'unverified generous cap of 10' -- real max_lv is 7, device-confirmed for all 27 buddies (7th row present, 8th absent)."
+  },
+  "buddy_talent_curve": {
+   "_comment": "buddy.buddy_talent[buddy_id][talent_lv] -- ItemId/ItemCount are EMPTY (no item cost at all) for every one of the 5 real levels, across all 27 buddies -- talent upgrades are entirely free, gated only by NeedBreak (the buddy's own break_lv). Corrects gated.py's old 'unverified generous cap of 10' -- real max_lv is 5. NeedBreak sequence is the same for every buddy: level 1 needs break_lv>=2, level 2 needs >=3, ..., level 5 needs >=6."
+  },
+  "equip_break_curve": {
+   "_comment": "equip.equip_break[weapon_id][break_lv] -- IDENTICAL across all 81 weapons (device-confirmed, no per-weapon or per-buddy variance at all). Real items are 1010/1011/1012 ('Casting - Ashes/Gravel/Crystals') -- corrects the old WEAPON_BREAK_ITEM_IDS list, which incorrectly included two CN dev-stub 'Awaiting deletion' items (1013, 1017) that no real config row ever references."
+  },
+  "equip_sync_item_by_quality": {
+   "_comment": "equip.equip_advance[weapon_id][*].CostCommonId -- CONSTANT per weapon (does not vary by advance_lv within one weapon), varies only by quality: blue (3) needs no item at all, purple (4) needs 'Ancient Amber' (item 32), gold (5) needs 'Eternal Amber' (item 33). This is the REAL weapon-Sync item cost -- WEAPON_CASTING_ASH_IDS (1014-1016) was a mis-identification (those are Ancient Mark XP materials, an unrelated unbuilt system). cost_item_count (the amount) is client-supplied on c2gs_equip_advance/c2gs_equip_advance_list -- the client already only lets the player select up to (target_advance_lv - current_advance_lv) of these, so the server can trust cost_item_count directly, same trust level as cost_equip_uuid_list."
+  },
+  "skill_upgrade_item_group_by_skill_id": {
+   "_comment": "buddy.buddy_skill_level[skill_id][lv].ItemId -- only 4 distinct 3-item material groups exist across all 180 skills (30 buddies x 6 skills), keyed here by the group's own first item id. skill_id = buddy_index*100 + 100000 + skill_slot(1-6). Device-confirmed the SAME buddy's 6 skills always share one group."
+  },
+  "skill_upgrade_cost_curve": {
+   "_comment": "buddy.buddy_skill_level[skill_id][lv] -- item_count/gold_consume by level, IDENTICAL for all 180 skills regardless of group; only WHICH group's item id (tier1/2/3) is used depends on skill_upgrade_item_group_by_skill_id. Levels beyond this list (10+, up to the skill's own SKILL_MAX_LEVELS-2 natural cap) have empty ItemId in the real config -- free/uncosted."
+  }
+ }
+}

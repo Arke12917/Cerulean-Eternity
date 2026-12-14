@@ -1,0 +1,26 @@
+{
+ "_comment": "English names of the four compendium categories. The client's names are Chinese; these are translations written by hand and nothing in the server reads them.",
+ "match": {
+  "categories": "type"
+ },
+ "add": {
+  "categories": [
+   {
+    "type": 1,
+    "name": "Word Fragments"
+   },
+   {
+    "type": 2,
+    "name": "Rare Treasures"
+   },
+   {
+    "type": 3,
+    "name": "Events"
+   },
+   {
+    "type": 4,
+    "name": "Segments"
+   }
+  ]
+ }
+}

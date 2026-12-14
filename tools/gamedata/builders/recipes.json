@@ -1,0 +1,1480 @@
+{
+ "data/buddy_archives.json": {
+  "tops": [
+   "by_buddy"
+  ],
+  "wraps": {
+   "by_buddy": {
+    "fields": {
+     "archive_id": "ID",
+     "event": "Event",
+     "favor_lv": "Arg"
+    },
+    "keys": {
+     "field": "BuddyID",
+     "table": "XLS/activity/buddy_teach_buddy_key.lua"
+    },
+    "rows": "list",
+    "table": "XLS/buddy/buddy_archives_client.lua"
+   }
+  }
+ },
+ "data/buddy_skill.json": {
+  "tops": [
+   "1001024",
+   "1001025",
+   "1001026",
+   "1001027",
+   "1001028",
+   "1001029",
+   "1001030",
+   "1001001",
+   "1001002",
+   "1001003",
+   "1001004",
+   "1001005",
+   "1001006",
+   "1001007",
+   "1001008",
+   "1001009",
+   "1001010",
+   "1001011",
+   "1001012",
+   "1001013",
+   "1001014",
+   "1001015",
+   "1001016",
+   "1001017",
+   "1001018",
+   "1001019",
+   "1001020",
+   "1001021",
+   "1001022",
+   "1001023"
+  ],
+  "wraps": {
+   "": {
+    "fields": {
+     "Id": "Id",
+     "Skill": "Skill"
+    },
+    "rows": "row",
+    "table": "XLS/buddy/buddy_skill.lua"
+   }
+  }
+ },
+ "data/chapter_team.json": {
+  "tops": [],
+  "wraps": {
+   "": {
+    "fields": "*",
+    "rows": "list",
+    "sparse": "list",
+    "table": "XLS/chapter/chapter_team.lua",
+    "text": [
+     "LimitDesc"
+    ]
+   }
+  }
+ },
+ "data/combat_effectiveness/advance_coeff.json": {
+  "tops": [
+   "1001001",
+   "1001002",
+   "1001003",
+   "1001004",
+   "1001005",
+   "1001006",
+   "1001007",
+   "1001008",
+   "1001009",
+   "1001010",
+   "1001011",
+   "1001012",
+   "1001013",
+   "1001014",
+   "1001015",
+   "1001016",
+   "1001017",
+   "1001018",
+   "1001019",
+   "1001020",
+   "1001021",
+   "1001022",
+   "1001023",
+   "1001024",
+   "1001025",
+   "1001026",
+   "1001027",
+   "1001028",
+   "1001029",
+   "1001030"
+  ],
+  "wraps": {
+   "": {
+    "fields": {
+     "Coeff": "Coeff",
+     "Id": "Id"
+    },
+    "rows": "row",
+    "table": "XLS/combat_effectiveness/advance_coeff.lua"
+   }
+  }
+ },
+ "data/combat_effectiveness/attr_coeff.json": {
+  "tops": [
+   "147",
+   "20",
+   "21",
+   "22",
+   "23",
+   "29",
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "4",
+   "76",
+   "78"
+  ],
+  "wraps": {
+   "": {
+    "fields": {
+     "CalType": "CalType",
+     "Coeff": "Coeff",
+     "Id": "Id"
+    },
+    "rows": "row",
+    "table": "XLS/combat_effectiveness/attr_coeff.lua"
+   }
+  }
+ },
+ "data/combat_effectiveness/base_skill_coeff.json": {
+  "tops": [],
+  "wraps": {
+   "": {
+    "fields": {
+     "Coeff": "Coeff",
+     "Index": "Index"
+    },
+    "output": "list",
+    "rows": "row",
+    "table": "XLS/combat_effectiveness/base_skill_coeff.lua"
+   }
+  }
+ },
+ "data/combat_effectiveness/equip_coeff.json": {
+  "tops": [
+   "2010000",
+   "2010001",
+   "2010002",
+   "2010010",
+   "2010011",
+   "2010012",
+   "2010020",
+   "2010021",
+   "2010022",
+   "2010030",
+   "2010031",
+   "2010032",
+   "2010040",
+   "2010041",
+   "2010042",
+   "2010050",
+   "2010051",
+   "2010052",
+   "2010060",
+   "2010061",
+   "2010062",
+   "2010070",
+   "2010071",
+   "2010072",
+   "2010080",
+   "2010081",
+   "2010082",
+   "2010090",
+   "2010091",
+   "2010092",
+   "2010100",
+   "2010101",
+   "2010102",
+   "2010110",
+   "2010111",
+   "2010112",
+   "2010120",
+   "2010121",
+   "2010122",
+   "2010130",
+   "2010131",
+   "2010132",
+   "2010140",
+   "2010141",
+   "2010142",
+   "2010150",
+   "2010151",
+   "2010152",
+   "2010160",
+   "2010161",
+   "2010162",
+   "2010170",
+   "2010171",
+   "2010172",
+   "2010180",
+   "2010181",
+   "2010182",
+   "2010190",
+   "2010191",
+   "2010192",
+   "2010200",
+   "2010201",
+   "2010202",
+   "2010210",
+   "2010211",
+   "2010212",
+   "2010220",
+   "2010221",
+   "2010222",
+   "2010230",
+   "2010231",
+   "2010232",
+   "2010240",
+   "2010241",
+   "2010242",
+   "2010250",
+   "2010251",
+   "2010252",
+   "2010260",
+   "2010261",
+   "2010262",
+   "2010270",
+   "2010271",
+   "2010272",
+   "2010280",
+   "2010281",
+   "2010282",
+   "2010290",
+   "2010291",
+   "2010292",
+   "2010300",
+   "2010301",
+   "2010302"
+  ],
+  "wraps": {
+   "": {
+    "fields": {
+     "Coeff": "Coeff",
+     "Id": "Id"
+    },
+    "rows": "row",
+    "table": "XLS/combat_effectiveness/equip_coeff.lua"
+   }
+  }
+ },
+ "data/combat_effectiveness/gemstone_coeff.json": {
+  "tops": [
+   "3",
+   "4",
+   "5"
+  ],
+  "wraps": {
+   "": {
+    "fields": {
+     "Coeff": "Coeff",
+     "Quality": "Quality"
+    },
+    "rows": "row",
+    "table": "XLS/combat_effectiveness/gemstone_coeff.lua"
+   }
+  }
+ },
+ "data/combat_effectiveness/general_coeff.json": {
+  "tops": [],
+  "wraps": {
+   "": {
+    "fields": {
+     "Coeff": "Coeff",
+     "Id": "Id"
+    },
+    "output": "list",
+    "rows": "row",
+    "table": "XLS/combat_effectiveness/general_coeff.lua"
+   }
+  }
+ },
+ "data/combat_effectiveness/puzzle_coeff.json": {
+  "tops": [
+   "980010",
+   "980011",
+   "980012",
+   "980013",
+   "980014",
+   "980020",
+   "980021",
+   "980022",
+   "980023",
+   "980024",
+   "980025",
+   "980030",
+   "980031",
+   "980040",
+   "980041",
+   "980042",
+   "980043",
+   "980044",
+   "980045",
+   "980046",
+   "980050",
+   "980051",
+   "980052",
+   "980053",
+   "980054",
+   "980055",
+   "980056",
+   "980060",
+   "980061",
+   "980062",
+   "980063",
+   "980064",
+   "980065",
+   "980066",
+   "980070",
+   "980071",
+   "980072"
+  ],
+  "wraps": {
+   "": {
+    "fields": {
+     "Coeff": "Coeff",
+     "Id": "Id"
+    },
+    "rows": "row",
+    "table": "XLS/combat_effectiveness/puzzle_coeff.lua"
+   }
+  }
+ },
+ "data/curse_ability_data.json": {
+  "tops": [
+   "ability_drop",
+   "ability",
+   "ability_quality"
+  ],
+  "wraps": {
+   "ability": {
+    "fields": {
+     "BuyCostCnt": "BuyCostCnt",
+     "BuyCostId": "BuyCostId",
+     "ConditionArg": "ConditionArg",
+     "CurseCostCnt": "CurseCostCnt",
+     "Id": "Id",
+     "MaxGrade": [
+      "XLS/activity/ability_upgrade.lua",
+      "count"
+     ],
+     "Name": [
+      "Name",
+      "text"
+     ],
+     "Quality": "Quality",
+     "Sect": "Sect",
+     "Star": "Star",
+     "Tag": [
+      "Tag",
+      "text"
+     ]
+    },
+    "rows": "row",
+    "table": "XLS/activity/ability.lua"
+   },
+   "ability_drop": {
+    "fields": {
+     "ChooseCnt": "ChooseCnt",
+     "CostCount": "CostCount",
+     "CostItem": "CostItem",
+     "DropCnt": "DropCnt",
+     "DropTips": [
+      "DropTips",
+      "text"
+     ],
+     "FixedAbility": "FixedAbility",
+     "Id": "Id",
+     "IsSelect": "IsSelect",
+     "QualityWeigh": "QualityWeigh",
+     "RefreshCnt": "RefreshCnt",
+     "SectWeigh": "SectWeigh",
+     "Type": "Type"
+    },
+    "rows": "row",
+    "table": "XLS/activity/ability_drop.lua"
+   },
+   "ability_quality": {
+    "fields": {
+     "Id": "Id",
+     "Name": "Name",
+     "QualityBg1": "QualityBg1",
+     "QualityBg2": "QualityBg2",
+     "QualityBg3": "QualityBg3"
+    },
+    "output": "list",
+    "rows": "row",
+    "table": "XLS/activity/ability_quality.lua"
+   }
+  }
+ },
+ "data/curse_ability_upgrade.json": {
+  "tops": [
+   "ability_upgrade"
+  ],
+  "wraps": {
+   "ability_upgrade": {
+    "fields": {
+     "CostItem": "CostItem",
+     "CostItemCount": "CostItemCount",
+     "Grade": "Grade",
+     "buff": "buff",
+     "magic": "magic"
+    },
+    "rows": "list",
+    "table": "XLS/activity/ability_upgrade.lua"
+   }
+  }
+ },
+ "data/curse_equation.json": {
+  "tops": [
+   "equation",
+   "equation_group",
+   "equation_branch"
+  ],
+  "wraps": {
+   "equation": {
+    "fields": {
+     "BranchList": "BranchList",
+     "BriefDesc": [
+      "BriefDesc",
+      "text"
+     ],
+     "DetailDesc": [
+      "DetailDesc",
+      "text"
+     ],
+     "Icon": "Icon",
+     "Id": "Id",
+     "IsGodMagic": "IsGodMagic",
+     "KeyIDList": "KeyIDList",
+     "MagicId": "MagicId",
+     "Name": [
+      "Name",
+      "text"
+     ],
+     "Sect": "Sect"
+    },
+    "rows": "row",
+    "table": "XLS/activity/curse_equation.lua"
+   },
+   "equation_branch": {
+    "fields": {
+     "BriefDesc": [
+      "BriefDesc",
+      "text"
+     ],
+     "DetailDesc": [
+      "DetailDesc",
+      "text"
+     ],
+     "Icon": "Icon",
+     "Id": "Id",
+     "KeyIDList": "KeyIDList",
+     "Lv": "Lv",
+     "Name": [
+      "Name",
+      "text"
+     ],
+     "Sect": "Sect"
+    },
+    "rows": "list",
+    "table": "XLS/activity/curse_equation_branch.lua"
+   },
+   "equation_group": {
+    "fields": {
+     "DropCount": "DropCount",
+     "DropType": "DropType",
+     "FixedDrop": "FixedDrop",
+     "Id": "Id",
+     "IsSelect": "IsSelect",
+     "RandomDrop": "RandomDrop",
+     "RefreshCount": "RefreshCount",
+     "RefreshItemCount": "RefreshItemCount",
+     "RefreshItemId": "RefreshItemId",
+     "SelectCount": "SelectCount",
+     "TitleText": [
+      "TitleText",
+      "text"
+     ],
+     "beizhu": [
+      "beizhu",
+      "text"
+     ]
+    },
+    "rows": "row",
+    "table": "XLS/activity/curse_equation_group.lua"
+   }
+  }
+ },
+ "data/curse_event_data.json": {
+  "tops": [
+   "events",
+   "groups",
+   "options"
+  ],
+  "wraps": {
+   "events": {
+    "fields": {
+     "Arg": "Arg",
+     "Delay": "Delay",
+     "Desc": [
+      "Desc",
+      "list"
+     ],
+     "Group": "Group",
+     "IconPath": "IconPath",
+     "Id": "Id",
+     "LimitType": "LimitType",
+     "Name": [
+      "Name",
+      "text"
+     ],
+     "Option": "Option",
+     "Priority": "Priority"
+    },
+    "rows": "row",
+    "table": "XLS/activity/curse_event_card.lua"
+   },
+   "groups": {
+    "fields": {
+     "EventId": "EventId",
+     "Id": "Id",
+     "Ifshow": "Ifshow",
+     "Name": "Name",
+     "Priority": "Priority"
+    },
+    "rows": "row",
+    "table": "XLS/activity/curse_event_group.lua"
+   },
+   "options": {
+    "fields": {
+     "Arg": "Arg",
+     "Behavior": [
+      "Behavior",
+      "text"
+     ],
+     "ConditionType": "ConditionType",
+     "Effect": [
+      "Effect",
+      "text"
+     ],
+     "EffectType": "EffectType",
+     "EventId": "EventId",
+     "Id": "Id",
+     "NotPassConditionDesc": [
+      "NotPassConditionDesc",
+      "text"
+     ],
+     "OptionEffect": "OptionEffect",
+     "Weight": "Weight"
+    },
+    "rows": "row",
+    "table": "XLS/activity/curse_event_option.lua"
+   }
+  }
+ },
+ "data/curse_option_effect.json": {
+  "tops": [
+   "battle_buff",
+   "option_effect"
+  ],
+  "wraps": {
+   "battle_buff": {
+    "fields": {
+     "Arg": "Arg",
+     "Id": "Id",
+     "Level": "Level",
+     "Type": "Type"
+    },
+    "keys": {
+     "field": "MastOptionEffect",
+     "inner": {
+      "field": "Id",
+      "pick": "Value",
+      "value": 1
+     },
+     "table": "XLS/activity/curse_option_effect.lua"
+    },
+    "rows": "row",
+    "table": "XLS/battle/battle_buff.lua"
+   },
+   "option_effect": {
+    "fields": {
+     "MastOptionEffect": "MastOptionEffect"
+    },
+    "rows": "row",
+    "table": "XLS/activity/curse_option_effect.lua"
+   }
+  }
+ },
+ "data/curse_ornament_data.json": {
+  "tops": [
+   "ornaments",
+   "main_buffs"
+  ],
+  "wraps": {
+   "main_buffs": {
+    "fields": {
+     "Arg": "Arg",
+     "Desc": [
+      "Desc",
+      "text"
+     ],
+     "Id": "Id",
+     "IsCover": "IsCover",
+     "IsDeadExpired": "IsDeadExpired",
+     "IsFightEndEffect": "IsFightEndEffect",
+     "Level": "Level",
+     "Type": "Type"
+    },
+    "keys": {
+     "field": "MainBuff",
+     "table": "XLS/item/ornaments.lua"
+    },
+    "rows": "row",
+    "table": "XLS/battle/battle_buff.lua"
+   },
+   "ornaments": {
+    "fields": {
+     "BuffCount": "BuffCount",
+     "BuyCostCnt": "BuyCostCnt",
+     "BuyCostId": "BuyCostId",
+     "CurrentDescParam": "CurrentDescParam",
+     "CurseCostCnt": "CurseCostCnt",
+     "Desc": [
+      "Desc",
+      "text"
+     ],
+     "GroupId": "GroupId",
+     "HeapCount": "HeapCount",
+     "Icon": "Icon",
+     "Id": "Id",
+     "IsEffect": "IsEffect",
+     "IsResetBuff": "IsResetBuff",
+     "IsTriger": "IsTriger",
+     "MainBuff": "MainBuff",
+     "MaxCount": "MaxCount",
+     "Name": [
+      "Name",
+      "text"
+     ],
+     "Quality": "Quality",
+     "SaleArg": "SaleArg",
+     "SaleType": "SaleType",
+     "SaveDefaultBreak": "SaveDefaultBreak",
+     "ShowPriority": "ShowPriority",
+     "Type": "Type",
+     "Weight": "Weight",
+     "WorldDesc": [
+      "WorldDesc",
+      "text"
+     ]
+    },
+    "rows": "row",
+    "table": "XLS/item/ornaments.lua"
+   }
+  }
+ },
+ "data/curse_ornament_pool.json": {
+  "tops": [
+   "ornament_pool"
+  ],
+  "wraps": {
+   "ornament_pool": {
+    "fields": {
+     "Count": "Count",
+     "Id": "Id",
+     "IsSelect": "IsSelect",
+     "Ornament": "Ornament"
+    },
+    "rows": "list",
+    "table": "XLS/activity/curse_ornament_pool.lua"
+   }
+  }
+ },
+ "data/curse_recuperation_data.json": {
+  "tops": [
+   "recuperation",
+   "groups"
+  ],
+  "wraps": {
+   "groups": {
+    "fields": {
+     "Id": "Id",
+     "Recuperation": "Recuperation",
+     "Step": "Step",
+     "UnlockOrnament": "UnlockOrnament"
+    },
+    "rows": "list",
+    "table": "XLS/activity/curse_recuperation_group.lua"
+   },
+   "recuperation": {
+    "fields": {
+     "Arg": "Arg",
+     "CostCount": "CostCount",
+     "CostItem": "CostItem",
+     "Desc": [
+      "Desc",
+      "text"
+     ],
+     "IconPath": "IconPath",
+     "Id": "Id",
+     "Name": [
+      "Name",
+      "text"
+     ],
+     "Type": "Type",
+     "UseCount": "UseCount"
+    },
+    "rows": "row",
+    "table": "XLS/activity/curse_ring_recuperation.lua"
+   }
+  }
+ },
+ "data/curse_ring_meta.json": {
+  "tops": [
+   "bless",
+   "good_group",
+   "destiny_level",
+   "destiny_level_select_drop"
+  ],
+  "wraps": {
+   "bless": {
+    "fields": {
+     "BuffArg": "BuffArg",
+     "BuffID": "BuffID",
+     "CostCnt": "CostCnt",
+     "CostItem": "CostItem",
+     "Desc": "Desc",
+     "DescParam": "DescParam",
+     "FuncParam": "FuncParam",
+     "FuncType": "FuncType",
+     "Icon": "Icon",
+     "Id": "Id",
+     "MagicId": "MagicId",
+     "Name": [
+      "Name",
+      "text"
+     ],
+     "Pos": "Pos",
+     "PosGroup": "PosGroup",
+     "PreBlessId": "PreBlessId",
+     "ShowType": "ShowType",
+     "StatisticsDesc": [
+      "StatisticsDesc",
+      "text"
+     ],
+     "UpgradeDesc": "UpgradeDesc"
+    },
+    "rows": "row",
+    "table": "XLS/activity/curse_ring_bless.lua"
+   },
+   "destiny_level": {
+    "fields": {
+     "Desc": "Desc",
+     "Grade": "Grade",
+     "Id": "Id"
+    },
+    "output": "list",
+    "rows": "row",
+    "table": "XLS/activity/curse_destiny_level.lua"
+   },
+   "destiny_level_select_drop": {
+    "fields": {
+     "BeginTime": "BeginTime",
+     "DropId": "DropId",
+     "GroupId": "GroupId",
+     "Index": "Index",
+     "ShowAwardId": "ShowAwardId",
+     "UnlockTime": "UnlockTime"
+    },
+    "output": "list",
+    "rows": "list",
+    "table": "XLS/activity/curse_destiny_level_select_drop.lua"
+   },
+   "good_group": {
+    "fields": {
+     "BuyLimit": "BuyLimit",
+     "CostItem": "CostItem",
+     "CostNum": "CostNum",
+     "GroupId": "GroupId",
+     "Id": "Id",
+     "ItemID": "ItemID",
+     "ItemNum": "ItemNum"
+    },
+    "rows": "list",
+    "table": "XLS/activity/curse_ring_good_group.lua"
+   }
+  }
+ },
+ "data/curse_task_card.json": {
+  "tops": [
+   "task_card",
+   "task_card_group"
+  ],
+  "wraps": {
+   "task_card": {
+    "fields": {
+     "AwardCount": "AwardCount",
+     "AwardParam": "AwardParam",
+     "AwardText": [
+      "AwardText",
+      "text"
+     ],
+     "AwardTpye": "AwardTpye",
+     "BornMagic": "BornMagic",
+     "Condition": "Condition",
+     "GroupId": "GroupId",
+     "Id": "Id",
+     "Level": "Level",
+     "Skin": "Skin",
+     "Weight": "Weight",
+     "competeText": [
+      "competeText",
+      "text"
+     ],
+     "missionIntroduce": [
+      "missionIntroduce",
+      "text"
+     ],
+     "missionTitle": [
+      "missionTitle",
+      "text"
+     ]
+    },
+    "rows": "row",
+    "table": "XLS/activity/curse_task_card.lua"
+   }
+  }
+ },
+ "data/curse_task_conditions.json": {
+  "tops": [
+   "conditions",
+   "types"
+  ],
+  "wraps": {
+   "conditions": {
+    "fields": {
+     "desc": [
+      "Desc",
+      "text"
+     ],
+     "param": "Param",
+     "type": "Type",
+     "value": "Value"
+    },
+    "keys": {
+     "field": "Condition",
+     "table": "XLS/activity/curse_task_card.lua"
+    },
+    "rows": "row",
+    "table": "XLS/battle/battle_condition.lua"
+   }
+  }
+ },
+ "data/curse_task_reward_buffs.json": {
+  "tops": [
+   "buffs"
+  ],
+  "wraps": {
+   "buffs": {
+    "fields": {
+     "arg": "Arg",
+     "type": "Type"
+    },
+    "keys": {
+     "field": "AwardParam",
+     "table": "XLS/activity/curse_task_card.lua",
+     "where": {
+      "field": "AwardTpye",
+      "value": 7
+     }
+    },
+    "rows": "row",
+    "table": "XLS/battle/battle_buff.lua"
+   }
+  }
+ },
+ "data/favor_system.json": {
+  "tops": [
+   "levels",
+   "award_groups",
+   "item_favor_value",
+   "favorite_gift"
+  ],
+  "wraps": {
+   "favorite_gift": {
+    "fields": {
+     "buddy_id": "BuddyId",
+     "repeat_favor": "RepeatFavor"
+    },
+    "keys": {
+     "field": "Id",
+     "table": "XLS/item/item.lua"
+    },
+    "rows": "first",
+    "table": "XLS/buddy/favor.lua"
+   }
+  }
+ },
+ "data/fish_game_cond.json": {
+  "tops": [
+   "conds"
+  ],
+  "wraps": {
+   "conds": {
+    "fields": {
+     "param": "Param",
+     "type": "Type"
+    },
+    "rows": "row",
+    "table": "XLS/activity/fish_game_cond.lua"
+   }
+  }
+ },
+ "data/fixed_buddy.json": {
+  "tops": [
+   "99999801",
+   "99999804",
+   "99999808",
+   "99999809",
+   "99999810",
+   "99999811",
+   "99999812",
+   "99999301",
+   "10003014",
+   "99999815",
+   "10003016",
+   "99999817",
+   "99999818",
+   "99999819",
+   "99999308",
+   "99999309",
+   "99999310",
+   "99999311",
+   "99999312",
+   "10002001",
+   "10003026",
+   "99999315",
+   "99999316",
+   "99999317",
+   "99999318",
+   "99999319",
+   "99999320",
+   "10002009",
+   "99999322",
+   "99999323",
+   "99999324",
+   "99999325",
+   "99999326",
+   "99999327",
+   "10002016",
+   "10001001",
+   "10002026",
+   "10001004",
+   "10001008",
+   "10001009",
+   "10001010",
+   "10001011",
+   "10001012",
+   "10001013",
+   "10001014",
+   "10001015",
+   "10001016",
+   "10001017",
+   "10001018",
+   "10001019",
+   "10001020",
+   "10001021",
+   "10001022",
+   "10001023",
+   "10000000",
+   "10000001",
+   "10001026",
+   "10001027",
+   "10000004",
+   "10000008",
+   "10000009",
+   "10000010",
+   "10000011",
+   "10000012",
+   "10000013",
+   "10000014",
+   "10000015",
+   "10000016",
+   "10000017",
+   "10000018",
+   "10000019",
+   "10000020",
+   "10000021",
+   "10000022",
+   "10000023",
+   "10000024",
+   "10000026",
+   "10000027",
+   "99999901",
+   "99999904",
+   "99999908",
+   "99999909",
+   "99999910",
+   "99999911",
+   "99999912",
+   "99999401",
+   "99999914",
+   "99999915",
+   "99999404",
+   "99999917",
+   "99999918",
+   "99999919",
+   "99999408",
+   "99999409",
+   "99999410",
+   "99999411",
+   "99999412",
+   "99999413",
+   "99999414",
+   "99999415",
+   "99999416",
+   "99999417",
+   "99999418",
+   "99999419",
+   "99999420",
+   "99999421",
+   "99999422",
+   "99999423",
+   "11000000",
+   "11000001",
+   "11000002",
+   "11000003",
+   "11000004",
+   "11000005",
+   "11000006",
+   "11000007",
+   "11000008",
+   "11000009",
+   "11000010",
+   "11000011",
+   "11000012",
+   "11000013",
+   "11000014",
+   "11000015",
+   "11000016",
+   "11000017",
+   "11000018",
+   "11000019",
+   "11000020",
+   "11000021",
+   "11000022",
+   "11000023",
+   "11000024",
+   "11000025",
+   "11000026",
+   "11000027",
+   "11000028",
+   "11000029",
+   "11000030",
+   "11000031",
+   "11000032",
+   "11000033",
+   "11000034",
+   "11000035",
+   "11000036",
+   "11000037",
+   "12000000",
+   "12000001",
+   "12000002",
+   "12000003",
+   "12000004",
+   "12000005",
+   "12000006",
+   "12000007",
+   "12000008",
+   "12000009",
+   "12000010",
+   "12000011",
+   "12000012",
+   "20000013",
+   "20000014",
+   "20000015",
+   "20000016",
+   "20000017",
+   "20000018",
+   "99999508",
+   "99999509",
+   "99999510",
+   "99999511",
+   "99999512",
+   "99999513",
+   "99999514",
+   "99999515",
+   "99999516",
+   "99999517",
+   "99999518",
+   "99999519",
+   "99999520",
+   "99999521",
+   "99999522",
+   "99999523",
+   "99999524",
+   "99999525",
+   "99999526",
+   "99999527",
+   "99999601",
+   "99999604",
+   "99999608",
+   "99999609",
+   "99999610",
+   "99999611",
+   "99999612",
+   "99999613",
+   "99999614",
+   "99999615",
+   "99999616",
+   "99999617",
+   "99999618",
+   "99999619",
+   "99999620",
+   "99999621",
+   "99999622",
+   "99999623",
+   "99999624",
+   "99999625",
+   "99999626",
+   "99999627",
+   "99999927",
+   "99999926",
+   "99999925",
+   "99999924",
+   "99999923",
+   "99999922",
+   "99999921",
+   "99999920",
+   "99999916",
+   "99999913",
+   "99999827",
+   "99999826",
+   "99999825",
+   "99999824",
+   "99999823",
+   "99999822",
+   "99999821",
+   "99999820",
+   "99999816",
+   "99999814",
+   "99999813",
+   "99999727",
+   "99999726",
+   "99999725",
+   "99999724",
+   "99999723",
+   "99999722",
+   "99999721",
+   "99999720",
+   "20000012",
+   "20000011",
+   "20000010",
+   "99999716",
+   "20000009",
+   "99999304",
+   "99999713",
+   "99999313",
+   "99999314",
+   "99999321",
+   "99999424",
+   "99999425",
+   "99999426",
+   "99999504",
+   "99999701",
+   "99999501",
+   "99999427",
+   "99999704",
+   "80010201",
+   "80010202",
+   "80010203",
+   "99999708",
+   "99999709",
+   "99999710",
+   "99999711",
+   "99999712",
+   "99999201",
+   "99999714",
+   "99999715",
+   "99999204",
+   "99999717",
+   "99999718",
+   "99999719",
+   "99999208",
+   "99999209",
+   "99999210",
+   "99999211",
+   "99999212",
+   "99999213",
+   "99999214",
+   "99999215",
+   "99999216",
+   "99999217",
+   "99999218",
+   "99999219",
+   "99999220",
+   "99999221",
+   "99999222",
+   "99999223",
+   "99999224",
+   "99999225",
+   "99999226",
+   "99999227",
+   "20000008",
+   "20000004",
+   "20000001",
+   "10001024",
+   "10003009",
+   "10003025"
+  ],
+  "wraps": {
+   "": {
+    "fields": {
+     "AdvanceLv": "AdvanceLv",
+     "AttrList": "AttrList",
+     "BreakLv": "BreakLv",
+     "BuddyId": "BuddyId",
+     "EquipAdvanceLv": "EquipAdvanceLv",
+     "EquipBreakLv": "EquipBreakLv",
+     "EquipId": "EquipId",
+     "EquipLv": "EquipLv",
+     "FashionId": "FashionId",
+     "Gemstone": "Gemstone",
+     "Id": "Id",
+     "InitNormalSkill": "InitNormalSkill",
+     "Lv": "Lv",
+     "Magic": "Magic",
+     "OutSkillLv": "OutSkillLv",
+     "OutSkillMask": "OutSkillMask",
+     "Power": "Power",
+     "PuzzleId": "PuzzleId",
+     "PuzzleQuality": "PuzzleQuality",
+     "RefineLv": "RefineLv",
+     "Relic": "Relic",
+     "TalentLv": "TalentLv",
+     "WeaponFashionId": "WeaponFashionId"
+    },
+    "rows": "row",
+    "table": "XLS/chapter/fixed_buddy.lua"
+   }
+  }
+ },
+ "data/item_combine.json": {
+  "tops": [
+   "100",
+   "101",
+   "102",
+   "103",
+   "104",
+   "105",
+   "106",
+   "107",
+   "108",
+   "109",
+   "110",
+   "111",
+   "112",
+   "113",
+   "114",
+   "115",
+   "116",
+   "117",
+   "118",
+   "119",
+   "120",
+   "121",
+   "122",
+   "1100",
+   "1101",
+   "1102",
+   "1103",
+   "1104",
+   "1105",
+   "1106",
+   "1107",
+   "1108",
+   "1109",
+   "1110",
+   "1111",
+   "1112",
+   "1113",
+   "1114",
+   "1115",
+   "1116",
+   "1117",
+   "1118",
+   "1119",
+   "1120",
+   "1121",
+   "1122",
+   "2101",
+   "2102",
+   "2103",
+   "2104",
+   "2105",
+   "2106",
+   "2107",
+   "2108",
+   "2109",
+   "2110",
+   "2111",
+   "2112",
+   "2113",
+   "2114",
+   "2115",
+   "2116",
+   "2117",
+   "2118",
+   "2119",
+   "2120",
+   "2121",
+   "2122",
+   "3101",
+   "3102",
+   "3103",
+   "3104",
+   "3105",
+   "3106",
+   "3107",
+   "3108",
+   "3109",
+   "3110",
+   "3111",
+   "3112",
+   "3113",
+   "3114",
+   "3115",
+   "3116",
+   "3117",
+   "3118",
+   "3119",
+   "3120",
+   "3121",
+   "3122"
+  ],
+  "wraps": {
+   "": {
+    "fields": {
+     "ActivateByBuilding": "ActivateByBuilding",
+     "Condition": "Condition",
+     "Count": "Count",
+     "Id": "Id",
+     "Material": "Material",
+     "Num": "Num",
+     "SynthesisClassify": "SynthesisClassify",
+     "TargetId": "TargetId",
+     "TipsSynthesis": "TipsSynthesis",
+     "TriesLimit": "TriesLimit"
+    },
+    "rows": "row",
+    "table": "XLS/item/item_combine.lua"
+   }
+  }
+ },
+ "data/item_exchange.json": {
+  "tops": [
+   "exchange_types",
+   "exchanges"
+  ],
+  "wraps": {
+   "exchange_types": {
+    "fields": {
+     "exchange_type": "ExchangeType",
+     "id_begin": "IdBegin",
+     "id_end": "IdEnd"
+    },
+    "output": "list",
+    "rows": "row",
+    "table": "XLS/item/exchange_type.lua"
+   },
+   "exchanges": {
+    "fields": {
+     "count": "Count",
+     "id": "Id",
+     "material": "Material",
+     "num": "Num",
+     "target_id": "TargetId",
+     "tries_limit": "TriesLimit"
+    },
+    "rows": "row",
+    "table": "XLS/item/item_exchange.lua"
+   }
+  }
+ },
+ "data/puzzle_cfg.json": {
+  "tops": [
+   "marks",
+   "attrs",
+   "up_quality",
+   "decompose"
+  ],
+  "wraps": {
+   "attrs": {
+    "fields": {
+     "AttrId": "AttrId",
+     "AttrType": "AttrType",
+     "AttrValue": "AttrValue",
+     "GroupId": "GroupId",
+     "Weight": "Weight"
+    },
+    "rows": "row",
+    "table": "XLS/buddy/buddy_puzzle_attr.lua"
+   },
+   "marks": {
+    "fields": {
+     "AttrCount": "AttrCount",
+     "AttrGroupId": "AttrGroupId",
+     "CanRefine": "CanRefine",
+     "DecomposeAwardId": "DecomposeAwardId",
+     "GraphID": "GraphID",
+     "Name": [
+      "Name",
+      "text"
+     ],
+     "Quality": "Quality",
+     "RefineItemCount": "RefineItemCount",
+     "RefineItemId": "RefineItemId"
+    },
+    "rows": "row",
+    "table": "XLS/buddy/buddy_puzzle.lua"
+   }
+  }
+ },
+ "weapon_data.json": {
+  "tops": [
+   "weapons"
+  ],
+  "wraps": {
+   "weapons": {
+    "fields": {
+     "buddy_id": "BuddyID",
+     "quality": "Quality",
+     "subtype": "SubType"
+    },
+    "not": {
+     "field": "EquipType",
+     "value": 999
+    },
+    "rows": "row",
+    "table": "XLS/equip/equip.lua"
+   }
+  }
+ }
+}
