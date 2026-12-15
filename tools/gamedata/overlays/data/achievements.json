@@ -1,0 +1,18 @@
+{
+ "_comment": "The one value of the achievements that the server sets differently from the client's table: the chapter 8 clear achievement 1065.",
+ "match": {},
+ "override": {
+  "reason": "The client's condition (4001065) names node 800015 (8-15), which was the last node of chapter 8 in the CN build the row came from; chapter 8 here ends at 800019 (8-19), and the client reads this number as display text only, so the server decides. With 800015 the achievement was earned at 8-15, before the chapter was cleared.",
+  "set": {
+   "achievements": {
+    "1065": {
+     "params": [
+      800019,
+      0,
+      0
+     ]
+    }
+   }
+  }
+ }
+}

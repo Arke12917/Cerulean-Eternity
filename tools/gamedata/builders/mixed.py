@@ -178,6 +178,38 @@ def talent_coeff() -> Any:
     return listed(configtree.load_table("XLS/combat_effectiveness/talent_coeff.lua"))
 
 
+# The CN client's config folder (clientconfig.py writes it below the working folder when `extract` is given the CN assets), or "" when there is none.
+CN_FOLDER = "cn"
+# The value of every advance coefficient the Global config gives a character it has not finished: the table lists the backported characters with 1 at each advance.
+ADVANCE_PLACEHOLDER = 1
+
+
+# `rows` ({character id: {"Coeff": [...], "Id": id}}) with the coefficients of every character whose row is only placeholders replaced by the row of `cn_rows` (the same shape),
+# unless the CN row is only placeholders too.
+def fill_placeholder_rows(rows: Dict[str, Any], cn_rows: Dict[str, Any]) -> Dict[str, Any]:
+    for key, row in cn_rows.items():
+        if key in rows and set(rows[key]["Coeff"]) == {ADVANCE_PLACEHOLDER} and set(row["Coeff"]) != {ADVANCE_PLACEHOLDER}:
+            rows[key] = dict(rows[key], Coeff=row["Coeff"])
+    return rows
+
+
+# The rows of the advance coefficient table at `path` below the working folder, {character id: {"Coeff": [...], "Id": id}}.
+def advance_rows(path: str) -> Dict[str, Any]:
+    return {str(key): {"Coeff": recipes.as_dumped(row["Coeff"]), "Id": row["Id"]} for key, row in sorted(configtree.load_table(path).items())}
+
+
+# The power coefficient of each advance (1 to 7) of every character.
+# The Global table has only the placeholder 1 at every advance for a character that was added to Global later (Balalaika, 1001025), where the CN client's table has her real
+# coefficients (88.8 to 142.1). The client uses the real ones in its own power number, so a placeholder row is replaced by the CN row when the CN config was extracted
+# and its row is not a placeholder too (Sistine, 1001028, is one in both and stays 1).
+def advance_coeff() -> Any:
+    table = "XLS/combat_effectiveness/advance_coeff.lua"
+    rows = advance_rows(table)
+    if os.path.exists(os.path.join(configtree.WORK, CN_FOLDER, table)):
+        rows = fill_placeholder_rows(rows, advance_rows(CN_FOLDER + "/" + table))
+    return rows
+
+
 # The files and their parts: {file below gate/: {top-level key: reader (None = the recipe of that key)}}; a file whose only key is "" is the reader's value itself.
 FILES: Dict[str, Dict[str, Optional[Callable[[], Any]]]] = {
     "data/curse_card_ornament.json": {"card_ornament": card_ornaments},
@@ -194,6 +226,7 @@ FILES: Dict[str, Dict[str, Optional[Callable[[], Any]]]] = {
                                                     "buddy_max_level": lambda: attribute_tables.attr_tables()["buddy_max_level"],
                                                     "equip_max_level": lambda: attribute_tables.attr_tables()["equip_max_level"], "equip": lambda: attribute_tables.attr_tables()["equip"]},
     "data/combat_effectiveness/talent_coeff.json": {"": talent_coeff},
+    "data/combat_effectiveness/advance_coeff.json": {"": advance_coeff},
     "data/favor_system.json": {"levels": catalogs.favor_levels, "award_groups": catalogs.favor_award_groups, "item_favor_value": catalogs.item_favor_value, "favorite_gift": None},
     "data/energy_magics.json": {"magics": energy_magics},
     "data/curse_task_card.json": {"task_card": None, "task_card_group": task_card_groups},

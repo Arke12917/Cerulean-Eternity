@@ -4,6 +4,7 @@ from typing import Any, Callable, Dict, Optional
 
 import configtree
 import filesbuild
+import recipes
 from filesbuild import listed
 
 # The condition types an event can wait for, with the kind and the name of the id in the file: a chapter node finished, an episode passed, another journey event finished.
@@ -37,6 +38,7 @@ def events() -> Any:
 
 
 # {event id: {step: [the actions of the step]}}: what the client plays, as its own step table lists it (a reference; the server does not act on it).
+# A parameter the client's table leaves out stays in its place as null, so the ones after it keep their position (the actions read their parameters by position).
 def steps() -> Any:
     out: Dict[str, Dict[str, Any]] = {}
     for _, row in sorted(configtree.load_table("XLS/scene_journey/scene_journey_event_step.lua").items()):
@@ -50,7 +52,7 @@ def steps() -> Any:
         if row.get("DelayTime"):
             action["delay_time"] = row["DelayTime"]
         if row.get("Params"):
-            action["params"] = listed(row["Params"])
+            action["params"] = recipes.as_dumped(row["Params"], pad=True)
         out.setdefault(str(row["EventId"]), {}).setdefault(str(row["Step"]), []).append(action)
     return out
 

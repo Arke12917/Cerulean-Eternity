@@ -15,8 +15,11 @@ import sys
 COMMENT_KEY = "_comment"
 # A top-level "source" that is text is a note on where the file came from (an older tool wrote it), so it is not compared either.
 SOURCE_KEY = "source"
-# How many differences of one file are listed: the first ones show the kind of difference, and the rest would only repeat it.
+# How many differences of one file are listed: the first ones show the kind of difference. The line of the file also says how many there are in all,
+# because a short list hid that 18 skills of one file differed when only the first was named.
 SHOWN = 3
+# How many path steps name one entry of a file when the differences are counted by entry: "/skills/102903" is an entry of skill_levels.json.
+ENTRY_DEPTH = 2
 
 
 # The values of the data file at `path`: JSON, or a Python literal for the .txt tables.
@@ -50,10 +53,11 @@ def without_comment(value: Any) -> Any:
     return value
 
 
-# The first places where `a` and `b` differ, as (path, a's value, b's value); `found` collects them.
-def differences(a: Any, b: Any, path: str = "", found: Optional[List[Tuple[str, str, str]]] = None) -> List[Tuple[str, str, str]]:
+# The places where `a` and `b` differ, as (path, a's value, b's value), up to `limit` of them; `found` collects them.
+def differences(a: Any, b: Any, path: str = "", found: Optional[List[Tuple[str, str, str]]] = None,
+                limit: int = SHOWN) -> List[Tuple[str, str, str]]:
     found = [] if found is None else found
-    if len(found) >= SHOWN:
+    if len(found) >= limit:
         return found
     both_numbers = isinstance(a, (int, float)) and isinstance(b, (int, float)) and not isinstance(a, bool) and not isinstance(b, bool)
     if type(a) is not type(b) and not both_numbers:
@@ -65,19 +69,28 @@ def differences(a: Any, b: Any, path: str = "", found: Optional[List[Tuple[str, 
             elif key not in b:
                 found.append((path + "/" + str(key), repr(a[key])[:50], "<missing>"))
             else:
-                differences(a[key], b[key], path + "/" + str(key), found)
-            if len(found) >= SHOWN:
+                differences(a[key], b[key], path + "/" + str(key), found, limit)
+            if len(found) >= limit:
                 break
     elif isinstance(a, list):
         if len(a) != len(b):
             found.append((path, "length %d" % len(a), "length %d" % len(b)))
         for index, (x, y) in enumerate(zip(a, b)):
-            differences(x, y, "%s[%d]" % (path, index), found)
-            if len(found) >= SHOWN:
+            differences(x, y, "%s[%d]" % (path, index), found, limit)
+            if len(found) >= limit:
                 break
     elif a != b and not (both_numbers and isinstance(a, float) and isinstance(b, float) and abs(a - b) <= NUMBER_TOLERANCE * max(abs(a), abs(b))):
         found.append((path, repr(a)[:60], repr(b)[:60]))
     return found
+
+
+# The text that says how many differences there are in all and in how many entries, or nothing when the listed ones are all.
+# `found` is every difference of one file; the entry of a difference is the first ENTRY_DEPTH steps of its path.
+def tally(found: List[Tuple[str, str, str]]) -> str:
+    if len(found) <= SHOWN:
+        return ""
+    entries = {"/".join(path.split("/")[:ENTRY_DEPTH + 1]) for path, _, _ in found}
+    return "  [%d differences in all, in %d entries]" % (len(found), len(entries))
 
 
 # Compares every file of `built` with the file of the same name in `other`; prints one line per file and returns how many differ or are missing.
@@ -94,10 +107,10 @@ def compare(built: str, other: str) -> int:
                 print("NOT IN OTHER  %s" % relative)
                 bad += 1
                 continue
-            found = differences(canonical(without_comment(load(path))), canonical(without_comment(load(twin))))
+            found = differences(canonical(without_comment(load(path))), canonical(without_comment(load(twin))), limit=sys.maxsize)
             if found:
                 bad += 1
-                print("DIFFERS       %s  %s" % (relative, "; ".join("%s: %s != %s" % item for item in found)))
+                print("DIFFERS       %s  %s%s" % (relative, "; ".join("%s: %s != %s" % item for item in found[:SHOWN]), tally(found)))
             else:
                 print("same          %s" % relative)
     return bad

@@ -1,0 +1,220 @@
+{
+ "_comment": "The retrieval rows of Black Florence's banners, which the client's config does not have: character banner 1008 (\"Crownless Verdict\") and weapon banner 129 (\"Sunder the Night\") are pools of the client, but their drop layers, drop guarantees and drop leaves are not in the drop tables of the Global or the CN client files, so they were written by hand: clones of Zhantan's pair 1007 / 3008 (same cost, ten-pull, 1% five-star cell with hard pity 70 and the 70/30 featured guarantee, four-star rate-up with pity 10, weapon rate 1.5% with hard pity 50), and her blue weapon (leaf 4100290, layer 1000014 = Zhantan's blue layer 1000013 with her own blue weapon 2010290) in the three-star layers. Leaves: 4000029 (character 1001029), 4100290 (blue 2010290), 4100291 (four-star 2010291), 4100292 (five-star 2010292, Night Sunderer). Layers: 1008, 1010080, 1010081 (character banner) and 129, 1001291 (weapon banner). Guarantees: 1008, 1010080, 129.",
+ "match": {},
+ "add": {
+  "base": {
+   "4000029": [
+    1001029,
+    1,
+    1
+   ],
+   "4100290": [
+    2010290,
+    1,
+    1
+   ],
+   "4100291": [
+    2010291,
+    1,
+    1
+   ],
+   "4100292": [
+    2010292,
+    1,
+    1
+   ]
+  },
+  "layers": {
+   "1000014": [
+    [
+     4100010,
+     1000,
+     1
+    ],
+    [
+     4100040,
+     1000,
+     1
+    ],
+    [
+     4100080,
+     1000,
+     1
+    ],
+    [
+     4100100,
+     1000,
+     1
+    ],
+    [
+     4100110,
+     1000,
+     1
+    ],
+    [
+     4100130,
+     1000,
+     1
+    ],
+    [
+     4100140,
+     1000,
+     1
+    ],
+    [
+     4100150,
+     1000,
+     1
+    ],
+    [
+     4100160,
+     1000,
+     1
+    ],
+    [
+     4100170,
+     1000,
+     1
+    ],
+    [
+     4100180,
+     1000,
+     1
+    ],
+    [
+     4100190,
+     1000,
+     1
+    ],
+    [
+     4100200,
+     1000,
+     1
+    ],
+    [
+     4100210,
+     1000,
+     1
+    ],
+    [
+     4100220,
+     1000,
+     1
+    ],
+    [
+     4100290,
+     1000,
+     1
+    ]
+   ],
+   "1001291": [
+    [
+     4100291,
+     7000,
+     1
+    ],
+    [
+     2001000,
+     3000,
+     1
+    ]
+   ],
+   "1008": [
+    [
+     1010080,
+     100,
+     1
+    ],
+    [
+     1010081,
+     1080,
+     1
+    ],
+    [
+     1000014,
+     8820,
+     1
+    ]
+   ],
+   "1010080": [
+    [
+     4000029,
+     7000,
+     1
+    ],
+    [
+     2010000,
+     3000,
+     1
+    ]
+   ],
+   "1010081": [
+    [
+     2010071,
+     7000,
+     1
+    ],
+    [
+     2010072,
+     3000,
+     1
+    ]
+   ],
+   "129": [
+    [
+     4100292,
+     150,
+     1
+    ],
+    [
+     1001291,
+     1080,
+     1
+    ],
+    [
+     1000014,
+     8770,
+     1
+    ]
+   ]
+  },
+  "guarantee": {
+   "1008": [
+    [
+     1,
+     1010080,
+     3,
+     70
+    ],
+    [
+     2,
+     1010081,
+     3,
+     10
+    ]
+   ],
+   "1010080": [
+    [
+     1,
+     4000029,
+     4,
+     2
+    ]
+   ],
+   "129": [
+    [
+     1,
+     4100292,
+     6,
+     50
+    ],
+    [
+     2,
+     1001291,
+     6,
+     10
+    ]
+   ]
+  }
+ }
+}
