@@ -14,7 +14,7 @@ GOALS = [{"task_type": 1, "arg": [1, 0]}, {"task_type": 4, "arg": [180, 0]}, {"t
 class Store(support.ProfileStore):
     # Nothing finished.
     def reset(self):
-        self.finished, self.best = [], {}    # finished stages, and EX stage -> best time
+        self.finished, self.best, self.passed = [], {}, []    # finished stages, EX stage -> best time, and cleared stages
 
     # No opened chests.
     def get_opened_box_ids(self, account):
@@ -28,20 +28,27 @@ class Store(support.ProfileStore):
     def get_ex_point_best_time(self, account, stage):
         return self.best.get(stage)
 
+    # The cleared stages.
+    def get_episodes_passed(self, account):
+        return list(self.passed)
+
 
 STORE = Store()        # the saved progress
 STORE.reset()
 SIDE = mock.Mock()     # stands in for features/story_data/storychap.py, which has the side chapters
 HARD = mock.Mock()     # stands in for features/hard_mode/hardmode.py
+SEER = mock.Mock()     # stands in for features/seer_level/seer.py, which knows the Seer level
 LIBRARIAN = support.stub("features.head_librarian.data", UNLOCK_ALL_GROUPS=False,    # Head Librarian groups
                          GROUP_OPENING_STAGES={1: 70, 2: 2})
 # What the real modules are replaced with.
-STUBS = {"state_store": STORE, "features.story_data.storychap": SIDE, "features.hard_mode.hardmode": HARD, "features.head_librarian.data": LIBRARIAN}
+STUBS = {"state_store": STORE, "features.story_data.storychap": SIDE, "features.hard_mode.hardmode": HARD, "features.head_librarian.data": LIBRARIAN,
+         "features.seer_level.seer": SEER}
 # The modules under test, rebuilt around the stand-ins.
-MODULES = ["features.chapter_lists.rules", "features.chapter_lists.gate", "features.head_librarian.data"]
+MODULES = ["features.chapter_lists.rules", "features.chapter_lists.unlock", "features.chapter_lists.gate", "features.head_librarian.data"]
 support.forget(*MODULES)
 lists_gate = support.import_with("features.chapter_lists.gate", STUBS)    # imports the rules
 rules = lists_gate.rules                                                  # the ones the gate uses
+unlock = lists_gate.unlock
 support.forget(*MODULES)
 
 EX = {main.ex_stage: {"star_conditions": GOALS} for main in rules.MAIN_CHAPTERS}    # the made-up EX stages
@@ -51,6 +58,12 @@ CHAPTER_TWO = rules.StoryStages({201: {}, 202: {}, 203: {}}, {201: 203, 203: 204
 # Chapter 3: stage 301 -> 302.
 CHAPTER_THREE = rules.StoryStages({301: {}, 302: {}}, {301: 302}, {})
 NONE = rules.StoryStages({}, {}, {})    # a chapter whose data is missing
+# The unlock conditions of the chapters of the tests: chapter 2 needs the EX stage of chapter 1, chapter 3 the one of chapter 2,
+# and the made-up side chapter 4 the one of chapter 3 and Seer level 26 (the shape of the client's rows).
+CONDITIONS = {10011: [],
+              10021: [{"type": unlock.EPISODE_PASSED, "param": FIRST, "value": 1}],
+              10031: [{"type": unlock.EPISODE_PASSED, "param": SECOND, "value": 1}],
+              4: [{"type": unlock.EPISODE_PASSED, "param": THIRD, "value": 1}, {"type": unlock.PLAYER_LEVEL, "param": 0, "value": 26}]}
 
 
 # Nodes as (stage, state) pairs.
@@ -132,7 +145,11 @@ class ChapterListsTest(unittest.TestCase):
         STORE.reset()
         SIDE.reset_mock(side_effect=True)
         HARD.reset_mock()
-        SIDE.chapter_entries.return_value, SIDE.ex_entries.return_value = [{"id": 8}], []
+        SIDE.chapter_entries.return_value, SIDE.ex_entries.return_value = [{"id": 4}, {"id": 8}], []
+        SEER.load.return_value = {"lv": 1}
+        patcher = mock.patch.object(unlock, "CONDITIONS", {})    # no conditions, unless a test sets them
+        patcher.start()
+        self.addCleanup(patcher.stop)
         SIDE.node_list_states.return_value = []
         HARD.entries.return_value = [{"id": 9}]
         self.player = support.RecordingPlayer()
@@ -143,12 +160,47 @@ class ChapterListsTest(unittest.TestCase):
     def test_chapters(self):
         self.lists.refresh()
         ids = [c["id"] for c in self.player.first("gs2c_chapter_list")["chapter_list"]]
-        self.assertEqual(ids, [10011, 20011, 10021, 20021, 10031, 20031, 8, 9])
+        self.assertEqual(ids, [10011, 20011, 10021, 20021, 10031, 20031, 4, 8, 9])
         self.player.account_id = ""
         self.player.events.clear()
         self.lists.push_chapters()
         self.assertEqual(self.player.first("gs2c_chapter_list")["chapter_list"][-1], {"id": 8})
         self.assertEqual(self.lists.ex_star_count(THIRD), 0)
+
+    # The ids of the chapters the list sent.
+    def _listed(self):
+        self.player.events.clear()
+        self.lists.push_chapters()
+        return [c["id"] for c in self.player.first("gs2c_chapter_list")["chapter_list"]]
+
+    # A main line chapter is listed only once its conditions hold: the EX stage before it cleared, and for chapter 4 the Seer level too.
+    # The game opens the highest main line chapter of the list as the current one, so a locked chapter must not be in it.
+    def test_locked_chapters_are_not_listed(self):
+        with mock.patch.object(unlock, "CONDITIONS", CONDITIONS):
+            self.assertEqual(self._listed(), [10011, 20011, 20021, 20031, 8, 9])    # nothing cleared: only chapter 1 of the main line
+            STORE.best[FIRST] = 100.0
+            self.assertEqual(self._listed(), [10011, 20011, 10021, 20021, 20031, 8, 9])
+            STORE.passed = [SECOND]    # a cleared stage counts as well as a best time
+            self.assertEqual(self._listed(), [10011, 20011, 10021, 20021, 10031, 20031, 8, 9])
+            STORE.best[THIRD] = 100.0
+            self.assertEqual(self._listed(), [10011, 20011, 10021, 20021, 10031, 20031, 8, 9])    # chapter 4 still needs Seer level 26
+            SEER.load.return_value = {"lv": 26}
+            self.assertEqual(self._listed(), [10011, 20011, 10021, 20021, 10031, 20031, 4, 8, 9])
+
+    # Without an account nothing is cleared and the level is 1, so only the chapters without conditions are listed.
+    def test_no_account_lists_unconditional_chapters(self):
+        self.player.account_id = ""
+        with mock.patch.object(unlock, "CONDITIONS", CONDITIONS):
+            self.assertEqual(self._listed(), [10011, 20011, 20021, 20031, 8])    # and no hard mode, which needs an account
+
+    # A condition type the server cannot check holds, and a missing data file keeps every chapter.
+    def test_unknown_conditions_hold(self):
+        progress = unlock.Progress(lambda stage: False, 1, set())
+        self.assertTrue(unlock.condition_met({"type": 9999, "param": 1, "value": 1}, progress))
+        self.assertTrue(unlock.condition_met({"type": unlock.NODE_FINISHED, "param": 7, "value": 1}, progress._replace(finished={7})))
+        self.assertFalse(unlock.condition_met({"type": unlock.NODE_FINISHED, "param": 7, "value": 1}, progress))
+        with mock.patch.object(unlock.gamedata, "read_json", side_effect=OSError("missing")):
+            self.assertEqual(unlock.load_conditions(), {})
 
     # The stage list joins every chapter, and names the highest listed stage.
     def test_nodes(self):

@@ -27,6 +27,7 @@ data/chapter_node_awards.json
 data/chapter_progress_tasks.json
 data/chapter_settle_room_node_map.json
 data/chapter_team.json
+data/chapter_unlock_conditions.json
 data/chartlet_ids.json
 data/choose_npcs.json
 data/combat_effectiveness/advance_coeff.json

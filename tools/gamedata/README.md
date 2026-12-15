@@ -8,7 +8,7 @@ This folder makes them from the client files you already have.
 - The Global client's files as the installer writes them (the folder of hashed `.ab` bundles, with the patched files), because the data must match the client you play on.
 - The key of the game's Lua packs: the client's `.apk` / `.xapk`, or a file with the 256 key bytes. `installer/luakey.py` explains where the key is found.
 - Python 3 with `UnityPy` (`pip install -r installer/requirements.txt`) and a Lua 5.4 interpreter (`lua5.4`, `lua54` or `lua` on the path, or set `BEACON_LUA`).
-- Optional, for the retrieval (gacha) banners of a backported character: the CN client's files (`--cn-assets`).
+- Optional, but needed for the data of a backported character that the Global client only has as a placeholder: the CN client's files (`--cn-assets`). They give the retrieval (gacha) banners of Balalaika and the real advance coefficients of her row in `combat_effectiveness/advance_coeff.json` (without them that row stays 1).
 
 ## Running it
 
@@ -39,9 +39,9 @@ python tools/gamedata/build.py verify <built gate folder> <another gate folder>
 
 ## Where it stands
 
-All 297 files the server reads are covered, so a build gives a complete `gate/` (a smoke test that imports the gate and fight servers over a fresh build prints no warning). `status` names the source of each:
+All 298 files the server reads are covered, so a build gives a complete `gate/` (a smoke test that imports the gate and fight servers over a fresh build prints no warning). `status` names the source of each:
 
-- 245 are built from the client's config. 101 of them are the room scene scripts (`builders/scene_raw.py`); the other 144 come from the builders: `builders/recipes.json` for plain table readings, and the small readers in `mixed.py`, `activities.py`, `catalogs.py`, `building.py`, `tome.py`, `puzzle.py`, `skills.py`, `hubjourney.py`, `chapters.py` and `roomevents.py` (each lists its files in a `FILES` table). 20 of the 245 also take an overlay (below), which adds the hand-written fields.
+- 246 are built from the client's config. 101 of them are the room scene scripts (`builders/scene_raw.py`); the other 145 come from the builders: `builders/recipes.json` for plain table readings, and the small readers in `mixed.py`, `activities.py`, `catalogs.py`, `building.py`, `tome.py`, `puzzle.py`, `skills.py`, `hubjourney.py`, `chapters.py` and `roomevents.py` (each lists its files in a `FILES` table). 22 of the 246 also take an overlay (below), which adds the hand-written fields.
 - 52 are written by hand and shipped in `authored/`: the 50 tables under `gate/data/tables/`, `data/routine_activity_ids.json` (which of the client's activities this server opens: a choice, with the reasons written in the file) and `data/notices.json` (the server notice list, empty at the start and edited while the server runs).
 
 One input is a hand-made list: `chapter_event_rooms.json` names the rooms whose scene events the three chapter room event files list (the client's tables do not say which of a chapter's rooms the server plays).

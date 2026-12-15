@@ -187,6 +187,34 @@ def battle_tasks(point_id: int) -> Any:
 CHAPTER1_POINT, CHAPTER2_POINT, CHAPTER3_POINT = 10010100, 10020100, 10030100
 
 
+# The client's value of Config.Chapter_Mode.NORMAL, which it also compares a chapter's page with when it looks for the main line chapters.
+NORMAL = 1
+
+
+# The unlock conditions of the main line chapters, {chapter id: [{"type": condition type, "param": its first parameter, "value": its value}]}.
+# A main line chapter is one the client counts for its "current chapter" (ChapterMgr:get_mainline_chapter_id): a normal chapter on the main line page that is shown
+# and is not the pre-opened copy of another chapter. The chapter's Condition lists condition ids, 0 meaning none, and the client shows the chapter as locked until all hold.
+# `chapters` and `conditions` are the client's chapter.chapter and condition.condition tables.
+def unlock_rows(chapters: Dict[Any, Any], conditions: Dict[Any, Any]) -> Dict[str, Any]:
+    out: Dict[str, Any] = {}
+    for chapter_id, row in sorted(chapters.items()):
+        if row.get("ChapterPage") != NORMAL or row.get("ChapterMode") != NORMAL or row.get("ShowOff") or (row.get("OriginalChapter") or 0) > 0:
+            continue
+        rows = []
+        for condition_id in listed(row.get("Condition")):
+            if condition_id:
+                condition = conditions[condition_id]
+                params = listed(condition.get("Param"))
+                rows.append({"type": condition["Type"], "param": params[0] if params else 0, "value": condition.get("Value", 0)})
+        out[str(chapter_id)] = rows
+    return out
+
+
+# The unlock conditions of the main line chapters from the client's tables (see unlock_rows).
+def chapter_unlock_conditions() -> Any:
+    return unlock_rows(configtree.load_table("XLS/chapter/chapter.lua"), configtree.load_table("XLS/condition/condition.lua"))
+
+
 # The files and their parts: {file below gate/: {top-level key: reader}}; the quoted file names at the start of the lines are what build.py lists as this module's outputs.
 FILES: Dict[str, Dict[str, Callable[[], Any]]] = {
     "data/chapter2_nodes.json": {"": lambda: chapter_file(CHAPTER2_POINT)},
@@ -196,6 +224,7 @@ FILES: Dict[str, Dict[str, Callable[[], Any]]] = {
     "data/room_events/chapter2_battle_tasks.json": {"": lambda: battle_tasks(CHAPTER2_POINT)},
     "data/room_events/chapter3_battle_tasks.json": {"": lambda: battle_tasks(CHAPTER3_POINT)},
     "data/chapter_settle_room_node_map.json": {"raw": settle_map, "tp_settle_nodes": settle_nodes},
+    "data/chapter_unlock_conditions.json": {"conditions": chapter_unlock_conditions},
 }
 
 
