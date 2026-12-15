@@ -91,19 +91,22 @@ def main_chapters(best_time_of: Callable, ex_stages: dict, loaded: tuple, last_s
     return chapters
 
 
-# The next main line stage after the furthest finished one, and the story stages after it.
-def _after_furthest(finished: list, next_main: dict, gap_after: dict) -> tuple[Optional[int], list]:
-    main_line = [node for node in finished if node in next_main]
-    furthest = max(main_line) if main_line else None
-    if not furthest:
+# The next main line stage after the furthest finished one, and the story-only stages that are still open.
+# The open story-only stages are those after every finished main stage, not just the furthest one: the game follows the map stage by stage
+# and stops at the first stage the list leaves out, so a story-only stage the player skipped must stay listed once they are further on.
+# `finished` are the finished stages, `next_main` and `gap_after` the chapter's tables. Returns (next main stage or None, story-only stages in order).
+def _next_and_gaps(finished: list, next_main: dict, gap_after: dict) -> tuple[Optional[int], list]:
+    main_line = sorted(node for node in finished if node in next_main)
+    if not main_line:
         return None, []
-    return next_main.get(furthest), gap_after.get(furthest, [])
+    gaps = [gap for node in main_line for gap in gap_after.get(node, [])]
+    return next_main.get(main_line[-1]), gaps
 
 
-# Chapter 1's stages: the finished ones, then the next main stage and the story stages after it, opened.
+# Chapter 1's stages: the finished ones, then the next main stage and the story stages not finished yet, opened.
 def first_chapter_nodes(finished: list, next_main: dict, gap_after: dict) -> list:
     nodes = [{"node_id": node, "state": node_states.FINISHED} for node in finished]
-    next_stage, gaps = _after_furthest(finished, next_main, gap_after)
+    next_stage, gaps = _next_and_gaps(finished, next_main, gap_after)
     if next_stage and next_stage not in finished:
         nodes.append({"node_id": next_stage, "state": node_states.UNLOCKED})
     nodes.extend({"node_id": gap, "state": node_states.UNLOCKED} for gap in gaps if gap not in finished)
@@ -125,7 +128,7 @@ def add_chapter_nodes(nodes: list, finished: list, chapter: StoryStages) -> list
     for node in done:
         if node not in listed:
             add(node, node_states.FINISHED)
-    next_stage, gaps = _after_furthest(done, chapter.next_main, chapter.gap_after)
+    next_stage, gaps = _next_and_gaps(done, chapter.next_main, chapter.gap_after)
     if next_stage and next_stage not in done and next_stage not in listed:
         add(next_stage, node_states.UNLOCKED)
     for gap in gaps:

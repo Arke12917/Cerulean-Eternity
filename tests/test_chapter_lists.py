@@ -88,11 +88,19 @@ class RulesTest(unittest.TestCase):
         self.assertEqual([(c["id"], c["complete"]) for c in chapters],
                          [(10011, False), (20011, False), (10031, False), (20031, False)])
 
-    # Chapter 1 opens the next main stage and the story stages after the furthest finished main stage.
+    # Chapter 1 opens the next main stage and the story stages that are not finished yet.
     def test_first_chapter_nodes(self):
         self.assertEqual(rules.first_chapter_nodes([], {1: 3}, {1: [2]}), [])
         self.assertEqual(pairs(rules.first_chapter_nodes([1], {1: 3}, {1: [2]})), [(1, 1), (3, 2), (2, 2)])
         self.assertEqual(pairs(rules.first_chapter_nodes([1, 2, 3], {1: 3}, {1: [2]})), [(1, 1), (2, 1), (3, 1)])
+
+    # A story stage the player skipped stays listed after they play on: the game's map stops at the first stage the list leaves out.
+    def test_first_chapter_keeps_skipped_story_stages(self):
+        next_main, gap_after = {1: 3, 3: 5, 5: 7}, {1: [2], 3: [4]}
+        nodes = rules.first_chapter_nodes([1, 3, 5], next_main, gap_after)
+        self.assertEqual(pairs(nodes), [(1, 1), (3, 1), (5, 1), (7, 2), (2, 2), (4, 2)])
+        nodes = rules.first_chapter_nodes([1, 2, 3, 5], next_main, gap_after)
+        self.assertEqual(pairs(nodes), [(1, 1), (2, 1), (3, 1), (5, 1), (7, 2), (4, 2)])
 
     # Chapters 2 and 3 count their first stage as finished, and never list a stage chapter 1 already listed.
     def test_add_chapter_nodes(self):
@@ -101,6 +109,12 @@ class RulesTest(unittest.TestCase):
         self.assertEqual(pairs(nodes), [(201, 1), (203, 2), (202, 2)])
         nodes = [{"node_id": 201, "state": 1}, {"node_id": 202, "state": 1}]
         self.assertEqual(rules.add_chapter_nodes(nodes, [201], CHAPTER_TWO), [203])
+
+    # A skipped story stage of chapter 2 stays listed once a later stage is finished.
+    def test_add_chapter_nodes_keeps_skipped_story_stages(self):
+        nodes = []
+        self.assertEqual(rules.add_chapter_nodes(nodes, [201, 203], CHAPTER_TWO), [201, 203, 204, 202])
+        self.assertEqual(pairs(nodes), [(201, 1), (203, 1), (204, 2), (202, 2)])
 
     # Extra and side stages are listed once.
     def test_add_finished_and_side(self):
