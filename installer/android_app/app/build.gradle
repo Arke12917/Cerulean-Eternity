@@ -79,7 +79,7 @@ android {
 tasks.register('copyEngine', Copy) {
     from("$projectDir/../..") {
         include "*.py"
-        exclude "gui.py", "theme.py", "devicecopy.py", "devicewin.py", "build_exe.py"
+        exclude "gui.py", "theme.py", "devicecopy.py", "devicewin.py", "build_exe.py", "pcbuild.py"
     }
     into "$buildDir/engine"
 }

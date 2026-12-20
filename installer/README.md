@@ -10,10 +10,12 @@ It comes in two forms that run the same engine:
 ## For players
 
 1. Download the installer for your computer or phone, and the installer data for your version (`payload_global.bbp`, `payload_cn.bbp` or `payload_ios.bbp`) from the Releases page. Put the data file in your Downloads folder, or next to the program: the installer finds it by itself.
-2. Open the installer and choose Android or iOS, then the version (Global or CN).
+2. Open the installer and choose Android, iOS or (on Windows) PC. For Android choose the version (Global or CN) next.
 3. Point each row at your own original game files when asked. The installer says which file is wrong if one does not match.
 4. Choose where to write the result and press **Start**. A full install takes a while (10 GB or so); an update is much smaller.
 5. Android: install the APK the installer wrote (the Android app has an "Install APKs" button). iOS: use "Move Files to Device" in the desktop installer to copy the folder to the iPad over USB, then trust the server certificate as the installer's README tells you.
+
+**PC (Windows).** This option does both steps of a PC install in one run: it patches the Global game exactly as the Global Android option does, and then installs the result as the Monolith PC launcher. It uses `payload_global.bbp` and asks for the same Global rows, plus an optional folder with the two CRIWARE DLLs (without them the PC game has no sound or video). It needs an internet connection, .NET 9 and about 20 GB of free space while it runs. When it finishes, start `BlackBeaconLauncher.exe` from the output folder: the launcher already counts as installed, so you do not repeat the install there, and later it offers the releases' game and launcher updates as updates. The launcher's updates come from the latest release of `Arke12917/Monolith-WinHost`, and so does the program set this option installs (the "PC kit", `BlackBeacon_PC_Kit.zip`, named by the `kit` entry in that release's `manifest.json`), so both always agree.
 
 The default server is the one named inside the data file. If you run your own server, type its address in the "Server address" box.
 
@@ -27,6 +29,7 @@ The default server is the one named inside the data file. If you run your own se
 | `chunkdelta.py`, `packfile.py`, `packpatch.py`, `plainbundle.py`, `rawconfig.py`, `composed.py` | the patch formats for game bundles and Lua packs |
 | `ziprecipe.py`, `apkbuild.py`, `apksign.py`, `axmledit.py`, `urlfix.py` | rebuild, merge, edit and sign the Android APK |
 | `iparecipe.py`, `ipasign.py`, `ioscert.py`, `devicecopy.py`, `devicewin.py` | the iOS app, the server certificate, and the USB copy to the iPad |
+| `pcbuild.py` | the PC option: downloads the Monolith PC kit, runs the patching and the kit's install script, writes the launcher's version record (desktop only) |
 | `addressfix.py`, `luakey.py`, `servermanifest.py`, `updatecheck.py` | the server address, the game's Lua key (read from your own files), the manifest for your own server, the check that the data file is current |
 | `android_app/` | the Android app (a Gradle project that runs this same engine through Chaquopy) |
 | `assets/` | the installer's icon and logo |
@@ -73,4 +76,4 @@ To sign the release build, make a keystore **outside this repository** (`keytool
 
 ## Tests
 
-`tests/test_payload_tools.py` checks the recipe, the payload check and the payload edits. `tests/test_installer.py` (run with the other tests, see the main README) checks the engine with made-up files: the patch format, the APK recipe and merge, the APK signature, the installer data file, the iOS certificate step, the USB copy against a stand-in device, and a small whole install.
+`tests/test_payload_tools.py` checks the recipe, the payload check and the payload edits. `tests/test_installer.py` (run with the other tests, see the main README) checks the engine with made-up files: the patch format, the APK recipe and merge, the APK signature, the installer data file, the iOS certificate step, the USB copy against a stand-in device, and a small whole install. `tests/test_pcbuild.py` checks the PC option against a made-up release and kit: the manifest, the kit download and its checks, the launcher's saved state and the whole run with stand-in steps.

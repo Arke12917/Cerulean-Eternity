@@ -9,7 +9,7 @@ import sys
 import zipfile
 
 # The target names the payloads use, with the text the window shows.
-TARGET_NAMES = {"global": "Global Android", "cn": "CN Android", "ios": "Hybrid iOS (Global content on the CN iOS app)"}
+TARGET_NAMES = {"global": "Global Android", "cn": "CN Android", "ios": "Hybrid iOS (Global content on the CN iOS app)", "pc": "PC (Windows, Monolith launcher)"}
 # The prefix inside an APK where the game's bundles sit (the engine only looks at files under it), and inside an IPA.
 APK_PREFIX = "assets/assetbundles/"
 # The prefix inside an IPA where the game's files sit, which the engine uses to look only at those.
@@ -17,6 +17,12 @@ IPA_PREFIX = "Payload/"
 # What the player can choose to install, in the order shown.
 # The Android app offers only the first two, because the iPad build is made on a computer.
 TARGET_CHOICES = ("global", "cn", "ios")
+# The PC option's name in the window and in `values["target"]`. It patches the Global game and then installs it as the Monolith PC launcher (pcbuild.py).
+PC_TARGET = "pc"
+# The installer data (payload) target each choice reads. The PC option patches the Global game, so it uses payload_global.bbp and the Global inputs.
+PAYLOAD_TARGET = {"global": "global", "cn": "cn", "ios": "ios", PC_TARGET: "global"}
+# The input rows the player may leave empty. The CRIWARE DLLs are optional because the game also runs without sound and video.
+OPTIONAL_SLOTS = ("criware_dir",)
 # Bytes read at a time when an XAPK's inner APK is unpacked.
 COPY_CHUNK = 1 << 20
 # A free-space check wants this much more than the output needs, so the drive is not filled to its last byte.
@@ -44,6 +50,11 @@ SLOTS: Dict[str, List[Slot]] = {
         ("cn_apk", "file", "CN APK (for the backport)", "The CN game's APK, version 1.2.221. Part of the CN content is stored inside the APK itself, so it is needed too."),
     ],
 }
+# The PC option asks for the Global rows, plus the folder of CRIWARE DLLs that the Monolith install copies in (the game's sound and video).
+# That row is not a game file: engine_inputs skips it, because the engine reads the rows of the payload target only.
+SLOTS[PC_TARGET] = SLOTS["global"] + [
+    ("criware_dir", "dir", "CRIWARE DLL folder (optional)", "The folder with cri_ware_unity.dll and cri_mana_vpx.dll (version 2.43.x). Without them the PC game has no sound and no video."),
+]
 # The row whose file also builds the patched APK or the unsigned iOS IPA (the player's original), per target.
 APK_SLOT = {"global": "global_xapk", "cn": "cn_apk", "ios": "ios_ipa"}
 # The row the Lua key is read from (the game's own metadata), per target.
@@ -55,7 +66,7 @@ KEY_SLOT = {"global": "global_xapk", "cn": "cn_apk", "ios": "ios_ipa"}
 # The installer data is looked for next to the installer and in Downloads so the player rarely has to pick it.
 def find_payload(target: str, dirs: Sequence[str]) -> Optional[str]:
     for d in dirs:
-        path = os.path.join(d, "payload_%s.bbp" % target)
+        path = os.path.join(d, "payload_%s.bbp" % PAYLOAD_TARGET[target])
         if os.path.isfile(path):
             return path
     return None
@@ -96,6 +107,7 @@ def _asset_apks(path: str, work_dir: str) -> List[str]:
 def engine_inputs(target: str, values: Dict[str, str], work_dir: str) -> Tuple[List[Tuple[str, str, Optional[str]]], List[str], Optional[str]]:
     inputs: List[Tuple[str, str, Optional[str]]] = []
     apks: List[str] = []
+    target = PAYLOAD_TARGET[target]
     for key, kind, _title, _help in SLOTS[target]:
         path = (values.get(key) or "").strip().strip('"')
         if not path:
@@ -117,7 +129,7 @@ def engine_inputs(target: str, values: Dict[str, str], work_dir: str) -> Tuple[L
 
 # The titles of the input rows the player left empty, because every row is needed.
 def missing_slots(target: str, values: Dict[str, str]) -> List[str]:
-    return [title for key, _kind, title, _help in SLOTS[target] if not (values.get(key) or "").strip()]
+    return [title for key, _kind, title, _help in SLOTS[target] if key not in OPTIONAL_SLOTS and not (values.get(key) or "").strip()]
 
 
 # An upper bound of the unsigned IPA's size.
@@ -144,8 +156,9 @@ def needed_bytes(index: Dict[str, Any], mode: str) -> int:
 
 # (enough, needed, free) for the output folder `out_dir`.
 # The closest existing parent folder is measured, because the output may not exist yet.
-def free_space_ok(index: Dict[str, Any], mode: str, out_dir: str) -> Tuple[bool, int, int]:
-    need = needed_bytes(index, mode)
+# `extra` is what the run needs besides the engine's files (the PC option's kit and game folder).
+def free_space_ok(index: Dict[str, Any], mode: str, out_dir: str, extra: int = 0) -> Tuple[bool, int, int]:
+    need = needed_bytes(index, mode) + extra
     probe = os.path.abspath(out_dir)
     while not os.path.exists(probe) and os.path.dirname(probe) != probe:
         probe = os.path.dirname(probe)

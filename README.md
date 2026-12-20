@@ -61,6 +61,10 @@ Each installer is designed to create one of the following builds:
 - Pros: you can actually read the text (and get an easter egg in 6-18?)
 - Cons: still requires the CN files in order to get all the missing content backported
 
+### Windows PC (Global):
+- Pros: same as Global Android, but now runs natively on PC (no emulator)
+- Cons: still requires the CN files AND Criware files (optional if you want audio)
+
 ### iOS (Hybrid):
 At the point of designing the project it was believed the global IPA was lost to time, as such it uses a combination of the CN IPA but with global resources. Visually to you it will appear no different.
 - Pros: you can play on an apple iPhone/iPad (arguably the best performance) with the same experience as Global Android.
@@ -72,20 +76,32 @@ Jump to the relevant section:
 - [Modified Client via desktop installer](#modified-client-via-desktop-installer-iosandroid)
 - [Modified Client via mobile installer (Android only)](#modified-client-via-mobile-installer-android)
 
-### Modified Client via desktop installer (iOS/Android)
+### Modified Client via desktop installer (iOS/Android/Windows)
 
 1. Go to the releases page and download the latest "CeruleanEternityInstaller.exe"
 2. Run it, (it is standalone) And pick your device. The process and files needed will vary so follow with the relevant steps for the device of choice
 
+#### Windows PC:
+
+3.   download the latest "payload_global.bbp" from the releases and select it under "Payload File" in the installer. Under "Your original game files" provide the link to: Global game files, global XAPK or .apk, CN game files (under files/update), CN .apk and optionally the location of Criware files (cri_mana_vpx / cri_ware_unity) for working audio
+4. Under "Output Folder" provide an output directory where the modified game files will be placed.
+5. Click Start and wait for the process to finish
+6. When done, go to the output folder location and open "BlackBeaconLauncher.exe"
+7. The monolith launcher should open and already show "Play". The game should run without needing another install process
+
+    NOTE: The client may startup in chinese, go into the settings and set the lanuguage to english.
+8. The game is now installed, create your account with a username and password (the password is encrypted, but it is good practice to use a unique one). **DO NOT FORGET YOUR PASSWORD**, the game provides no recovery option for security reasons.
+9. Enjoy the intro fellow seer.
+
 #### Android:
 
-3.  Choose GLOBAL or CN:
+1.  Choose GLOBAL or CN:
 	-  For CN, download the latest "payload_cn.bbp" from the releases and select it under "Payload File" in the installer. Under "Your original game files" provide a link to: the CN game files (under files/update) and CN .apk
 	- For GLOBAL, download the latest "payload_global.bbp" from the releases and select it under "Payload File" in the installer. Under "Your original game files" provide the link to: Global game files, global XAPK or .apk, CN game files (under files/update) and CN .apk
 4. Under options pick either "Full install" (first time installation) or "Update" (updating to a newer released version .bbp)
 5. Under "Output Folder" provide an output directory where the modified game files will be placed.
 6. APK signing key: (leave blank for first install, it gets created under your user directory in `.cerulean_eternity/signing.pem`)
-	6.5 IF UPDATING: you MUST provide the link to SAME apk signing key you used to install, otherwise you will need to do a full re-install.
+	4.5 IF UPDATING: you MUST provide the link to SAME apk signing key you used to install, otherwise you will need to do a full re-install.
 7. Click Start and wait for the process to finish
 8. When done, copy over the folder where the output files are onto the Android device.
 9. Install the .apk (ignore any warnings about unverified installs)

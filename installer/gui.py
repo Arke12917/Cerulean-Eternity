@@ -9,6 +9,7 @@
 # The window never writes into the player's input folders: it only reads them and writes the output folder.
 from typing import Any, Callable, Dict, List, Optional, Tuple
 import argparse
+import datetime
 import multiprocessing
 import os
 import queue
@@ -20,6 +21,7 @@ import traceback
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import choices
+import pcbuild
 import theme
 
 # Window sizes per page: the choice pages are small and the form is tall, because it holds the log.
@@ -39,7 +41,7 @@ KEY_HELP = ("Kept and reused for every update (APKs signed with another key cann
             "Empty = ~/.cerulean_eternity/signing.pem, made on first use.")
 # The modules the frozen build must contain, which --selftest imports one by one.
 ENGINE_MODULES = ("install", "ops", "pools", "payload", "packpatch", "packfile", "plainbundle", "chunkdelta", "rawconfig", "composed", "addressfix", "urlfix", "apkbuild", "apksign",
-                  "ziprecipe", "luakey", "servermanifest", "updatecheck", "iparecipe", "ipasign", "devicecopy", "devicewin", "axmledit", "ioscert", "choices")
+                  "ziprecipe", "luakey", "servermanifest", "updatecheck", "iparecipe", "ipasign", "devicecopy", "devicewin", "axmledit", "ioscert", "choices", "pcbuild")
 # Seconds the self-test waits for its worker process.
 SELFTEST_TIMEOUT = 60
 
@@ -121,9 +123,12 @@ class App:
             ttk.Button(page, text="Back", command=lambda: self.show(back)).pack(pady=(24, 0))
 
     # Screen 1: which platform.
+    # The PC option is offered on Windows only, because the Monolith launcher it installs is a Windows program.
     def _home_page(self) -> None:
-        self._choice_page("home", "Cerulean Eternity installer", "What do you want to install?",
-                          [("Android", lambda: self.show("versions")), ("iOS (iPad / iPhone)", lambda: self.show("ios"))])
+        buttons = [("Android", lambda: self.show("versions")), ("iOS (iPad / iPhone)", lambda: self.show("ios"))]
+        if sys.platform == "win32":
+            buttons.append(("PC (Windows)", lambda: self.choose(choices.PC_TARGET)))
+        self._choice_page("home", "Cerulean Eternity installer", "What do you want to install?", buttons)
 
     # Screen 2 (Android only): which version.
     def _versions_page(self) -> None:
@@ -186,6 +191,7 @@ class App:
         mode = ttk.Frame(box)
         mode.grid(row=1, column=1, columnspan=2, sticky="w")
         self._var("mode", "full")
+        self.mode_rows = (mode,)    # The install type radio buttons, hidden for the PC option, which always writes everything.
         ttk.Radiobutton(mode, text="Full install (every file: the whole game folder, 7-10 GB)", variable=self.vars["mode"], value="full").pack(anchor="w")
         ttk.Radiobutton(mode, text="Update (only the changed files, about 1 GB; you still give all the originals)", variable=self.vars["mode"], value="update").pack(anchor="w")
         self._path_row(box, 2, "Output folder", self._var("out"), self.pick_out)
@@ -229,10 +235,11 @@ class App:
         self._toggle_cert()
 
     # Shows only the Advanced rows that apply.
-    # The signing key unless the target is the iOS build, the server certificate only while "I run my own server" is checked.
+    # The signing key only when an installable APK is made (not for the iOS build, and not for the PC option, whose APK is only read),
+    # the server certificate only while "I run my own server" is checked.
     # With no row to show the whole box is hidden.
     def _toggle_cert(self) -> None:
-        key = self.vars["target"].get() != "ios"
+        key = self.vars["target"].get() not in ("ios", choices.PC_TARGET)
         cert = self.vars["own_manifest"].get() == "1"
         for visible, row in ((key, self.key_box), (cert, self.cert_box)):
             if visible:
@@ -290,7 +297,10 @@ class App:
         self.vars["target"].set(target)
         self.form_title.configure(text=choices.TARGET_NAMES[target])
         self._show_slots(target)
-        if self.index is not None and self.index["target"] != target:
+        self.vars["mode"].set("full")
+        for row in self.mode_rows:
+            row.grid_remove() if target == choices.PC_TARGET else row.grid()
+        if self.index is not None and self.index["target"] != choices.PAYLOAD_TARGET[target]:
             self.index = None
             self.vars["payload"].set("")
         if not self.vars["payload"].get().strip():
@@ -343,16 +353,16 @@ class App:
             return
         target = self.index["target"]
         chosen = self.vars["target"].get()
-        if chosen and chosen != target:
+        if chosen and choices.PAYLOAD_TARGET[chosen] != target:
             self.index = None
             self.summary.configure(text="That is the installer data for %s, but you chose %s: pick payload_%s.bbp."
-                                   % (choices.TARGET_NAMES.get(target, target), choices.TARGET_NAMES[chosen], chosen))
+                                   % (choices.TARGET_NAMES.get(target, target), choices.TARGET_NAMES[chosen], choices.PAYLOAD_TARGET[chosen]))
             return
         if not chosen:
             self.choose(target)
             return
         apks = ", builds %d APK(s)" % len(self.index["apks"]) if self.index.get("apks") else ""
-        self.summary.configure(text="%s: %d files, default server %s%s" % (choices.TARGET_NAMES.get(target, target), len(self.index["rows"]), self.index.get("default_server"), apks))
+        self.summary.configure(text="%s: %d files, default server %s%s" % (choices.TARGET_NAMES[chosen], len(self.index["rows"]), self.index.get("default_server"), apks))
         self.server_note.configure(text="(empty = %s)" % self.index.get("default_server"))
 
     # Appends one line to the log box.
@@ -384,7 +394,7 @@ class App:
         if self.index is None:
             messagebox.showwarning("Installer", "Choose the installer data file for it first.")
             return
-        target = self.index["target"]
+        target = self.vars["target"].get()
         values = {k: v.get() for k, v in self.vars.items()}
         lacking = choices.missing_slots(target, values)
         if lacking:
@@ -394,7 +404,7 @@ class App:
         if not out:
             messagebox.showwarning("Installer", "Choose the output folder.")
             return
-        ok, need, free = choices.free_space_ok(self.index, values["mode"], out)
+        ok, need, free = choices.free_space_ok(self.index, values["mode"], out, pcbuild.needed_bytes(0) if target == choices.PC_TARGET else 0)
         if not ok and not messagebox.askyesno("Disk space", "The output needs about %.1f GB and the drive has %.1f GB free. Continue anyway?" % (need / GB, free / GB)):
             return
         self.start.configure(state="disabled")
@@ -411,9 +421,15 @@ class App:
         try:
             inputs, apks, metadata = choices.engine_inputs(target, values, work)
             own = values.get("own_manifest") == "1"
-            code = choices.run_install(values["payload"].strip().strip('"'), inputs, out, values["mode"], int(values.get("jobs") or 1), values.get("server", "").strip(),
-                                       manifest_dir, apks, metadata, values.get("keystore", "").strip() or None, (values.get("cert", "").strip() if own else "") or None,
-                                       lambda t: self.messages.put(("log", t)))
+            log = lambda t: self.messages.put(("log", t))  # noqa: E731
+            engine = lambda dest: choices.run_install(values["payload"].strip().strip('"'), inputs, dest, values["mode"], int(values.get("jobs") or 1),  # noqa: E731
+                                                      values.get("server", "").strip(), manifest_dir, apks, metadata, values.get("keystore", "").strip() or None,
+                                                      (values.get("cert", "").strip() if own else "") or None, log)
+            if target == choices.PC_TARGET:
+                stamp = datetime.datetime.now(datetime.timezone.utc).isoformat()
+                code = pcbuild.build_pc(out, engine, values.get("criware_dir", "").strip().strip('"'), log, stamp)
+            else:
+                code = engine(out)
         except Exception as e:
             self.messages.put(("log", "ERROR: %s: %s" % (type(e).__name__, e)))
         finally:
