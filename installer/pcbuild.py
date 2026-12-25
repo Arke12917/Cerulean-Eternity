@@ -87,6 +87,8 @@ VEIL_PATCH = "005_florence_veil_cutout.abpatch"
 VEIL_BUNDLE = "d8394b175c74374562b8b151e95b252f.ab"
 # The md5 of that bundle as the Global patching step writes it (the CN build's own file, copied). Any other file is refused, so the edit never lands on a different build.
 VEIL_BASE_MD5 = "e43ba80424f2a83c34fc3d0281d98028"
+# The md5 of that bundle when the payload already carries the veil fix (the d8394b17 row of the patch set from 2026-12-25 on): nothing is left to apply then.
+VEIL_FIXED_MD5 = "afdc8e78d4529083da3db2c35ea7de38"
 # The client the edit file is read for: the PC game is built from the Global game.
 VEIL_TARGET = "global"
 
@@ -309,13 +311,18 @@ def patch_folder() -> str:
 # Applies the veil edit file to the patched game's body bundle, in place.
 # The bundle is written again by UnityPy, as the install script's own repack does for every bundle.
 # It is written over the file and not swapped in: Windows refuses a swap while a virus scanner holds the file, and a failed run is started again from the patching step.
-# Raises PcBuildError when the bundle is missing or is not the original build, and the edit file's own error when it does not fit.
+# A bundle that already is the fixed build (the patch set carries the fix) is left as it is.
+# Raises PcBuildError when the bundle is missing or is neither the original nor the fixed build, and the edit file's own error when it does not fit.
 def apply_veil_fix(patched: str, progress: Progress) -> None:
     path = os.path.join(patched, VEIL_BUNDLE)
     if not os.path.isfile(path):
         raise PcBuildError("the patched game has no %s, which the veil fix needs" % VEIL_BUNDLE)
-    if md5_of(path) != VEIL_BASE_MD5:
-        raise PcBuildError("%s is not the build the veil fix is made for (md5 %s)" % (VEIL_BUNDLE, md5_of(path)))
+    have = md5_of(path)
+    if have == VEIL_FIXED_MD5:
+        progress("Black Florence's veil fix is already in the patched game")
+        return
+    if have != VEIL_BASE_MD5:
+        raise PcBuildError("%s is not the build the veil fix is made for (md5 %s)" % (VEIL_BUNDLE, have))
     with open(os.path.join(patch_folder(), VEIL_PATCH), encoding="utf-8") as fh:
         patch = bundleedit.parse(fh.read())
     edit = next((b for b in patch.bundles if b.bundle == VEIL_BUNDLE and VEIL_TARGET in b.targets), None)

@@ -255,6 +255,18 @@ class VeilTests(unittest.TestCase):
         with open(path, "rb") as fh:
             self.assertEqual(fh.read(), b"another build")
 
+    # A body bundle that already carries the fix is left untouched and the step says so.
+    def test_fixed_build_is_left_alone(self):
+        path = os.path.join(self.tmp.name, pcbuild.VEIL_BUNDLE)
+        with open(path, "wb") as fh:
+            fh.write(b"the fixed build")
+        lines = []
+        with mock.patch.object(pcbuild, "md5_of", return_value=pcbuild.VEIL_FIXED_MD5):
+            pcbuild.apply_veil_fix(self.tmp.name, lines.append)
+        with open(path, "rb") as fh:
+            self.assertEqual(fh.read(), b"the fixed build")
+        self.assertEqual(len(lines), 1)
+
     # The edit file the step reads is the one in the repository, and it holds an edit of the body bundle for Global.
     def test_edit_file_covers_the_bundle(self):
         with open(os.path.join(pcbuild.patch_folder(), pcbuild.VEIL_PATCH), encoding="utf-8") as fh:
