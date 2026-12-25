@@ -6,7 +6,8 @@ Description=Cerulean Eternity account backup
 Type=oneshot
 # The user that owns the install folder: it writes the flush request file there and the copies under /var/lib.
 User=beacon
-ExecStart=/opt/cerulean-eternity/deploy/linux/cerulean-eternity-backup.sh
+# Started through bash so it does not depend on the script's executable bit, which a git archive deploy drops (the backups stopped on 2026-12-11 for that reason).
+ExecStart=/bin/bash /opt/cerulean-eternity/deploy/linux/cerulean-eternity-backup.sh
 # The copies live here (created and owned by the service itself).
 StateDirectory=cerulean-eternity/backups
 Environment=DEST=/var/lib/cerulean-eternity/backups
