@@ -34,8 +34,8 @@ from patching import bundleedit, edits  # noqa: E402
 Progress = Callable[[str], None]
 
 # The GitHub repository whose latest release holds the Monolith launcher, its updates and the PC kit.
-# It is this project's own fork of the launcher: the launcher inside the kit checks this same release for updates.
-MONOLITH_REPO = "Arke12917/Monolith-WinHost"
+# It is the launcher's own repository: the launcher inside the kit checks this same release for updates.
+MONOLITH_REPO = "KoDPlayz/Monolith-WinHost"
 # Where the release's manifest is served: GitHub redirects "latest" to the newest release that is not a pre-release.
 MANIFEST_URL = "https://github.com/%s/releases/latest/download/manifest.json" % MONOLITH_REPO
 # The manifest entry that describes the PC kit (url, sha256, size), next to "game" and "launcher".
