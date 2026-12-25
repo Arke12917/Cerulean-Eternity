@@ -23,6 +23,7 @@ The bundle file `bundle-apply` writes is a UnityPy rewrite; the installer's bund
 | `002_resourceconfig_resmap.abpatch` | the keys our added content needs in the resource map | Global, CN, iOS | all 3 objects equal |
 | `003_text_tables.abpatch` | the text tables (`5d591fc0...ab`): the CN tables our content needs, with our translation, and our own tables (the training room, the boss challenge room) | Global and iOS (the same edits), CN (22 tables) | all 13,904 (Global, iOS) and 14,185 (CN) objects equal |
 | `004_timeline_profiles_cn.abpatch` | two model profiles of the ultimate timelines (the Balalaika outfit models) | CN | all 496 objects equal |
+| `005_florence_veil_cutout.abpatch` | Black Florence's veil material is an alpha-tested cut-out, so the lace is as visible in a fight as in the character viewer (`d8394b17...ab`, a material's fields) | Global, CN, iOS | all 505 objects equal to the shipped bundle, for each client |
 
 ## What is not here, and why
 

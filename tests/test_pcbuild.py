@@ -149,6 +149,9 @@ class BuildTests(unittest.TestCase):
         kit = make_kit(os.path.join(self.dir, "kit.zip"))
         self.url = make_manifest(os.path.join(self.dir, "manifest.json"), kit)
         self.log = []
+        veil = mock.patch.object(pcbuild, "apply_veil_fix")    # the patched game here has no body bundle; the veil step has its own tests
+        self.veil = veil.start()
+        self.addCleanup(veil.stop)
 
     # The engine stand-in: writes the patched APK the install step reads, and returns `code`.
     def engine(self, code=0):
@@ -181,6 +184,17 @@ class BuildTests(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(self.root, pcbuild.DOWNLOAD_DIR)))
         with open(os.path.join(self.root, pcbuild.VERSION_NAME), encoding="utf-8") as fh:
             self.assertEqual(json.load(fh)["game_version"], GAME_VERSION)
+        # The in-game updater is in the kit's scripts folder, where the launcher looks for it.
+        for name in pcbuild.UPDATER_FILES:
+            self.assertTrue(os.path.isfile(os.path.join(self.root, pcbuild.UPDATER_KIT_DIR, name)), name)
+
+    # An installer that lacks one of the updater's files stops before the engine starts, so a long run is not spent on a kit the launcher could not update.
+    def test_missing_updater_file_stops_before_the_engine(self):
+        engine = mock.Mock(return_value=0)
+        with mock.patch.object(pcbuild, "updater_folder", return_value=self.dir):
+            code = pcbuild.build_pc(self.root, engine, "", self.log.append, STAMP, self.url)
+        self.assertEqual(code, pcbuild.EXIT_NOTHING)
+        engine.assert_not_called()
 
     # A release without a kit stops before the long engine run starts, and writes nothing else.
     def test_missing_kit_stops_before_the_engine(self):
@@ -206,6 +220,46 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(code, pcbuild.EXIT_FAILED)
         self.assertTrue(os.path.isdir(os.path.join(self.root, pcbuild.PATCHED_DIR)))
         self.assertFalse(os.path.exists(os.path.join(self.root, pcbuild.VERSION_NAME)))
+
+
+    # A veil step that cannot go on stops the run before the install step, and keeps the patched files.
+    def test_veil_failure_stops_the_run(self):
+        self.veil.side_effect = pcbuild.PcBuildError("no body bundle")
+        script = mock.Mock(side_effect=self.script())
+        with mock.patch.object(pcbuild, "run_logged", script):
+            code = pcbuild.build_pc(self.root, self.engine(), "", self.log.append, STAMP, self.url)
+        self.assertEqual(code, pcbuild.EXIT_FAILED)
+        script.assert_not_called()
+        self.assertTrue(os.path.isdir(os.path.join(self.root, pcbuild.PATCHED_DIR)))
+
+
+# Tests the veil fix step on bundles that are missing or are not the build it is made for.
+class VeilTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+
+    # A patched game without the body bundle is refused with a message that names it.
+    def test_missing_bundle_is_refused(self):
+        with self.assertRaises(pcbuild.PcBuildError) as caught:
+            pcbuild.apply_veil_fix(self.tmp.name, lambda line: None)
+        self.assertIn(pcbuild.VEIL_BUNDLE, str(caught.exception))
+
+    # A body bundle of another build is refused, and the file is left as it was.
+    def test_other_build_is_refused(self):
+        path = os.path.join(self.tmp.name, pcbuild.VEIL_BUNDLE)
+        with open(path, "wb") as fh:
+            fh.write(b"another build")
+        with self.assertRaises(pcbuild.PcBuildError):
+            pcbuild.apply_veil_fix(self.tmp.name, lambda line: None)
+        with open(path, "rb") as fh:
+            self.assertEqual(fh.read(), b"another build")
+
+    # The edit file the step reads is the one in the repository, and it holds an edit of the body bundle for Global.
+    def test_edit_file_covers_the_bundle(self):
+        with open(os.path.join(pcbuild.patch_folder(), pcbuild.VEIL_PATCH), encoding="utf-8") as fh:
+            patch = pcbuild.bundleedit.parse(fh.read())
+        self.assertTrue(any(b.bundle == pcbuild.VEIL_BUNDLE and pcbuild.VEIL_TARGET in b.targets for b in patch.bundles))
 
 
 # Tests the PC option's rows and installer data choice in choices.py.

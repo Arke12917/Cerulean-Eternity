@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The in-game updater's class (Game.CeUpdate), written in the plain C# subset that the updater DLL can carry (see README.md). -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Optimize>true</Optimize>
+    <DebugType>none</DebugType>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AssemblyName>CeUpdate</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="harness/**" />
+  </ItemGroup>
+</Project>

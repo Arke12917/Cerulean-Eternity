@@ -14,6 +14,8 @@ import os
 import subprocess
 import sys
 
+from pcbuild import UPDATER_FILES
+
 # Folder this file is in: gui.py and the assets folder are found relative to it.
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Name of the executable, without the extension the OS adds.
@@ -24,15 +26,21 @@ DEFAULT_OUT = "D:/Beacon/installer_build"
 COLLECT_ALL = ("UnityPy", "tpk_ar", "tkinterdnd2", "pymobiledevice3")
 
 
+# The patching package (found through the repository folder) and the asset bundle edit files are carried too: the PC option applies the veil edit file at run time.
 # The PyInstaller command line that builds the window into `out`, with its scratch files in `out`/work.
 def command(out: str) -> List[str]:
     work = os.path.join(out, "work")
     cmd = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--onefile", "--windowed", "--name", NAME,
-           "--distpath", out, "--workpath", work, "--specpath", work, "--paths", HERE]
+           "--distpath", out, "--workpath", work, "--specpath", work, "--paths", HERE, "--paths", os.path.dirname(HERE)]
     for package in COLLECT_ALL:
         cmd += ["--collect-all", package]
     cmd += ["--hidden-import", "lief", "--icon", os.path.join(HERE, "assets", "ce_icon.ico"),
-            "--add-data", os.path.join(HERE, "assets") + os.pathsep + "assets", os.path.join(HERE, "gui.py")]
+            "--add-data", os.path.join(HERE, "assets") + os.pathsep + "assets",
+            "--add-data", os.path.join(os.path.dirname(HERE), "patches", "assetbundle") + os.pathsep + os.path.join("patches", "assetbundle")]
+    # The in-game updater's files for the PC kit are bundled as plain files (pcbuild.UPDATER_FILES), because the launcher runs them with the kit's own Python.
+    for name in UPDATER_FILES:
+        cmd += ["--add-data", os.path.join(HERE, name) + os.pathsep + "ce_update"]
+    cmd.append(os.path.join(HERE, "gui.py"))
     return cmd
 
 

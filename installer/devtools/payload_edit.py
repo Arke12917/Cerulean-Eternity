@@ -7,7 +7,7 @@
 # `dylib` replaces the picker library (libbbpick.dylib) inside the iOS `ipa` recipe.
 # `ipa` adds or replaces the `ipa` recipe of an iOS payload.
 # `manifest` gives a payload the default server's manifest as the template for a player's own server.
-# `row` rebuilds ONE delta row against the file the server serves now.
+# `row` rebuilds ONE delta row (or turns a copy row into one) against the file the server serves now.
 # `pack` replaces rows of a payload with the same rows of a payload built with `--only` (a Lua pack that was patched again).
 # `server` gives a payload the "server address" step: the Lua packs that carry the dev address, and the CN APK's server spec.
 # Each command prints what it needs when run with -h.
@@ -186,15 +186,18 @@ def cmd_manifest(args: argparse.Namespace) -> None:
 
 
 # Rebuilds one delta row against the file the server serves now.
+# A copy row (a file the player's own files already hold, such as an unchanged CN bundle) becomes a delta row when the server's file was edited:
+# the row's base is then the copied file itself, from the same pool.
 # It refuses when the base file is not the one the row was made from.
 def cmd_row(args: argparse.Namespace) -> None:
     edit = Edit(args.src, args.out)
     old = edit.index["rows"][args.name]
-    if old["k"] != "delta":
-        raise SystemExit("row %s is a %r row, this tool only rebuilds delta rows" % (args.name, old["k"]))
-    base = [build_payload.md5_of(args.base), os.path.getsize(args.base), old["bases"][0][2]]
-    if base[:2] != old["bases"][0][:2]:
-        raise SystemExit("the base file is not the one the row was made from: %s vs %s" % (base[:2], old["bases"][0][:2]))
+    if old["k"] not in ("delta", "copy"):
+        raise SystemExit("row %s is a %r row, this tool only rebuilds delta and copy rows" % (args.name, old["k"]))
+    was = [old["md5"], old["size"], old["pool"]] if old["k"] == "copy" else old["bases"][0]
+    base = [build_payload.md5_of(args.base), os.path.getsize(args.base), was[2]]
+    if base[:2] != was[:2]:
+        raise SystemExit("the base file is not the one the row was made from: %s vs %s" % (base[:2], was[:2]))
     data = build_payload.read_bytes(args.served)
     row: Dict[str, Any] = {"md5": hashlib.md5(data).hexdigest().upper(), "size": len(data), "k": "delta"}
     row.update(build_payload.row_delta(edit, args.base, base, args.served))

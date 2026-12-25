@@ -29,7 +29,8 @@ The default server is the one named inside the data file. If you run your own se
 | `chunkdelta.py`, `packfile.py`, `packpatch.py`, `plainbundle.py`, `rawconfig.py`, `composed.py` | the patch formats for game bundles and Lua packs |
 | `ziprecipe.py`, `apkbuild.py`, `apksign.py`, `axmledit.py`, `urlfix.py` | rebuild, merge, edit and sign the Android APK |
 | `iparecipe.py`, `ipasign.py`, `ioscert.py`, `devicecopy.py`, `devicewin.py` | the iOS app, the server certificate, and the USB copy to the iPad |
-| `pcbuild.py` | the PC option: downloads the Monolith PC kit, runs the patching and the kit's install script, writes the launcher's version record (desktop only) |
+| `pcbuild.py` | the PC option: downloads the Monolith PC kit, runs the patching, applies the Black Florence veil edit file (`patches/assetbundle/005_...`) to the patched body bundle, runs the kit's install script, writes the launcher's version record (desktop only) |
+| `updsign.py`, `updstep.py`, `updrelease.py`, `updapply.py`, `updcli.py`, `updpc.py`, `updrun.py` | the in-game updater's release side: signing, the step and index formats, the builder (`updcli.py build`), the reference apply code, and `updrun.py`, the runner the PC launcher starts (copied into the PC kit by `pcbuild.py`). The game's own C# updater is in `patches/dll/updater/`, whose README is the full description |
 | `addressfix.py`, `luakey.py`, `servermanifest.py`, `updatecheck.py` | the server address, the game's Lua key (read from your own files), the manifest for your own server, the check that the data file is current |
 | `android_app/` | the Android app (a Gradle project that runs this same engine through Chaquopy) |
 | `assets/` | the installer's icon and logo |
@@ -76,4 +77,4 @@ To sign the release build, make a keystore **outside this repository** (`keytool
 
 ## Tests
 
-`tests/test_payload_tools.py` checks the recipe, the payload check and the payload edits. `tests/test_installer.py` (run with the other tests, see the main README) checks the engine with made-up files: the patch format, the APK recipe and merge, the APK signature, the installer data file, the iOS certificate step, the USB copy against a stand-in device, and a small whole install. `tests/test_pcbuild.py` checks the PC option against a made-up release and kit: the manifest, the kit download and its checks, the launcher's saved state and the whole run with stand-in steps.
+`tests/test_updater.py` and `tests/test_updater_engine.py` check the in-game updater (the second runs the C# code against the Python reference and needs the .NET SDK). `tests/test_payload_tools.py` checks the recipe, the payload check and the payload edits. `tests/test_installer.py` (run with the other tests, see the main README) checks the engine with made-up files: the patch format, the APK recipe and merge, the APK signature, the installer data file, the iOS certificate step, the USB copy against a stand-in device, and a small whole install. `tests/test_pcbuild.py` checks the PC option against a made-up release and kit: the manifest, the kit download and its checks, the launcher's saved state and the whole run with stand-in steps.

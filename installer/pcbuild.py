@@ -14,9 +14,21 @@ import os
 import shutil
 import ssl
 import subprocess
+import sys
 import urllib.error
 import urllib.request
 import zipfile
+
+import UnityPy
+
+# The repository folder, which holds the `patching` package. The installer is started from its own folder, which does not have it on the import path.
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from packfile import UNITYCN_KEY  # noqa: E402
+from patching import bundleedit, edits  # noqa: E402
 
 # A function that writes one line to the progress log (the same type the engine uses).
 Progress = Callable[[str], None]
@@ -67,6 +79,23 @@ GAME_BYTES = 10 * 1024 ** 3
 # Bytes for the downloaded kit and its extracted programs (about 0.3 GB zip and 0.5 GB extracted), rounded up.
 KIT_BYTES = 1024 ** 3
 
+# Black Florence's veil fix, applied to the PC game only. Its edit file is patches/assetbundle/005_florence_veil_cutout.abpatch, which says what it does and why.
+# The phone installers do not carry it yet: a changed row in the payload needs the server's manifest row to change with it, and that makes every existing install update.
+# When the d8394b17 rows of the payloads carry this edit (with the next patch set that has to be mandatory), this step and these four constants go.
+VEIL_PATCH = "005_florence_veil_cutout.abpatch"
+# The bundle the edit file changes: Black Florence's body, with her materials.
+VEIL_BUNDLE = "d8394b175c74374562b8b151e95b252f.ab"
+# The md5 of that bundle as the Global patching step writes it (the CN build's own file, copied). Any other file is refused, so the edit never lands on a different build.
+VEIL_BASE_MD5 = "e43ba80424f2a83c34fc3d0281d98028"
+# The client the edit file is read for: the PC game is built from the Global game.
+VEIL_TARGET = "global"
+
+
+# The in-game updater's program and the modules it imports (all next to each other in the installer folder). The launcher runs it with the kit's Python to keep the game's files current.
+UPDATER_FILES = ("updrun.py", "updapply.py", "updrelease.py", "updstep.py", "updsign.py", "chunkdelta.py")
+# The folder inside the installer program (or beside this file) that holds those files, and the folder of the kit they are copied to (the launcher looks there).
+UPDATER_SOURCE_DIR = "ce_update"
+UPDATER_KIT_DIR = os.path.join("scripts", "ce_update")
 
 # Raised when a step cannot go on; the text says what to do and goes to the progress log.
 class PcBuildError(Exception):
@@ -128,6 +157,15 @@ def read_manifest(url: str) -> Dict[str, Any]:
 # The SHA-256 of the file at `path`, as lowercase hex, read in chunks so a large file is not held in memory.
 def sha256_of(path: str) -> str:
     digest = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for block in iter(lambda: fh.read(CHUNK), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+# The MD5 of the file at `path`, as lowercase hex: the game's own file list names its bundles by this sum.
+def md5_of(path: str) -> str:
+    digest = hashlib.md5()
     with open(path, "rb") as fh:
         for block in iter(lambda: fh.read(CHUNK), b""):
             digest.update(block)
@@ -246,6 +284,52 @@ def install_game(root: str, patched: str, criware: str, progress: Progress) -> i
     return EXIT_OK
 
 
+# The folder that holds the updater files: the installer program's copy when frozen, else the installer folder itself.
+def updater_folder() -> str:
+    frozen = getattr(sys, "_MEIPASS", "")
+    return os.path.join(frozen, UPDATER_SOURCE_DIR) if frozen else os.path.dirname(os.path.abspath(__file__))
+
+
+# Copies the in-game updater's files into the kit under `root`, so the launcher finds them. Raises PcBuildError when one is missing from this installer.
+def install_updater(root: str, progress: Progress) -> None:
+    source, target = updater_folder(), os.path.join(root, UPDATER_KIT_DIR)
+    os.makedirs(target, exist_ok=True)
+    for name in UPDATER_FILES:
+        if not os.path.isfile(os.path.join(source, name)):
+            raise PcBuildError("this installer does not carry the updater file %s" % name)
+        shutil.copy2(os.path.join(source, name), os.path.join(target, name))
+    progress("The in-game updater is installed in the launcher's scripts folder")
+
+
+# The folder that holds the edit files: the repository's, or the copy the installer program carries.
+def patch_folder() -> str:
+    return os.path.join(getattr(sys, "_MEIPASS", ROOT), "patches", "assetbundle")
+
+
+# Applies the veil edit file to the patched game's body bundle, in place.
+# The bundle is written again by UnityPy, as the install script's own repack does for every bundle.
+# It is written over the file and not swapped in: Windows refuses a swap while a virus scanner holds the file, and a failed run is started again from the patching step.
+# Raises PcBuildError when the bundle is missing or is not the original build, and the edit file's own error when it does not fit.
+def apply_veil_fix(patched: str, progress: Progress) -> None:
+    path = os.path.join(patched, VEIL_BUNDLE)
+    if not os.path.isfile(path):
+        raise PcBuildError("the patched game has no %s, which the veil fix needs" % VEIL_BUNDLE)
+    if md5_of(path) != VEIL_BASE_MD5:
+        raise PcBuildError("%s is not the build the veil fix is made for (md5 %s)" % (VEIL_BUNDLE, md5_of(path)))
+    with open(os.path.join(patch_folder(), VEIL_PATCH), encoding="utf-8") as fh:
+        patch = bundleedit.parse(fh.read())
+    edit = next((b for b in patch.bundles if b.bundle == VEIL_BUNDLE and VEIL_TARGET in b.targets), None)
+    if edit is None:
+        raise PcBuildError("%s has no edit for %s on %s" % (VEIL_PATCH, VEIL_BUNDLE, VEIL_TARGET))
+    UnityPy.set_assetbundle_decrypt_key(UNITYCN_KEY)
+    env = UnityPy.load(path)
+    bundleedit.apply_bundle(env, edit)
+    data = env.file.save(packer="lz4")
+    with open(path, "wb") as fh:
+        fh.write(data)
+    progress("Black Florence's veil is made an alpha-tested cut-out (%s)" % VEIL_PATCH)
+
+
 # The whole PC run into the output folder `root`; returns EXIT_OK, EXIT_FAILED or EXIT_NOTHING.
 # `run_engine(patched)` patches the Global game into the folder it is given and returns the engine's exit code.
 # `criware` is the folder with cri_ware_unity.dll and cri_mana_vpx.dll, or "" for none, and `stamp` the time written into the version record.
@@ -257,10 +341,20 @@ def build_pc(root: str, run_engine: Callable[[str], int], criware: str, progress
     except (PcBuildError, OSError, zipfile.BadZipFile) as e:
         progress("ERROR: %s" % e)
         return EXIT_NOTHING
+    try:
+        install_updater(root, progress)
+    except (PcBuildError, OSError) as e:
+        progress("ERROR: %s" % e)
+        return EXIT_NOTHING
     patched = os.path.join(root, PATCHED_DIR)
     progress("Patching the Global game (the same step as the Global Android option)")
     if run_engine(patched) != EXIT_OK:
         progress("ERROR: patching the game did not finish cleanly, so the PC install step was not started.")
+        return EXIT_FAILED
+    try:
+        apply_veil_fix(patched, progress)
+    except (PcBuildError, edits.EditError, OSError) as e:
+        progress("ERROR: %s" % e)
         return EXIT_FAILED
     if install_game(root, patched, criware, progress) != EXIT_OK:
         return EXIT_FAILED

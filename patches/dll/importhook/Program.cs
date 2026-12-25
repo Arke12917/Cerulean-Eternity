@@ -22,6 +22,7 @@ using dnlib.DotNet.Emit;
 //   old manual route keeps working. On Android persistentDataPath is the app's own external files dir: no permission needed for the two small files, only for reading the picked folder.
 // mode "gate" <in.dll> <out.dll> <ImportGate.dll>: the import-folder rules of D15 (see GateMerge.cs); run after `import` and `addressgate`.
 // mode "regate" <in.dll> <out.dll> <ImportGate.dll>: replaces the method bodies of the Game.ImportGate class in a DLL that `gate` already patched (the helper's members must be the same).
+// mode "ceupdate" <in.dll> <out.dll> <CeUpdate.dll>: the in-game updater (patches/dll/updater) is copied in and run at the head of CheckUpdateMd5 (see GateMerge.cs); run after `gate`.
 // mode "ildump" <in.dll> <TypeFullName>: instruction dump of every method of a type, for the patch record's before/after diff.
 string mode = args[0], src = args[1];
 var mod = ModuleDefMD.Load(src);
@@ -91,6 +92,11 @@ switch (mode)
     case "gate":
     {
         GateMerge.Run(mod, args[3], args[2]);
+        break;
+    }
+    case "ceupdate":
+    {
+        GateMerge.RunUpdater(mod, args[3], args[2]);
         break;
     }
     case "regate":

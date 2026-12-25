@@ -11,6 +11,8 @@ using dnlib.DotNet.Emit;
 //      (file:// copy, md5 check, progress) imports it whatever the local record says.
 //   3. CheckUpdate DoUpdatePatch's per-file callback: after the verified copy is in update/, the import folder's copy is deleted (ImportGate.Done).
 //   4. CheckUpdate.PromtError: the error text names the import folder (ImportGate.Hint).
+// `importhook ceupdate <in.dll> <out.dll> <CeUpdate.dll>` copies the in-game updater (patches/dll/updater, compiled to CeUpdate.dll) the same way, as the class Game.CeUpdate, and calls its
+// Step() at the head of CheckUpdate.CheckUpdateMd5: `if (!Step()) return false;`. Step() is called again on every pass until the update is decided, and returns true once the game may go on.
 // The copy carries only plain IL over: every reference to the helper's three stub classes is mapped onto the real DLL member of the same name, every .NET base library reference onto
 // this DLL's own mscorlib reference.
 static class GateMerge
@@ -19,7 +21,21 @@ static class GateMerge
     static readonly HashSet<string> CoreLibNames = new HashSet<string> { "netstandard", "mscorlib", "System.Runtime", "System.Private.CoreLib" };
 
     // The stub types of the helper, by full name; references to them go to the DLL's own type of that name.
-    static readonly HashSet<string> StubTypes = new HashSet<string> { "Game.GameConfigs", "GameToLua.LoadDll", "GameToLua.MD5Helper" };
+    // The first three are the ones the import gate uses; the updater adds the dialog and quit calls of CheckUpdate.
+    static readonly HashSet<string> StubTypes = new HashSet<string> { "Game.GameConfigs", "GameToLua.LoadDll", "GameToLua.MD5Helper", "GameToLua.CheckUpdate" };
+
+    // Helper types that stand for a type the DLL already references (the updater's UnityAction): references go to the DLL's own TypeRef of that name.
+    static readonly HashSet<string> RefStubs = new HashSet<string> { "UnityEngine.Events.UnityAction" };
+
+    // Base library types that live in System.dll and not in mscorlib: references to them need the target's own "System" assembly reference.
+    // Only DeflateStream (the updater's zlib reader); the import gate has none.
+    static readonly HashSet<string> SystemDllTypes = new HashSet<string> { "System.IO.Compression.DeflateStream" };
+
+    // The full name of the helper class being copied: "Game.ImportGate" for `gate`, "Game.CeUpdate" for `ceupdate`. It is both the helper's name and the copy's name.
+    static string copiedName = "Game.ImportGate";
+
+    // The type references the target already has, so a reference the helper needs is not made twice. Filled by the updater run only: the import gate's output is kept as it was.
+    static List<TypeRef> targetRefs = new List<TypeRef>();
 
     static ModuleDef target = null!;
     static TypeDef newType = null!;
@@ -29,9 +45,13 @@ static class GateMerge
     // The type reference to a base library type in the target's own corlib.
     static ITypeDefOrRef MapTypeRef(TypeRef tr)
     {
+        var known = targetRefs.FirstOrDefault(r => r.FullName == tr.FullName);
+        if (known != null) return known;
         var scope = tr.DefinitionAssembly;
         if (tr.ResolutionScope is TypeRef outer) return new TypeRefUser(target, tr.Namespace, tr.Name, (IResolutionScope)MapTypeRef(outer));
         if (scope == null || !CoreLibNames.Contains(scope.Name.String)) throw new Exception("helper refers to a type outside the base library: " + tr.FullName + " in " + scope?.Name);
+        if (SystemDllTypes.Contains(tr.FullName))
+            return new TypeRefUser(target, tr.Namespace, tr.Name, target.GetAssemblyRefs().First(a => a.Name == "System"));
         // the target's mscorlib reference is where System.Object lives
         var corlib = target.CorLibTypes.AssemblyRef;
         return new TypeRefUser(target, tr.Namespace, tr.Name, corlib);
@@ -42,11 +62,13 @@ static class GateMerge
     {
         if (t is TypeDef td)
         {
-            if (td.FullName == "Game.ImportGate") return newType;
+            if (td.FullName == copiedName) return newType;
+            if (RefStubs.Contains(td.FullName)) return targetRefs.First(r => r.FullName == td.FullName);
             if (StubTypes.Contains(td.FullName)) return target.Types.Single(x => x.FullName == td.FullName);
             throw new Exception("unexpected helper type " + td.FullName);
         }
         if (t is TypeRef tr) return MapTypeRef(tr);
+        if (t is TypeSpec ts) return new TypeSpecUser(MapSig(ts.TypeSig));
         throw new Exception("unsupported type operand " + t.GetType().Name + " " + t.FullName);
     }
 
@@ -76,6 +98,7 @@ static class GateMerge
             case ElementType.Char: return c.Char;
             case ElementType.I4: return c.Int32;
             case ElementType.I8: return c.Int64;
+            case ElementType.I: return c.IntPtr;
             case ElementType.U1: return c.Byte;
             case ElementType.String: return c.String;
             case ElementType.Object: return c.Object;
@@ -109,7 +132,9 @@ static class GateMerge
         if (m is MethodDef md)
         {
             if (methodMap.TryGetValue(md, out var own)) return own;
-            var tt = (TypeDef)MapType(md.DeclaringType);
+            var mt = MapType(md.DeclaringType);
+            if (mt is TypeRef) return new MemberRefUser(target, md.Name, MapMethodSig(md.MethodSig), mt);
+            var tt = (TypeDef)mt;
             return tt.Methods.Single(x => x.Name == md.Name && x.MethodSig.Params.Count == md.MethodSig.Params.Count);
         }
         if (m is MemberRef mr)
@@ -161,9 +186,9 @@ static class GateMerge
     // Copies the helper class into the target and returns it.
     static TypeDef CopyType(ModuleDefMD helper)
     {
-        var src = helper.Types.Single(t => t.FullName == "Game.ImportGate");
-        if (target.Types.Any(t => t.FullName == "Game.ImportGate")) throw new Exception("already patched");
-        newType = new TypeDefUser("Game", "ImportGate", target.CorLibTypes.Object.TypeDefOrRef)
+        var src = helper.Types.Single(t => t.FullName == copiedName);
+        if (target.Types.Any(t => t.FullName == copiedName)) throw new Exception("already patched");
+        newType = new TypeDefUser("Game", copiedName.Substring("Game.".Length), target.CorLibTypes.Object.TypeDefOrRef)
         { Attributes = TypeAttributes.Public | TypeAttributes.Abstract | TypeAttributes.Sealed | TypeAttributes.BeforeFieldInit };
         target.Types.Add(newType);
         foreach (var f in src.Fields)
@@ -316,5 +341,24 @@ static class GateMerge
         foreach (var m in new[] { cb, pe }) { m.Body.OptimizeBranches(); m.Body.UpdateInstructionOffsets(); }
         mod.Write(dst);
         Console.WriteLine("gate: Game.ImportGate copied (" + type.Methods.Count + " methods), CheckIsStaging + DoCheckPatchUpdate + per-file callback + PromtError patched; wrote " + dst);
+    }
+
+    // Copies the in-game updater class into the target and gates the head of CheckUpdate.CheckUpdateMd5 on its Step(): `if (!Step()) return false;`.
+    // The game's own check runs only after the updater has decided, and the same method is called again on the next pass until Step() lets it through.
+    // CheckUpdate2 (a second class of the CN build with its own CheckUpdateMd5) is left alone: the game calls GameToLua.CheckUpdate.
+    public static void RunUpdater(ModuleDefMD mod, string helperPath, string dst)
+    {
+        target = mod;
+        copiedName = "Game.CeUpdate";
+        targetRefs = mod.GetTypeRefs().ToList();
+        var type = CopyType(ModuleDefMD.Load(helperPath));
+        var step = type.Methods.Single(m => m.Name == "Step");
+        var check = FindMethod(mod, "GameToLua.CheckUpdate", "CheckUpdateMd5");
+        var first = check.Body.Instructions[0];
+        InsertBefore(check.Body, first, Instruction.Create(OpCodes.Call, step), Instruction.Create(OpCodes.Brtrue, first), Instruction.Create(OpCodes.Ldc_I4_0), Instruction.Create(OpCodes.Ret));
+        check.Body.OptimizeBranches();
+        check.Body.UpdateInstructionOffsets();
+        mod.Write(dst);
+        Console.WriteLine("ceupdate: Game.CeUpdate copied (" + type.Methods.Count + " methods); Step() gates CheckUpdateMd5; wrote " + dst);
     }
 }

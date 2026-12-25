@@ -1,0 +1,62 @@
+# Patch record #146: the friend list in the chat window can be scrolled up: uimodule/chat/uichat.lua
+# What: the Friend tab of the hub chat window lists the friends. Before, it jumped back to the last row about every 10 seconds, so a list longer than the window could not be read from the top.
+# Now the list opens at the top (online friends first), stays where the player scrolled it, and is only rebuilt when a row changed (someone came online or offline), and then the scroll position is put back.
+# Why / root cause: _refresh_chat_panel treated the friend list as a first show on every refresh, and a first show rebuilds the list and scrolls it to the bottom.
+# The Friend tab asks the server for the friend list every 10 seconds while it is open (the request has no time check), and every answer publishes MSG_ON_CHANGE_FRIEND_LIST, which refreshes the panel.
+# A short list does not scroll, so it was not noticed until the friend list grew. Conversations and the World tab keep the game's own branch.
+# The change is a branch for the friend list (_show_friend_list) and a signature of the rows (_friend_list_signature); there is no text in it, so the same blocks apply to all three clients.
+patch: 122
+title: the friend list in the chat window can be scrolled up
+chunk: uimodule/chat/uichat.lua
+@@ ui:_refresh_chat_panel
+     self.v_msg_list = ChatMgr:get_sys_list()
+   elseif is_guild_channel then
+     self.v_msg_list = self:_friend_msg_list()
+-    if not self.v_friend_uuid then
+-      is_first_show = true
+-    end
+   end
+   self:_check_msg_list()
+   local in_bottom = self.v_chat_list:get_visual_end_idx() == self.v_msg_num
+   self.v_msg_num = #self.v_msg_list
+   self.v_no_sys_msg_desc:SetActive(0 == self.v_msg_num)
+   local send_by_mine = self:_get_is_send_by_mine(is_sys_channel)
+-  if is_first_show or send_by_mine then
++  if is_guild_channel and not self.v_friend_uuid then
++    self:_show_friend_list(is_first_show)
++  elseif is_first_show or send_by_mine then
+     self.v_unread_msgs:SetActive(false)
+     self.v_chat_list:refresh_data(self.v_msg_list)
+     self:_read_all_msg()
+@@ ui:_refresh_chat_panel
+     self:_set_unread_msg(in_bottom)
+   end
+   RedPointMgr:enable_redpoint(ChatConfig.Channnel_red_point[self.v_cur_channel], false)
++end
++
++function ui:_friend_list_signature(rows)
++  local parts = {}
++  for i, row in ipairs(rows) do
++    local s = row.speaker
++    parts[i] = tostring(s.uuid) .. "|" .. tostring(s.name) .. "|" .. tostring(s.lv) .. "|" .. tostring(s.icon) .. "|" .. tostring(s.title) .. "|" .. tostring(row.msg.msg)
++  end
++  return table.concat(parts, "\n")
++end
++
++function ui:_show_friend_list(first)
++  local sig = self:_friend_list_signature(self.v_msg_list)
++  if not first and sig == self.v_friend_list_sig then
++    return
++  end
++  self.v_friend_list_sig = sig
++  local scroll = self:get_scrollrect(nil, self.v_uiobjects.ChatScrollView)
++  local pos = scroll.verticalNormalizedPosition
++  self.v_unread_msgs:SetActive(false)
++  self.v_chat_list:refresh_data(self.v_msg_list)
++  self.v_read_num = #self.v_msg_list
++  if not first then
++    scroll.verticalNormalizedPosition = pos
++  end
+ end
+ 
+ function ui:_get_is_send_by_mine(is_sys_channel)

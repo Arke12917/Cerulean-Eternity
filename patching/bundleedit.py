@@ -140,6 +140,17 @@ def _locate(root: Any, path: str) -> Tuple[Any, Any]:
     return node, steps[-1]
 
 
+# `node` with the item at `steps` set to `value`, and the new node returned.
+# UnityPy reads a pair such as a material's (property name, number) as a tuple, which cannot be assigned into.
+# So a tuple on the way is rebuilt with the new item, and the node above it is set to the rebuilt one.
+def _assign(node: Any, steps: List[Any], value: Any) -> Any:
+    item = value if len(steps) == 1 else _assign(node[steps[0]], steps[1:], value)
+    if isinstance(node, tuple):
+        return tuple(item if index == steps[0] else old for index, old in enumerate(node))
+    node[steps[0]] = item
+    return node
+
+
 # The tree with the field edits applied, in order.
 def apply_ops(tree: Any, ops: List[FieldOp]) -> Any:
     for op in ops:
@@ -151,7 +162,7 @@ def apply_ops(tree: Any, ops: List[FieldOp]) -> Any:
                     raise edits.EditError(f"{op.path}: the list has {len(container)} items")
             elif last not in container:
                 raise edits.EditError(f"{op.path}: there is no such field")
-            container[last] = value
+            tree = _assign(tree, split_path(op.path), value)
         elif op.mark == "+":
             if isinstance(last, int):
                 if last > len(container):

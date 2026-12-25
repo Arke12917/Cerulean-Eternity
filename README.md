@@ -23,7 +23,7 @@ Named after the anomalous cerulean water in the final chapter of Black Beacon's 
 
 - `installer/` is the installer players use: a desktop program and an Android app that turn your own copy of the game into one that plays on this server. See `installer/README.md`.
 
-- `patches/` holds the client patches as readable edit files: `patches/lua/README.md` (the game's Lua code) `patches/luabehavior/README.md` (its behaviour scripts), `patches/luaconfig/README.md` (its data tables), `patches/dll/README.md` (its C# code), `patches/assetbundle/README.md` (its asset bundles), `patches/native/README.md` (the native libraries of the Android app and of the iOS app) `patches/smali/README.md` (the Android app's Java code), `patches/apk/README.md` (how the Android app is put together) and `patches/ios/README.md` (the hybrid iOS build).
+- `patches/` holds the client patches as readable edit files: `patches/lua/README.md` (the game's Lua code) `patches/luabehavior/README.md` (its behaviour scripts), `patches/luaconfig/README.md` (its data tables), `patches/dll/README.md` (its C# code; `patches/dll/updater/README.md` is the in-game updater that brings the game's files up to date from a signed release list), `patches/assetbundle/README.md` (its asset bundles), `patches/native/README.md` (the native libraries of the Android app and of the iOS app) `patches/smali/README.md` (the Android app's Java code), `patches/apk/README.md` (how the Android app is put together) and `patches/ios/README.md` (the hybrid iOS build).
 
 - `patching/` holds the tools to change the game's own files (its Lua code, asset bundles, native libraries and Java code) and to write each change down as a small readable file, applied to your own copy of the game. See `patching/README.md`.
 

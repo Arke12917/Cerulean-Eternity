@@ -1,5 +1,6 @@
 # Tests of the edit files for AssetBundles (patching/bundleedit.py), on plain dictionaries and lists, with no bundle opened.
 
+import os
 import unittest
 
 import support  # noqa: F401  (puts the repository folders on the import path)
@@ -50,6 +51,13 @@ class OpsTest(unittest.TestCase):
     def test_bytes(self):
         self.assertEqual(bundleedit.from_json(bundleedit.to_json({"x": [b"\x01\xff"]})), {"x": [b"\x01\xff"]})
 
+    # UnityPy reads a (name, number) pair as a tuple: a value inside it is set by rebuilding the tuple, and the other items stay as they are.
+    def test_tuple_pair(self):
+        tree = {"m_Floats": [("_Cutoff", 0.5), ("_Mode", 3.0)], "m_Name": "m"}
+        done = bundleedit.apply_ops(tree, [bundleedit.FieldOp("=", "m_Floats[1][1]", 1.0)])
+        self.assertEqual(done, {"m_Floats": [("_Cutoff", 0.5), ("_Mode", 1.0)], "m_Name": "m"})
+        self.assertIsInstance(done["m_Floats"][1], tuple)
+
 
 class FileTest(unittest.TestCase):
     # A file is written and read back the same, with a field edit and a text hunk.
@@ -65,6 +73,36 @@ class FileTest(unittest.TestCase):
     def test_malformed(self):
         with self.assertRaises(edits.EditError):
             bundleedit.parse("title: x\nbundle: a.ab\n")
+
+
+class ShippedPatchTest(unittest.TestCase):
+    # Every edit file in patches/assetbundle can be read, and its number is the one in its name.
+    def test_files_parse(self):
+        folder = os.path.join(support.ROOT, "patches", "assetbundle")
+        names = sorted(name for name in os.listdir(folder) if name.endswith(bundleedit.EXTENSION))
+        self.assertTrue(names)
+        for name in names:
+            with open(os.path.join(folder, name), encoding="utf-8") as handle:
+                patch = bundleedit.parse(handle.read())
+            self.assertEqual(patch.number, int(name.split("_")[0]), name)
+
+    # The veil patch, on a material shaped like Black Florence's (an alpha-blended one with a property list of pairs), gives the cut-out set-up.
+    def test_veil_cutout(self):
+        folder = os.path.join(support.ROOT, "patches", "assetbundle")
+        with open(os.path.join(folder, "005_florence_veil_cutout.abpatch"), encoding="utf-8") as handle:
+            patch = bundleedit.parse(handle.read())
+        self.assertEqual(patch.bundles[0].targets, ("global", "cn", "ios"))
+        floats = [("_Prop%d" % index, 0.0) for index in range(117)]
+        floats[19], floats[70], floats[91] = ("_DstBlend", 10.0), ("_Mode", 3.0), ("_SrcBlend", 5.0)
+        material = {"m_Name": "H1001029body6", "m_ValidKeywords": ["_ALPHABLEND_ON", "_ALPHACLIP", "_BUMPMAP", "_SHADOW_RECEIVE"],
+                    "m_CustomRenderQueue": 3000, "stringTagMap": [("QUEUE", "Geometry"), ("RenderType", "Transparent")],
+                    "m_SavedProperties": {"m_Floats": floats}}
+        done = bundleedit.apply_ops(material, patch.bundles[0].objects[0].ops)
+        self.assertEqual(done["m_ValidKeywords"], ["_ALPHACLIP", "_BUMPMAP", "_SHADOW_RECEIVE"])
+        self.assertEqual(done["m_CustomRenderQueue"], 2450)
+        self.assertEqual(done["stringTagMap"][1], ("RenderType", "TransparentCutout"))
+        got = dict(done["m_SavedProperties"]["m_Floats"])
+        self.assertEqual((got["_Mode"], got["_SrcBlend"], got["_DstBlend"]), (1.0, 1.0, 0.0))
 
 
 class TextEditTest(unittest.TestCase):
