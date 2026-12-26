@@ -1,0 +1,227 @@
+# Patch record #147: the character viewer (Show mode of the fashion screen) turns the model in 3D, zooms by pinching and pans in every direction: uimodule/ui_fashionable_dress/ui_fashionable_dress.lua
+# What: in the viewer, one finger drags the model up, down, left and right. Two fingers turn it freely in 3D about the middle of the body (the camera does not move, the model does). A pinch zooms smoothly from beyond the Distant view in to the model itself, the near plane then cuts into the model.
+# The slider is gone (it only panned) and the Distant/Close view button now puts the model back to its preset view. On PC the left mouse button pans, the right button turns and the wheel zooms.
+# Why / root cause: the game gave the viewer two fixed zoom states and a slider that only moved the model up and down, and the screen's own touch handling turned the model about its vertical axis on any swipe.
+# The screen switches that handling on after every model load (set_touch_area), so the change switches it off each frame while the viewer is shown (stop_touch_rotate) and clears its turn when the model is replaced (reset_touch_rotate).
+# Where: the settings are in FREE_VIEW, the gestures in _free_view_touch and _free_view_mouse (called by _free_view_update from ui_on_update), the movement in _free_view_pan, _free_view_rotate and _free_view_zoom. The weapon panel has its own model view and is not touched.
+# The change has no text and no position of its own, so the same blocks apply to all three clients.
+patch: 123
+title: the character viewer: pan, 3D rotation and pinch zoom
+chunk: uimodule/ui_fashionable_dress/ui_fashionable_dress.lua
+targets: global cn ios
+@@
+   FAR = 2,
+   NEAR = 3
+ }
++-- Settings of the free view (the Show mode of the character panel).
++local FREE_VIEW = {
++  -- Height above the model's feet of the point it turns about: about the middle of the body (the Distant view's camera looks at 0.85).
++  PIVOT_Y = 0.85,
++  -- Degrees the model turns per pixel of a two-finger or right-button drag: 0.3 gives about 650 degrees across the 2176 pixel wide screen.
++  ROTATE_SPEED = 0.3,
++  -- Nearest distance of the camera from the pivot: equal to the near clip plane below, so the plane sits in the middle of the body and cuts into the model.
++  MIN_DISTANCE = 0.3,
++  -- Farthest distance: 1.5 times the Distant view's 16.
++  MAX_DISTANCE = 24,
++  -- Near clip plane while free: the Close view's own value (the Distant view's 7 would cut the model away when zooming in).
++  NEAR_CLIP = 0.3,
++  -- Share of the distance one mouse wheel step changes (the wheel reports 0.1 a step): 2 makes a step 20 percent.
++  WHEEL_ZOOM = 2,
++  -- Objects a gesture must not start on: the Distant/Close view button with its slider, and the Back button.
++  BLOCKED = {"CharPosContent", "BtnShow"}
++}
+ local PANEL_TYPE = {CHARACTER = 1, WEAPON = 2}
+ local ITEM_INTERVAL_X = 287
+ local CONTENT_START_X = 287
+@@ ui:ui_on_update
+ 
+ function ui:ui_on_update()
+   if self.v_current_model_view then
+-    if self.v_camera_state == CAMERA_STATE.NEAR then
++    if self:_free_view_active() then
++      self:_free_view_update()
++    elseif self.v_camera_state == CAMERA_STATE.NEAR then
+       self:_check_Scroll()
+     end
+     self.v_current_model_view:update()
+@@ ui:register_drag
+ function ui:register_drag()
+   local drag_obj = self.v_uiobjects.ShowChar
+   Util.set_drag(drag_obj, self.v_ui_root, function(x, _)
+-    if not self.v_current_model_view then
++    if not self.v_current_model_view or self:_free_view_active() then
+       return
+     end
+     self.v_current_model_view:change_content_angle_y(x)
+@@ ui:update_scene_model
+ end
+ 
+ function ui:update_scene_model(is_fast)
++  self:_free_view_reset()
+   self:update_content_roo_pos()
+   local init_y = self.v_content_root_position and self.v_content_root_position.pos_y or 0
+   self.v_current_model_view:update_scene_model_type(self.v_ui_name, self.v_camera_state, is_fast, self.v_current_select_fashion_id)
+@@ ui:refresh_scale_btn
+   local ucom = self.v_uicompents
+   local uobj = self.v_uiobjects
+   local slider = ucom.CharPos_sld
+-  slider.gameObject:SetActive(self.v_camera_state == CAMERA_STATE.NEAR)
++  slider.gameObject:SetActive(false)
+   uobj.IconNear:SetActive(self.v_camera_state == CAMERA_STATE.FAR)
+   uobj.IconFar:SetActive(self.v_camera_state == CAMERA_STATE.NEAR)
+@@ ui:_check_Scroll
+       self:_on_scrollWheel(diff * TOUCH_SCALE_SPEED_M)
+     end
+   end
++end
++
++-- Whether the free view is on: the character panel in its Show mode (the weapon preview has its own view).
++function ui:_free_view_active()
++  return self.v_current_model_view ~= nil and self.v_weapon_model_rt == nil and self.v_uiobjects.CharPosContent.activeSelf
++end
++
++-- Whether the screen point (x, y) is on a button a gesture must not start on.
++function ui:_free_view_blocked(x, y)
++  local pos = UnityVector2(x, y)
++  for _, name in ipairs(FREE_VIEW.BLOCKED) do
++    local area = Util.get_screen_area(Util.get_rect_transform(nil, self.v_uiobjects[name]))
++    if Util.is_in_area(pos, area) then
++      return true
++    end
++  end
++  return false
++end
++
++-- Puts the model upright and forgets the gesture state; the camera and the position come back through the preset.
++-- The model view's own touch turning (one finger turns, two fingers pinch) is given back here; the free view stops it again every frame.
++function ui:_free_view_reset()
++  self.v_free_view = {ok = {}, last = {count = 0}, mouse_ok = true}
++  if self.v_current_model_view then
++    self.v_current_model_view.v_content_root_transform:SetEuler(0, 0, 0)
++    self.v_current_model_view:reset_touch_rotate()
++  end
++end
++
++-- The point the model turns about, taken from the model's position when the first gesture happens.
++function ui:_free_view_pivot()
++  local fv = self.v_free_view
++  if not fv.pivot then
++    local p = self.v_current_model_view.v_content_root_transform.position
++    fv.pivot = {x = p.x, y = p.y + FREE_VIEW.PIVOT_Y, z = p.z}
++  end
++  return fv.pivot
++end
++
++-- World units one screen pixel covers at the pivot's depth (the render texture has the screen's aspect).
++function ui:_free_view_unit()
++  local mv = self.v_current_model_view
++  local _, _, cam_z = mv.v_camera_transform:GetLocalPositionA3()
++  local distance = self:_free_view_pivot().z - cam_z
++  return 2 * distance * math.tan(math.rad(mv.v_camera.fieldOfView / 2)) / UnityEngine.Screen.height
++end
++
++-- Moves the model (and the pivot with it) by (dx, dy) screen pixels.
++function ui:_free_view_pan(dx, dy)
++  local unit = self:_free_view_unit()
++  local pivot = self:_free_view_pivot()
++  pivot.x = pivot.x + dx * unit
++  pivot.y = pivot.y + dy * unit
++  local trans = self.v_current_model_view.v_content_root_transform
++  local p = trans.position
++  trans.position = UnityVector3(p.x + dx * unit, p.y + dy * unit, p.z)
++end
++
++-- Turns the model about the pivot by a drag of (dx, dy) screen pixels: about the screen's vertical axis for dx, about its horizontal axis for dy.
++function ui:_free_view_rotate(dx, dy)
++  local trans = self.v_current_model_view.v_content_root_transform
++  local pivot = self:_free_view_pivot()
++  local point = UnityVector3(pivot.x, pivot.y, pivot.z)
++  trans:RotateAround(point, UnityVector3(0, 1, 0), -dx * FREE_VIEW.ROTATE_SPEED)
++  trans:RotateAround(point, UnityVector3(1, 0, 0), dy * FREE_VIEW.ROTATE_SPEED)
++end
++
++-- Moves the camera along its axis so its distance from the pivot becomes `ratio` times what it was (below 1 zooms in), within the limits.
++function ui:_free_view_zoom(ratio)
++  local mv = self.v_current_model_view
++  local trans = mv.v_camera_transform
++  local cam_x, cam_y, cam_z = trans:GetLocalPositionA3()
++  local pivot = self:_free_view_pivot()
++  local distance = Math.Clamp((pivot.z - cam_z) * ratio, FREE_VIEW.MIN_DISTANCE, FREE_VIEW.MAX_DISTANCE)
++  trans:SetLocalPositionA(cam_x, cam_y, pivot.z - distance)
++  mv.v_camera.nearClipPlane = FREE_VIEW.NEAR_CLIP
++  mv.v_camera_change_end = true
++end
++
++-- Reads the touches of this frame: one finger pans, two fingers turn the model or pinch (whichever moved more).
++function ui:_free_view_touch(fv)
++  local points = {}
++  for i = 0, Input.touchCount - 1 do
++    local touch = Input.GetTouch(i)
++    local pos = touch.position
++    if touch.phase == UnityEngine.TouchPhase.Began then
++      fv.ok[touch.fingerId] = not self:_free_view_blocked(pos.x, pos.y)
++    end
++    if fv.ok[touch.fingerId] then
++      points[#points + 1] = pos
++    end
++  end
++  local now = {count = math.min(#points, 2)}
++  local last = fv.last
++  if now.count == 1 then
++    now.x, now.y = points[1].x, points[1].y
++    if last.count == 1 then
++      self:_free_view_pan(now.x - last.x, now.y - last.y)
++    end
++  elseif now.count == 2 then
++    now.x, now.y = (points[1].x + points[2].x) / 2, (points[1].y + points[2].y) / 2
++    now.dist = math.sqrt((points[1].x - points[2].x) ^ 2 + (points[1].y - points[2].y) ^ 2)
++    if last.count == 2 then
++      local drag_x, drag_y = now.x - last.x, now.y - last.y
++      if math.abs(now.dist - last.dist) > math.sqrt(drag_x ^ 2 + drag_y ^ 2) and now.dist > 0 then
++        self:_free_view_zoom(last.dist / now.dist)
++      else
++        self:_free_view_rotate(drag_x, drag_y)
++      end
++    end
++  end
++  fv.last = now
++end
++
++-- The mouse of the PC build: left drag pans, right drag turns, the wheel zooms.
++function ui:_free_view_mouse(fv)
++  local pos = Input.mousePosition
++  if Input.GetMouseButtonDown(0) or Input.GetMouseButtonDown(1) then
++    fv.mouse_ok = not self:_free_view_blocked(pos.x, pos.y)
++  end
++  if not fv.mouse_ok then
++    return
++  end
++  if fv.mouse then
++    if Input.GetMouseButton(0) then
++      self:_free_view_pan(pos.x - fv.mouse.x, pos.y - fv.mouse.y)
++    elseif Input.GetMouseButton(1) then
++      self:_free_view_rotate(pos.x - fv.mouse.x, pos.y - fv.mouse.y)
++    end
++  end
++  fv.mouse = {x = pos.x, y = pos.y}
++  local wheel = Input.GetAxis("Mouse ScrollWheel")
++  if 0 ~= wheel then
++    self:_free_view_zoom(1 - wheel * FREE_VIEW.WHEEL_ZOOM)
++  end
++end
++
++-- Runs the gestures of one frame; the model view's own touch turning is kept off (the screen turns it back on after every model load).
++function ui:_free_view_update()
++  local fv = self.v_free_view
++  if not fv then
++    self:_free_view_reset()
++    fv = self.v_free_view
++  end
++  self.v_current_model_view:stop_touch_rotate()
++  if UNITY_EDITOR or UNITY_STANDALONE_WIN then
++    self:_free_view_mouse(fv)
++  end
++  self:_free_view_touch(fv)
+ end
+ 
+ function ui:_on_scrollWheel(diff)

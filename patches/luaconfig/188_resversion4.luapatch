@@ -1,0 +1,20 @@
+# Patch set stamp: the game reports it as res_version at login, and the server refuses a game whose stamp differs from its own.
+# The previous step compiled the chunk again, so its stripped decompile now has the longer form below.
+# This step moves the stamp from the 2026-12-25 patch set to the 2026-12-26 one.
+patch: 188
+title: Patch set stamp HY-2026.12.26-1: XLS/res_version.lua [resversion4]
+pack: luaconfig
+chunk: XLS/res_version.lua
+strip-names
+@@
+ local L0_1, L1_1, L2_1, L3_1
+ L0_1 = nil
+ L1_1 = nil
+ L2_1 = nil
+ L3_1 = {}
+ L2_1 = L3_1
+ L0_1 = L2_1
+-L0_1.res_version = "HY-2026.12.25-1"
++L0_1.res_version = "HY-2026.12.26-1"
+ return L0_1
+ 
