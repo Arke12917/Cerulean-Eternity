@@ -240,6 +240,16 @@ class SceneReadyTest(unittest.TestCase):
         self.ready._ready_god_unit()
         self.fight.scene_sync._push_sync_scene_comm_info.assert_called_with(npc_uuid=9999, npc_id=77)
 
+    # An Infinite Multiverse stage gets the God unit with its character named, as the Core Area towers name none.
+    def test_god_unit_in_multiverse(self):
+        for stage in (12,):
+            self.fight._god_npc_synced = False
+            self.fight.scene_sync.reset_mock()
+            self.stage(stage)
+            self.ready._ready_god_unit()
+            self.fight.scene_sync._push_sync_scene_comm_info.assert_called_once_with(npc_uuid=9999, npc_id=3001000)
+            self.assertTrue(self.fight._god_npc_synced)
+
     # In a Tome stage the God unit is not added; the school's skill is granted once, to a fight that has none.
     def test_god_unit_in_tome(self):
         self.stage(23)

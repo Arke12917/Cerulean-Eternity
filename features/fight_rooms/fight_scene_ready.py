@@ -22,6 +22,10 @@ from features.character_tutorial import data as tutorial_data
 from core.router import Request
 from core.router import Router
 
+# The God unit of an Infinite Multiverse stage: the game's own tower table leaves it empty for the Core Area towers, so the game
+# would add no God unit and the combo meter would never exist. It is the unit most towers (and the Peripheral Area) use.
+WEEKLY_GOD_CHAR = 3001000
+
 
 # The scene ready behaviour of one fight connection.
 class SceneReady:
@@ -219,6 +223,9 @@ class SceneReady:
                     self._fight.squad._grant_stage_skill(int(_school))
             elif (stage_routes.INDEPENDENT.get(self._fight.current_point_id) or {}).get("minesweeper_battle"):
                 self._fight.scene_sync._push_sync_scene_comm_info(npc_uuid=9999, npc_id=3001000)
+                self._fight._god_npc_synced = True
+            elif self._fight.current_point_id in stage_routes.WEEKLY:
+                self._fight.scene_sync._push_sync_scene_comm_info(npc_uuid=9999, npc_id=WEEKLY_GOD_CHAR)
                 self._fight._god_npc_synced = True
             elif (boss_data.STAGES.get(self._fight.current_point_id) or {}).get("joint"):
                 self._fight.scene_sync._push_sync_scene_comm_info(npc_uuid=9999, npc_id=3001039)
