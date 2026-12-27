@@ -141,14 +141,13 @@ def phase_states(account_id: str) -> list:
     return shown
 
 
-# Adds a phase's reward to the bag, leaving out items the table marks as not bag items.
-# Returns [(item, count, new total)], or None when the table has no reward for the phase.
+# Gives a phase's reward: currencies to their balance, outfits to the account's owned outfits, the rest to the bag.
+# Returns [(item, count)], or None when the table has no reward for the phase.
 def grant_phase_reward(account_id: str, phase: int) -> Optional[list]:
     reward = data.PHASE_REWARDS.get(str(phase))
     if not reward:
         return None
-    skipped = set(reward.get("non_bag_items") or [])    # these are given nowhere (on the list of unused things)
-    given = [(item, count) for item, count in reward.get("items", []) if item not in skipped]
+    given = [(item, count) for item, count in reward.get("items", [])]
     for item, count in given:
         item_ids.add_screen_reward(state_store, account_id, item, count)
     return given

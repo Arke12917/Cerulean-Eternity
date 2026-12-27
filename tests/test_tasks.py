@@ -19,8 +19,8 @@ TABLES = {
         {"id": 2, "type": 1140, "value": 5, "params": [], "trackable": True},
         {"id": 3, "type": 1083, "value": 1, "params": [7], "trackable": True},    # no reward in the table
         {"id": 4, "type": 1083, "value": 1, "params": [7], "trackable": False}]},
-    "newbie_task_group_awards.json": {"groups": {"201": {"items": [[5000, 2], [22, 3], [6000, 1]], "non_bag_items": [6000]},
-                                                 "202": {"items": [[6000, 1]], "non_bag_items": [6000]}}},
+    "newbie_task_group_awards.json": {"groups": {"201": {"items": [[5000, 2], [22, 3], [3004009, 1]]},
+                                                 "202": {"items": []}}},
     "newbie_task_awards.json": {"tasks": {"1": {"items": [[2, 10], [21, 1]]}, "2": {"items": []}}},
     "version_episode_stages.json": {"stages": [
         {"point_id": 600001, "fight_id": 9, "map_id": 90, "room_id": 91, "name": "Wave", "difficulty": "I",
@@ -310,8 +310,9 @@ class NewPlayerRulesTest(unittest.TestCase):
         self.assertEqual([phase["state"] for phase in newbie.phase_states("a")], [4, 0])
         STORE.claimed["phase"] = list(range(201, 208))
         self.assertEqual((newbie.next_phase("a"), len(newbie.phase_states("a"))), (None, 7))
-        self.assertEqual(newbie.grant_phase_reward("a", 201), [(5000, 2), (22, 3)])
+        self.assertEqual(newbie.grant_phase_reward("a", 201), [(5000, 2), (22, 3), (3004009, 1)])
         self.assertEqual((STORE.res.get(22), STORE.bag.get(22)), (3, None))    # the key is a currency, not a bag item
+        self.assertEqual(STORE.bag.get(3004009), 1)    # the outfit goes through the grant that makes outfits owned
         self.assertIsNone(newbie.grant_phase_reward("a", 207))
 
 
