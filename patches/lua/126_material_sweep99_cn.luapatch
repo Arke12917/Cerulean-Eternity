@@ -1,0 +1,44 @@
+# Patch record #150: resource stages: the sweep window goes up to 99 times, and the minus button goes from 1 round to 99: uimodule/chapter/material/material_stage_start_tips.lua
+# What: in the sweep view of the window that picks how many times a resource stage is cleared at once, the plus button, the typed number and the limit allow 99 (they allowed the 12 of the commcfg value ChallengMultiple), and the minus button at 1 goes to 99. The normal fight view keeps its limit.
+# Why: a player who wants many sweeps had to tap plus up to 12 times and could not go beyond it. The commcfg value is shared with the stage screen's own multiple dropdown, which grows with its entries and could not show 99, and with the fight window's reward multiple, which the server ignores, so the value stays 12 and only this window's sweep view has its own limit. The server takes any count and adds up the drops.
+# Root cause: none, it is a limit the game's table sets.
+# This is the CN copy of patch 125: the text beside the change is Chinese there.
+patch: 126
+title: Resource stages: sweep up to 99 times, minus wraps from 1 to 99 (CN)
+chunk: uimodule/chapter/material/material_stage_start_tips.lua
+targets: cn
+@@
+   [4] = "Tag4_"
+ }
+ local VIEW_TYPE = {NORMAL = 1, SWEEP = 2}
++-- The most times a sweep can be set to (the normal fight view keeps the table's own limit).
++local SWEEP_MULTIPLE_MAX = 99
+ local FIGHT_TEXT = {
+   "\229\188\128\229\167\139\230\136\152\230\150\151",
+   "\230\137\171\232\141\161"
+@@ ui:ui_finish_load
+   end)
+   self:set_button("BtnReduce", function()
+     local num = ChapterMaterialMgr:get_curr_multiple_num()
+-    num = self:clamp_num(num - 1)
++    num = num - 1
++    if num < 1 and self.v_view_type == VIEW_TYPE.SWEEP then
++      num = SWEEP_MULTIPLE_MAX
++    end
++    num = self:clamp_num(num)
+     ChapterMaterialMgr:set_curr_multiple_num(num)
+     self:refresh()
+   end)
+@@ ui:clamp_num
+ end
+ 
+ function ui:clamp_num(num)
+-  return Math.Clamp(num, 1, ShareRes.get_comm_value("ChallengMultiple"))
++  local max_num = ShareRes.get_comm_value("ChallengMultiple")
++  if self.v_view_type == VIEW_TYPE.SWEEP then
++    max_num = SWEEP_MULTIPLE_MAX
++  end
++  return Math.Clamp(num, 1, max_num)
+ end
+ 
+ function ui:clear_award_item()
