@@ -1,0 +1,10 @@
+{
+ "_comment": "The most a Tome of Fate quick clear can be multiplied. The client's own table (curse_ring_main MaxMultiChallenge) says 4; the in-game update of 2026-12-27 changes that table to 99 and shows a short list of multiples, so the server accepts the same.",
+ "match": {},
+ "override": {
+  "reason": "The player's original luaconfig pack has MaxMultiChallenge 4 and the builder reads that pack. The patched client (luaconfig patches 191 and 192) sends up to 99, so the server's limit has to be the patched value or a clear of 5 or more would be cut back to 4.",
+  "set": {
+   "max_multiple": 99
+  }
+ }
+}

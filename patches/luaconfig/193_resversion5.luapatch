@@ -1,0 +1,15 @@
+# Patch record #126: patch set stamp HY-2026.12.27-1: the game reports it as res_version at login, and the server refuses a game whose stamp differs from its own.
+# This step moves the stamp from the 2026-12-26 patch set to the 2026-12-27 one (the Key of Karma patch set). The stamp and the server setting res_version_stamps change together.
+patch: 193
+title: Patch set stamp HY-2026.12.27-1: XLS/res_version.lua
+pack: luaconfig
+chunk: XLS/res_version.lua
+targets: global cn ios
+@@
+ L3_1 = {}
+ L2_1 = L3_1
+ L0_1 = L2_1
+-L0_1.res_version = "HY-2026.12.26-1"
++L0_1.res_version = "HY-2026.12.27-1"
+ return L0_1
+ 

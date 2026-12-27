@@ -64,5 +64,5 @@ BLESSING_ITEM = 29          # the currency of blessings, which finishing a ring 
 LIGHT_DUST_ITEM = 500001    # "Fate's Glowdust", the currency earned and spent inside a run
 KARMA_KEY_ITEM = 11         # Key of Karma, which quick clears cost
 KARMA_KEYS_PER_WEEK = 2     # keys given every Monday
-KARMA_KEY_LIMIT = 10        # the most keys that can be held
+KARMA_KEY_LIMIT = 99        # the most keys that can be held, the same as MaxCount of the key item in the client (patched from 10 on 2026-12-27)
 MARK_BAG_LIMIT = 2000       # the most Ancient Marks an account holds, from the game's item type table

@@ -1,0 +1,44 @@
+# Patch record #148: the Tome of Fate quick-clear file screen offers the multiples 99, 50, 25, 10, 5 and 1: uimodule/stage_activity/fate_book/fate_book_file.lua
+# What: the dropdown that picks how many times a quick clear is multiplied lists a fixed set of choices, largest first, and shows only the ones up to MaxMultiChallenge of the luaconfig table curse_ring_main.
+# Why: the table now says 99 (luaconfig patches 191 and 192, with the Key of Karma limit raised to 99 in patches 189 and 190). The dropdown listed every number from 1 to that maximum, and it is an Image with a vertical layout and a content size fitter (no scrolling, 70 high per entry), so 99 entries would be thousands of pixels tall.
+# Root cause: none, it is a limit of the screen that the larger maximum would have reached. The server accepts the same maximum (curse_save_cfg max_multiple).
+# The change has no text and no position of its own, so the same blocks apply to all three clients.
+patch: 124
+title: Tome of Fate quick clear: the multiple dropdown offers 99, 50, 25, 10, 5 and 1
+chunk: uimodule/stage_activity/fate_book/fate_book_file.lua
+targets: global cn ios
+@@
+ local FILE_VIEW_STATE = curse_common_define.FILE_VIEW_STATE
+ local PREVIEW_PANEL_NAME = curse_common_define.PREVIEW_PANEL_NAME
+ local MULTISETTIMESROOT_MULTISETTIMESTEM_TEMP_KEY = "MULTISETTIMESROOT_MULTISETTIMESTEM_TEMP_KEY"
++-- The multiples the dropdown offers, largest first: a list of every number up to the maximum would not fit the dropdown, which grows with its entries.
++local MULTIPLE_CHOICES = {
++  99,
++  50,
++  25,
++  10,
++  5,
++  1
++}
+ local FILE_FILECONTENT_FILETEM_KEY = "FILE_FILECONTENT_FILETEM_KEY"
+ local FILE_EQUATIONTEM_KEY = "FILE_EQUATIONTEM_KEY"
+ local FILE_ORNAMENT_KEY = "FILE_ORNAMENT_KEY"
+@@ ui:refresh_set_times_info
+     return
+   end
+   self:give_back_auto_cache(MULTISETTIMESROOT_MULTISETTIMESTEM_TEMP_KEY)
+-  for i = max_challenge_multiple, 1, -1 do
+-    local task_data = {}
+-    task_data.num = i
+-    local obj = self:get_auto_cache(MULTISETTIMESROOT_MULTISETTIMESTEM_TEMP_KEY)
+-    self:set_multiple_item_data(obj, task_data)
++  for _, multiple in ipairs(MULTIPLE_CHOICES) do
++    if multiple <= max_challenge_multiple then
++      local task_data = {}
++      task_data.num = multiple
++      local obj = self:get_auto_cache(MULTISETTIMESROOT_MULTISETTIMESTEM_TEMP_KEY)
++      self:set_multiple_item_data(obj, task_data)
++    end
+   end
+ end
+ 

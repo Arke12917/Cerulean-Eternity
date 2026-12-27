@@ -304,8 +304,12 @@ class RingsTest(FeatureTest):
         self.assertIn("+2", rings.recover_keys("a"))
         self.assertIsNone(rings.recover_keys("a"))
         WEEK[0] = 109
-        self.assertIn("+4", rings.recover_keys("a"))
-        self.assertEqual(rings.keys_held("a"), 10)
+        self.assertIn("+18", rings.recover_keys("a"))    # nine weeks of two keys, under the limit
+        self.assertEqual(rings.keys_held("a"), 24)    # the account started with 4
+        WEEK[0] = 300
+        self.assertIn(f"+{data.KARMA_KEY_LIMIT - 24}", rings.recover_keys("a"))    # many weeks of keys stop at the limit
+        self.assertEqual(rings.keys_held("a"), data.KARMA_KEY_LIMIT)
+        self.assertEqual(data.KARMA_KEY_LIMIT, 99)
         self.assertTrue(self.rings.over_key_limit({"target_id": 11, "count": 1}, 1))
         self.assertFalse(self.rings.over_key_limit({"target_id": 12, "count": 99}, 1))
 

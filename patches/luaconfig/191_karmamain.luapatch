@@ -1,0 +1,17 @@
+# Patch record #125 (Global and hybrid iOS): quick-clear multiples up to 99: XLS/activity/curse_ring_main.lua
+# What: MaxMultiChallenge 4 -> 99.
+# Why / root cause: the quick-clear file screen offers one multiple per number up to this value. Lua patch 124 shortens the dropdown to 99, 50, 25, 10, 5 and 1, which would not fit as 99 entries. The server's limit is curse_save_cfg max_multiple, 99 through an overlay override.
+patch: 191
+title: Key of Karma quick clear: MaxMultiChallenge 99
+pack: luaconfig
+chunk: XLS/activity/curse_ring_main.lua
+targets: global ios
+@@
+     EmptyFileName = LanguageMgr:get_text("15042"),
+     Icon = "UIChapter/Chapter_gqfm_tzzh",
+     Id = 1,
+-    MaxMultiChallenge = 4,
++    MaxMultiChallenge = 99,
+     Name = LanguageMgr:get_text("701"),
+     NewFileName = LanguageMgr:get_text("15576"),
+     PassNode = 7,

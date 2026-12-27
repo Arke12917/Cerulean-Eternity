@@ -1,0 +1,18 @@
+# Patch record #125 (Global and hybrid iOS): the Key of Karma holding limit is 99: XLS/item/item.lua row 11
+# What: MaxCount of item 11 (Key of Karma) 10 -> 99.
+# Why / root cause: the client holds, exchanges and shows the key up to this value (fate_exchange stepper, asset bar, weekly panel, low-on-keys pop-up). The same value is the Chest of Fate release limit, min(destiny level, MaxCount), but every ring's MaxDestinyLevel is 10 or 0, so the chest stays at 10.
+# The server limit (Cerulean Eternity KARMA_KEY_LIMIT) is 99 as well. This is one step of the Key of Karma patch set with patches 190 to 193 and lua patch 124.
+patch: 189
+title: Key of Karma holding limit 99: item 11 MaxCount
+pack: luaconfig
+chunk: XLS/item/item.lua
+targets: global ios
+@@
+       0
+     },
+     MailID = 0,
+-    MaxCount = 10,
++    MaxCount = 99,
+     Name = LanguageMgr:get_text("3012"),
+     OverdueArg = 0,
+     OverdueType = 0,
