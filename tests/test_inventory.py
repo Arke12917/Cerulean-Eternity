@@ -126,8 +126,8 @@ class RulesTest(unittest.TestCase):
 
     # Shown currencies are overridden by saved ones; the Clarity bonus is added.
     def test_currencies(self):
-        self.assertEqual(rules.currencies("a", 0), {4: 999, 2: 5})
-        self.assertEqual(rules.currencies("a", 10)[4], 1009)
+        self.assertEqual(rules.currencies("a", 0), {4: 4999, 2: 5})
+        self.assertEqual(rules.currencies("a", 10)[4], 5009)
 
     # Changed currencies use their id as the entry id; missing bag items are left out.
     def test_changed_entries(self):
@@ -229,7 +229,7 @@ class InventoryTest(unittest.TestCase):
         self.assertEqual(self.player.sent(),
                          ["seer", "spent", "gs2c_res_update", "seer", "gs2c_res_update", "seer"])
         updates = [detail["count"] for kind, detail in self.player.events if kind == "gs2c_res_update"]
-        self.assertEqual(updates, [0, 1004])
+        self.assertEqual(updates, [0, 5004])
         self.player.account_id = ""
         self.player.events.clear()
         self.inventory.push_currency(2)

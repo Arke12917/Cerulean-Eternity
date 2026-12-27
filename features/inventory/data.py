@@ -23,8 +23,10 @@ try:
 except (OSError, ValueError, KeyError):
     STACK_SIZES = {}    # without the table every item has the default stack size
 
-# Currencies every account shows at these amounts until saved ones replace them: 999 of item 4, Clarity (stamina).
-SHOWN_CURRENCIES = {4: 999}
+# Currencies every account shows at these amounts until saved ones replace them: item 4, Clarity (stamina), at 4999, the most the game's
+# item table lets it hold (MaxCount). The server never takes Clarity, so this is what a stage's Clarity check in the game sees: a sweep of 99
+# times costs 99 x 20, which 999 did not cover (it stopped at 49 times).
+SHOWN_CURRENCIES = {4: 4999}
 CLARITY_ITEM = 4        # Clarity, whose session bonus from the daily privilege is shown on top
 SEAL_OF_FATE = 28       # a currency whose spending the battle pass counts
 ITEM_BAG = 2            # the game's number for the ordinary item bag
