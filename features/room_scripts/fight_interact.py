@@ -13,6 +13,7 @@ from core.router import Request
 class NpcInteract:
     # Answers the player talking to an NPC (`id` in the request): tells the machines and finish conditions first.
     # A picked drop may complete the NPC's rewards, then the NPC is acted on by its kind: a module runs or it is marked talked to.
+    # A repeat press on an NPC already talked to is dropped before all of that, and not answered.
     def _on_interact_with_npc(self, request: Request):
         proto_id = request.proto_id
         session_id = request.session_id
@@ -25,6 +26,10 @@ class NpcInteract:
             self._fight.log(f"[fs] c2gs_interact_with_npc pack_args decode failed: {e}")
         self._fight.log(f"[fs] c2gs_interact_with_npc id={npc_id!r} pack_args_decoded="
                  f"{decoded_args!r} room_num={self._fight.current_room_num}")
+        if self._is_repeat_press(decoded_args, npc_id):
+            self._fight.log(f"[fs] c2gs_interact_with_npc: NPC {npc_id} already talked to -- repeat press "
+                     f"ignored, no answer so the client does not run its interaction end again")
+            return None
         self._interact_offer_segments()
         self._interact_side_story(decoded_args, npc_id)
         self._interact_finish_condition(npc_id)
@@ -32,6 +37,20 @@ class NpcInteract:
             self._fight.send_reply("c2gs_interact_with_npc", session_id, {"errcode": 0}, proto_id)
         self._interact_pick_drop(decoded_args, npc_id)
         return self._interact_by_kind(decoded_args, npc_id)
+
+    # Whether the talk to NPC `npc_id` is a second press of the interact key: an ordinary NPC (not an exhibition, chain or repeatable one)
+    # that was already talked to, and a talk with nothing chosen (`decoded_args` empty).
+    # The client sends one request per press and runs the interaction end for every answer, so a double press on Android and PC
+    # would run the room's scene event twice (the room transform of chapter 3 node 3 among them).
+    def _is_repeat_press(self, decoded_args: Optional[tuple], npc_id: Optional[int]) -> bool:
+        if npc_id is None or decoded_args:
+            return False
+        if (self._fight.current_floor_id, self._fight.current_room_num, int(npc_id)) not in self._fight._interacted_npc_ids:
+            return False
+        if npc_id in self._fight._exhibition_npc_event_names:
+            return False
+        return (not self._fight.scene_sync._func_npc_end_module(int(npc_id))
+                and not self._fight.scene_sync._is_repeatable_func_npc(int(npc_id)))
 
     # Offers the Tome of Fate segments when the lobby NPC is talked to.
     def _interact_offer_segments(self) -> None:

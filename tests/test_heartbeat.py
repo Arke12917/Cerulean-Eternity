@@ -328,6 +328,31 @@ class InteractTest(unittest.TestCase):
         self.assertNotIn((100, 2, 8), self.fight._interacted_npc_ids)
         self.assertEqual(self.fight.audited[-2][0], "npc_interact")
 
+    # A second press on an ordinary NPC already talked to is ignored with no answer; it is not audited or marked again.
+    def test_repeat_press_ignored(self):
+        self.beat._on_interact_with_npc(self.talk(7))
+        self.assertIsNone(self.beat._on_interact_with_npc(self.talk(7)))
+        self.assertEqual(len(self.fight.replies), 1)
+        self.fight.scene_state._finish_event.assert_called_once_with(6, 7)
+        self.fight.scene_sync._push_update_functional_npc_interaction_status.assert_called_once_with(7, True)
+        self.assertEqual([entry[0] for entry in self.fight.audited], ["npc_interact", "fired"])
+
+    # A press with something chosen, and a chain, exhibition or repeatable NPC, are answered every time.
+    def test_repeat_press_exceptions(self):
+        self.fight._interacted_npc_ids = {(100, 2, 7), (100, 2, 5), (100, 2, 4), (100, 2, 8)}
+        self.beat._on_interact_with_npc(self.talk(7, {"action": 2, "uuid": 3}))
+        self.assertEqual(len(self.fight.replies), 1)
+        self.fight.scene_sync._func_npc_end_module.return_value = "end"
+        self.fight.scene_sync._func_npc_post_module.return_value = None
+        self.fight.scene_sync._func_npc_terminal_chest.return_value = None
+        self.beat._on_interact_with_npc(self.talk(5))
+        self.fight.scene_sync._func_npc_end_module.return_value = None
+        self.fight._exhibition_npc_event_names = {4: "ev"}
+        self.beat._on_interact_with_npc(self.talk(4))
+        self.fight.scene_sync._is_repeatable_func_npc.return_value = True
+        self.beat._on_interact_with_npc(self.talk(8))
+        self.assertEqual(len(self.fight.replies), 4)
+
     # The side story machine and the Tome lobby hear about the talk.
     def test_machine_and_tome(self):
         self.fight.machine = mock.Mock()
