@@ -3,6 +3,7 @@
 from typing import Optional
 from saved_fields import SavedRecord
 from account_data.base import _load_profiles, _lock, _save_profiles
+from account_data.codex import add_extra_chartlet
 from account_data.fashion import add_owned_fashion
 from account_data.puzzles import PUZZLE_ID_MAX, PUZZLE_ID_MIN
 
@@ -78,13 +79,19 @@ def _normalize_bag_item_row(acct: dict, key: str, row: dict) -> dict:
 
 
 # Gives the account `count` of the item `item_id`.
-# An outfit becomes an owned outfit and returns 1, an ancient mark waits in the pending list and returns 0.
+# An outfit becomes an owned outfit and returns 1, a picture frame picture becomes an owned picture and returns 1.
+# An ancient mark waits in the pending list and returns 0.
 # Any other item is added to its bag row, which is created when missing, and returns the new count.
+# A picture must never be a bag row: the game has no item for it, so the bag list fails on it.
 def add_bag_item(account_id: str, item_id: int, count: int = 1) -> int:
     account_id = str(account_id)
     from features.wardrobe import outfits
+    from features.wardrobe import data as wardrobe_data
     if outfits.is_outfit(item_id):
         add_owned_fashion(account_id, item_id)
+        return 1
+    if int(item_id) in wardrobe_data.ALL_PICTURES:
+        add_extra_chartlet(account_id, item_id)
         return 1
     if PUZZLE_ID_MIN <= int(item_id) <= PUZZLE_ID_MAX:
         with _lock:

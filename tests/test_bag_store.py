@@ -37,6 +37,17 @@ class BagStoreTest(unittest.TestCase):
         self.assertTrue(self.resources.consume_bag_item("a", 5000, 0))
         self.assertEqual(self.profiles["a"]["bag_items"]["5000"]["count"], 3)
 
+    # A picture frame picture given as an item becomes an owned picture, not a bag row; any other item still fills its bag row.
+    def test_a_picture_is_never_a_bag_row(self):
+        from features.wardrobe import data as wardrobe_data
+        given = []
+        with mock.patch.object(wardrobe_data, "ALL_PICTURES", {993001}), \
+                mock.patch.object(self.resources, "add_extra_chartlet", lambda account, picture: given.append((account, picture))):
+            self.assertEqual(self.resources.add_bag_item("a", 993001, 1), 1)
+            self.assertEqual(self.resources.add_bag_item("a", 5000, 2), 7)
+        self.assertEqual(given, [("a", 993001)])
+        self.assertNotIn("993001", self.profiles["a"]["bag_items"])
+
 
 if __name__ == "__main__":
     unittest.main()

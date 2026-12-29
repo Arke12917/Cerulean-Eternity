@@ -79,10 +79,10 @@ class Inventory:
             self._services.push_weapons()
             self._services.push_new_characters()
 
-    # Whether a bag row is something the player holds: it has a count and is not a placeholder.
-    @staticmethod
-    def _is_held(item: int, row: dict) -> bool:
-        return row["count"] > 0 and item not in data.PLACEHOLDERS
+    # Whether a bag row is something the player holds: it has a count and is not a placeholder or a picture frame picture.
+    # The game has no item for a picture, so the bag list fails on one that an older server left in a bag.
+    def _is_held(self, item: int, row: dict) -> bool:
+        return row["count"] > 0 and item not in data.PLACEHOLDERS and item not in self._services.pictures
 
     # Tells the game to forget the bag entries `gone`, once each until they are held again (`held`).
     # The game replaces its bag list on a full push but keeps the entries that list leaves out in its other maps, which

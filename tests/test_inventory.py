@@ -220,6 +220,12 @@ class InventoryTest(unittest.TestCase):
         self.inventory.push_currencies()
         self.assertEqual(self.player.sent(), ["gs2c_res_list", "seer"])
 
+    # A picture frame picture that an older server left in a bag is not listed: the game has no item for it and its bag list fails.
+    def test_picture_in_the_bag_is_not_listed(self):
+        STORE.bag = {1002: 2, PICTURE: 1}
+        self.inventory.push_bag()
+        self.assertEqual([entry["id"] for entry in self.player.first("gs2c_bag_items")["item_list"]], [1002])
+
     # Single currency updates handle experience, Seal of Fate and the Clarity bonus.
     def test_currency_updates(self):
         self.inventory.push_currency(1)
