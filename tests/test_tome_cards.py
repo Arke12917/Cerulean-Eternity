@@ -68,6 +68,7 @@ class Cards(fight_cards.TomeCards):
         self._fight = fight    # the fight
         self._curse_ring_floor_idx = 1    # the floor the run is on
         self._curse_quick_seeded = False    # whether the run was quick-started
+        self._curse_quick_light_dust = None    # the Light Dust a quick stage starts with, None when its save holds none
         self._curse_ring_value = 5    # the Lost Value
         self._curse_run_stats = {"dust": 4, "ornaments": 4}    # the run counts
         self._curse_ring_used_events = set()    # the events that came up already
@@ -236,6 +237,15 @@ class CurseDataTest(unittest.TestCase):
         self.assertEqual(self.run.dust_set, [40])
         sent = [body for name, body in self.fight.events if name == "gs2c_curse_data"]
         self.assertEqual(sent[-1]["card_index_list"], [1])
+
+    # A quick stage whose save holds Light Dust starts with that amount, not the start bonus; a save holding 0 starts with 0.
+    def test_quick_seeded_light_dust(self):
+        for saved in (77, 0):
+            self.run._curse_quick_seeded, self.run._curse_quick_light_dust = True, saved
+            self.run.dust_set.clear()
+            self.run._curse_ring_live_cards_floor = None
+            self.run._push_curse_data()
+            self.assertEqual(self.run.dust_set, [saved])
 
     # A card the test rig forces gets the forced event, and an empty event pool draws none.
     def test_forced_event_and_empty_pool(self):

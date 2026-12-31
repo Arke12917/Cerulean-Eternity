@@ -274,7 +274,8 @@ class TomeSave:
         self._curse_restore_combo()
 
     # Starts a quick-clear stage from the player's saved build.
-    # It restores the phrases, ornaments, fragments, Lost Value, debuffs and hero HP.
+    # It restores the phrases, ornaments, fragments, Lost Value, debuffs and hero HP, and notes the Light Dust the stage starts with.
+    # The Light Dust is set when floor 1 is set up, which is after this, so it is only kept here.
     # Returns whether it seeded; it does so once, and only for a quick stage.
     # A failure is logged and ends it with no seeding.
     def _curse_seed_quick_build(self) -> bool:
@@ -311,6 +312,8 @@ class TomeSave:
                                         "phrase_counts": counts, "floor_idx": 1})
             self._curse_ring_value = int(f.get("lost_value") or 0)
             self._curse_ring_debuffs = [int(d) for d in (f.get("debuff_list") or [])]
+            if f.get("light_dust") is not None:
+                self._curse_quick_light_dust = int(f["light_dust"])
             if f.get("hero_hp"):
                 self._curse_restore_hero_hp({str(k): v for k, v in f["hero_hp"].items()})
             self._push_battle_buffs()

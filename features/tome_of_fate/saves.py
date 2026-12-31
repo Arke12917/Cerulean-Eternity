@@ -9,7 +9,7 @@ from core import daily_reset
 from features.tome_of_fate import data
 
 # Parts of a saved build the game is not sent; the fight server needs them to start a quick clear.
-HIDDEN_BUILD_FIELDS = ("lost_value", "debuff_list", "hero_hp")
+HIDDEN_BUILD_FIELDS = ("lost_value", "debuff_list", "hero_hp", "light_dust")
 
 
 # A saved build as the game receives it.
@@ -93,6 +93,7 @@ def keep_run_build(account_id: str, stage: int, build: dict, equations: dict, se
         "expire_time": 0, "index": 0,    # set when the player saves it into a slot
         "sect": int(build.get("sect") or sect or 0),
         "lost_value": int(build.get("lost_value") or 0),
+        "light_dust": int(build.get("light_dust") or 0),
         "debuff_list": [int(debuff) for debuff in build.get("debuffs", [])],
         "hero_hp": {str(hero): float(hp) for hero, hp in (build.get("hero_hp") or {}).items()},
     }

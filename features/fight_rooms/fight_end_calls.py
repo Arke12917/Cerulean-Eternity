@@ -409,7 +409,7 @@ class FightEndCalls:
         except Exception as e:
             self._fight.log(f"[fs] CURSE_RING push_curse_result failed: {e}")
 
-    # The build shown with a finished run: ornaments, abilities, school, Lost Value, debuffs and the heroes' hit points.
+    # The build shown with a finished run: ornaments, abilities, school, Lost Value, debuffs, the heroes' hit points and the Light Dust held.
     # `gate_session` is the gate that holds the run's school.
     def _tome_run_build(self, gate_session: "GateSession") -> dict:
         tome = self._fight.tome
@@ -421,6 +421,7 @@ class FightEndCalls:
             "sect": gate_session.tome_run.state.school,
             "lost_value": int(tome._curse_ring_value or 0),
             "debuffs": [int(d) for d in tome._curse_ring_debuffs],
+            "light_dust": int(tome._light_dust()),
             "hero_hp": {str(self._fight._hero_uuid_to_buddy_id[u]): hp
                         for u, hp in self._fight._hero_hp.items()
                         if u in self._fight._hero_uuid_to_buddy_id}}

@@ -700,6 +700,7 @@ class FightEndTest(DoorCase):
         tome._curse_ring_partner_of.return_value = (None, None)
         tome._curse_ring_debuffs = [4]
         tome._curse_ring_value = 3
+        tome._light_dust.return_value = 120
         tome._curse_ring_fight_round = 0
         tome._curse_ring_fight_damaged = False
         tome._owned_buff_slots.return_value = []
@@ -768,7 +769,7 @@ class FightEndTest(DoorCase):
         self.assertEqual((kwargs["ability_count"], kwargs["ornament_count"], kwargs["elapsed_seconds"], kwargs["damage_record"]),
                          (1, 1, None, None))
         self.assertEqual(kwargs["build"], {"ornaments": [31], "abilities": [{"id": 5, "level": 2}], "sect": 2, "lost_value": 5,
-                                           "debuffs": [4], "hero_hp": {"1001": 90}})
+                                           "debuffs": [4], "light_dust": 120, "hero_hp": {"1001": 90}})
         tome._curse_note_run_clear_achievements.assert_called_once_with()
         STORE.clear_curse_ring_active_run.assert_called_once_with("a")
         self.assertTrue(any("CURSE_RING run complete: point_id=23 fight_round=1" in line for line in self.fight.lines()))

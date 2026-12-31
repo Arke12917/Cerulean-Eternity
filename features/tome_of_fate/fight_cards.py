@@ -599,6 +599,7 @@ class TomeCards:
 
     # Sets a floor up the first time it is sent: its live cards, then the events, rest cards, shops and tasks of its cards.
     # On floor 1 the starting Light Dust and buffs are set, and a run not quick-started also resets the Lost Value and run counts.
+    # A quick stage whose save holds Light Dust starts with that amount instead of the blessings' start bonus.
     # `cards` are the floor's cards and `floor_idx` its place in the stage.
     def _set_up_curse_floor(self, cards: list, floor_idx) -> None:
         self._curse_ring_live_cards = [c["id"] for c in cards]
@@ -606,7 +607,7 @@ class TomeCards:
             if not self._curse_quick_seeded:
                 self._curse_ring_value = 0
                 self._curse_run_stats = {"dust": 0, "ornaments": 0}
-            self._light_dust_set(self._ld_start_bonus())
+            self._light_dust_set(self._ld_start_bonus() if self._curse_quick_light_dust is None else self._curse_quick_light_dust)
             self._push_battle_buffs()
         self._curse_ring_live_cards_floor = floor_idx
         self._curse_ring_card_events: dict = {}

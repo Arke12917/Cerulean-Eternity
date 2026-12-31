@@ -209,7 +209,7 @@ class Player:
 
 # A build as the fight server reports it at the end of a run.
 RUN_BUILD = {"ornaments": ["3"], "abilities": [{"id": "10", "level": "2"}], "lost_value": 4, "debuffs": ["5"],
-             "hero_hp": {7: "0.5"}}
+             "light_dust": 300, "hero_hp": {7: "0.5"}}
 
 
 # Shared setup for the tests below.
@@ -420,12 +420,13 @@ class SavesTest(FeatureTest):
         self.saves.keep_run_build(500, RUN_BUILD, {2: {"branch_id": "1"}, 1: {"level": 3}}, 6)
         kept = STORE.saves["1"]["temp"]
         self.assertEqual((kept["sect"], kept["equation_list"][0]), (6, {"id": 1, "level": 3, "branch_id": 0}))
-        self.assertEqual(kept["hero_hp"], {"7": 0.5})
+        self.assertEqual((kept["hero_hp"], kept["light_dust"]), ({"7": 0.5}, 300))
         self.saves.keep_run_build(600, RUN_BUILD, {}, 1)    # a stage without save slots
         self.assertEqual(self.ask("c2gs_activity_curse_set_save_data", {"save_id": 1, "save_idx": 2}), 0)
         self.assertEqual(self.player.sent(), ["gs2c_activity_curse_save_data_update", "reply"])
         shown = self.player.first("gs2c_activity_curse_save_data_update")["curse_save_data"]["save_list"][0]
         self.assertNotIn("hero_hp", shown)
+        self.assertNotIn("light_dust", shown)
         self.assertEqual(shown["expire_time"], 1_000_007)
         for body in ({"save_id": 1, "save_idx": 2}, {"save_id": 1, "save_idx": 9}, {"save_id": 7, "save_idx": 1}, None):
             self.assertEqual(self.ask("c2gs_activity_curse_set_save_data", body), data.BAD_REQUEST, body)

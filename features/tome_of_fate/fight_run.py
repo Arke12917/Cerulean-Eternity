@@ -93,6 +93,7 @@ class TomeFight(TomeCards, TomeOrnaments, TomePhrases, TomeDust, TomeSave):
         self._curse_quick_seeded = False    # whether a quick stage was started from the player's saved build; not at the start
         self._curse_before_fight_synced = False    # whether the Lost Value of a restored run was sent at the first card; not at the start
         self._curse_quick_fight_start = None    # when a quick fight began, for its clear time; None before it begins
+        self._curse_quick_light_dust = None    # the Light Dust a quick stage starts with, kept in its saved build; None when the save holds none
         self._curse_recast_due_at = None    # when the run's magics are cast again after a restore; None when none is due
         self._curse_recast_pending = False    # whether the run's magics must be cast again once the scene is ready; not at the start
         self._curse_hp_pushed_early = False    # whether the saved hero HP was sent before the scene loaded, so it is sent once; not at the start
